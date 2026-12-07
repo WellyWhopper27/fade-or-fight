@@ -8,7 +8,7 @@
 <title>Fade or Fight — Pick 'Ems & UFC 335</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: dark;
@@ -19,10 +19,12 @@
     --on-black:#eef5ee; --on-black-muted:#9db3a0;
     --amber:#e3a82b; --amber-bg:#2a2108; --amber-ink:#f5d78a;
     --radius:10px;
+    --fence:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%232ee06f' stroke-opacity='0.3' stroke-width='1.3'/%3E%3C/svg%3E");
+    --fence-faint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%232ee06f' stroke-opacity='0.1' stroke-width='1.3'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{margin:0;background-color:var(--bg);background-image:radial-gradient(1100px 460px at 50% -40px,rgba(46,224,111,.08),rgba(46,224,111,0) 60%),var(--fence-faint);background-size:auto,24px 24px;color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -344,6 +346,39 @@
     .sheet-cell.result-cell{grid-column:2 / -1;border-left:none;border-top:1px solid var(--line)}
     .sheet-head-lbl{display:block;margin-bottom:4px}
   }
+
+  /* ===== UFC poster theme — octagon + cage fence, green & black ===== */
+  h1,h2,.brand-name,.fighter .name,.fighter .score,.vs .vs-word,.vs .lead-num,.event-banner h3,.tr-event,.fight-names,.ct-event,.ct-score,.info-block h3,.price-card h3,.cum-chart h4,.alert h4,.sheet-banner .sb-title,.sheet-fight,.sheet-num,.about-creators-title,.about-story p.signoff,.footer-brand,.folder-card .fc-name,.pv-fight,.tl-date .dnum,.countdown .cd-value,.tr-score-box .pts,.result-tag,.price-blank,.tr-stat .num{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:.02em}
+  .snapshot h1{font-size:clamp(44px,7.2vw,78px);line-height:.92;font-style:italic;text-shadow:0 5px 0 rgba(0,0,0,.5)}
+  h2{font-size:clamp(34px,5vw,50px);font-style:italic}
+  h2::before{content:"";display:inline-block;width:.4em;height:.4em;margin-right:.26em;background:var(--green);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+  .section-head{align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+  .brand-name{font-size:31px}
+  .fighter .name{font-size:clamp(34px,5vw,50px)}
+  .fighter .score{font-size:clamp(74px,11vw,120px)}
+  .event-banner h3{font-size:clamp(36px,5.6vw,56px);font-style:italic}
+  .tr-event{font-size:clamp(30px,4.6vw,42px)}
+  .fight-names{font-size:clamp(22px,3.4vw,30px)}
+  .info-block h3,.price-card h3{font-size:26px}
+
+  /* Cage-fence texture on the dark arena surfaces */
+  .topbar,.scoreboard,.event-banner,footer{background-image:var(--fence);background-size:24px 24px}
+  .snapshot{position:relative;background-image:radial-gradient(920px 380px at 50% -30px,rgba(46,224,111,.17),rgba(46,224,111,0) 62%),var(--fence);background-size:auto,24px 24px}
+  .snapshot::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background-image:var(--fence);background-size:24px 24px;opacity:.55;pointer-events:none}
+
+  /* Octagon shapes */
+  .brand-mark,.fight-num,.alert-icon{border-radius:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+  .scoreboard{clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px)}
+  .bar-wrap{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px))}
+  .event-banner,.link-card{clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+  .cards-table,.sheet-wrap,.tr-browser,.timeline,.about-story,.cum-chart,.folder-note,.tr-score-box{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+  .pill,.fight-badge,.fc-count,.snap-chip{border-radius:0;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+  .tab-btn,.sub-btn,.tr-tab,.flip-btn,.top-links a,.footer-links a{border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+
+  /* Octagon-framed fighter preview images — fence-textured frame, octagon-clipped graphic */
+  .pv-card{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+  .pv-card button.pv-img{background-color:#0a130a;background-image:var(--fence);background-size:24px 24px;padding:7px}
+  .pv-card img{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
 </style>
 </head>
 <body>
