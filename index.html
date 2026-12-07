@@ -384,14 +384,13 @@
       <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="false">UFC 335</button>
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
-      <button class="tab-btn" role="tab" data-main="plays" aria-selected="false">Public Plays</button>
-      <button class="tab-btn" role="tab" data-main="longshots" aria-selected="false">Long Shots</button>
+      <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
       <button class="tab-btn" role="tab" data-main="vip" aria-selected="false">VIP</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
     </div>
     <div class="flip-bar">
       <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
-      <span class="flip-pos" id="flipPos">Section 1 of 8</span>
+      <span class="flip-pos" id="flipPos">Section 1 of 7</span>
       <button class="flip-btn" id="flipNext" type="button"><strong id="nextLabel">UFC 335</strong> →</button>
     </div>
   </div>
@@ -672,23 +671,21 @@
     </div>
   </section>
 
-  <!-- ======== 5. PUBLIC PLAYS ======== -->
-  <section class="panel" id="panel-plays" data-panel="plays" aria-labelledby="plays-h">
-    <div class="section-head"><h2 id="plays-h">Public Plays</h2><span class="section-note">Free Play of the Day · No odds shown</span></div>
-    <p class="panel-lede">The free plays posted for everyone — Welly's and Gordo's Play of the Day. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
-    <div class="subtabs" role="tablist" aria-label="Public plays subsections">
-      <button class="sub-btn" data-sub="format" aria-selected="true">The Play</button>
-      <button class="sub-btn" data-sub="results" aria-selected="false">Results</button>
+  <!-- ======== 5. PLAYS OF THE WEEK ======== -->
+  <section class="panel" id="panel-playsweek" data-panel="playsweek" aria-labelledby="playsweek-h">
+    <div class="section-head"><h2 id="playsweek-h">Plays of the Week</h2><span class="section-note">Play of the Day &amp; Long Shots · No odds shown</span></div>
+    <p class="panel-lede">The free plays posted for everyone — the Play of the Day and the bigger-swing Long Shots, under one roof. Each is its own category with its own record, tracked separately and never lumped together. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
+    <div class="subtabs" role="tablist" aria-label="Plays of the week subsections">
+      <button class="sub-btn" data-sub="potd" aria-selected="true">Play of the Day</button>
+      <button class="sub-btn" data-sub="longshots" aria-selected="false">Long Shots</button>
     </div>
-    <div class="subpanel active" data-subpanel="format">
+    <div class="subpanel active" data-subpanel="potd">
       <div class="two-col">
         <div class="info-block"><h3>Welly's Play of the Day</h3><p>The clipboard play: Welly at the podcast desk, the legs numbered on the clipboard. One free play per card, posted before the fights.</p></div>
         <div class="info-block"><h3>Gordo's Play of the Day</h3><p>Gordo's version of the same format — his free play for the card, posted alongside Welly's. At Riyadh, both hit.</p></div>
       </div>
-      <p class="bouts-note">Play of the Day is its own category with its own record — it is tracked separately from Long Shots. See the Long Shots section for those.</p>
-    </div>
-    <div class="subpanel" data-subpanel="results">
-      <ul class="plain-list">
+      <p class="bouts-note">Play of the Day is its own category with its own record — it is tracked separately from Long Shots. See the Long Shots tab above for those.</p>
+      <ul class="plain-list" style="margin-top:16px">
         <li><span class="result-tag won">WON</span><h4>Riyadh — Dec 5, 2026</h4><p>Welly and Gordo <strong>each hit one free Play of the Day</strong> at Riyadh.</p></li>
         <li><span class="result-tag won">WON</span><h4>Doha — Nov 21, 2026</h4><p>The Doha 4-leg overs play <strong>won, 4 of 4 legs</strong>.</p></li>
         <li><span class="result-tag lost">LOST</span><h4>UFC 334 — Nov 14, 2026</h4><p>The UFC 334 4-leg Play of the Day <strong>lost</strong>. The Diaz single that week also lost.</p></li>
@@ -696,24 +693,12 @@
       </ul>
       <p class="bouts-note">Clipboard-era Play of the Day record on its own: 2–1 (Nov 7 win, UFC 334 loss, Doha win), before Riyadh.</p>
     </div>
-  </section>
-
-  <!-- ======== 6. LONG SHOTS ======== -->
-  <section class="panel" id="panel-longshots" data-panel="longshots" aria-labelledby="longshots-h">
-    <div class="section-head"><h2 id="longshots-h">Long Shots</h2><span class="section-note">Kept separate from Play of the Day · No odds shown</span></div>
-    <p class="panel-lede">The bigger swings — more legs, longer shots. Long Shots have their own record and are never lumped in with Play of the Day.</p>
-    <div class="subtabs" role="tablist" aria-label="Long shots subsections">
-      <button class="sub-btn" data-sub="aboutls" aria-selected="true">The Plays</button>
-      <button class="sub-btn" data-sub="recordls" aria-selected="false">Record &amp; Results</button>
-    </div>
-    <div class="subpanel active" data-subpanel="aboutls">
+    <div class="subpanel" data-subpanel="longshots">
       <ul class="plain-list">
         <li><h4>Welly's Chute Boxe Long Shot — Riyadh</h4><p>The Riyadh long shot: a 4-leg play — Garry, Tulio Silva, Brener, and G. Santos — built and posted before the Dec 5 card.</p></li>
         <li><h4>The format</h4><p>Long shots are posted in the same green-and-black play format as the public plays, titled as a Long Shot so nobody mistakes one for the Play of the Day — and with no odds shown.</p></li>
       </ul>
-    </div>
-    <div class="subpanel" data-subpanel="recordls">
-      <ul class="plain-list">
+      <ul class="plain-list" style="margin-top:10px">
         <li><span class="result-tag lost">LOST</span><h4>Nov 7 6-Leg — Nov 7, 2026</h4><p>The Nov 7 6-leg long shot <strong>lost</strong>.</p></li>
         <li><span class="result-tag lost">LOST</span><h4>Halloween Special — Oct 31, 2026</h4><p>The Oct 31 Halloween Special long shot <strong>lost</strong> on the Moicano leg — Tom Nolan beat Renato Moicano by Round 3 TKO.</p></li>
       </ul>
@@ -721,7 +706,7 @@
     </div>
   </section>
 
-  <!-- ======== 7. VIP ======== -->
+  <!-- ======== 6. VIP ======== -->
   <section class="panel" id="panel-vip" data-panel="vip" aria-labelledby="vip-h">
     <div class="section-head"><h2 id="vip-h">VIP Membership Picks</h2><span class="section-note">Exclusive picks · Tracked results</span></div>
     <p class="panel-lede">The VIP picks are the membership-only plays — separate from the free Play of the Day — with tracked data on what you could make tailing them.</p>
@@ -745,7 +730,7 @@
     </div>
   </section>
 
-  <!-- ======== 8. ABOUT ======== -->
+  <!-- ======== 7. ABOUT ======== -->
   <section class="panel" id="panel-about" data-panel="about" aria-labelledby="about-h">
     <div class="section-head"><h2 id="about-h">About Us</h2><span class="section-note">@fade.or.fight</span></div>
     <div class="about-story">
@@ -799,8 +784,8 @@
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['pickems','ufc335','previews','recaps','plays','longshots','vip','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', previews:'Fight Previews', recaps:'Recaps', plays:'Public Plays', longshots:'Long Shots', vip:'VIP', about:'About Us'};
+  var order = ['pickems','ufc335','previews','recaps','playsweek','vip','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -899,7 +884,7 @@
   document.querySelectorAll('[data-goto]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); activate(a.getAttribute('data-goto'), true); });
   });
-  var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', previews:'previews', recaps:'recaps', plays:'plays', 'long-shots':'longshots', longshots:'longshots', vip:'vip', about:'about'};
+  var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'vip', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false);
 })();
