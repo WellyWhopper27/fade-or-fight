@@ -203,6 +203,8 @@
   .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
   .price-card h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;margin:0 0 4px}
   .price-blank{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:40px;color:var(--muted);border-bottom:2px dashed var(--muted);display:inline-block;min-width:150px;line-height:1.15;margin:8px 0}
+  .price-value{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:44px;color:var(--green);display:inline-block;line-height:1.1;margin:8px 0}
+  .price-value .price-per{font-size:20px;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
   .price-card p{margin:0;font-size:14.5px;color:var(--muted)}
 
   /* Track record — past charts browser */
@@ -387,7 +389,7 @@
   }
 
   /* ===== UFC poster theme — octagon + cage fence, green & black ===== */
-  h1,h2,.brand-name,.fighter .name,.fighter .score,.vs .vs-word,.vs .lead-num,.event-banner h3,.tr-event,.fight-names,.ct-event,.ct-score,.info-block h3,.price-card h3,.cum-chart h4,.alert h4,.sheet-banner .sb-title,.sheet-fight,.sheet-num,.about-creators-title,.about-story p.signoff,.footer-brand,.folder-card .fc-name,.pv-fight,.tl-date .dnum,.countdown .cd-value,.tr-score-box .pts,.result-tag,.price-blank,.tr-stat .num{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:.02em}
+  h1,h2,.brand-name,.fighter .name,.fighter .score,.vs .vs-word,.vs .lead-num,.event-banner h3,.tr-event,.fight-names,.ct-event,.ct-score,.info-block h3,.price-card h3,.cum-chart h4,.alert h4,.sheet-banner .sb-title,.sheet-fight,.sheet-num,.about-creators-title,.about-story p.signoff,.footer-brand,.folder-card .fc-name,.pv-fight,.tl-date .dnum,.countdown .cd-value,.tr-score-box .pts,.result-tag,.price-blank,.price-value,.tr-stat .num{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:.02em}
   .snapshot h1{font-size:clamp(44px,7.2vw,78px);line-height:.92;font-style:italic;text-shadow:0 5px 0 rgba(0,0,0,.5)}
   h2{font-size:clamp(34px,5vw,50px);font-style:italic}
   h2::before{content:"";display:inline-block;width:.4em;height:.4em;margin-right:.26em;background:var(--green);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
@@ -828,7 +830,7 @@
     </div>
     <div class="subpanel" data-subpanel="pricing">
       <div class="price-grid">
-        <div class="price-card"><h3>VIP Membership</h3><span class="price-blank" aria-label="Price not set yet">&nbsp;</span><p>Price — <strong>to be set by Welly.</strong> No price has been set yet, so this stays blank until he fills it in.</p></div>
+        <div class="price-card"><h3>VIP Membership</h3><span class="price-value">$9.99 <span class="price-per">CAD / month</span></span><p><strong>$9.99 CAD per month.</strong> One price for full VIP access — the Weekly Membership Picks with tracked data.</p></div>
         <div class="price-card"><h3>What's included</h3><p>Weekly Membership Picks — the exclusive picks with tracked data. Full details to be filled in with the pricing.</p><span class="price-blank" aria-label="Details not set yet">&nbsp;</span></div>
       </div>
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
