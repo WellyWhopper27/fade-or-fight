@@ -131,6 +131,15 @@
   .info-block p + p{margin-top:7px}
   .info-block p strong{color:var(--ink)}
 
+  /* About story */
+  .about-story{max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .about-story p{margin:0;font-size:16.5px;line-height:1.65;color:var(--ink)}
+  .about-story p + p{margin-top:16px}
+  .about-story p.signoff{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:27px;letter-spacing:.03em;line-height:1.15;color:var(--green);margin-top:24px}
+  .about-creators-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:.02em;line-height:1.1;margin:28px 0 4px;color:var(--ink)}
+  .about-story p strong{color:var(--green)}
+  @media (max-width:680px){ .about-story{padding:20px} }
+
   /* UFC 335 */
   .event-banner{background:var(--black);color:var(--on-black);border-radius:14px;padding:24px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;border:1px solid #223022;border-bottom:4px solid var(--green-bright)}
   .event-banner .ev-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-bright)}
@@ -729,7 +738,7 @@
     </div>
     <div class="subpanel" data-subpanel="pricing">
       <div class="price-grid">
-        <div class="price-card"><h3>VIP Membership</h3><span class="price-blank" aria-label="Price not set yet">&nbsp;</span><p>Price — <strong>to be set by Daniel.</strong> No price has been set yet, so this stays blank until he fills it in.</p></div>
+        <div class="price-card"><h3>VIP Membership</h3><span class="price-blank" aria-label="Price not set yet">&nbsp;</span><p>Price — <strong>to be set by Welly.</strong> No price has been set yet, so this stays blank until he fills it in.</p></div>
         <div class="price-card"><h3>What's included</h3><p>Weekly Membership Picks — the exclusive picks with tracked data. Full details to be filled in with the pricing.</p><span class="price-blank" aria-label="Details not set yet">&nbsp;</span></div>
       </div>
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
@@ -739,27 +748,15 @@
   <!-- ======== 8. ABOUT ======== -->
   <section class="panel" id="panel-about" data-panel="about" aria-labelledby="about-h">
     <div class="section-head"><h2 id="about-h">About Us</h2><span class="section-note">@fade.or.fight</span></div>
-    <p class="panel-lede">Who Fade or Fight is, and what we're building.</p>
-    <div class="subtabs" role="tablist" aria-label="About subsections">
-      <button class="sub-btn" data-sub="who" aria-selected="true">Who We Are</button>
-      <button class="sub-btn" data-sub="goal" aria-selected="false">Our Goal</button>
-      <button class="sub-btn" data-sub="follow" aria-selected="false">Follow Us</button>
-    </div>
-    <div class="subpanel active" data-subpanel="who">
-      <div class="two-col">
-        <div class="info-block"><h3>Welly — Daniel</h3><p>One half of Fade or Fight. Welly runs the page's picks and plays, and currently leads the all-time pick 'ems <strong>78–58</strong>.</p></div>
-        <div class="info-block"><h3>Gordo</h3><p>The other half. Gordo picks every card head-to-head against Welly and posts his own plays — he took Riyadh 19–18, his first head-to-head win, and his 4-leg SGP hit that night.</p></div>
-      </div>
-      <div class="info-block" style="margin-top:12px"><h3>The page</h3><p>Fade or Fight is Daniel's (Welly) and Gordo's UFC picks page — <strong>@fade.or.fight</strong>. Upcoming fights, breakdowns and recaps, pick 'ems for every fight on every card, a free Play of the Day, Long Shots, and the VIP membership picks.</p><p>The rule on everything posted: <strong>leans, not locks</strong> — and wins and losses are kept transparent. The tally, the plays, and the recaps all stay on the record.</p></div>
-    </div>
-    <div class="subpanel" data-subpanel="goal">
-      <div class="info-block"><h3>Grow it the free way</h3><p>The goal is simple: <strong>grow @fade.or.fight beyond its current small audience</strong> — through free, organic growth, not paid boosting.</p><p>That means showing up every card: previews before it, picks on Friday night, plays posted free for everyone, and an honest recap after — week after week, including the weeks there's no UFC, when the VIPs stay active.</p><p><strong>Fade us, or fight with us.</strong></p></div>
-    </div>
-    <div class="subpanel" data-subpanel="follow">
-      <div class="link-cards">
-        <a class="link-card" href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener"><span class="lc-kicker">Community</span><div class="lc-name">Join the Discord</div><p>Upcoming fights and matchups talk — and the only spot where the group places its parlays. discord.gg/MdfbQPZ2D</p></a>
-        <a class="link-card" href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener"><span class="lc-kicker">The page</span><div class="lc-name">@fade.or.fight</div><p>Previews, pick 'ems, plays and recaps on Instagram. instagram.com/fade.or.fight</p></a>
-      </div>
+    <div class="about-story">
+      <p>Fade or Fight is a UFC picks and analysis platform built by two fight fans who came together every Saturday at their local Boston Pizza, united by a love for a sport they have watched grow into a global phenomenon.</p>
+      <p>What began as a passion over a beer and small stakes became something bigger — a home for honest fight analysis, where every pick is on the record and every result is accounted for.</p>
+      <p>Today, Fade or Fight covers every fight on every UFC card, delivering picks, breakdowns, and recaps to a growing community of engaged fight fans. Leans, not locks. Wins and losses, all of it, in the open — because transparency is what builds trust, and trust is what builds a brand.</p>
+      <p>The goal is to build the go-to platform where fight fans come to talk, learn, and grow together around the sport they love — and to keep growing this community along the way.</p>
+      <h3 class="about-creators-title">The Creators of Fade or Fight</h3>
+      <p><strong>Welly —</strong> Started Fade or Fight from a Boston Pizza booth on a Saturday. He breaks down every fight and puts his picks on the record every week — wins and losses, all of it.</p>
+      <p><strong>Gordo —</strong> The other half of Fade or Fight. The parlay guy, the SGPs, and the other side of the weekly pick 'ems. The rival Welly measures himself against every single Saturday.</p>
+      <p class="signoff">Fade us, or fight with us.</p>
     </div>
   </section>
 
