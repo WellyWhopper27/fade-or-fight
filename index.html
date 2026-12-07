@@ -19,12 +19,11 @@
     --on-black:#eef5ee; --on-black-muted:#9db3a0;
     --amber:#e3a82b; --amber-bg:#2a2108; --amber-ink:#f5d78a;
     --radius:10px;
-    --fence:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%232ee06f' stroke-opacity='0.3' stroke-width='1.3'/%3E%3C/svg%3E");
-    --fence-faint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%232ee06f' stroke-opacity='0.1' stroke-width='1.3'/%3E%3C/svg%3E");
+    --fence:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0L56 56M56 0L0 56' fill='none' stroke='%232ee06f' stroke-opacity='0.16' stroke-width='1.4'/%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%232ee06f' stroke-opacity='0.1' stroke-width='2'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background-color:var(--bg);background-image:radial-gradient(1100px 460px at 50% -40px,rgba(46,224,111,.08),rgba(46,224,111,0) 60%),var(--fence-faint);background-size:auto,24px 24px;color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{margin:0;background-color:var(--bg);background-image:radial-gradient(1100px 460px at 50% -40px,rgba(46,224,111,.08),rgba(46,224,111,0) 60%);background-size:auto;color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -396,10 +395,14 @@
   .fight-names{font-size:clamp(22px,3.4vw,30px)}
   .info-block h3,.price-card h3{font-size:26px}
 
-  /* Cage-fence texture on the dark arena surfaces */
-  .topbar,.scoreboard,.event-banner,footer{background-image:var(--fence);background-size:24px 24px}
-  .snapshot{position:relative;background-image:radial-gradient(920px 380px at 50% -30px,rgba(46,224,111,.17),rgba(46,224,111,0) 62%),var(--fence);background-size:auto,24px 24px}
-  .snapshot::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background-image:var(--fence);background-size:24px 24px;opacity:.55;pointer-events:none}
+  /* Cage-fence texture — a faded accent on the hero, top bar and footer only.
+     Two woven-wire layers on a 56px tile, kept off the body and out of the
+     scoreboard so headline and score text sit on clean black. */
+  .topbar,footer{background-image:var(--fence);background-size:56px 56px}
+  .snapshot{position:relative;background-image:radial-gradient(920px 380px at 50% -30px,rgba(46,224,111,.17),rgba(46,224,111,0) 62%);background-size:auto}
+  .snapshot::before{content:"";position:absolute;inset:0;background-image:var(--fence);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 36%,#000 22%,transparent 74%);mask-image:radial-gradient(ellipse 92% 88% at 50% 36%,#000 22%,transparent 74%);pointer-events:none}
+  .snapshot>.wrap{position:relative;z-index:1}
+  .snapshot::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background-image:var(--fence);background-size:56px 56px;opacity:.45;pointer-events:none}
 
   /* Octagon shapes */
   .brand-mark,.fight-num,.alert-icon{border-radius:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
@@ -412,7 +415,7 @@
 
   /* Octagon-framed fighter preview images — fence-textured frame, octagon-clipped graphic */
   .pv-card{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
-  .pv-card button.pv-img{background-color:#0a130a;background-image:var(--fence);background-size:24px 24px;padding:7px}
+  .pv-card button.pv-img{background-color:#0a130a;background-image:var(--fence);background-size:56px 56px;padding:7px}
   .pv-card img{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
 </style>
 </head>
