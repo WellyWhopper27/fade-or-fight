@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Fade or Fight — Pick 'Ems & UFC 335</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#070a07; --surface:#0e140e; --surface-2:#151d15;
+    --ink:#eef5ee; --muted:#9db3a0; --line:#223022;
+    --green:#2ee06f; --green-bright:#2ee06f;
+    --black:#070a07; --black-2:#0e140e; --black-3:#151d15;
+    --on-black:#eef5ee; --on-black-muted:#9db3a0;
+    --amber:#e3a82b; --amber-bg:#2a2108; --amber-ink:#f5d78a;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Top bar */
+  .topbar{background:var(--black);color:var(--on-black);border-bottom:3px solid var(--green-bright)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:42px;height:42px;flex:0 0 42px;background:var(--green-bright);color:#04150a;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;border-radius:6px}
+  .brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+  .brand-name span{color:var(--green-bright)}
+  .brand-sub{font-size:12.5px;color:var(--on-black-muted);font-weight:600;letter-spacing:.04em}
+  .top-links{display:flex;gap:10px;flex-wrap:wrap}
+  .top-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border:1px solid #2a3a2a;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--on-black)}
+  .top-links a.primary{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
+  .top-links a.discord{background:#1c2a1c}
+
+  /* Snapshot strip */
+  .snapshot{background:var(--black);color:var(--on-black);padding:22px 0 18px;border-bottom:1px solid #223022}
+  .snapshot h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,5.4vw,54px);line-height:.95;margin:8px 0 6px;font-weight:700;text-transform:uppercase}
+  .snapshot h1 em{font-style:normal;color:var(--green-bright)}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-bright)}
+  .snapshot p{color:var(--on-black-muted);font-size:16px;max-width:640px;margin:0}
+  .snap-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .snap-chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3a2a;background:var(--black-2)}
+  .snap-chip strong{color:var(--green-bright)}
+
+  /* Main section tabs — flip through */
+  .hub-nav{position:sticky;top:0;z-index:20;background:rgba(7,10,7,.97);border-bottom:1px solid var(--line);padding:12px 0 10px}
+  .main-tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;letter-spacing:.02em;min-height:42px}
+  .tab-btn[aria-selected="true"]{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
+  .flip-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .flip-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+  .flip-btn strong{color:var(--green-bright)}
+  .flip-pos{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* Panels + subsections */
+  main{padding:6px 0 10px}
+  .panel{display:none;padding:26px 0 8px}
+  .panel.active{display:block}
+  @media (prefers-reduced-motion: no-preference){ .panel.active{animation:panelIn .18s ease-out} @keyframes panelIn{from{opacity:0}to{opacity:1}} }
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(28px,3.8vw,38px);letter-spacing:.02em;margin:0;line-height:1}
+  .section-note{color:var(--muted);font-size:14px;font-weight:600}
+  .panel-lede{color:var(--muted);font-size:15.5px;max-width:680px;margin:6px 0 0}
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .sub-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+  .sub-btn[aria-selected="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+  .subpanel{display:none}
+  .subpanel.active{display:block}
+
+  /* Scoreboard */
+  .scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border:1px solid #223022;border-bottom:none;border-radius:14px 14px 0 0;overflow:hidden;background:var(--black-2)}
+  .fighter{padding:26px 22px 22px}
+  .fighter.right{text-align:right}
+  .fighter .label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--on-black-muted)}
+  .fighter .name{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.5vw,44px);line-height:1;margin:4px 0 2px}
+  .fighter .score{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(64px,10vw,104px);line-height:.9}
+  .fighter.leader .score{color:var(--green-bright)}
+  .fighter .tag{font-size:13.5px;font-weight:700;margin-top:6px}
+  .fighter.leader .tag{color:var(--green-bright)}
+  .fighter:not(.leader) .tag{color:var(--on-black-muted)}
+  .vs{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 10px;border-left:1px solid #223022;border-right:1px solid #223022;min-width:92px;text-align:center}
+  .vs .vs-word{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--on-black-muted);letter-spacing:.1em}
+  .vs .lead-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:40px;line-height:1;color:#fff;margin-top:8px}
+  .vs .lead-label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-bright);max-width:90px}
+  .bar-wrap{background:var(--black-2);border:1px solid #223022;padding:16px 22px 20px;border-radius:0 0 14px 14px}
+  .bar-track{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#1b261b}
+  .bar-welly{background:var(--green-bright)} .bar-gordo{background:#5b6f5d}
+  .bar-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:600;color:var(--on-black-muted)}
+  .bar-legend strong{color:var(--on-black)}
+
+  /* Card-by-card table */
+  .cards-table{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .ct-row{display:grid;grid-template-columns:1.1fr .65fr .65fr 1.6fr;border-top:1px solid var(--line)}
+  .ct-row:first-child{border-top:none}
+  .ct-row.head{background:var(--surface-2);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ct-cell{padding:14px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .ct-cell + .ct-cell{border-left:1px solid var(--line)}
+  .ct-event{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;line-height:1.05}
+  .ct-date{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .ct-score{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;line-height:1}
+  .ct-score small{display:block;font-family:"Barlow",sans-serif;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .ct-score.win{color:var(--green)}
+  .ct-note{font-size:14px;color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;width:fit-content;margin-bottom:5px}
+  .pill-tie{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .pill-win{background:var(--green);color:#04150a}
+  .pill-missed{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+  .pill-loss{background:transparent;color:var(--muted);border:1px solid var(--line)}
+
+  /* Generic lists / blocks */
+  .plain-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .plain-list li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .plain-list h4{margin:0 0 3px;font-size:16.5px;font-weight:800}
+  .plain-list p{margin:0;font-size:14.5px;color:var(--muted)}
+  .plain-list p strong{color:var(--ink)}
+  .result-tag{float:right;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em}
+  .result-tag.won{color:var(--green)} .result-tag.lost{color:var(--muted)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .info-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .info-block h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;margin:0 0 6px;line-height:1.05}
+  .info-block p{margin:0;font-size:14.5px;color:var(--muted)}
+  .info-block p + p{margin-top:7px}
+  .info-block p strong{color:var(--ink)}
+
+  /* UFC 335 */
+  .event-banner{background:var(--black);color:var(--on-black);border-radius:14px;padding:24px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;border:1px solid #223022;border-bottom:4px solid var(--green-bright)}
+  .event-banner .ev-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-bright)}
+  .event-banner h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.6vw,44px);line-height:.98;margin:6px 0 8px}
+  .event-meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14.5px;font-weight:600;color:var(--on-black-muted)}
+  .event-meta strong{color:var(--on-black)}
+  .countdown{text-align:right;min-width:170px}
+  .countdown .cd-label{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--on-black-muted)}
+  .countdown .cd-value{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1.1;color:#fff}
+  .countdown .cd-value span{color:var(--green-bright)}
+  .fight-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .fight{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center}
+  .fight-num{width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--green-bright);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px}
+  .fight-names{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(20px,3vw,26px);line-height:1.05}
+  .fight-names .vs-small{color:var(--muted);font-size:.62em;font-weight:600;letter-spacing:.08em;padding:0 2px}
+  .fight-detail{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:3px}
+  .fight-badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:var(--muted);white-space:nowrap}
+  .fight-badge.title{background:var(--green);border-color:var(--green);color:#04150a}
+  .bouts-note{margin-top:12px;font-size:14px;color:var(--muted);font-weight:600}
+
+  /* Alerts */
+  .alert{border-radius:var(--radius);padding:18px 20px;margin-top:16px;display:grid;grid-template-columns:44px 1fr;gap:14px}
+  .alert:first-child{margin-top:0}
+  .alert-icon{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
+  .alert h4{margin:0 0 5px;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1.05}
+  .alert p{margin:0;font-size:14.5px} .alert p + p{margin-top:7px}
+  .alert-amber{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber)}
+  .alert-amber .alert-icon{background:var(--amber);color:#241a02}
+  .alert-watch{background:var(--surface);border:1px solid var(--line)}
+  .alert-watch .alert-icon{background:var(--black);color:var(--green-bright)}
+  .status-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .status-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+  .alert-amber .status-chip{background:transparent}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:0 0 8px}
+  .dot.amber{background:var(--amber)}
+
+  /* Timeline */
+  .timeline{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+  .tl-row{display:grid;grid-template-columns:118px 1fr;border-top:1px solid var(--line)}
+  .tl-row:first-child{border-top:none}
+  .tl-date{padding:16px;border-right:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:center}
+  .tl-date .dow{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+  .tl-date .dnum{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;line-height:1}
+  .tl-body{padding:16px 18px}
+  .tl-body h4{margin:0 0 3px;font-size:16.5px;font-weight:800}
+  .tl-body p{margin:0;font-size:14.5px;color:var(--muted)}
+  .tl-row.fight-night{background:var(--black);color:var(--on-black)}
+  .tl-row.fight-night .tl-date{background:var(--black-3);border-right-color:#223022}
+  .tl-row.fight-night .tl-date .dow{color:var(--green-bright)}
+  .tl-row.fight-night .tl-body p{color:var(--on-black-muted)}
+  .lean-chip{display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border-radius:999px;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted)}
+
+  /* VIP pricing placeholders */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .price-card h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;margin:0 0 4px}
+  .price-blank{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:40px;color:var(--muted);border-bottom:2px dashed var(--muted);display:inline-block;min-width:150px;line-height:1.15;margin:8px 0}
+  .price-card p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* Link cards */
+  .link-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .link-card{display:block;text-decoration:none;background:var(--black);border:1px solid #223022;border-bottom:4px solid var(--green-bright);border-radius:14px;padding:20px 22px}
+  .link-card .lc-kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-bright)}
+  .link-card .lc-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:28px;line-height:1.05;margin:5px 0 4px;color:#fff}
+  .link-card p{margin:0;font-size:14px;color:var(--on-black-muted)}
+
+  footer{margin-top:36px;background:var(--black);color:var(--on-black);padding:26px 0 30px;border-top:3px solid var(--green-bright)}
+  .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .footer-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.05em}
+  .footer-brand span{color:var(--green-bright)}
+  footer p{margin:4px 0 0;color:var(--on-black-muted);font-size:13.5px;max-width:520px}
+  .footer-links{display:flex;gap:10px;flex-wrap:wrap}
+  .footer-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border:1px solid #2a3a2a;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px}
+  .footer-links a.primary{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
+
+  @media (max-width:680px){
+    .scoreboard{grid-template-columns:1fr 1fr}
+    .vs{grid-column:1 / -1;order:3;border-left:none;border-right:none;border-top:1px solid #223022;padding:12px}
+    .fighter.right{text-align:left}
+    .ct-row{grid-template-columns:1fr 1fr}
+    .ct-row.head{display:none}
+    .ct-cell{padding:12px 14px}
+    .ct-cell:nth-child(3){border-left:none;border-top:1px solid var(--line)}
+    .ct-cell:nth-child(4){border-top:1px solid var(--line)}
+    .ct-note-cell{grid-column:1 / -1}
+    .fight{grid-template-columns:34px 1fr}
+    .fight-badge{grid-column:2;justify-self:start}
+    .countdown{text-align:left}
+    .tl-row{grid-template-columns:92px 1fr}
+    .tl-date{padding:14px 10px}
+    .tl-date .dow{font-size:10px;letter-spacing:.05em}
+    .alert{grid-template-columns:1fr}
+    .alert-icon{display:none}
+    .two-col,.price-grid,.link-cards{grid-template-columns:1fr}
+    .tab-btn{flex:1 1 calc(50% - 8px);text-align:center}
+    .flip-btn{flex:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">F/F</div>
+      <div>
+        <div class="brand-name">Fade <span>or</span> Fight</div>
+        <div class="brand-sub">@fade.or.fight &nbsp;·&nbsp; UFC picks, breakdowns &amp; recaps</div>
+      </div>
+    </div>
+    <nav class="top-links" aria-label="Community links">
+      <a href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener" class="primary">Join the Discord</a>
+      <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
+    </nav>
+  </div>
+</header>
+
+<div class="snapshot">
+  <div class="wrap">
+    <div class="eyebrow">Fade or Fight — Hub</div>
+    <h1>Welly leads.<br><em>Gordo's closing.</em></h1>
+    <p>Pick a section below to open it — each one has its own subsections inside. Use the arrows to flip from section to section.</p>
+    <div class="snap-chips">
+      <span class="snap-chip">All-time pick 'ems — <strong>Welly 78 · Gordo 58</strong></span>
+      <span class="snap-chip">Next card — <strong>UFC 335 · Sat, Dec 12</strong></span>
+      <span class="snap-chip">Leans, not locks</span>
+    </div>
+  </div>
+</div>
+
+<div class="hub-nav">
+  <div class="wrap">
+    <div class="main-tabs" role="tablist" aria-label="Main sections" id="mainTabs">
+      <button class="tab-btn" role="tab" data-main="pickems" aria-selected="true">Weekly Pick 'Ems</button>
+      <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="false">UFC 335</button>
+      <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
+      <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
+      <button class="tab-btn" role="tab" data-main="plays" aria-selected="false">Public Plays</button>
+      <button class="tab-btn" role="tab" data-main="longshots" aria-selected="false">Long Shots</button>
+      <button class="tab-btn" role="tab" data-main="vip" aria-selected="false">VIP</button>
+      <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
+    </div>
+    <div class="flip-bar">
+      <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
+      <span class="flip-pos" id="flipPos">Section 1 of 8</span>
+      <button class="flip-btn" id="flipNext" type="button"><strong id="nextLabel">UFC 335</strong> →</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="panels">
+
+  <!-- ======== 1. WEEKLY PICK 'EMS ======== -->
+  <section class="panel active" id="panel-pickems" data-panel="pickems" aria-labelledby="pickems-h">
+    <div class="section-head"><h2 id="pickems-h">Weekly Pick 'Ems</h2><span class="section-note">Welly vs Gordo · Every fight on the card</span></div>
+    <p class="panel-lede">Every week, Welly and Gordo pick every single fight on the card — winner and method — and go head-to-head. This is the all-time tally and how each card went.</p>
+    <div class="subtabs" role="tablist" aria-label="Pick 'ems subsections">
+      <button class="sub-btn" data-sub="leaderboard" aria-selected="true">Leaderboard</button>
+      <button class="sub-btn" data-sub="history" aria-selected="false">Card by Card</button>
+      <button class="sub-btn" data-sub="how" aria-selected="false">How It Works</button>
+    </div>
+
+    <div class="subpanel active" data-subpanel="leaderboard">
+      <div class="scoreboard" role="img" aria-label="All-time pick 'ems score: Welly 78, Gordo 58. Welly leads by 20.">
+        <div class="fighter leader"><div class="label">Leader</div><div class="name">Welly</div><div class="score">78</div><div class="tag">▲ Leads by 20</div></div>
+        <div class="vs"><div class="vs-word">VS</div><div class="lead-num">20</div><div class="lead-label">Point lead</div></div>
+        <div class="fighter right"><div class="label">Chasing</div><div class="name">Gordo</div><div class="score">58</div><div class="tag">Won the last card</div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-track" aria-hidden="true"><div class="bar-welly" style="width:57.4%"></div><div class="bar-gordo" style="width:42.6%"></div></div>
+        <div class="bar-legend"><span><strong>Welly — 78 pts</strong> · won Doha outright</span><span><strong>Gordo — 58 pts</strong> · won Riyadh, his first card</span></div>
+      </div>
+      <p class="bouts-note">Four cards in, heading into UFC 335. Gordo's Doha 0 was a missed week, not picks he got wrong — that's where most of the 20-point gap came from.</p>
+    </div>
+
+    <div class="subpanel" data-subpanel="history">
+      <div class="cards-table">
+        <div class="ct-row head" aria-hidden="true"><div class="ct-cell">Card</div><div class="ct-cell">Welly</div><div class="ct-cell">Gordo</div><div class="ct-cell">How it went</div></div>
+        <div class="ct-row"><div class="ct-cell"><div class="ct-event">Nov 7 Card</div><div class="ct-date">Sat, Nov 7, 2026</div></div><div class="ct-cell"><div class="ct-score">23<small>Welly</small></div></div><div class="ct-cell"><div class="ct-score">23<small>Gordo</small></div></div><div class="ct-cell ct-note-cell"><span class="pill pill-tie">Dead tie</span><div class="ct-note">The first head-to-head finished level — 23 apiece, nobody took the week.</div></div></div>
+        <div class="ct-row"><div class="ct-cell"><div class="ct-event">UFC 334</div><div class="ct-date">Sat, Nov 14, 2026</div></div><div class="ct-cell"><div class="ct-score">16<small>Welly</small></div></div><div class="ct-cell"><div class="ct-score">16<small>Gordo</small></div></div><div class="ct-cell ct-note-cell"><span class="pill pill-tie">Dead tie</span><div class="ct-note">Level again at 16–16. Two cards in, still nothing between them.</div></div></div>
+        <div class="ct-row"><div class="ct-cell"><div class="ct-event">Doha</div><div class="ct-date">UFC Fight Night · Sat, Nov 21, 2026</div></div><div class="ct-cell"><div class="ct-score win">21<small>Welly</small></div></div><div class="ct-cell"><div class="ct-score">0<small>Gordo</small></div></div><div class="ct-cell ct-note-cell"><span class="pill pill-missed">Gordo missed this week</span><div class="ct-note">Welly ran the card solo and banked all 21. Gordo's 0 is a missed week — not picks he got wrong.</div></div></div>
+        <div class="ct-row"><div class="ct-cell"><div class="ct-event">Riyadh</div><div class="ct-date">UFC Fight Night · Sat, Dec 5, 2026</div></div><div class="ct-cell"><div class="ct-score">18<small>Welly</small></div></div><div class="ct-cell"><div class="ct-score win">19<small>Gordo</small></div></div><div class="ct-cell ct-note-cell"><span class="pill pill-win">Gordo — first head-to-head win</span><div class="ct-note">It came down to the co-main. Gordo had Garry by KO, Welly had Amosov by decision — Garry finished Amosov in Round 4, and that single pick flipped the week, 19–18.</div></div></div>
+      </div>
+      <p class="bouts-note">Winner + method scoring · 4 cards · 136 points scored total · All-time: Welly 78, Gordo 58 out of 159.</p>
+    </div>
+
+    <div class="subpanel" data-subpanel="how">
+      <div class="two-col">
+        <div class="info-block"><h3>Every fight, every card</h3><p>Pick 'ems cover <strong>every single fight</strong> on the card — not just the main card. Welly vs Gordo, head-to-head, scored on winner and method.</p></div>
+        <div class="info-block"><h3>Picks night</h3><p>Picks lock on <strong>Friday night of fight week</strong>. For UFC 335 that's Fri, Dec 11 — all 13 bouts. The full card gets picked in the Discord on fight week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 2. UFC 335 ======== -->
+  <section class="panel" id="panel-ufc335" data-panel="ufc335" aria-labelledby="ufc335-h">
+    <div class="section-head"><h2 id="ufc335-h">Next Up — UFC 335</h2><span class="section-note">Last UFC card of 2026</span></div>
+    <p class="panel-lede">Saturday, December 12, 2026 — T-Mobile Arena, Las Vegas. Main card 7 PM Edmonton.</p>
+    <div class="subtabs" role="tablist" aria-label="UFC 335 subsections">
+      <button class="sub-btn" data-sub="card" aria-selected="true">Fight Card</button>
+      <button class="sub-btn" data-sub="watch" aria-selected="false">Card Watch</button>
+      <button class="sub-btn" data-sub="week" aria-selected="false">Fight Week Plan</button>
+    </div>
+
+    <div class="subpanel active" data-subpanel="card">
+      <div class="event-banner">
+        <div><div class="ev-kicker">Saturday · December 12, 2026</div><h3>Oliveira vs Lopes<br>for the BMF Title</h3><div class="event-meta"><span>Venue — <strong>T-Mobile Arena, Las Vegas</strong></span><span>Main card <strong>7 PM Edmonton</strong></span><span><strong>13 bouts</strong> on the card</span></div></div>
+        <div class="countdown"><div class="cd-label">Fight night in</div><div class="cd-value" id="countdown">—</div></div>
+      </div>
+      <div class="fight-list">
+        <div class="fight"><div class="fight-num">1</div><div><div class="fight-names">Charles Oliveira <span class="vs-small">vs</span> Diego Lopes</div><div class="fight-detail">Main event · Lightweight · 5 rounds</div></div><div class="fight-badge title">BMF Title</div></div>
+        <div class="fight"><div class="fight-num">2</div><div><div class="fight-names">Alex Pereira <span class="vs-small">vs</span> Sergei Pavlovich</div><div class="fight-detail">Co-main event · Heavyweight · 5 rounds</div></div><div class="fight-badge">Co-Main</div></div>
+        <div class="fight"><div class="fight-num">3</div><div><div class="fight-names">Brandon Moreno <span class="vs-small">vs</span> Charles Johnson</div><div class="fight-detail">Flyweight</div></div><div class="fight-badge">Main Card</div></div>
+        <div class="fight"><div class="fight-num">4</div><div><div class="fight-names">Damian Pinas <span class="vs-small">vs</span> Christopher Ewert</div><div class="fight-detail">Light heavyweight · Pinas' first fight at 205 after Ewert stepped in for Susurkaev</div></div><div class="fight-badge">Main Card</div></div>
+        <div class="fight"><div class="fight-num">5</div><div><div class="fight-names">Kyler Phillips <span class="vs-small">vs</span> Ethyn Ewing</div><div class="fight-detail">Bantamweight · Placement in dispute — see Card Watch</div></div><div class="fight-badge">Main Card*</div></div>
+      </div>
+      <p class="bouts-note">* Phillips vs Ewing is listed on the main card by UFC.com and Wikipedia — but a Dec 6 broadcast bout order had it elsewhere. Neither placement is settled yet. Full flag in Card Watch.</p>
+    </div>
+
+    <div class="subpanel" data-subpanel="watch">
+      <div class="alert alert-amber" role="note"><div class="alert-icon" aria-hidden="true">!</div><div><h4>Bout Order Not Settled — Green vs Gordon</h4><p><strong>King Green vs Jared Gordon</strong> (165 lb catchweight) was added to the card on Dec 5, and where it sits is still unclear.</p><p>A Dec 6 broadcast bout order put <strong>Green vs Gordon on the main card</strong> and moved <strong>Phillips vs Ewing to the featured prelim</strong>. But UFC.com and Wikipedia still list <strong>Phillips vs Ewing on the main card</strong>.</p><p>Until one source wins out, we're not calling either placement final — and the Phillips vs Ewing preview isn't being rebuilt on a guess.</p><div class="status-line"><span class="status-chip"><span class="dot amber"></span> Broadcast order (Dec 6): Green vs Gordon — main card</span><span class="status-chip"><span class="dot amber"></span> UFC.com / Wikipedia: Phillips vs Ewing — main card</span></div></div></div>
+      <div class="alert alert-watch" role="note"><div class="alert-icon" aria-hidden="true">◉</div><div><h4>Cut Watch — Charles Oliveira's Eyebrow</h4><p>Oliveira has been seen with a bandage over his eyebrow — on a TikTok live on <strong>Nov 27</strong>, and still taped on <strong>Nov 30</strong>. It's the same kind of cut that forced him out of UFC 294 in Oct 2023, so it's worth watching through preview week.</p><p>Right now: the UFC has announced <strong>no change</strong>, and the BMF title fight is <strong>still on</strong>. Severity and cause are unknown — nothing here is confirmed beyond the bandage sightings.</p><div class="status-line"><span class="status-chip"><span class="dot"></span> Fight still on — no official change</span><span class="status-chip"><span class="dot amber"></span> Watch point: preview week, Dec 8–9</span></div></div></div>
+    </div>
+
+    <div class="subpanel" data-subpanel="week">
+      <div class="timeline">
+        <div class="tl-row"><div class="tl-date"><span class="dow">Tuesday</span><span class="dnum">Dec 8</span></div><div class="tl-body"><h4>Previews start</h4><p>Main-card previews begin rolling out. All 5 preview drafts are already built — Phillips/Ewing, Pinas/Ewert, Moreno/Johnson, Pereira/Pavlovich, Oliveira/Lopes.</p><span class="lean-chip">Leans: TBD — none posted yet</span></div></div>
+        <div class="tl-row"><div class="tl-date"><span class="dow">Wednesday</span><span class="dnum">Dec 9</span></div><div class="tl-body"><h4>Previews continue + pick 'ems thumbnail</h4><p>More previews through the day, plus the Fight Pick 'Ems thumbnail for Oliveira vs Lopes. This is also the cut-watch checkpoint on Oliveira.</p></div></div>
+        <div class="tl-row"><div class="tl-date"><span class="dow">Friday</span><span class="dnum">Dec 11</span></div><div class="tl-body"><h4>Picks night &amp; weigh-ins</h4><p>Weigh-ins during the day, then Welly and Gordo lock their full-card pick 'ems — every fight on the 13-bout card, head-to-head.</p></div></div>
+        <div class="tl-row fight-night"><div class="tl-date"><span class="dow">Saturday</span><span class="dnum">Dec 12</span></div><div class="tl-body"><h4>Fight night — UFC 335</h4><p>T-Mobile Arena, Las Vegas. Main card at 7 PM Edmonton. Welly's 20-point lead is on the line — Gordo needs a Riyadh-sized night, and then some.</p></div></div>
+        <div class="tl-row"><div class="tl-date"><span class="dow">Sunday</span><span class="dnum">Dec 13</span></div><div class="tl-body"><h4>Recap</h4><p>Scored pick 'ems sheet, results, and the updated all-time tally — the leaderboard gets its new numbers.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 3. FIGHT PREVIEWS ======== -->
+  <section class="panel" id="panel-previews" data-panel="previews" aria-labelledby="previews-h">
+    <div class="section-head"><h2 id="previews-h">Fight Previews</h2><span class="section-note">Main-card previews &amp; breakdowns before each card</span></div>
+    <p class="panel-lede">The preview set for each card — one graphic and breakdown per main-card fight, posted through fight week. Leans stay TBD until Daniel posts them. Nothing here is filled in early.</p>
+    <div class="subtabs" role="tablist" aria-label="Previews subsections">
+      <button class="sub-btn" data-sub="ufc335drafts" aria-selected="true">UFC 335 Drafts</button>
+      <button class="sub-btn" data-sub="riyadhset" aria-selected="false">Riyadh Set</button>
+      <button class="sub-btn" data-sub="dohaset" aria-selected="false">Doha Set</button>
+    </div>
+    <div class="subpanel active" data-subpanel="ufc335drafts">
+      <ul class="plain-list">
+        <li><h4>Oliveira vs Lopes — Fight 05</h4><p>BMF title main event preview draft, built in the Doha 4:5 format. <strong>Lean: TBD.</strong></p></li>
+        <li><h4>Pereira vs Pavlovich — Fight 04</h4><p>Heavyweight co-main preview draft. <strong>Lean: TBD.</strong></p></li>
+        <li><h4>Moreno vs Johnson — Fight 03</h4><p>Flyweight preview draft. <strong>Lean: TBD.</strong></p></li>
+        <li><h4>Pinas vs Ewert — Fight 02</h4><p>Light heavyweight preview draft. Ewert stepped in for Susurkaev; Pinas' first fight at 205. <strong>Lean: TBD.</strong></p></li>
+        <li><h4>Phillips vs Ewing — Fight 01</h4><p>Bantamweight preview draft. Placement is still in dispute — see UFC 335 → Card Watch — so this one isn't being rebuilt on a guess. <strong>Lean: TBD.</strong></p></li>
+      </ul>
+      <p class="bouts-note">All 5 drafts built Dec 3, 4:5 format, “UFC 335 · Sat, Dec 12 · T-Mobile Arena, Las Vegas · Main card 7 PM.”</p>
+    </div>
+    <div class="subpanel" data-subpanel="riyadhset">
+      <ul class="plain-list">
+        <li><h4>Riyadh — 6 main-card previews</h4><p>Built Dec 4 for the Dec 5 Fight Night at The Venue (ANB Arena), Riyadh — main card 12 PM Edmonton, in the same format as the UFC 335 set, plus landscape versions to fit the carousel.</p></li>
+        <li><h4>Podcast preview — Adesanya vs Kopylov</h4><p>The podcast preview graphic re-themed for Riyadh, headlined by the changed main event: Adesanya vs Kopylov, after Shara Magomedov withdrew and Kopylov stepped in on three days' notice.</p></li>
+      </ul>
+    </div>
+    <div class="subpanel" data-subpanel="dohaset">
+      <ul class="plain-list">
+        <li><h4>Doha — 5 main-card previews</h4><p>The set that set the format the UFC 335 drafts follow: five 4:5 previews for the Nov 21 Fight Night in Doha, main card 11 AM Edmonton, headlined by Prochazka vs Stirling.</p></li>
+        <li><h4>Fit versions</h4><p>Square and landscape versions of the five Doha previews were also built so the set fits alongside a landscape first slide in a carousel.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======== 4. RECAPS ======== -->
+  <section class="panel" id="panel-recaps" data-panel="recaps" aria-labelledby="recaps-h">
+    <div class="section-head"><h2 id="recaps-h">Recaps</h2><span class="section-note">Scored results after each event</span></div>
+    <p class="panel-lede">After every card: the scored pick 'ems sheet, the results, and the tally update. Wins and losses stay on the record — nothing gets quietly dropped.</p>
+    <div class="subtabs" role="tablist" aria-label="Recaps subsections">
+      <button class="sub-btn" data-sub="latest" aria-selected="true">Latest — Riyadh</button>
+      <button class="sub-btn" data-sub="all" aria-selected="false">All Recaps</button>
+    </div>
+    <div class="subpanel active" data-subpanel="latest">
+      <div class="info-block"><h3>Riyadh — Sat, Dec 5, 2026</h3><p><strong>Gordo took the week 19–18</strong> — his first head-to-head win. The co-main was the decider: Gordo had Garry by KO, Welly had Amosov by decision, and Garry finished Amosov in Round 4.</p><p>In the main event, <strong>Roman Kopylov beat Israel Adesanya by unanimous decision</strong>, stepping in on three days' notice — even though Adesanya outlanded him 114–76. Welly's Adesanya-by-decision lean missed.</p><p>Gordo's 4-leg SGP hit — his only winner of the night. His 5-leg SGP lost on the Adesanya moneyline leg. Welly and Gordo each hit one free Play of the Day, and Welly added two VIP picks just before the Hussein fight.</p><p><strong>Tally update: Welly 78, Gordo 58.</strong> Welly's lead is 20.</p></div>
+    </div>
+    <div class="subpanel" data-subpanel="all">
+      <ul class="plain-list">
+        <li><span class="result-tag">19–18</span><h4>Riyadh — Dec 5, 2026</h4><p>Gordo's first head-to-head win, decided by the co-main. Kopylov upset Adesanya by unanimous decision in the main event. Tally after: <strong>Welly 78, Gordo 58</strong>.</p></li>
+        <li><span class="result-tag">21–0</span><h4>Doha — Nov 21, 2026</h4><p>Welly ran the card solo — Gordo missed the week — and banked all 21 points. Tally after: <strong>Welly 60, Gordo 39</strong> on the running count into Riyadh week.</p></li>
+        <li><span class="result-tag">16–16</span><h4>UFC 334 — Nov 14, 2026</h4><p>A dead tie. Ciryl Gane beat Josh Hokit by unanimous decision to keep the heavyweight title; Kayla Harrison beat Amanda Nunes by submission in Round 4 — Welly's Harrison winner hit, the method missed.</p></li>
+        <li><span class="result-tag">23–23</span><h4>Nov 7 Card — Nov 7, 2026</h4><p>The first head-to-head finished level. Tatiana Suarez beat Virna Jandiroba by unanimous decision in the co-main; Welly's flipped lean to Jandiroba missed.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======== 5. PUBLIC PLAYS ======== -->
+  <section class="panel" id="panel-plays" data-panel="plays" aria-labelledby="plays-h">
+    <div class="section-head"><h2 id="plays-h">Public Plays</h2><span class="section-note">Free Play of the Day · No odds shown</span></div>
+    <p class="panel-lede">The free plays posted for everyone — Welly's and Gordo's Play of the Day. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
+    <div class="subtabs" role="tablist" aria-label="Public plays subsections">
+      <button class="sub-btn" data-sub="format" aria-selected="true">The Play</button>
+      <button class="sub-btn" data-sub="results" aria-selected="false">Results</button>
+    </div>
+    <div class="subpanel active" data-subpanel="format">
+      <div class="two-col">
+        <div class="info-block"><h3>Welly's Play of the Day</h3><p>The clipboard play: Welly at the podcast desk, the legs numbered on the clipboard. One free play per card, posted before the fights.</p></div>
+        <div class="info-block"><h3>Gordo's Play of the Day</h3><p>Gordo's version of the same format — his free play for the card, posted alongside Welly's. At Riyadh, both hit.</p></div>
+      </div>
+      <p class="bouts-note">Play of the Day is its own category with its own record — it is tracked separately from Long Shots. See the Long Shots section for those.</p>
+    </div>
+    <div class="subpanel" data-subpanel="results">
+      <ul class="plain-list">
+        <li><span class="result-tag won">WON</span><h4>Riyadh — Dec 5, 2026</h4><p>Welly and Gordo <strong>each hit one free Play of the Day</strong> at Riyadh.</p></li>
+        <li><span class="result-tag won">WON</span><h4>Doha — Nov 21, 2026</h4><p>The Doha 4-leg overs play <strong>won, 4 of 4 legs</strong>.</p></li>
+        <li><span class="result-tag lost">LOST</span><h4>UFC 334 — Nov 14, 2026</h4><p>The UFC 334 4-leg Play of the Day <strong>lost</strong>. The Diaz single that week also lost.</p></li>
+        <li><span class="result-tag won">WON</span><h4>Nov 7 — Nov 7, 2026</h4><p>The Nov 7 3-leg overs play <strong>won</strong>. The 6-leg that week was a Long Shot, not a Play of the Day — it's counted over in Long Shots.</p></li>
+      </ul>
+      <p class="bouts-note">Clipboard-era Play of the Day record on its own: 2–1 (Nov 7 win, UFC 334 loss, Doha win), before Riyadh.</p>
+    </div>
+  </section>
+
+  <!-- ======== 6. LONG SHOTS ======== -->
+  <section class="panel" id="panel-longshots" data-panel="longshots" aria-labelledby="longshots-h">
+    <div class="section-head"><h2 id="longshots-h">Long Shots</h2><span class="section-note">Kept separate from Play of the Day · No odds shown</span></div>
+    <p class="panel-lede">The bigger swings — more legs, longer shots. Long Shots have their own record and are never lumped in with Play of the Day.</p>
+    <div class="subtabs" role="tablist" aria-label="Long shots subsections">
+      <button class="sub-btn" data-sub="aboutls" aria-selected="true">The Plays</button>
+      <button class="sub-btn" data-sub="recordls" aria-selected="false">Record &amp; Results</button>
+    </div>
+    <div class="subpanel active" data-subpanel="aboutls">
+      <ul class="plain-list">
+        <li><h4>Welly's Chute Boxe Long Shot — Riyadh</h4><p>The Riyadh long shot: a 4-leg play — Garry, Tulio Silva, Brener, and G. Santos — built and posted before the Dec 5 card.</p></li>
+        <li><h4>The format</h4><p>Long shots are posted in the same green-and-black play format as the public plays, titled as a Long Shot so nobody mistakes one for the Play of the Day — and with no odds shown.</p></li>
+      </ul>
+    </div>
+    <div class="subpanel" data-subpanel="recordls">
+      <ul class="plain-list">
+        <li><span class="result-tag lost">LOST</span><h4>Nov 7 6-Leg — Nov 7, 2026</h4><p>The Nov 7 6-leg long shot <strong>lost</strong>.</p></li>
+        <li><span class="result-tag lost">LOST</span><h4>Halloween Special — Oct 31, 2026</h4><p>The Oct 31 Halloween Special long shot <strong>lost</strong> on the Moicano leg — Tom Nolan beat Renato Moicano by Round 3 TKO.</p></li>
+      </ul>
+      <p class="bouts-note">Long Shots record: 0–2. Tracked separately from Play of the Day (2–1 in the clipboard era, before Riyadh) — two categories, two records.</p>
+    </div>
+  </section>
+
+  <!-- ======== 7. VIP ======== -->
+  <section class="panel" id="panel-vip" data-panel="vip" aria-labelledby="vip-h">
+    <div class="section-head"><h2 id="vip-h">VIP Membership Picks</h2><span class="section-note">Exclusive picks · Tracked results</span></div>
+    <p class="panel-lede">The VIP picks are the membership-only plays — separate from the free Play of the Day — with tracked data on what you could make tailing them.</p>
+    <div class="subtabs" role="tablist" aria-label="VIP subsections">
+      <button class="sub-btn" data-sub="what" aria-selected="true">What VIP Is</button>
+      <button class="sub-btn" data-sub="pricing" aria-selected="false">Pricing</button>
+    </div>
+    <div class="subpanel active" data-subpanel="what">
+      <div class="two-col">
+        <div class="info-block"><h3>Weekly Membership Picks</h3><p>Exclusive picks for members, posted in their own channel — including plays that never go on the free page. At Riyadh, Welly added <strong>two VIP picks</strong> just before the Hussein fight.</p></div>
+        <div class="info-block"><h3>Tracked data</h3><p>VIP results are tracked — the record of the membership picks and what tailing them would have returned is kept with the picks, so members can see the full picture, wins and losses.</p></div>
+      </div>
+      <p class="bouts-note">Even on a week off from the UFC, the VIPs stay active — no UFC card doesn't mean no plays.</p>
+    </div>
+    <div class="subpanel" data-subpanel="pricing">
+      <div class="price-grid">
+        <div class="price-card"><h3>VIP Membership</h3><span class="price-blank" aria-label="Price not set yet">&nbsp;</span><p>Price — <strong>to be set by Daniel.</strong> No price has been set yet, so this stays blank until he fills it in.</p></div>
+        <div class="price-card"><h3>What's included</h3><p>Weekly Membership Picks — the exclusive picks with tracked data. Full details to be filled in with the pricing.</p><span class="price-blank" aria-label="Details not set yet">&nbsp;</span></div>
+      </div>
+      <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
+    </div>
+  </section>
+
+  <!-- ======== 8. ABOUT ======== -->
+  <section class="panel" id="panel-about" data-panel="about" aria-labelledby="about-h">
+    <div class="section-head"><h2 id="about-h">About Us</h2><span class="section-note">@fade.or.fight</span></div>
+    <p class="panel-lede">Who Fade or Fight is, and what we're building.</p>
+    <div class="subtabs" role="tablist" aria-label="About subsections">
+      <button class="sub-btn" data-sub="who" aria-selected="true">Who We Are</button>
+      <button class="sub-btn" data-sub="goal" aria-selected="false">Our Goal</button>
+      <button class="sub-btn" data-sub="follow" aria-selected="false">Follow Us</button>
+    </div>
+    <div class="subpanel active" data-subpanel="who">
+      <div class="two-col">
+        <div class="info-block"><h3>Welly — Daniel</h3><p>One half of Fade or Fight. Welly runs the page's picks and plays, and currently leads the all-time pick 'ems <strong>78–58</strong>.</p></div>
+        <div class="info-block"><h3>Gordo</h3><p>The other half. Gordo picks every card head-to-head against Welly and posts his own plays — he took Riyadh 19–18, his first head-to-head win, and his 4-leg SGP hit that night.</p></div>
+      </div>
+      <div class="info-block" style="margin-top:12px"><h3>The page</h3><p>Fade or Fight is Daniel's (Welly) and Gordo's UFC picks page — <strong>@fade.or.fight</strong>. Upcoming fights, breakdowns and recaps, pick 'ems for every fight on every card, a free Play of the Day, Long Shots, and the VIP membership picks.</p><p>The rule on everything posted: <strong>leans, not locks</strong> — and wins and losses are kept transparent. The tally, the plays, and the recaps all stay on the record.</p></div>
+    </div>
+    <div class="subpanel" data-subpanel="goal">
+      <div class="info-block"><h3>Grow it the free way</h3><p>The goal is simple: <strong>grow @fade.or.fight beyond its current small audience</strong> — through free, organic growth, not paid boosting.</p><p>That means showing up every card: previews before it, picks on Friday night, plays posted free for everyone, and an honest recap after — week after week, including the weeks there's no UFC, when the VIPs stay active.</p><p><strong>Fade us, or fight with us.</strong></p></div>
+    </div>
+    <div class="subpanel" data-subpanel="follow">
+      <div class="link-cards">
+        <a class="link-card" href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener"><span class="lc-kicker">Community</span><div class="lc-name">Join the Discord</div><p>Upcoming fights and matchups talk — and the only spot where the group places its parlays. discord.gg/MdfbQPZ2D</p></a>
+        <a class="link-card" href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener"><span class="lc-kicker">The page</span><div class="lc-name">@fade.or.fight</div><p>Previews, pick 'ems, plays and recaps on Instagram. instagram.com/fade.or.fight</p></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-brand">Fade <span>or</span> Fight</div>
+      <p>Upcoming fights, breakdowns and recaps. Fade us, or fight with us. Pick 'ems are leans, not locks — the full card gets picked in Discord on fight week.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener" class="primary">Discord — Join us</a>
+      <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
+      <a href="#pickems" data-goto="pickems">Back to the tally ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Countdown */
+  var target = new Date('2026-12-12T19:00:00-07:00').getTime();
+  var el = document.getElementById('countdown');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    if(!el) return;
+    var diff = target - Date.now();
+    if(diff <= 0){ el.textContent = 'Fight night is here'; return; }
+    var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+    el.innerHTML = d + '<span>d</span> ' + pad(h) + '<span>h</span> ' + pad(m) + '<span>m</span> ' + pad(s) + '<span>s</span>';
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  /* Main sections — flip through / click */
+  var order = ['pickems','ufc335','previews','recaps','plays','longshots','vip','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', previews:'Fight Previews', recaps:'Recaps', plays:'Public Plays', longshots:'Long Shots', vip:'VIP', about:'About Us'};
+  var current = 0;
+  var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
+  var panels = document.querySelectorAll('.panel');
+  var prevLabel = document.getElementById('prevLabel'), nextLabel = document.getElementById('nextLabel'), flipPos = document.getElementById('flipPos');
+
+  function activate(id, scroll){
+    var idx = order.indexOf(id); if(idx < 0) idx = 0;
+    current = idx;
+    tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-main') === id ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === id); });
+    prevLabel.textContent = labels[order[(idx - 1 + order.length) % order.length]];
+    nextLabel.textContent = labels[order[(idx + 1) % order.length]];
+    flipPos.textContent = 'Section ' + (idx + 1) + ' of ' + order.length + ' — ' + labels[id];
+    if(history.replaceState) history.replaceState(null, '', '#' + id);
+    if(scroll){ var nav = document.querySelector('.hub-nav'); if(nav) window.scrollTo({top: nav.offsetTop, behavior: 'smooth'}); }
+  }
+  tabBtns.forEach(function(b){ b.addEventListener('click', function(){ activate(b.getAttribute('data-main'), false); }); });
+  document.getElementById('flipPrev').addEventListener('click', function(){ activate(order[(current - 1 + order.length) % order.length], false); });
+  document.getElementById('flipNext').addEventListener('click', function(){ activate(order[(current + 1) % order.length], false); });
+
+  /* Subsections inside each section */
+  document.querySelectorAll('.panel').forEach(function(panel){
+    var subs = panel.querySelectorAll('.sub-btn');
+    var subpanels = panel.querySelectorAll('.subpanel');
+    subs.forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-sub');
+        subs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        subpanels.forEach(function(sp){ sp.classList.toggle('active', sp.getAttribute('data-subpanel') === id); });
+      });
+    });
+  });
+
+  /* Swipe to flip sections on touch devices */
+  var startX = null;
+  var main = document.getElementById('panels');
+  main.addEventListener('touchstart', function(e){ startX = e.changedTouches[0].clientX; }, {passive:true});
+  main.addEventListener('touchend', function(e){
+    if(startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX; startX = null;
+    if(Math.abs(dx) < 70) return;
+    if(dx < 0) activate(order[(current + 1) % order.length], false);
+    else activate(order[(current - 1 + order.length) % order.length], false);
+  }, {passive:true});
+
+  /* Footer / hash jumps */
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); activate(a.getAttribute('data-goto'), true); });
+  });
+  var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', previews:'previews', recaps:'recaps', plays:'plays', 'long-shots':'longshots', longshots:'longshots', vip:'vip', about:'about'};
+  var h = (location.hash || '').replace('#','');
+  if(hashMap[h]) activate(hashMap[h], false);
+})();
+</script>
+</body>
+</html>
