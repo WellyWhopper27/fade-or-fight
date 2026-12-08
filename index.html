@@ -619,6 +619,11 @@
   .lb-notes p:last-child{margin-bottom:0}
   .lb-notes .pv-props strong{color:#fff}
   .lb-notes .pv-notes-src{font-size:13px;font-style:italic;color:#9fb89f}
+  /* Past-card breakdown notes — members only; signed-out visitors get the sign-up prompt instead */
+  .pv-locked-note{margin:0;font-size:13.5px;color:var(--muted)}
+  .pv-locked-note a{color:var(--green);font-weight:800}
+  .lb-notes .pv-locked-note{font-size:15px;line-height:1.55;color:#9fb89f}
+  .lb-notes .pv-locked-note a{color:var(--green-bright)}
   @media (max-width:760px){ .lb-sheet{grid-template-columns:1fr} .lb-media img{max-height:54vh} .lb-info{padding:18px 17px 22px} }
   .lb-close{position:fixed;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #2a3a2a;background:var(--black-2);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .lb-close:hover,.lb-close:focus-visible{border-color:var(--green-bright);color:var(--green-bright);outline:none}
@@ -1130,7 +1135,7 @@
   <!-- ======== 4. FIGHT PREVIEWS ======== -->
   <section class="panel" id="panel-previews" data-panel="previews" aria-labelledby="previews-h">
     <div class="section-head"><h2 id="previews-h">Fight Previews</h2><span class="section-note">One section per fight week — tap any graphic for the full breakdown</span></div>
-    <p class="panel-lede">Every fight week gets its own section below — the preview graphics that were made for that card, all in one place. Tap any graphic to open its breakdown: the graphic full size, the fight details, and Welly's breakdown notes in his own words.</p>
+    <p class="panel-lede">Every fight week gets its own section below — the preview graphics that were made for that card, all in one place. Tap any graphic to open its breakdown: the graphic full size, the fight details, and Welly's breakdown notes in his own words. Breakdown notes from past cards are for members — create a free account or sign in to read them.</p>
 
     <div class="pv-week" id="pv-ufc335">
       <div class="pv-week-head"><h3>UFC 335</h3><span class="pv-week-meta">Sat, Dec 12 · T-Mobile Arena, Las Vegas</span><span class="pv-count">13 graphics</span></div>
@@ -1152,7 +1157,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-riyadh">
+    <div class="pv-week" id="pv-riyadh" data-notes-members="1">
       <div class="pv-week-head"><h3>Riyadh</h3><span class="pv-week-meta">Sat, Dec 5 · UFC Fight Night · Riyadh</span><span class="pv-count">6 graphics</span></div>
       <div class="folder-note"><h4>Riyadh — main card previews</h4><p>Welly's main card preview, in his words: <strong>“All 6 Riyadh main card fights broken down. Which pick am I most wrong on? Tell me in the comments. Predictions, not bets.”</strong> The notes under each graphic are from the breakdowns he sent Dec 4 — tap a graphic for the full breakdown. Main event changed late — Kopylov stepped in for Magomedov on three days' notice.</p></div>
       <div class="pv-grid">
@@ -1165,7 +1170,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-doha">
+    <div class="pv-week" id="pv-doha" data-notes-members="1">
       <div class="pv-week-head"><h3>Doha</h3><span class="pv-week-meta">Sat, Nov 21 · UFC Fight Night · ABHA Arena, Doha</span><span class="pv-count">5 graphics</span></div>
       <div class="folder-note"><h4>Doha — main card previews</h4><p>The set that set the format every section here follows. Welly's preview caption: <strong>“Doha main card starts at 11 AM. 5 fights, my leans are on the poster — Stirling KO headlines it. Who you got?”</strong> Each lean is printed on its graphic. Square and landscape fit versions of all five were also built for the carousel. Doha has one shared main-card caption rather than per-fight notes — tap any graphic to read it in the breakdown.</p></div>
       <div class="pv-grid">
@@ -1177,7 +1182,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-ufc334">
+    <div class="pv-week" id="pv-ufc334" data-notes-members="1">
       <div class="pv-week-head"><h3>UFC 334</h3><span class="pv-week-meta">Sat, Nov 14 · Madison Square Garden, New York</span><span class="pv-count">13 graphics</span></div>
       <div class="folder-note"><h4>UFC 334 — all 13 fights</h4><p>All 13 fight-by-fight previews for Madison Square Garden, with the full note Welly sent for every fight — tap a graphic for the breakdown, or tap <strong>“Read Welly's note”</strong> on any card.</p></div>
       <div class="pv-grid">
@@ -1197,7 +1202,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-nov7">
+    <div class="pv-week" id="pv-nov7" data-notes-members="1">
       <div class="pv-week-head"><h3>Nov 7 Card</h3><span class="pv-week-meta">Sat, Nov 7 · UFC Fight Night · Meta APEX, Las Vegas</span><span class="pv-count">13 graphics</span></div>
       <div class="folder-note"><h4>Nov 7 Card — the first full set</h4><p>The first full preview set — UFC Fight Night at the Meta APEX, Las Vegas. Prelims 4 PM, main card 7 PM Edmonton. Welly went through his breakdowns 1–14 before the card; the 13 feed-fit graphics are below with his leans — tap any graphic for the full breakdown.</p></div>
       <div class="pv-grid">
@@ -1942,6 +1947,45 @@ create policy "results update admin" on public.fight_results for update using (
         lbMeta = document.getElementById('lbMeta'), lbRecords = document.getElementById('lbRecords'), lbLean = document.getElementById('lbLean'),
         lbNotes = document.getElementById('lbNotes'), lbClose = document.getElementById('lbClose');
     var lastFocus = null;
+    /* Past-card breakdown notes (weeks marked data-notes-members) are for
+       signed-in fan accounts only. Signed-out visitors still get the
+       graphic, the fight details and the lean, but the notes themselves —
+       in this breakdown view and inline on the cards — are swapped for a
+       prompt to create a free account or sign in. Signed-in fans see every
+       note exactly as written. Auth changes re-sync the cards and any
+       breakdown already open. */
+    var openCard = null;
+    function notesLocked(card){ return !!(card && card.closest('.pv-week[data-notes-members]')); }
+    function fanSignedIn(){ return !!(window.__fofGetUser && window.__fofGetUser()); }
+    var LB_LOCKED_HTML = '<p class="pv-locked-note">Welly\'s breakdown notes for past cards are for members — <a href="#fan-account">create a free account or sign in</a> to read them.</p>';
+    function fillNotes(card){
+      if(notesLocked(card) && !fanSignedIn()){ lbNotes.innerHTML = LB_LOCKED_HTML; return; }
+      var notes = card.querySelector('.pv-notes');
+      lbNotes.innerHTML = notes ? notes.innerHTML : '';
+    }
+    window.__fofPvSync = function(){
+      var user = fanSignedIn();
+      document.querySelectorAll('.pv-week[data-notes-members] .pv-card').forEach(function(card){
+        var body = card.querySelector('.pv-body');
+        if(!body) return;
+        var targets = [];
+        var det = body.querySelector('details');
+        if(det) targets.push(det);
+        var excerpt = body.querySelector('.pv-note');
+        if(excerpt && excerpt.textContent.replace(/^\s+/, '').charAt(0) === '\u201C') targets.push(excerpt);
+        if(!targets.length) return;
+        targets.forEach(function(t){ t.hidden = !user; });
+        var prompt = body.querySelector('.pv-locked-note');
+        if(!prompt){
+          prompt = document.createElement('p');
+          prompt.className = 'pv-locked-note';
+          prompt.innerHTML = 'Welly\'s note is for members — <a href="#fan-account">create a free account or sign in</a> to read it.';
+          body.insertBefore(prompt, targets[0]);
+        }
+        prompt.hidden = user;
+      });
+      if(!lb.hidden && openCard) fillNotes(openCard);
+    };
     function openLb(btn){
       var card = btn.closest('.pv-card');
       var img = btn.querySelector('img');
@@ -1959,8 +2003,8 @@ create policy "results update admin" on public.fight_results for update using (
       var leanEl = card.querySelector('.pv-lean');
       lbLean.textContent = card.getAttribute('data-lean') || (leanEl ? leanEl.textContent : '');
       lbLean.className = 'pv-lean' + (leanEl && leanEl.classList.contains('tbd') ? ' tbd' : '');
-      var notes = card.querySelector('.pv-notes');
-      lbNotes.innerHTML = notes ? notes.innerHTML : '';
+      openCard = card;
+      fillNotes(card);
       lb.hidden = false;
       lb.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -1968,6 +2012,7 @@ create policy "results update admin" on public.fight_results for update using (
     }
     function closeLb(){
       lb.hidden = true;
+      openCard = null;
       lbImg.removeAttribute('src');
       document.body.style.overflow = '';
       if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1977,7 +2022,18 @@ create policy "results update admin" on public.fight_results for update using (
     });
     lbClose.addEventListener('click', closeLb);
     lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+    /* The locked-notes prompt's sign-up link closes the breakdown and
+       lands on the Fan Account area. */
+    lbNotes.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#fan-account"]') : null;
+      if(!a) return;
+      e.preventDefault();
+      closeLb();
+      var fa = document.getElementById('fan-account');
+      if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
+    });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
+    window.__fofPvSync();
   })();
 
   /* Community Pick 'Ems — Make Your Own Sheet builder (in-page only, nothing is saved or sent) */
@@ -2667,6 +2723,7 @@ create policy "results update admin" on public.fight_results for update using (
   }
   window.__fofUserChange = function(user){
     if(window.__fofRecSync) window.__fofRecSync();
+    if(window.__fofPvSync) window.__fofPvSync();
     if(!user){ setLocks(false); return; }
     if(user.email && ADMIN_EMAILS_LC.indexOf(String(user.email).toLowerCase()) !== -1){ setLocks(true); return; }
     var c = client();
