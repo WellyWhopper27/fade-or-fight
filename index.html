@@ -462,6 +462,70 @@
   .top-account button{appearance:none;border:1px solid #2a3a2a;background:var(--black-2);color:var(--on-black);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;min-height:30px;cursor:pointer}
   .top-account[hidden]{display:none}
   #topSignUp[hidden]{display:none}
+  #topControl[hidden]{display:none}
+  .tab-btn[hidden]{display:none}
+
+  /* Control Room — admin-only tools (Welly & Gordo) */
+  .cr-admin-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--black);border:1px solid #223022;border-bottom:3px solid var(--green-bright);border-radius:var(--radius);padding:13px 16px;font-size:14.5px;margin-bottom:18px}
+  .cr-admin-bar strong{color:var(--green-bright)}
+  .cr-block{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .cr-block:first-of-type{margin-top:0}
+  .cr-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--black);color:var(--on-black);padding:15px 18px;border-bottom:3px solid var(--green-bright)}
+  .cr-banner .cr-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;line-height:1}
+  .cr-banner .cr-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
+  .cr-body{padding:16px 18px}
+  .cr-btn{appearance:none;border:1px solid var(--green);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:38px}
+  .cr-btn.solid{background:var(--green);color:#04150a}
+  .cr-btn:disabled{opacity:.55;cursor:wait}
+  .cr-btn:focus-visible,.cr-select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .cr-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .cr-note a{color:var(--green);font-weight:700}
+  .cr-note.err{color:#f0a3a3}
+  .cr-note.ok{color:var(--green)}
+  .cr-row{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .cr-row:first-child{border-top:none;padding-top:2px}
+  .cr-who{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.05}
+  .cr-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .cr-actions-cell{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .cr-count{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .cr-count strong{color:var(--green)}
+  .cr-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+  .cr-form .auth-field{margin-bottom:0}
+  .cr-form .full{grid-column:1 / -1}
+  .cr-select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:inherit;font-size:14px;min-height:40px}
+  .cr-picks-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;margin:20px 0 4px}
+  .cr-pick-row{display:grid;grid-template-columns:1.3fr 1fr .8fr .7fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .cr-pick-row .cr-pick-fight{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:16.5px;line-height:1.05}
+  .cr-score-table{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .cr-score-row{display:grid;grid-template-columns:1.4fr .6fr .6fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:baseline}
+  .cr-score-row:first-child{border-top:none}
+  .cr-score-row.head{background:var(--surface-2);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cr-score-row.total{background:var(--black);color:var(--on-black);font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-transform:uppercase}
+  .cr-score-row .cr-pts{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;text-align:center}
+  .cr-score-row .cr-pts.win{color:var(--green)}
+  .cr-sheet-picks{grid-column:1 / -1;font-size:13px;color:var(--muted);line-height:1.55}
+  .cr-sheet-picks strong{color:var(--ink)}
+  .cr-setup{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .cr-setup summary{font-weight:800;font-size:15px;cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--ink)}
+  .cr-setup p{font-size:14px;color:var(--muted);margin:10px 0}
+  .cr-setup p strong{color:var(--ink)}
+  .cr-setup pre{background:var(--black);border:1px solid #223022;border-radius:8px;padding:14px;font-size:12px;line-height:1.5;color:#cfe3cf;overflow-x:auto;white-space:pre;margin:10px 0}
+  @media (max-width:680px){ .cr-form{grid-template-columns:1fr} .cr-pick-row{grid-template-columns:1fr 1fr} .cr-pick-row .cr-pick-fight{grid-column:1 / -1} .cr-row{grid-template-columns:1fr} .cr-actions-cell{justify-content:flex-start} }
+
+  /* Upcoming-card picks — blurred and locked for everyone but VIP members and admins.
+     Past plays stay open in the track record. */
+  .lock-wrap{position:relative;border-radius:var(--radius);overflow:hidden;margin-top:16px}
+  .lock-wrap[data-lock="locked"] .lock-content{filter:blur(8px);-webkit-filter:blur(8px);pointer-events:none;user-select:none}
+  .lock-veil{position:absolute;inset:0;display:none;place-items:center;background:rgba(7,10,7,.5);padding:20px;text-align:center;z-index:2}
+  .lock-wrap[data-lock="locked"] .lock-veil{display:grid}
+  .lock-card{max-width:440px}
+  .lock-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;line-height:1;color:#fff}
+  .lock-card p{margin:7px 0 0;font-size:14px;color:var(--on-black-muted)}
+  .lock-card p strong{color:var(--green-bright)}
+  .result-tag.hit{color:var(--green)}
+  .rec-group-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:24px 0 4px;line-height:1}
+  .rec-group-h:first-of-type{margin-top:8px}
+  .rec-card-h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:18px 0 8px}
   @media (max-width:680px){ .auth-grid{grid-template-columns:1fr} .auth-signedin .auth-btn{margin-left:0;width:100%} }
 
   /* Fight preview folders */
@@ -629,6 +693,7 @@
       <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
       <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><button type="button" id="topSignOut">Sign Out</button></span>
+      <a href="#controlroom" id="topControl" data-goto="controlroom" class="primary" hidden>Control Room</a>
     </nav>
   </div>
 </header>
@@ -657,6 +722,7 @@
       <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
       <button class="tab-btn" role="tab" data-main="vip" aria-selected="false">VIP</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
+      <button class="tab-btn" role="tab" data-main="controlroom" aria-selected="false" id="controlTab" hidden>Control Room</button>
     </div>
     <div class="flip-bar">
       <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
@@ -846,13 +912,14 @@
           <p class="cp-sum-sub" id="cpSumSub">No picks yet — start tapping above and your sheet fills in here.</p>
           <div id="cpSumRows"></div>
           <div class="cp-actions">
+            <button type="button" class="cp-action" id="cpSubmit">Submit my sheet</button>
             <button type="button" class="cp-action" id="cpCopy">Copy my sheet</button>
             <button type="button" class="cp-action secondary" id="cpClear">Clear sheet</button>
             <span class="cp-copy-msg" id="cpCopyMsg" role="status" aria-live="polite"></span>
           </div>
         </div>
       </div>
-      <p class="bouts-note">Your Community Pick 'Ems sheet lives on this page only — it isn't sent anywhere. Finish all 13, copy it, and drop it in the Discord to run it against Welly and Gordo on fight night.</p>
+      <p class="bouts-note">Finish all 13 fights, sign in with your free fan account and hit <strong>Submit my sheet</strong> to send it in — your sheet runs against Welly and Gordo on fight night, and your score lands on the Community Leaderboard below once the results are in. You can still copy your sheet and drop it in the Discord too.</p>
 
       <div class="clb-wrap" id="communityLeaderboard">
         <div class="clb-banner">
@@ -871,7 +938,7 @@
         <p class="clb-empty"><strong>No scores on the board yet.</strong> The leaderboard fills in after the fights — once UFC 335 is scored, the first week's fan scores go up here with the recap on Sunday, Dec 13, and the top fans get their spots.</p>
         <div class="clb-how">
           <h4>How to get on the board</h4>
-          <p>Build your sheet in <strong>Community Pick 'Ems</strong> above, finish all 13 fights, then <strong>share a screenshot of your finished sheet on the Discord or on Instagram</strong> — tag <strong>@fade.or.fight</strong> — before picks lock on <strong>Fri night, Dec 11</strong>. Sheets shared there are the ones that get scored and ranked here. No screenshot, no spot — that's the board.</p>
+          <p>Build your sheet in <strong>Community Pick 'Ems</strong> above, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before picks lock on <strong>Fri night, Dec 11</strong>. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
           <div class="clb-links">
             <a class="clb-link primary" href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener">Share it in the Discord</a>
             <a class="clb-link" href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
@@ -1075,12 +1142,57 @@
     <div class="section-head"><h2 id="playsweek-h">Plays of the Week</h2><span class="section-note">Play of the Day · Safe Plays · Long Shots · No odds shown</span></div>
     <p class="panel-lede">The free plays posted for everyone — the Play of the Day, Welly's and Gordo's Safe Plays, and the bigger-swing Long Shots, under one roof. Each is its own category with its own record, tracked separately and never lumped together. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
     <div class="subtabs" role="tablist" aria-label="Plays of the week subsections">
-      <button class="sub-btn" data-sub="potd" aria-selected="true">Play of the Day</button>
+      <button class="sub-btn" data-sub="record" aria-selected="true">Track Record</button>
+      <button class="sub-btn" data-sub="potd" aria-selected="false">Play of the Day</button>
       <button class="sub-btn" data-sub="welly-safe" aria-selected="false">Welly's Safe Play</button>
       <button class="sub-btn" data-sub="gordo-safe" aria-selected="false">Gordo's Safe Play</button>
       <button class="sub-btn" data-sub="longshots" aria-selected="false">Long Shots</button>
     </div>
-    <div class="subpanel active" data-subpanel="potd">
+    <div class="subpanel active" data-subpanel="record">
+      <p class="panel-lede" style="margin-top:0">Every play on the record so far — free plays and VIP picks, hits and misses both shown, grouped by card. Past plays are open for everyone to see. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
+
+      <h3 class="rec-group-h">Free Plays</h3>
+      <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>2-Leg Parlay — Kavanagh + Volkanovski</h4><p>Lone'er Kavanagh moneyline · Alexander Volkanovski moneyline</p></li>
+        <li><span class="result-tag hit">HIT</span><h4>5-Leg Parlay</h4><p>Kody Steele moneyline · Alexander Volkov moneyline · Lone'er Kavanagh moneyline · Petr Yan moneyline · Alexander Volkanovski moneyline</p></li>
+      </ul>
+      <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>3-Leg Overs</h4><p>3 legs — overs</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>6-Leg</h4><p>6 legs</p></li>
+      </ul>
+      <p class="rec-card-h">UFC 334 — Nov 14, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag lost">MISSED</span><h4>4-Leg</h4><p>4 legs</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>Diaz Single</h4><p>Diaz — single</p></li>
+      </ul>
+      <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>4-Leg Overs</h4><p>4 legs — overs</p></li>
+      </ul>
+      <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>Rounds 3-Leg</h4><p>3 legs — rounds</p></li>
+        <li><span class="result-tag hit">HIT</span><h4>Gordo's 4-Leg SGP</h4><p>4 legs — same-game parlay</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>Chute Boxe Long Shot</h4><p>Garry · Tulio Silva · Brener · G. Santos</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>Safe 3-Leg</h4><p>3 legs</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>Dogs 4-Leg</h4><p>4 legs — dogs</p></li>
+        <li><span class="result-tag lost">MISSED</span><h4>Gordo's 5-Leg SGP</h4><p>5 legs — same-game parlay</p></li>
+      </ul>
+
+      <h3 class="rec-group-h">VIP Picks</h3>
+      <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Legs ×3</h4><p>3 plays · 2 legs each</p></li>
+      </ul>
+      <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
+      <ul class="plain-list">
+        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Leg — Hussein + Satybaldiev</h4><p>Hussein · Satybaldiev</p></li>
+        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Leg — Santos + Hussein</h4><p>Santos · Hussein</p></li>
+      </ul>
+    </div>
+    <div class="subpanel" data-subpanel="potd">
       <div class="two-col">
         <div class="info-block"><h3>Welly's Play of the Day</h3><p>The clipboard play: Welly at the podcast desk, the legs numbered on the clipboard. One free play per card, posted before the fights.</p></div>
         <div class="info-block"><h3>Gordo's Play of the Day</h3><p>Gordo's version of the same format — his free play for the card, posted alongside Welly's. At Riyadh, both hit.</p></div>
@@ -1093,19 +1205,37 @@
         <li><span class="result-tag won">WON</span><h4>Nov 7 — Nov 7, 2026</h4><p>The Nov 7 3-leg overs play <strong>won</strong>. The 6-leg that week was a Long Shot, not a Play of the Day — it's counted over in Long Shots.</p></li>
       </ul>
       <p class="bouts-note">Clipboard-era Play of the Day record on its own: 2–1 (Nov 7 win, UFC 334 loss, Doha win), before Riyadh.</p>
+      <div class="lock-wrap" data-lock="locked">
+        <div class="lock-content">
+          <ul class="plain-list">
+            <li><span class="tbd" style="float:right">UFC 335</span><h4>This Card's Plays of the Day</h4><p>Welly's Play of the Day and Gordo's Play of the Day for UFC 335 post here before the fights — the legs listed in the usual clipboard format, no odds shown.</p></li>
+          </ul>
+        </div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once UFC 335 is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
+      </div>
     </div>
     <div class="subpanel" data-subpanel="welly-safe">
       <div class="info-block"><h3>Welly's Safe Play</h3><p>Welly's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted before the fights.</p></div>
-      <ul class="plain-list" style="margin-top:16px">
-        <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Welly's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
-      </ul>
+      <div class="lock-wrap" data-lock="locked">
+        <div class="lock-content">
+          <ul class="plain-list">
+            <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Welly's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
+          </ul>
+        </div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once the card is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
+      </div>
       <p class="bouts-note">Welly's Safe Play is its own category, tracked separately from Play of the Day and Long Shots once its first play is posted.</p>
     </div>
     <div class="subpanel" data-subpanel="gordo-safe">
       <div class="info-block"><h3>Gordo's Safe Play</h3><p>Gordo's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted alongside Welly's before the fights.</p></div>
-      <ul class="plain-list" style="margin-top:16px">
-        <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Gordo's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
-      </ul>
+      <div class="lock-wrap" data-lock="locked">
+        <div class="lock-content">
+          <ul class="plain-list">
+            <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Gordo's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
+          </ul>
+        </div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once the card is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
+      </div>
       <p class="bouts-note">Gordo's Safe Play is its own category, tracked separately from Play of the Day and Long Shots once its first play is posted.</p>
     </div>
     <div class="subpanel" data-subpanel="longshots">
@@ -1135,6 +1265,12 @@
         <div class="info-block"><h3>Tracked data</h3><p>VIP results are tracked — the record of the membership picks and what tailing them would have returned is kept with the picks, so members can see the full picture, wins and losses.</p></div>
       </div>
       <p class="bouts-note">Even on a week off from the UFC, the VIPs stay active — no UFC card doesn't mean no plays.</p>
+      <div class="lock-wrap" data-lock="locked">
+        <div class="lock-content">
+          <div class="info-block"><h3>UFC 335 — This Card's VIP Picks</h3><p>The VIP picks for UFC 335 post here for members before the fights, with the legs listed out. After the card, they join the open track record in Plays of the Week — hits and misses both shown.</p></div>
+        </div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks are open for everyone in the Plays of the Week track record. <strong>VIP is $9.99 CAD / month</strong> — see Pricing above.</p></div></div>
+      </div>
     </div>
     <div class="subpanel" data-subpanel="pricing">
       <div class="price-grid">
@@ -1159,6 +1295,180 @@
       <p><strong>Gordo —</strong> The other half of Fade or Fight. The parlay guy, the SGPs, and the other side of the weekly pick 'ems. The rival Welly measures himself against every single Saturday.</p>
       <p class="signoff">Fade us, or fight with us.</p>
     </div>
+  </section>
+
+  <!-- ======== CONTROL ROOM — ADMIN ONLY (Welly & Gordo) ======== -->
+  <section class="panel" id="panel-controlroom" data-panel="controlroom" aria-labelledby="controlroom-h" hidden>
+    <div class="section-head"><h2 id="controlroom-h">Control Room</h2><span class="section-note">Welly &amp; Gordo only</span></div>
+    <p class="panel-lede">Run the site from here — fan accounts, VIP memberships, fight-night results and pick 'ems scoring, and the community sheets.</p>
+    <div class="cr-admin-bar"><span>Signed in as admin — <strong id="crAdminEmail"></strong></span><span class="pill pill-win">Admin</span></div>
+
+    <div class="cr-block">
+      <div class="cr-banner">
+        <div><div class="cr-title">Fan Accounts</div><div class="cr-sub">Every account made on the site — newest sign-ups first</div></div>
+        <button type="button" class="cr-btn" id="crFansRefresh">Refresh</button>
+      </div>
+      <div class="cr-body">
+        <p class="cr-count" id="crFansCount"></p>
+        <div id="crFansList"></div>
+        <p class="cr-note" id="crFansNote"></p>
+      </div>
+    </div>
+
+    <div class="cr-block">
+      <div class="cr-banner">
+        <div><div class="cr-title">VIP Memberships</div><div class="cr-sub">Grant, cancel and track VIP — $9.99 CAD / month</div></div>
+        <span class="cp-progress" id="crVipCount">—</span>
+      </div>
+      <div class="cr-body">
+        <form id="crVipForm">
+          <div class="cr-form">
+            <div class="auth-field"><label for="crVipEmail">Fan email</label><input id="crVipEmail" type="email" placeholder="fan@example.com" required></div>
+            <div class="auth-field"><label for="crVipName">Username (optional)</label><input id="crVipName" type="text" placeholder="Their site username"></div>
+            <div class="auth-field full"><label for="crVipNoteIn">Note (optional)</label><input id="crVipNoteIn" type="text" placeholder="e.g. Paid in person, comped, Discord deal"></div>
+          </div>
+          <button type="submit" class="cr-btn solid" id="crVipGrant">Grant VIP</button>
+          <p class="cr-note" id="crVipMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="crVipList" style="margin-top:14px"></div>
+        <p class="cr-note" id="crVipNote"></p>
+      </div>
+    </div>
+
+    <div class="cr-block">
+      <div class="cr-banner">
+        <div><div class="cr-title">Fight Results &amp; Scoring — UFC 335</div><div class="cr-sub">Record the results as the fights end, then run the pick 'ems scoring</div></div>
+        <span class="cp-progress" id="crResProgress">0 / 13 in</span>
+      </div>
+      <div class="cr-body">
+        <div id="crResList"></div>
+        <div class="cp-actions">
+          <button type="button" class="cp-action" id="crResSave">Save results</button>
+          <span class="cp-copy-msg" id="crResMsg" role="status" aria-live="polite"></span>
+        </div>
+        <p class="cr-note">Saving results posts them to the site database, so the Community Leaderboard scores every submitted sheet on its own. Scoring on every sheet: <strong>1 point for the winner, 1 for the method, 1 for the round</strong> — 3 a fight, 39 on the card.</p>
+
+        <h3 class="cr-picks-h">Welly vs Gordo — Score the Sheet</h3>
+        <p class="cr-note" style="margin:0 0 6px">Enter both sheets, then run the scoring against the results above.</p>
+        <h3 class="cr-picks-h" style="margin-top:14px;font-size:18px">Welly's picks</h3>
+        <div id="crPicksW"></div>
+        <h3 class="cr-picks-h" style="font-size:18px">Gordo's picks</h3>
+        <div id="crPicksG"></div>
+        <div class="cp-actions">
+          <button type="button" class="cp-action" id="crScoreRun">Run scoring</button>
+          <button type="button" class="cp-action secondary" id="crScoreCopy">Copy scored summary</button>
+          <span class="cp-copy-msg" id="crScoreMsg" role="status" aria-live="polite"></span>
+        </div>
+        <div id="crScoreOut"></div>
+      </div>
+    </div>
+
+    <div class="cr-block">
+      <div class="cr-banner">
+        <div><div class="cr-title">Community Pick 'Ems — Submitted Sheets</div><div class="cr-sub">Every sheet fans have sent in for UFC 335</div></div>
+        <button type="button" class="cr-btn" id="crCommRefresh">Refresh</button>
+      </div>
+      <div class="cr-body">
+        <p class="cr-count" id="crCommCount"></p>
+        <div id="crCommList"></div>
+        <div class="cp-actions">
+          <button type="button" class="cp-action" id="crCommScore">Score all sheets</button>
+          <span class="cp-copy-msg" id="crCommMsg" role="status" aria-live="polite"></span>
+        </div>
+        <div id="crCommBoard"></div>
+        <p class="cr-note" id="crCommNote"></p>
+      </div>
+    </div>
+
+    <details class="cr-setup">
+      <summary>Control Room setup — turn on the live lists (one-time, in Supabase)</summary>
+      <p>The fan list, VIP tracker, submitted sheets and saved results read from tables in your Supabase project. If a list above says it isn't switched on yet, paste this into <strong>Supabase → SQL Editor → New query</strong>, run it once, then hit Refresh — every list lights up, and new fan accounts land in the fan list as they sign up. The policies in the script lock the fan list, VIP records and result posting to the three admin emails only — fans can only ever touch their own account row and their own submitted sheet.</p>
+      <pre id="crSql">create table if not exists public.profiles (
+  id uuid primary key,
+  username text,
+  email text,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.vip_memberships (
+  id bigint generated always as identity primary key,
+  email text not null,
+  username text,
+  note text,
+  status text not null default 'active',
+  granted_at timestamptz not null default now(),
+  cancelled_at timestamptz
+);
+create table if not exists public.community_entries (
+  id bigint generated always as identity primary key,
+  user_id uuid not null,
+  username text not null,
+  event text not null,
+  picks jsonb not null,
+  submitted_at timestamptz not null default now(),
+  unique (user_id, event)
+);
+create table if not exists public.fight_results (
+  id bigint generated always as identity primary key,
+  event text not null,
+  fight_index int not null,
+  fight text,
+  winner text,
+  method text,
+  round int,
+  unique (event, fight_index)
+);
+alter table public.profiles enable row level security;
+alter table public.vip_memberships enable row level security;
+alter table public.community_entries enable row level security;
+alter table public.fight_results enable row level security;
+-- Admin-only data: the fan list, VIP records and result posting are locked
+-- to the three admin emails. Fans can only touch their own rows; submitted
+-- sheets and results are readable by everyone so the leaderboard can score.
+drop policy if exists "profiles read" on public.profiles;
+drop policy if exists "profiles insert own" on public.profiles;
+drop policy if exists "profiles update own" on public.profiles;
+create policy "profiles read" on public.profiles for select using (
+  auth.uid() = id
+  or lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+create policy "profiles insert own" on public.profiles for insert with check (auth.uid() = id);
+create policy "profiles update own" on public.profiles for update using (auth.uid() = id);
+drop policy if exists "vip read" on public.vip_memberships;
+drop policy if exists "vip write" on public.vip_memberships;
+drop policy if exists "vip update" on public.vip_memberships;
+create policy "vip read own or admin" on public.vip_memberships for select using (
+  lower(email) = lower(auth.jwt() ->> 'email')
+  or lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+create policy "vip write admin" on public.vip_memberships for insert with check (
+  lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+create policy "vip update admin" on public.vip_memberships for update using (
+  lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+drop policy if exists "entries read" on public.community_entries;
+drop policy if exists "entries insert own" on public.community_entries;
+drop policy if exists "entries update own" on public.community_entries;
+drop policy if exists "entries delete" on public.community_entries;
+create policy "entries read" on public.community_entries for select using (true);
+create policy "entries insert own" on public.community_entries for insert with check (auth.uid() = user_id);
+create policy "entries update own" on public.community_entries for update using (auth.uid() = user_id);
+create policy "entries delete admin" on public.community_entries for delete using (
+  lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+drop policy if exists "results read" on public.fight_results;
+drop policy if exists "results write" on public.fight_results;
+drop policy if exists "results update" on public.fight_results;
+create policy "results read" on public.fight_results for select using (true);
+create policy "results write admin" on public.fight_results for insert with check (
+  lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);
+create policy "results update admin" on public.fight_results for update using (
+  lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
+);</pre>
+      <button type="button" class="cr-btn" id="crSqlCopy">Copy the setup SQL</button>
+      <span class="cp-copy-msg" id="crSqlMsg" role="status" aria-live="polite"></span>
+    </details>
   </section>
 
 </main>
@@ -1214,7 +1524,7 @@
 
   /* Main sections — flip through / click */
   var order = ['pickems','ufc335','news','previews','recaps','playsweek','vip','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us'};
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -1230,7 +1540,7 @@
   if(navExpand) navExpand.addEventListener('click', function(){ setCompact(false); });
 
   function activate(id, scroll, keepFull){
-    var idx = order.indexOf(id); if(idx < 0) idx = 0;
+    var idx = order.indexOf(id); if(idx < 0){ idx = 0; id = order[0]; }
     current = idx;
     if(!keepFull) setCompact(true);
     tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-main') === id ? 'true' : 'false'); });
@@ -1242,6 +1552,32 @@
     if(scroll){ var nav = document.querySelector('.hub-nav'); if(nav) window.scrollTo({top: nav.offsetTop, behavior: 'smooth'}); }
   }
   tabBtns.forEach(function(b){ b.addEventListener('click', function(){ activate(b.getAttribute('data-main'), false); }); });
+
+  /* Control Room — admin-only section. The auth script calls this once it
+     knows whether the signed-in user is an admin; the tab and panel stay
+     hidden and out of the flip order for everyone else. */
+  function refreshFlip(){
+    prevLabel.textContent = labels[order[(current - 1 + order.length) % order.length]];
+    nextLabel.textContent = labels[order[(current + 1) % order.length]];
+    flipPos.textContent = 'Section ' + (current + 1) + ' of ' + order.length + ' — ' + labels[order[current]];
+  }
+  window.__fofSetAdminNav = function(on){
+    var tab = document.getElementById('controlTab');
+    var panel = document.getElementById('panel-controlroom');
+    var idx = order.indexOf('controlroom');
+    if(on){
+      if(tab) tab.hidden = false;
+      if(panel) panel.hidden = false;
+      if(idx < 0) order.push('controlroom');
+      refreshFlip();
+    } else {
+      if(tab) tab.hidden = true;
+      if(panel){ panel.hidden = true; panel.classList.remove('active'); }
+      if(idx >= 0) order.splice(idx, 1);
+      if(order[current] === undefined || labels[order[current]] === 'Control Room') activate('pickems', false, true);
+      else refreshFlip();
+    }
+  };
   document.getElementById('flipPrev').addEventListener('click', function(){ activate(order[(current - 1 + order.length) % order.length], false); });
   document.getElementById('flipNext').addEventListener('click', function(){ activate(order[(current + 1) % order.length], false); });
 
@@ -1440,7 +1776,7 @@
       progress.classList.toggle('done', done === 13);
       barFill.style.width = (done / 13 * 100) + '%';
       if(done === 0) sumSub.textContent = 'No picks yet — start tapping above and your sheet fills in here.';
-      else if(done === 13) sumSub.textContent = 'Sheet complete — all 13 fights picked. Screenshot it and share it on the Discord or Instagram to get on the Community Leaderboard.';
+      else if(done === 13) sumSub.textContent = 'Sheet complete — all 13 fights picked. Sign in and hit Submit my sheet below to send it in and get on the Community Leaderboard.';
       else sumSub.textContent = done + ' of 13 fights locked in — ' + (13 - done) + ' to go.';
     }
     function refresh(i){ refreshCard(i); refreshSummary(); }
@@ -1539,6 +1875,30 @@
         navigator.clipboard.writeText(text).then(ok, fallback);
       } else fallback();
     });
+
+    /* Submit the finished sheet to the site (Supabase) — needs a fan account */
+    var submitBtn = document.getElementById('cpSubmit');
+    if(submitBtn) submitBtn.addEventListener('click', function(){
+      var done = 0;
+      fights.forEach(function(f, i){ if(isComplete(i)) done++; });
+      if(done < fights.length){
+        copyMsg.textContent = 'Finish all ' + fights.length + ' fights before you submit — ' + done + ' / ' + fights.length + ' picked.';
+        return;
+      }
+      if(!window.__fofSubmitSheet){
+        copyMsg.textContent = 'Submitting is not connected right now — copy your sheet and drop it in the Discord instead.';
+        return;
+      }
+      submitBtn.disabled = true;
+      copyMsg.textContent = 'Sending your sheet in…';
+      window.__fofSubmitSheet({
+        event: 'UFC 335',
+        picks: picks.map(function(p){ return {winner: p.winner, method: p.method, round: p.round}; })
+      }, function(msg){
+        submitBtn.disabled = false;
+        copyMsg.textContent = msg;
+      });
+    });
   })();
 
   /* Footer / hash jumps */
@@ -1574,6 +1934,16 @@
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
 
+  /* Admin accounts — Welly & Gordo. A signed-in user whose Supabase Auth
+     email matches one of these gets the Control Room; nobody else sees it. */
+  var ADMIN_EMAILS = ['daniel_osborne01@hotmail.com', 'danielosborne0127@gmail.com', 'gordono6000@gmail.com'];
+  function isAdmin(user){
+    return !!user && !!user.email && ADMIN_EMAILS.indexOf(String(user.email).toLowerCase()) !== -1;
+  }
+  var currentUser = null;
+  window.__fofClient = client;
+  window.__fofGetUser = function(){ return currentUser; };
+
   var signedOutEl = document.getElementById('authSignedOut');
   var signedInEl = document.getElementById('authSignedIn');
   var statusEl = document.getElementById('authStatus');
@@ -1583,6 +1953,7 @@
   var topSignUp = document.getElementById('topSignUp');
   var topAccount = document.getElementById('topAccount');
   var topUsername = document.getElementById('topUsername');
+  var topControl = document.getElementById('topControl');
   if(!signedOutEl || !signedInEl) return;
 
   function setMsg(text, kind){
@@ -1596,7 +1967,27 @@
     return meta.username || meta.user_name || (user.email ? user.email.split('@')[0] : 'Fan');
   }
 
+  /* Keep a profiles row for this account so the Control Room fan list can
+     show sign-ups (username, email, joined date). Silent no-op until the
+     profiles table exists — see Control Room setup. */
+  function touchProfile(user){
+    if(!client || !user) return;
+    try {
+      client.from('profiles').upsert(
+        { id: user.id, email: user.email, username: usernameOf(user) },
+        { onConflict: 'id' }
+      ).then(function(){}, function(){});
+    } catch(e){}
+  }
+
   function render(user){
+    currentUser = user || null;
+    var admin = isAdmin(user);
+    if(topControl) topControl.hidden = !admin;
+    if(window.__fofSetAdminNav) window.__fofSetAdminNav(admin);
+    if(window.__fofAdminChange) window.__fofAdminChange(admin ? user : null);
+    if(window.__fofUserChange) window.__fofUserChange(user || null);
+    if(user) touchProfile(user);
     if(user){
       var name = usernameOf(user);
       signedOutEl.hidden = true;
@@ -1670,6 +2061,646 @@
       render(session ? session.user : null);
     });
   }
+})();
+</script>
+
+<!-- Community Pick 'Ems sync + Control Room — Supabase-backed sheets, leaderboard and admin tools -->
+<script>
+(function(){
+  var EVENT = 'UFC 335';
+  var FIGHTS = [
+    {a:'Oliveira', b:'Lopes', fight:'Oliveira vs Lopes', detail:'Main event · BMF title · Lightweight', rounds:5},
+    {a:'Pereira', b:'Pavlovich', fight:'Pereira vs Pavlovich', detail:'Co-main · Heavyweight', rounds:5},
+    {a:'Moreno', b:'Johnson', fight:'Moreno vs Johnson', detail:'Flyweight', rounds:3},
+    {a:'Pinas', b:'Ewert', fight:'Pinas vs Ewert', detail:'Light heavyweight', rounds:3},
+    {a:'Phillips', b:'Ewing', fight:'Phillips vs Ewing', detail:'Bantamweight', rounds:3},
+    {a:'Green', b:'Gordon', fight:'Green vs Gordon', detail:'165 lb catchweight', rounds:3},
+    {a:'Wellmaker', b:'Yannis', fight:'Wellmaker vs Yannis', detail:'Prelim', rounds:3},
+    {a:'Cavalcanti', b:'Montague', fight:'Cavalcanti vs Montague', detail:"Women's bantamweight · Prelim", rounds:3},
+    {a:'Pasley', b:'Tafa', fight:'Pasley vs Tafa', detail:'Light heavyweight · Prelim', rounds:3},
+    {a:'Conceição Jr.', b:'Rojas', fight:'Conceição Jr. vs Rojas', detail:'Flyweight · Prelim', rounds:3},
+    {a:'Hooper', b:'Padilla', fight:'Hooper vs Padilla', detail:'Lightweight · Prelim', rounds:3},
+    {a:'Hill', b:'Dyer', fight:'Hill vs Dyer', detail:"Women's strawweight · Prelim", rounds:3},
+    {a:'Gutiérrez', b:'Haddon', fight:'Gutiérrez vs Haddon', detail:'Bantamweight · Prelim', rounds:3}
+  ];
+  var METHODS = ['KO','DEC','SUB'];
+  var MAX = FIGHTS.length * 3;
+
+  function client(){ return window.__fofClient || null; }
+  function usernameOf(user){
+    if(!user) return 'Fan';
+    var meta = user.user_metadata || {};
+    return meta.username || meta.user_name || (user.email ? user.email.split('@')[0] : 'Fan');
+  }
+  function isMissing(err){
+    return !!err && (err.code === 'PGRST205' || /could not find the table/i.test(err.message || '') || /does not exist/i.test(err.message || ''));
+  }
+  function normMethod(m){ return m === 'TKO' ? 'KO' : m; }
+  /* Pick 'ems scoring — 1 pt winner, 1 pt method (KO/TKO the same), 1 pt round */
+  function scorePick(pick, result){
+    if(!pick || !result || !result.winner || !pick.winner) return 0;
+    var pts = 0;
+    if(pick.winner === result.winner) pts++;
+    if(pick.method && result.method && normMethod(pick.method) === normMethod(result.method)) pts++;
+    if(result.method !== 'DEC' && pick.method && pick.method !== 'DEC' && pick.round && result.round && String(pick.round) === String(result.round)) pts++;
+    return pts;
+  }
+  function pickText(p){
+    if(!p || !p.winner) return 'No pick';
+    var t = p.winner;
+    if(p.method){ t += ' by ' + p.method; if(p.method !== 'DEC' && p.round) t += ' · R' + p.round; }
+    return t;
+  }
+  function fmtWhen(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return d.toLocaleString(undefined, {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'});
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- Fan sheet submission (called by the builder) ---------- */
+  window.__fofSubmitSheet = function(sheet, done){
+    var c = client();
+    if(!c){ done('Could not reach the account service — copy your sheet and drop it in the Discord instead.'); return; }
+    var user = window.__fofGetUser ? window.__fofGetUser() : null;
+    if(!user){
+      done('You need a free fan account to submit — create one or sign in in the Fan Account area, then hit Submit again.');
+      var fa = document.getElementById('fan-account');
+      if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    c.from('community_entries').upsert(
+      { user_id: user.id, username: usernameOf(user), event: sheet.event, picks: sheet.picks },
+      { onConflict: 'user_id,event' }
+    ).then(function(res){
+      if(res.error){
+        if(isMissing(res.error)) done('Submissions are not switched on yet — copy your sheet and drop it in the Discord for now.');
+        else done('Submit did not go through: ' + res.error.message);
+        return;
+      }
+      done('Sheet submitted — you are in for UFC 335. Your score lands on the Community Leaderboard after the fights.');
+      loadBoard();
+    }, function(){ done('Submit did not go through — check your connection and try again.'); });
+  };
+
+  /* ---------- Public Community Leaderboard — reads submitted sheets ---------- */
+  function renderBoard(table, wrap, entries, results){
+    var resultsIn = 0;
+    results.forEach(function(r){ if(r) resultsIn++; });
+    var scored = entries.map(function(e){
+      var total = 0, winners = 0;
+      (e.picks || []).forEach(function(p, i){
+        if(results[i]){
+          total += scorePick(p, results[i]);
+          if(p && p.winner && results[i].winner && p.winner === results[i].winner) winners++;
+        }
+      });
+      return { username: e.username || 'Fan', total: total, winners: winners };
+    });
+    if(resultsIn) scored.sort(function(a, b){ return b.total - a.total; });
+    table.querySelectorAll('.clb-row:not(.head)').forEach(function(r){ r.remove(); });
+    scored.forEach(function(s, i){
+      var row = el('div', 'clb-row' + (i < 3 ? ' top' : ''));
+      row.appendChild(el('div', 'clb-rank', String(i + 1)));
+      var fan = el('div');
+      fan.appendChild(el('div', 'clb-fan', s.username));
+      fan.appendChild(el('div', 'clb-fan-note', resultsIn
+        ? s.winners + ' winners picked · scored on ' + resultsIn + ' of ' + FIGHTS.length + ' fights'
+        : 'Sheet in — scores land after the fights'));
+      row.appendChild(fan);
+      var score = el('div', 'clb-score', resultsIn ? String(s.total) : '—');
+      score.appendChild(el('small', null, '/ ' + MAX));
+      row.appendChild(score);
+      table.appendChild(row);
+    });
+    var empty = wrap.querySelector('.clb-empty');
+    if(empty) empty.style.display = 'none';
+    var status = wrap.querySelector('.clb-status');
+    if(status) status.textContent = resultsIn
+      ? scored.length + (scored.length === 1 ? ' sheet' : ' sheets') + ' scored'
+      : scored.length + (scored.length === 1 ? ' sheet' : ' sheets') + ' in — board scores after the fights';
+  }
+  function loadBoard(){
+    var c = client(); if(!c) return;
+    var wrap = document.getElementById('communityLeaderboard'); if(!wrap) return;
+    var table = wrap.querySelector('.clb-table'); if(!table) return;
+    c.from('community_entries').select('username,picks,submitted_at').eq('event', EVENT).order('submitted_at', {ascending: true}).then(function(er){
+      if(er.error || !er.data || !er.data.length) return;
+      c.from('fight_results').select('fight_index,winner,method,round').eq('event', EVENT).then(function(rr){
+        var results = [];
+        if(!rr.error && rr.data) rr.data.forEach(function(r){ results[r.fight_index] = {winner: r.winner, method: r.method, round: r.round}; });
+        renderBoard(table, wrap, er.data, results);
+      });
+    });
+  }
+  loadBoard();
+
+  /* ---------- Upcoming-card picks lock — VIP members and admins only ----------
+     Past plays live openly in the track record; this card's plays stay
+     blurred until the card is done. Admins always see through the lock;
+     a signed-in fan unlocks it with an active VIP membership row. */
+  var ADMIN_EMAILS_LC = ['daniel_osborne01@hotmail.com', 'danielosborne0127@gmail.com', 'gordono6000@gmail.com'];
+  function setLocks(open){
+    document.querySelectorAll('.lock-wrap').forEach(function(w){
+      w.setAttribute('data-lock', open ? 'open' : 'locked');
+    });
+  }
+  window.__fofUserChange = function(user){
+    if(!user){ setLocks(false); return; }
+    if(user.email && ADMIN_EMAILS_LC.indexOf(String(user.email).toLowerCase()) !== -1){ setLocks(true); return; }
+    var c = client();
+    if(!c || !user.email){ setLocks(false); return; }
+    c.from('vip_memberships').select('id').ilike('email', user.email).eq('status', 'active').limit(1).then(function(res){
+      setLocks(!!(!res.error && res.data && res.data.length));
+    }, function(){ setLocks(false); });
+  };
+
+  /* ---------- Control Room ---------- */
+  var results = FIGHTS.map(function(){ return {winner: null, method: null, round: null}; });
+  var wPicks = FIGHTS.map(function(){ return {winner: '', method: '', round: ''}; });
+  var gPicks = FIGHTS.map(function(){ return {winner: '', method: '', round: ''}; });
+  var resCards = [];
+  var commEntries = [];
+  var crBuilt = false;
+  var lastSummary = '';
+
+  function resComplete(i){
+    var r = results[i];
+    return !!(r.winner && r.method && (r.method === 'DEC' || r.round));
+  }
+  function refreshResProgress(){
+    var n = 0;
+    results.forEach(function(r, i){ if(resComplete(i)) n++; });
+    var p = document.getElementById('crResProgress');
+    if(p){ p.textContent = n + ' / ' + FIGHTS.length + ' in'; p.classList.toggle('done', n === FIGHTS.length); }
+  }
+  function refreshResCard(i){
+    var r = results[i], card = resCards[i];
+    if(!card) return;
+    card.el.classList.toggle('is-complete', resComplete(i));
+    card.winnerBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === r.winner ? 'true' : 'false'); });
+    card.methodBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === r.method ? 'true' : 'false'); });
+    var roundOff = r.method !== 'KO' && r.method !== 'SUB';
+    card.roundBtns.forEach(function(b){
+      b.disabled = roundOff;
+      b.setAttribute('aria-pressed', String(r.round) === b.getAttribute('data-val') ? 'true' : 'false');
+    });
+    card.yourPick.innerHTML = '';
+    if(resComplete(i)){
+      card.yourPick.appendChild(document.createTextNode('Result: '));
+      var s = el('strong', null, pickText(r)); card.yourPick.appendChild(s);
+    } else {
+      card.yourPick.appendChild(el('span', 'cp-empty', 'No result yet — tap the winner, method and round as the fight ends.'));
+    }
+  }
+  function buildResults(){
+    var list = document.getElementById('crResList');
+    if(!list) return;
+    FIGHTS.forEach(function(f, i){
+      var card = el('div', 'cp-fight');
+      var head = el('div', 'cp-fight-head');
+      head.appendChild(el('div', 'cp-num', String(i + 1)));
+      var nameWrap = el('div');
+      nameWrap.appendChild(el('div', 'cp-fight-name', f.fight));
+      nameWrap.appendChild(el('div', 'cp-fight-detail', f.detail));
+      head.appendChild(nameWrap);
+      head.appendChild(el('span', 'cp-done-tag', 'In ✓'));
+      card.appendChild(head);
+      function makeGroup(label){
+        var g = el('div', 'cp-group');
+        g.appendChild(el('div', 'cp-label', label));
+        var opts = el('div', 'cp-opts');
+        g.appendChild(opts); card.appendChild(g);
+        return opts;
+      }
+      var winnerBtns = [f.a, f.b].map(function(name){
+        var b = el('button', 'cp-opt winner-opt', name);
+        b.type = 'button'; b.setAttribute('data-val', name); b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){ results[i].winner = name; refreshResCard(i); refreshResProgress(); });
+        return b;
+      });
+      var winnerOpts = makeGroup('Winner');
+      winnerBtns.forEach(function(b){ winnerOpts.appendChild(b); });
+      var methodOpts = makeGroup('Method');
+      var methodBtns = METHODS.map(function(m){
+        var b = el('button', 'cp-opt', m);
+        b.type = 'button'; b.setAttribute('data-val', m); b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){
+          results[i].method = m;
+          if(m === 'DEC') results[i].round = null;
+          refreshResCard(i); refreshResProgress();
+        });
+        methodOpts.appendChild(b); return b;
+      });
+      var roundOpts = makeGroup('Round');
+      var roundBtns = [];
+      for(var r = 1; r <= f.rounds; r++){
+        (function(rd){
+          var b = el('button', 'cp-opt', 'R' + rd);
+          b.type = 'button'; b.setAttribute('data-val', String(rd)); b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function(){ results[i].round = rd; refreshResCard(i); refreshResProgress(); });
+          roundOpts.appendChild(b); roundBtns.push(b);
+        })(r);
+      }
+      var yourPick = el('div', 'cp-yourpick');
+      card.appendChild(yourPick);
+      list.appendChild(card);
+      resCards.push({el: card, winnerBtns: winnerBtns, methodBtns: methodBtns, roundBtns: roundBtns, yourPick: yourPick});
+      refreshResCard(i);
+    });
+    refreshResProgress();
+  }
+
+  function buildPickEntry(){
+    [['crPicksW', wPicks, 'Welly'], ['crPicksG', gPicks, 'Gordo']].forEach(function(cfg){
+      var host = document.getElementById(cfg[0]);
+      if(!host) return;
+      var store = cfg[1], who = cfg[2];
+      FIGHTS.forEach(function(f, i){
+        var row = el('div', 'cr-pick-row');
+        row.appendChild(el('div', 'cr-pick-fight', f.fight));
+        function makeSelect(kind, options, label){
+          var s = el('select', 'cr-select');
+          s.setAttribute('aria-label', who + ' — ' + f.fight + ' ' + label);
+          options.forEach(function(o){
+            var opt = el('option', null, o.label);
+            opt.value = o.value;
+            s.appendChild(opt);
+          });
+          s.addEventListener('change', function(){
+            store[i][kind] = s.value;
+            if(kind === 'method' && s.value === 'DEC'){
+              store[i].round = '';
+              var rs = row.querySelector('[data-kind="round"]');
+              if(rs){ rs.value = ''; rs.disabled = true; }
+            }
+            if(kind === 'method'){
+              var rs2 = row.querySelector('[data-kind="round"]');
+              if(rs2 && s.value !== 'DEC') rs2.disabled = false;
+            }
+          });
+          s.setAttribute('data-kind', kind);
+          return s;
+        }
+        row.appendChild(makeSelect('winner', [{value: '', label: 'Winner —'}, {value: f.a, label: f.a}, {value: f.b, label: f.b}], 'winner'));
+        row.appendChild(makeSelect('method', [{value: '', label: 'Method —'}, {value: 'KO', label: 'KO'}, {value: 'DEC', label: 'DEC'}, {value: 'SUB', label: 'SUB'}], 'method'));
+        var roundOpts = [{value: '', label: 'Round —'}];
+        for(var r = 1; r <= f.rounds; r++) roundOpts.push({value: String(r), label: 'R' + r});
+        row.appendChild(makeSelect('round', roundOpts, 'round'));
+        host.appendChild(row);
+      });
+    });
+  }
+
+  function loadResults(){
+    var c = client(); if(!c) return;
+    c.from('fight_results').select('fight_index,winner,method,round').eq('event', EVENT).then(function(res){
+      if(res.error){
+        if(isMissing(res.error)){
+          var msg = document.getElementById('crResMsg');
+          if(msg) msg.textContent = 'Heads up: the results table is not switched on yet — results still score here in the Control Room, they just won\u2019t post to the leaderboard until the setup below is run.';
+        }
+        return;
+      }
+      (res.data || []).forEach(function(r){
+        if(r.fight_index >= 0 && r.fight_index < FIGHTS.length){
+          results[r.fight_index] = { winner: r.winner, method: r.method, round: r.round };
+        }
+      });
+      resCards.forEach(function(card, i){ refreshResCard(i); });
+      refreshResProgress();
+    });
+  }
+
+  function loadFans(){
+    var listEl = document.getElementById('crFansList');
+    var noteEl = document.getElementById('crFansNote');
+    var countEl = document.getElementById('crFansCount');
+    if(!listEl) return;
+    var c = client();
+    if(!c){ noteEl.textContent = 'Account service unreachable right now — try Refresh in a moment.'; return; }
+    c.from('profiles').select('username,email,created_at').order('created_at', {ascending: false}).then(function(res){
+      listEl.innerHTML = '';
+      if(res.error){
+        countEl.textContent = '';
+        noteEl.className = 'cr-note';
+        noteEl.innerHTML = '';
+        if(isMissing(res.error)){
+          noteEl.appendChild(document.createTextNode('The fan list is not switched on yet — run the one-time setup at the bottom of this page and accounts will land here as fans sign up and sign in. Until then, every sign-up is listed in your '));
+          var a = el('a', null, 'Supabase dashboard → Authentication → Users');
+          a.href = 'https://supabase.com/dashboard/project/nrcreqyynpzjcoiavzqf/auth/users';
+          a.target = '_blank'; a.rel = 'noopener';
+          noteEl.appendChild(a);
+          noteEl.appendChild(document.createTextNode('.'));
+        } else {
+          noteEl.textContent = 'Could not load fan accounts: ' + res.error.message;
+        }
+        return;
+      }
+      var fans = res.data || [];
+      countEl.textContent = fans.length + (fans.length === 1 ? ' fan account' : ' fan accounts');
+      if(!fans.length){
+        noteEl.textContent = 'No fan accounts yet — new sign-ups show up here as they come in.';
+        return;
+      }
+      noteEl.textContent = '';
+      fans.forEach(function(f){
+        var row = el('div', 'cr-row');
+        var left = el('div');
+        left.appendChild(el('div', 'cr-who', f.username || 'Fan'));
+        left.appendChild(el('div', 'cr-meta', (f.email || '') + ' · Signed up ' + fmtWhen(f.created_at)));
+        row.appendChild(left);
+        row.appendChild(el('span', 'pill pill-tie', 'Fan'));
+        listEl.appendChild(row);
+      });
+    });
+  }
+
+  function loadVip(){
+    var listEl = document.getElementById('crVipList');
+    var noteEl = document.getElementById('crVipNote');
+    var countEl = document.getElementById('crVipCount');
+    if(!listEl) return;
+    var c = client();
+    if(!c){ noteEl.textContent = 'Account service unreachable right now.'; return; }
+    c.from('vip_memberships').select('id,email,username,note,status,granted_at').order('granted_at', {ascending: false}).then(function(res){
+      listEl.innerHTML = '';
+      if(res.error){
+        if(countEl) countEl.textContent = '—';
+        noteEl.textContent = isMissing(res.error)
+          ? 'The VIP tracker is not switched on yet — run the one-time setup at the bottom of this page.'
+          : 'Could not load VIP memberships: ' + res.error.message;
+        return;
+      }
+      var rows = res.data || [];
+      var active = rows.filter(function(r){ return r.status === 'active'; }).length;
+      if(countEl) countEl.textContent = active + ' active VIP';
+      if(!rows.length){ noteEl.textContent = 'No VIP memberships yet — grant the first one with the form above.'; return; }
+      noteEl.textContent = '';
+      rows.forEach(function(r){
+        var row = el('div', 'cr-row');
+        var left = el('div');
+        left.appendChild(el('div', 'cr-who', r.username || r.email));
+        var meta = r.email + ' · Granted ' + fmtWhen(r.granted_at);
+        if(r.note) meta += ' · ' + r.note;
+        left.appendChild(el('div', 'cr-meta', meta));
+        row.appendChild(left);
+        var cell = el('div', 'cr-actions-cell');
+        cell.appendChild(el('span', 'pill ' + (r.status === 'active' ? 'pill-win' : 'pill-loss'), r.status === 'active' ? 'VIP Active' : 'Cancelled'));
+        var btn = el('button', 'cr-btn', r.status === 'active' ? 'Cancel VIP' : 'Reactivate');
+        btn.type = 'button';
+        btn.addEventListener('click', function(){
+          btn.disabled = true;
+          var nowActive = r.status !== 'active';
+          client().from('vip_memberships').update({
+            status: nowActive ? 'active' : 'cancelled',
+            cancelled_at: nowActive ? null : new Date().toISOString()
+          }).eq('id', r.id).then(function(u){
+            btn.disabled = false;
+            if(u.error){ noteEl.textContent = 'That change did not save: ' + u.error.message; return; }
+            loadVip();
+          });
+        });
+        cell.appendChild(btn);
+        row.appendChild(cell);
+        listEl.appendChild(row);
+      });
+    });
+  }
+
+  function loadCommunity(){
+    var listEl = document.getElementById('crCommList');
+    var noteEl = document.getElementById('crCommNote');
+    var countEl = document.getElementById('crCommCount');
+    if(!listEl) return;
+    var c = client();
+    if(!c){ noteEl.textContent = 'Account service unreachable right now.'; return; }
+    c.from('community_entries').select('id,username,picks,submitted_at').eq('event', EVENT).order('submitted_at', {ascending: false}).then(function(res){
+      listEl.innerHTML = '';
+      commEntries = [];
+      if(res.error){
+        countEl.textContent = '';
+        noteEl.textContent = isMissing(res.error)
+          ? 'Submitted sheets are not switched on yet — run the one-time setup at the bottom of this page, and fan sheets will land here as they are submitted.'
+          : 'Could not load submitted sheets: ' + res.error.message;
+        return;
+      }
+      commEntries = res.data || [];
+      countEl.textContent = commEntries.length + (commEntries.length === 1 ? ' sheet submitted' : ' sheets submitted');
+      if(!commEntries.length){ noteEl.textContent = 'No sheets submitted yet — they show up here the moment a fan sends one in.'; return; }
+      noteEl.textContent = '';
+      commEntries.forEach(function(e){
+        var picks = e.picks || [];
+        var done = picks.filter(function(p){ return p && p.winner && p.method && (p.method === 'DEC' || p.round); }).length;
+        var row = el('div', 'cr-row');
+        var left = el('div');
+        left.appendChild(el('div', 'cr-who', e.username || 'Fan'));
+        left.appendChild(el('div', 'cr-meta', 'Submitted ' + fmtWhen(e.submitted_at) + ' · ' + done + ' / ' + FIGHTS.length + ' fights picked'));
+        row.appendChild(left);
+        var cell = el('div', 'cr-actions-cell');
+        var del = el('button', 'cr-btn', 'Remove sheet');
+        del.type = 'button';
+        del.addEventListener('click', function(){
+          del.disabled = true;
+          client().from('community_entries').delete().eq('id', e.id).then(function(d){
+            if(d.error){ del.disabled = false; noteEl.textContent = 'Could not remove that sheet: ' + d.error.message; return; }
+            loadCommunity(); loadBoard();
+          });
+        });
+        cell.appendChild(del);
+        row.appendChild(cell);
+        var detail = el('div', 'cr-sheet-picks');
+        FIGHTS.forEach(function(f, i){
+          if(i) detail.appendChild(document.createTextNode(' · '));
+          var s = el('strong', null, f.fight + ': ');
+          detail.appendChild(s);
+          detail.appendChild(document.createTextNode(pickText(picks[i])));
+        });
+        row.appendChild(detail);
+        listEl.appendChild(row);
+      });
+    });
+  }
+
+  function wireControlRoom(){
+    var fansBtn = document.getElementById('crFansRefresh');
+    if(fansBtn) fansBtn.addEventListener('click', loadFans);
+    var commBtn = document.getElementById('crCommRefresh');
+    if(commBtn) commBtn.addEventListener('click', loadCommunity);
+
+    var vipForm = document.getElementById('crVipForm');
+    if(vipForm) vipForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var c = client();
+      var msg = document.getElementById('crVipMsg');
+      if(!c){ msg.textContent = 'Account service unreachable right now.'; msg.className = 'cr-note err'; return; }
+      var email = document.getElementById('crVipEmail').value.trim();
+      var name = document.getElementById('crVipName').value.trim();
+      var note = document.getElementById('crVipNoteIn').value.trim();
+      if(!email){ msg.textContent = 'Enter the fan\u2019s email to grant VIP.'; msg.className = 'cr-note err'; return; }
+      var btn = document.getElementById('crVipGrant');
+      btn.disabled = true;
+      c.from('vip_memberships').insert({ email: email, username: name || null, note: note || null, status: 'active' }).then(function(res){
+        btn.disabled = false;
+        if(res.error){
+          msg.textContent = isMissing(res.error) ? 'The VIP tracker is not switched on yet — run the one-time setup at the bottom of this page.' : 'Grant did not save: ' + res.error.message;
+          msg.className = 'cr-note err';
+          return;
+        }
+        msg.textContent = 'VIP granted to ' + email + '.';
+        msg.className = 'cr-note ok';
+        vipForm.reset();
+        loadVip();
+      });
+    });
+
+    var saveBtn = document.getElementById('crResSave');
+    if(saveBtn) saveBtn.addEventListener('click', function(){
+      var msg = document.getElementById('crResMsg');
+      var rows = [];
+      results.forEach(function(r, i){
+        if(resComplete(i)) rows.push({ event: EVENT, fight_index: i, fight: FIGHTS[i].fight, winner: r.winner, method: r.method, round: r.method === 'DEC' ? null : r.round });
+      });
+      if(!rows.length){ msg.textContent = 'Enter at least one full result first.'; return; }
+      var c = client();
+      if(!c){ msg.textContent = 'Account service unreachable — results are still entered here for scoring.'; return; }
+      saveBtn.disabled = true;
+      c.from('fight_results').upsert(rows, { onConflict: 'event,fight_index' }).then(function(res){
+        saveBtn.disabled = false;
+        if(res.error){
+          msg.textContent = isMissing(res.error)
+            ? 'Results scored here, but the results table is not switched on yet — run the setup below to post them to the leaderboard.'
+            : 'Save did not go through: ' + res.error.message;
+          return;
+        }
+        msg.textContent = 'Results saved — the Community Leaderboard has been rescored.';
+        loadBoard();
+        var board = document.getElementById('crCommBoard');
+        if(board && commEntries.length) scoreCommunity();
+      }, function(){ saveBtn.disabled = false; msg.textContent = 'Save did not go through — check your connection.'; });
+    });
+
+    var runBtn = document.getElementById('crScoreRun');
+    if(runBtn) runBtn.addEventListener('click', function(){
+      var out = document.getElementById('crScoreOut');
+      var msg = document.getElementById('crScoreMsg');
+      var anyResult = results.some(function(r, i){ return resComplete(i); });
+      if(!anyResult){ msg.textContent = 'Enter the fight results above first.'; out.innerHTML = ''; return; }
+      msg.textContent = '';
+      var table = el('div', 'cr-score-table');
+      var head = el('div', 'cr-score-row head');
+      head.appendChild(el('div', null, 'Fight — Result'));
+      head.appendChild(el('div', null, 'Welly'));
+      head.appendChild(el('div', null, 'Gordo'));
+      table.appendChild(head);
+      var wTotal = 0, gTotal = 0, lines = ['FADE OR FIGHT — UFC 335 SCORED SHEET', ''];
+      FIGHTS.forEach(function(f, i){
+        var r = results[i];
+        var wp = resComplete(i) ? scorePick({winner: wPicks[i].winner || null, method: wPicks[i].method || null, round: wPicks[i].round ? parseInt(wPicks[i].round, 10) : null}, r) : 0;
+        var gp = resComplete(i) ? scorePick({winner: gPicks[i].winner || null, method: gPicks[i].method || null, round: gPicks[i].round ? parseInt(gPicks[i].round, 10) : null}, r) : 0;
+        wTotal += wp; gTotal += gp;
+        var row = el('div', 'cr-score-row');
+        row.appendChild(el('div', null, f.fight + (resComplete(i) ? ' — ' + pickText(r) : ' — no result yet')));
+        var wc = el('div', 'cr-pts' + (wp > gp ? ' win' : ''), String(wp));
+        var gc = el('div', 'cr-pts' + (gp > wp ? ' win' : ''), String(gp));
+        row.appendChild(wc); row.appendChild(gc);
+        table.appendChild(row);
+        lines.push((i + 1) + '. ' + f.fight + ' — Result: ' + (resComplete(i) ? pickText(r) : 'TBD') + ' · Welly ' + wp + ' · Gordo ' + gp);
+      });
+      var tot = el('div', 'cr-score-row total');
+      tot.appendChild(el('div', null, wTotal === gTotal ? 'Dead level' : (wTotal > gTotal ? 'Welly takes the card' : 'Gordo takes the card')));
+      tot.appendChild(el('div', 'cr-pts', String(wTotal)));
+      tot.appendChild(el('div', 'cr-pts', String(gTotal)));
+      table.appendChild(tot);
+      out.innerHTML = '';
+      out.appendChild(table);
+      lines.push('');
+      lines.push('Welly ' + wTotal + ' — Gordo ' + gTotal + ' · UFC 335');
+      lastSummary = lines.join('\n');
+    });
+
+    var copyBtn = document.getElementById('crScoreCopy');
+    if(copyBtn) copyBtn.addEventListener('click', function(){
+      var msg = document.getElementById('crScoreMsg');
+      if(!lastSummary){ msg.textContent = 'Run the scoring first, then copy the summary.'; return; }
+      function ok(){ msg.textContent = 'Copied — ready to paste into the recap.'; }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastSummary).then(ok, function(){ msg.textContent = 'Copy did not work here.'; });
+      else msg.textContent = 'Copy is not available here.';
+    });
+
+    var commScoreBtn = document.getElementById('crCommScore');
+    if(commScoreBtn) commScoreBtn.addEventListener('click', scoreCommunity);
+
+    var sqlBtn = document.getElementById('crSqlCopy');
+    if(sqlBtn) sqlBtn.addEventListener('click', function(){
+      var msg = document.getElementById('crSqlMsg');
+      var sql = document.getElementById('crSql').textContent;
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sql).then(function(){ msg.textContent = 'Copied — paste it into Supabase → SQL Editor → New query, and run it.'; }, function(){ msg.textContent = 'Copy did not work — select the text above and copy it manually.'; });
+    });
+  }
+
+  function scoreCommunity(){
+    var msg = document.getElementById('crCommMsg');
+    var board = document.getElementById('crCommBoard');
+    if(!commEntries.length){ msg.textContent = 'No submitted sheets to score yet.'; return; }
+    var anyResult = results.some(function(r, i){ return resComplete(i); });
+    if(!anyResult){ msg.textContent = 'Record the fight results above first, then score the sheets.'; return; }
+    msg.textContent = '';
+    var scored = commEntries.map(function(e){
+      var total = 0;
+      (e.picks || []).forEach(function(p, i){ total += scorePick(p, results[i]); });
+      return { username: e.username || 'Fan', total: total };
+    }).sort(function(a, b){ return b.total - a.total; });
+    var table = el('div', 'clb-table');
+    table.style.margin = '14px 0 0';
+    var head = el('div', 'clb-row head');
+    head.appendChild(el('div', null, 'Rank'));
+    head.appendChild(el('div', null, 'Fan'));
+    var hs = el('div', null, 'Score'); hs.style.textAlign = 'right';
+    head.appendChild(hs);
+    table.appendChild(head);
+    scored.forEach(function(s, i){
+      var row = el('div', 'clb-row' + (i < 3 ? ' top' : ''));
+      row.appendChild(el('div', 'clb-rank', String(i + 1)));
+      var fan = el('div');
+      var fanName = el('div', 'clb-fan', s.username);
+      fanName.style.color = 'var(--ink)';
+      fan.appendChild(fanName);
+      row.appendChild(fan);
+      var score = el('div', 'clb-score', String(s.total));
+      score.style.color = 'var(--ink)';
+      score.appendChild(el('small', null, '/ ' + MAX));
+      row.appendChild(score);
+      table.appendChild(row);
+    });
+    board.innerHTML = '';
+    board.appendChild(table);
+  }
+
+  var lastAdminId = null;
+  window.__fofAdminChange = function(user){
+    if(!user) { lastAdminId = null; return; }
+    var em = document.getElementById('crAdminEmail');
+    if(em) em.textContent = user.email || '';
+    if(user.id === lastAdminId && crBuilt) return;
+    lastAdminId = user.id;
+    if(!crBuilt){
+      buildResults();
+      buildPickEntry();
+      wireControlRoom();
+      crBuilt = true;
+    }
+    loadFans();
+    loadVip();
+    loadCommunity();
+    loadResults();
+  };
 })();
 </script>
 </body>
