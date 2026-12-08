@@ -542,6 +542,7 @@
   .lock-card p{margin:7px 0 0;font-size:14px;color:var(--on-black-muted)}
   .lock-card p strong{color:var(--green-bright)}
   .result-tag.hit{color:var(--green)}
+  .result-tag.upcoming{color:var(--amber)}
   .rec-group-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:24px 0 4px;line-height:1}
   .rec-group-h:first-of-type{margin-top:8px}
   /* Weekly wins/losses summary — counted from the plays on the record */
@@ -560,7 +561,7 @@
   @media (max-width:680px){ .rec-week-row{grid-template-columns:1fr 1fr} .rec-week-card{grid-column:1 / -1} }
   .rec-cat-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1;margin:20px 0 4px;padding-bottom:7px;border-bottom:1px solid var(--line)}
   /* Bet slip — the signed-in view inside a track record entry */
-  .rec-legs-wrap{background:var(--black-2);border:1px solid #223022;border-radius:8px;padding:12px 13px 13px}
+  .rec-legs-wrap,.rec-slip-open{background:var(--black-2);border:1px solid #223022;border-radius:8px;padding:12px 13px 13px}
   .slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #2a3a2a;padding-bottom:9px;margin-bottom:11px}
   .slip-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;letter-spacing:.05em;color:#fff}
   .slip-odds{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--on-black-muted)}
@@ -1335,6 +1336,15 @@
           </ul>
         </div>
       </div>
+      <p class="rec-card-h">UFC 335 — Dec 12, 2026</p>
+      <ul class="plain-list">
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">3-Pick Dog Shot</span><span class="rec-sub">Angela Hill moneyline · John Yannis moneyline · Charles Johnson moneyline</span></span><span class="result-tag upcoming">UPCOMING</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <div class="rec-slip-open"><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-meta">3 legs</span><span class="slip-odds">Parlay odds<strong>+1935</strong></span></div><ul class="slip-legs"><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Shanelle Dyer vs Angela Hill · Sat 4:45 PM</span><span class="leg-main"><span class="leg-title">Angela Hill</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+200</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Malcolm Wellmaker vs John Yannis · Sat 5:15 PM</span><span class="leg-main"><span class="leg-title">John Yannis</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+130</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">3</span><span class="leg-body"><span class="leg-matchup">Brandon Moreno vs Charles Johnson · Sat 9:15 PM</span><span class="leg-main"><span class="leg-title">Charles Johnson</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+195</span></li></ul><p class="slip-foot slip-money">Wager: $10.00 CAD &nbsp;·&nbsp; Total Payout: $203.55 CAD</p></div>
+          </div>
+        </li>
+      </ul>
       <h3 class="rec-group-h">Gordo's Free Plays</h3>
       <p class="rec-cat-h">Gordo's Play of the Day</p>
       <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
@@ -1469,6 +1479,12 @@
       </ul>
       <h3 class="rec-group-h">Welly's Long Shot</h3>
       <ul class="plain-list">
+        <li>
+          <span class="pill pill-tie" style="float:right">Upcoming</span>
+          <h4>Welly's 3-Pick Dog Shot — UFC 335</h4>
+          <p>3 Pick Parlay · Sat, Dec 12, 2026 · Not yet played</p>
+          <div class="rec-legs-wrap" style="margin-top:12px"><div class="slip-head"><span class="slip-title">Bet Slip — 3 Pick Parlay</span><span class="slip-odds">Parlay odds<strong>+1935</strong></span></div><ul class="slip-legs"><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Shanelle Dyer vs Angela Hill · Sat 4:45 PM</span><span class="leg-main"><span class="leg-title">Angela Hill</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+200</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Malcolm Wellmaker vs John Yannis · Sat 5:15 PM</span><span class="leg-main"><span class="leg-title">John Yannis</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+130</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">3</span><span class="leg-body"><span class="leg-matchup">Brandon Moreno vs Charles Johnson · Sat 9:15 PM</span><span class="leg-main"><span class="leg-title">Charles Johnson</span><span class="leg-market">Moneyline</span></span></span><span class="leg-odds">+195</span></li></ul><p class="slip-foot slip-money">Wager: $10.00 CAD &nbsp;·&nbsp; Total Payout: $203.55 CAD</p></div>
+        </li>
         <li><h4>Welly's Chute Boxe Long Shot — Riyadh</h4><p>The Riyadh long shot: a 4-leg play — Garry, Tulio Silva, Brener, and G. Santos — built and posted before the Dec 5 card.</p></li>
       </ul>
       <ul class="plain-list" style="margin-top:10px">
