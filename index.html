@@ -246,6 +246,16 @@
   .tl-row.fight-night .tl-body p{color:var(--on-black-muted)}
   .lean-chip{display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border-radius:999px;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted)}
 
+  /* Weekly Schedule — the fight-week plan, swapped each card */
+  .sched-banner{background:var(--black);color:var(--on-black);border:1px solid #223022;border-bottom:4px solid var(--green-bright);border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+  .sched-banner .sc-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-bright)}
+  .sched-banner h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.2vw,38px);line-height:1;margin:5px 0 6px}
+  .sched-banner .sc-meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14.5px;font-weight:600;color:var(--on-black-muted)}
+  .sched-banner .sc-meta strong{color:var(--on-black)}
+  .sched-banner .sc-note{font-size:13px;font-weight:700;color:var(--green-bright);white-space:nowrap}
+  .sched-time{display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border-radius:999px;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+  .tl-row.fight-night .sched-time{background:var(--black-3);border-color:#223022;color:var(--on-black)}
+
   /* VIP pricing placeholders */
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -792,6 +802,7 @@
       <button class="tab-btn" role="tab" data-main="pickems" aria-selected="true">Weekly Pick 'Ems</button>
       <button class="tab-btn" role="tab" data-main="board" aria-selected="false">Community Leaderboard</button>
       <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="false">UFC 335</button>
+      <button class="tab-btn" role="tab" data-main="schedule" aria-selected="false">Weekly Schedule</button>
       <button class="tab-btn" role="tab" data-main="news" aria-selected="false">Fight News</button>
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
@@ -1117,6 +1128,33 @@
       <p class="nu-fights"><strong>Main event:</strong> Yair Rodriguez vs Steve Garcia — featherweight, 5 rounds. <strong>Co-main:</strong> Daniel Rodriguez vs Roberto Soldic. Also on the card: Chidi Njokuani vs Ignacio Bahamondes, Geoff Neal vs Chris Curtis, and Sam Hughes vs Karolina Kowalkiewicz.</p>
       <p class="nu-back">UFC 335 is the last card of 2026, so there's a break after Saturday — but we're not going anywhere. <strong>Fade or Fight will be back with previews and pick 'ems for Dallas</strong>, same as every fight week. See you January 16.</p>
     </div>
+  </section>
+
+  <!-- ======== WEEKLY SCHEDULE ========
+       Swap this whole block each fight week: update the banner (card + dates)
+       and the five timeline rows below. Keep the same five-day rhythm —
+       Tue previews, Thu pick 'ems, Fri plays, Sat fights, Sun recap. -->
+  <section class="panel" id="panel-schedule" data-panel="schedule" aria-labelledby="schedule-h">
+    <div class="section-head"><h2 id="schedule-h">Weekly Schedule</h2><span class="section-note">The plan for fight week · All times Edmonton</span></div>
+    <p class="panel-lede">How every fight week runs at Fade or Fight — previews, pick 'ems, plays, fight night and the recap, in that order. This is the plan for UFC 335 week.</p>
+
+    <div class="sched-banner">
+      <div>
+        <div class="sc-kicker">This Week · UFC 335</div>
+        <h3>Dec 8–13, 2026</h3>
+        <div class="sc-meta"><span>Card — <strong>UFC 335 · Sat, Dec 12</strong></span><span>Venue — <strong>T-Mobile Arena, Las Vegas</strong></span><span>Main card <strong>7 PM Edmonton</strong></span></div>
+      </div>
+      <span class="sc-note">5 days · Tue to Sun</span>
+    </div>
+
+    <div class="timeline" role="list" aria-label="UFC 335 week schedule, December 8 to 13, 2026">
+      <div class="tl-row" role="listitem"><div class="tl-date"><span class="dow">Tuesday</span><span class="dnum">Dec 8</span></div><div class="tl-body"><h4>Fight previews</h4><p>Fight previews go out for the card — the preview graphics and breakdowns for UFC 335.</p></div></div>
+      <div class="tl-row" role="listitem"><div class="tl-date"><span class="dow">Thursday</span><span class="dnum">Dec 10</span></div><div class="tl-body"><h4>Pick 'ems</h4><p>Pick 'ems post — Welly vs Gordo, every fight on the card, head-to-head.</p></div></div>
+      <div class="tl-row" role="listitem"><div class="tl-date"><span class="dow">Friday</span><span class="dnum">Dec 11</span></div><div class="tl-body"><h4>Play of the Day &amp; Long Shots</h4><p>Play of the Day and Long Shots go out — the free plays for the week, each in its own category.</p></div></div>
+      <div class="tl-row fight-night" role="listitem"><div class="tl-date"><span class="dow">Saturday</span><span class="dnum">Dec 12</span></div><div class="tl-body"><h4>Fight night — UFC 335</h4><p>UFC 335 at T-Mobile Arena, Las Vegas. Live updates through the card as the fights happen.</p><span class="sched-time">Main card · 7 PM Edmonton</span></div></div>
+      <div class="tl-row" role="listitem"><div class="tl-date"><span class="dow">Sunday</span><span class="dnum">Dec 13</span></div><div class="tl-body"><h4>Fight recap</h4><p>Fight recap and the tally update — scored pick 'ems and the new all-time numbers.</p><span class="sched-time">Recap · 9 AM Edmonton</span></div></div>
+    </div>
+    <p class="bouts-note">Same rhythm every fight week — this block gets swapped for the next card once UFC 335 is in the books.</p>
   </section>
 
   <!-- ======== 3. FIGHT NEWS ======== -->
@@ -2342,8 +2380,8 @@ create policy "results update admin" on public.fight_results for update using (
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['pickems','board','ufc335','news','previews','recaps','playsweek','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", board:'Community Leaderboard', ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
+  var order = ['pickems','board','ufc335','schedule','news','previews','recaps','playsweek','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", board:'Community Leaderboard', ufc335:'UFC 335', schedule:'Weekly Schedule', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
