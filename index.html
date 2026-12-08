@@ -544,6 +544,20 @@
   .result-tag.hit{color:var(--green)}
   .rec-group-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:24px 0 4px;line-height:1}
   .rec-group-h:first-of-type{margin-top:8px}
+  /* Weekly wins/losses summary — counted from the plays on the record */
+  .rec-week{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 18px 8px;margin:6px 0 22px}
+  .rec-week-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;line-height:1;margin:0 0 4px}
+  .rec-week-sub{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+  .rec-week-row{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:8px 14px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+  .rec-week-card{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:20px;line-height:1.05}
+  .rec-week-card span{display:block;font-family:"Barlow",sans-serif;font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-top:2px}
+  .rec-week-who{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .rec-week-rec{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1;color:var(--ink)}
+  .rec-week-rec .rw{color:var(--green)}
+  .rec-week-rec.none{color:var(--muted)}
+  .rec-week-detail{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .rec-week-note{font-size:13px;color:var(--muted);margin:2px 0 10px}
+  @media (max-width:680px){ .rec-week-row{grid-template-columns:1fr 1fr} .rec-week-card{grid-column:1 / -1} }
   .rec-cat-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1;margin:20px 0 4px;padding-bottom:7px;border-bottom:1px solid var(--line)}
   /* Bet slip — the signed-in view inside a track record entry */
   .rec-legs-wrap{background:var(--black-2);border:1px solid #223022;border-radius:8px;padding:12px 13px 13px}
@@ -1266,6 +1280,37 @@
     <div class="subpanel" data-subpanel="record-potd">
       <p class="panel-lede" style="margin-top:0">Every free play on the record so far — hits and misses both shown, split by person first: Welly's plays, then Gordo's, with Play of the Day first and Long Shots after, grouped by card, so you can see who bet what. Past plays are open for everyone to see — tap a fight title to see the plays on it, then tap a play to open its bet slip. Signed-in members see the legs that were placed on it — the public list itself shows no odds. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
 
+      <div class="rec-week" role="group" aria-label="Free plays — weekly wins and losses by card">
+        <h4 class="rec-week-h">Week by Week — Wins &amp; Losses</h4>
+        <p class="rec-week-sub">Each week's record, counted from the plays on the record below — a HIT is a win, a MISSED is a loss. Play of the Day and Long Shots are broken out under each week's total.</p>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Oct 24<span>Oct 24, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No plays on the record this week</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No plays on the record this week</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Nov 7<span>Nov 7, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–1</span><span class="rec-week-detail">Play of the Day 1–0 · Long Shots 0–1</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No plays on the record this week</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">UFC 334<span>Nov 14, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">Play of the Day 0–2</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No plays on the record this week</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Doha<span>Nov 21, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–0</span><span class="rec-week-detail">Play of the Day 1–0</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No plays on the record this week</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Riyadh<span>Dec 5, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–3</span><span class="rec-week-detail">Play of the Day 1–2 · Long Shots 0–1</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">1</span>–1</span><span class="rec-week-detail">Play of the Day 1–1</span></div>
+        </div>
+        <p class="rec-week-note">The two Oct 24 plays sit on the record as Free Plays (2–0) — they aren't split between Welly and Gordo, so they aren't counted in either record above.</p>
+      </div>
+
       <h3 class="rec-group-h">Free Plays</h3>
       <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
       <ul class="plain-list">
@@ -1571,6 +1616,25 @@
 
       <h3 class="rec-group-h">Track Record — VIP</h3>
       <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, split by person — Welly's VIP picks and Gordo's VIP picks — grouped by card and by fight, so you can see who bet what. Tap a fight title to see the picks on it, then tap a pick to open its bet slip — signed-in members see the legs that were placed on it.</p>
+      <div class="rec-week" role="group" aria-label="VIP picks — weekly wins and losses by card">
+        <h4 class="rec-week-h">Week by Week — Wins &amp; Losses</h4>
+        <p class="rec-week-sub">Each week's VIP record, counted from the picks on the record below — a HIT is a win, a MISSED is a loss.</p>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Nov 7<span>Nov 7, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–0</span><span class="rec-week-detail">1 pick on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">4</span>–0</span><span class="rec-week-detail">4 picks on the record</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Doha<span>Nov 21, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">3</span>–0</span><span class="rec-week-detail">3 picks on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No picks on the record this week</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">Riyadh<span>Dec 5, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">2</span>–0</span><span class="rec-week-detail">2 picks on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec none">—</span><span class="rec-week-detail">No picks on the record this week</span></div>
+        </div>
+      </div>
       <h3 class="rec-group-h">Welly's VIP Picks</h3>
       <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
       <div class="rec-fight">
