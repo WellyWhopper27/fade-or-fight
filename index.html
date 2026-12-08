@@ -565,6 +565,15 @@
   @media (prefers-reduced-motion: no-preference){ .rec-caret{transition:transform .2s ease} }
   .rec-head[aria-expanded="true"] .rec-caret{transform:rotate(180deg)}
   .rec-detail{border-top:1px solid var(--line);background:var(--surface-2);padding:14px 17px 16px}
+  /* Track record fight groups — tap a fight title to see the plays on it */
+  .rec-fight{margin:0 0 12px}
+  .rec-fight-head{appearance:none;width:100%;background:var(--black);border:1px solid #223022;border-radius:var(--radius);color:var(--on-black);font:inherit;text-align:left;display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer}
+  .rec-fight-head:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .rec-fight-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1;flex:1 1 auto;min-width:0}
+  .rec-fight-count{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-bright);border:1px solid #2a3a2a;border-radius:999px;padding:3px 9px}
+  .rec-fight-head .rec-caret{line-height:1}
+  .rec-fight-head[aria-expanded="true"] .rec-caret{transform:rotate(180deg)}
+  .rec-fight-body{padding:10px 0 2px}
   .rec-locked-note{margin:0;font-size:14.5px;color:var(--muted)}
   .rec-locked-note a{color:var(--green);font-weight:800}
   .rec-legs-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
@@ -1255,7 +1264,7 @@
       <button class="sub-btn" data-sub="vip" aria-selected="false">VIP</button>
     </div>
     <div class="subpanel" data-subpanel="record-potd">
-      <p class="panel-lede" style="margin-top:0">Every free play on the record so far — hits and misses both shown, split by person first: Welly's plays, then Gordo's, with Play of the Day first and Long Shots after, grouped by card, so you can see who bet what. Past plays are open for everyone to see, and signed-in members can tap any play to open its bet slip and see the legs that were placed on it — the public list itself shows no odds. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
+      <p class="panel-lede" style="margin-top:0">Every free play on the record so far — hits and misses both shown, split by person first: Welly's plays, then Gordo's, with Play of the Day first and Long Shots after, grouped by card, so you can see who bet what. Past plays are open for everyone to see — tap a fight title to see the plays on it, then tap a play to open its bet slip. Signed-in members see the legs that were placed on it — the public list itself shows no odds. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
 
       <h3 class="rec-group-h">Free Plays</h3>
       <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
@@ -1287,158 +1296,214 @@
       <h3 class="rec-group-h">Welly's Plays</h3>
       <p class="rec-cat-h">Play of the Day</p>
       <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">3-Leg Overs</span><span class="rec-sub">3 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Silva — Over 2.5</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Milosevic — Over 1.5</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Suarez — Over 2.5</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Silva vs Fernandes</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">3-Leg Overs</span><span class="rec-sub">3 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Silva — Over 2.5</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Milosevic — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Suarez — Over 2.5</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-card-h">UFC 334 — Nov 14, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg</span><span class="rec-sub">4 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Johnson</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Harrison</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Hasan</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Costa</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Diaz Single</span><span class="rec-sub">Diaz — single</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Diaz to win by KO/TKO/DQ or submission</span><span class="leg-mark miss">✗</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Johnson vs Almeida</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg</span><span class="rec-sub">4 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Johnson</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Harrison</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Hasan</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Costa</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Heili vs Diaz</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Diaz Single</span><span class="rec-sub">Diaz — single</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Diaz to win by KO/TKO/DQ or submission</span><span class="leg-mark miss">✗</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-card-h">Doha — Nov 21, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg Overs</span><span class="rec-sub">4 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Sterling vs Vallejos — Over 1.5</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Horiguchi vs Almabayev — Over 1.5</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Albazi vs Costa — Over 1.5</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Topuria vs Luna — Over 1.5</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Sterling vs Vallejos</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg Overs</span><span class="rec-sub">4 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Sterling vs Vallejos — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Horiguchi vs Almabayev — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Albazi vs Costa — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Topuria vs Luna — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Rounds 3-Leg</span><span class="rec-sub">3 legs — rounds</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Chokheli vs Dulatov — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
-              <li><span>M. Santos vs Abdullaev — fight to start Round 2</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Rebecki vs Brener — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Safe 3-Leg</span><span class="rec-sub">3 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Dulatov</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Abdullaev</span><span class="leg-mark miss">✗</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Dogs 4-Leg</span><span class="rec-sub">4 legs — dogs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Hussein</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Daniyalbekov</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Satybaldiev</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Silva</span><span class="leg-mark miss">✗</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Chokheli vs Dulatov</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Rounds 3-Leg</span><span class="rec-sub">3 legs — rounds</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Chokheli vs Dulatov — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>M. Santos vs Abdullaev — fight to start Round 2</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Rebecki vs Brener — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Garry vs Amosov</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Safe 3-Leg</span><span class="rec-sub">3 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Dulatov</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Abdullaev</span><span class="leg-mark miss">✗</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Hussein vs Sosa</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Dogs 4-Leg</span><span class="rec-sub">4 legs — dogs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Hussein</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Daniyalbekov</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Satybaldiev</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Silva</span><span class="leg-mark miss">✗</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-cat-h">Long Shots</p>
       <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">6-Leg</span><span class="rec-sub">6 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Ko</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Bashi</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Milosevic</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Smith</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Kondratavicius</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Degli</span><span class="leg-mark miss">✗</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Ko vs Turman</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">6-Leg</span><span class="rec-sub">6 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Ko</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Bashi</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Milosevic</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Smith</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Kondratavicius</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Degli</span><span class="leg-mark miss">✗</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Chute Boxe Long Shot</span><span class="rec-sub">Garry · Tulio Silva · Brener · G. Santos</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Tulio Silva</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Brener</span><span class="leg-mark hit">✓</span></li>
-              <li><span>G. Santos</span><span class="leg-mark miss">✗</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Garry vs Amosov</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Chute Boxe Long Shot</span><span class="rec-sub">Garry · Tulio Silva · Brener · G. Santos</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Tulio Silva</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Brener</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>G. Santos</span><span class="leg-mark miss">✗</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <h3 class="rec-group-h">Gordo's Plays</h3>
       <p class="rec-cat-h">Play of the Day</p>
       <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 4-Leg SGP</span><span class="rec-sub">4 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Adesanya — most significant strikes</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Adesanya vs Kopylov — Over 3.5 rounds</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Garry — most significant strikes</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Garry — Under 4.5 rounds</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 5-Leg SGP</span><span class="rec-sub">5 legs — same-game parlay</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Adesanya moneyline</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Adesanya goes the distance</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Riley moneyline</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Riley — Under 2.5 rounds</span><span class="leg-mark miss">✗</span></li>
-              <li><span>Garry moneyline</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Adesanya vs Kopylov</span><span class="rec-fight-count">2 plays</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 4-Leg SGP</span><span class="rec-sub">4 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Adesanya — most significant strikes</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Adesanya vs Kopylov — Over 3.5 rounds</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Garry — most significant strikes</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Garry — Under 4.5 rounds</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 5-Leg SGP</span><span class="rec-sub">5 legs — same-game parlay</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Adesanya moneyline</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Adesanya goes the distance</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Riley moneyline</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Riley — Under 2.5 rounds</span><span class="leg-mark miss">✗</span></li>
+                  <li><span>Garry moneyline</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-cat-h">Long Shots</p>
       <ul class="plain-list">
         <li><span class="tbd" style="float:right">None yet</span><h4>Gordo's Long Shot</h4><p>No long shot from Gordo on the record yet — his first one lands here when he posts it.</p></li>
@@ -1505,91 +1570,163 @@
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
 
       <h3 class="rec-group-h">Track Record — VIP</h3>
-      <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, split by person — Welly's VIP picks and Gordo's VIP picks — grouped by card, so you can see who bet what. Signed-in members can tap any pick to open its bet slip and see the legs that were placed on it.</p>
-      <p class="rec-card-h">Doha — Nov 21, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Legs ×3</span><span class="rec-sub">3 plays · 2 legs each</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">The 3 plays</p><ul class="rec-legs">
-              <li><span>Play 1 — Stirling moneyline + Stirling most significant strikes</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Play 2 — Stirling moneyline + Horiguchi live moneyline</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Play 3 — Hooker to win + Stirling to win</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, split by person — Welly's VIP picks and Gordo's VIP picks — grouped by card and by fight, so you can see who bet what. Tap a fight title to see the picks on it, then tap a pick to open its bet slip — signed-in members see the legs that were placed on it.</p>
       <h3 class="rec-group-h">Welly's VIP Picks</h3>
+      <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Grant vs Smith</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP Single — Smith KO/TKO &amp; Round 1</span><span class="rec-sub">1 pick · Davey Grant v Elijah Smith</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Elijah Smith KO/TKO &amp; Round 1 (Method &amp; Round Combo) — Davey Grant v Elijah Smith</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Prochazka vs Stirling</span><span class="rec-fight-count">2 plays</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+                    <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Stirling + Strikes</span><span class="rec-sub">Stirling moneyline · Stirling most significant strikes</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Stirling moneyline — Prochazka vs Stirling</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Stirling most significant strikes — Prochazka vs Stirling</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+                    <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Stirling + Horiguchi</span><span class="rec-sub">Stirling moneyline · Horiguchi live moneyline</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Stirling moneyline — Prochazka vs Stirling</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Horiguchi live moneyline — Horiguchi vs Almabayev</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Hooker vs Ortega</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+                    <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Hooker + Stirling</span><span class="rec-sub">Hooker to win · Stirling to win</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Hooker win by KO/TKO/DQ or Decision — Hooker vs Ortega</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Stirling win by KO/TKO/DQ or Decision — Prochazka vs Stirling</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Hussein + Satybaldiev</span><span class="rec-sub">Hussein · Satybaldiev</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Satybaldiev moneyline</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Santos + Hussein</span><span class="rec-sub">Santos · Hussein</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Santos moneyline</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Hussein vs Sosa</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Hussein + Satybaldiev</span><span class="rec-sub">Hussein · Satybaldiev</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Satybaldiev moneyline</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">M. Santos vs Abdullaev</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Santos + Hussein</span><span class="rec-sub">Santos · Hussein</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Santos moneyline</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <h3 class="rec-group-h">Gordo's VIP Picks</h3>
       <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
-      <ul class="plain-list">
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP Single — Smith KO/TKO &amp; Round 1</span><span class="rec-sub">1 pick · Davey Grant v Elijah Smith</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Elijah Smith KO/TKO &amp; Round 1 (Method &amp; Round Combo) — Davey Grant v Elijah Smith</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg SGP — Walker</span><span class="rec-sub">2 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Walker Round 1, 2, or 3 (Alt. Round Betting) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Johnny Walker by KO/TKO (Method of Victory) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 4-Leg SGP — Walker + Suarez</span><span class="rec-sub">4 legs — Walker SGP + Suarez</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Walker by KO/TKO or Points (Double Chance) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Johnny Walker most significant strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>50+ Johnny Walker sig strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Tatiana Suarez by Points (Method of Victory) — Tatiana Suarez v Virna Jandiroba</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-        <li class="rec-entry">
-          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 3-Leg SGP — Walker</span><span class="rec-sub">3 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
-          <div class="rec-detail" hidden>
-            <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
-            <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
-              <li><span>Johnny Walker by KO/TKO (Method of Victory) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>Johnny Walker most significant strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-              <li><span>30+ Johnny Walker sig strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
-            </ul></div>
-          </div>
-        </li>
-      </ul>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Grant vs Smith</span><span class="rec-fight-count">1 play</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP Single — Smith KO/TKO &amp; Round 1</span><span class="rec-sub">1 pick · Davey Grant v Elijah Smith</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Elijah Smith KO/TKO &amp; Round 1 (Method &amp; Round Combo) — Davey Grant v Elijah Smith</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-fight">
+        <button type="button" class="rec-fight-head" aria-expanded="false"><span class="rec-fight-title">Cortes-Acosta vs Walker</span><span class="rec-fight-count">3 plays</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+        <div class="rec-fight-body" hidden>
+          <ul class="plain-list">
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg SGP — Walker</span><span class="rec-sub">2 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Walker Round 1, 2, or 3 (Alt. Round Betting) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Johnny Walker by KO/TKO (Method of Victory) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 4-Leg SGP — Walker + Suarez</span><span class="rec-sub">4 legs — Walker SGP + Suarez</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Walker by KO/TKO or Points (Double Chance) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Johnny Walker most significant strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>50+ Johnny Walker sig strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Tatiana Suarez by Points (Method of Victory) — Tatiana Suarez v Virna Jandiroba</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+            <li class="rec-entry">
+              <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 3-Leg SGP — Walker</span><span class="rec-sub">3 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+              <div class="rec-detail" hidden>
+                <p class="rec-locked-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p>
+                <div class="rec-legs-wrap" hidden><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-odds">Odds<strong>Not recorded</strong></span></div><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+                  <li><span>Johnny Walker by KO/TKO (Method of Victory) — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>Johnny Walker most significant strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                  <li><span>30+ Johnny Walker sig strikes — Waldo Cortes-Acosta v Johnny Walker</span><span class="leg-mark hit">✓</span></li>
+                </ul></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1929,6 +2066,18 @@ create policy "results update admin" on public.fight_results for update using (
       detail.hidden = !open;
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && window.__fofRecSync) window.__fofRecSync();
+    });
+  });
+
+  /* Track record fight groups — tap a fight title to show or hide its plays */
+  document.querySelectorAll('.rec-fight').forEach(function(group){
+    var head = group.querySelector('.rec-fight-head');
+    var body = group.querySelector('.rec-fight-body');
+    if(!head || !body) return;
+    head.addEventListener('click', function(){
+      var open = body.hidden;
+      body.hidden = !open;
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
 
