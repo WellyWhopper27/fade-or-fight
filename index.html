@@ -545,6 +545,26 @@
   .rec-group-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:24px 0 4px;line-height:1}
   .rec-group-h:first-of-type{margin-top:8px}
   .rec-card-h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:18px 0 8px}
+  .rec-who-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;line-height:1;margin:14px 0 8px}
+  /* Track record entries — tap to open; legs placed show for signed-in members */
+  .plain-list li.rec-entry{padding:0;overflow:hidden}
+  .rec-head{appearance:none;width:100%;background:transparent;border:0;color:inherit;font:inherit;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:15px 17px;cursor:pointer}
+  .rec-head:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .rec-head-text{flex:1 1 auto;min-width:0}
+  .rec-title{display:block;font-size:16.5px;font-weight:800;margin:0 0 3px}
+  .rec-sub{display:block;font-size:14.5px;color:var(--muted)}
+  .rec-head .result-tag{float:none;flex:0 0 auto}
+  .rec-caret{flex:0 0 auto;color:var(--green);font-size:14px;line-height:1.5}
+  @media (prefers-reduced-motion: no-preference){ .rec-caret{transition:transform .2s ease} }
+  .rec-head[aria-expanded="true"] .rec-caret{transform:rotate(180deg)}
+  .rec-detail{border-top:1px solid var(--line);background:var(--surface-2);padding:14px 17px 16px}
+  .rec-locked-note{margin:0;font-size:14.5px;color:var(--muted)}
+  .rec-locked-note a{color:var(--green);font-weight:800}
+  .rec-legs-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
+  .rec-legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .plain-list .rec-legs li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .leg-mark{font-weight:800;flex:0 0 auto}
+  .leg-mark.hit{color:var(--green)} .leg-mark.miss{color:var(--muted)}
   @media (max-width:680px){ .auth-grid{grid-template-columns:1fr} .auth-signedin .auth-btn{margin-left:0;width:100%} }
 
   /* Fight preview folders */
@@ -741,13 +761,12 @@
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
       <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
-      <button class="tab-btn" role="tab" data-main="vip" aria-selected="false">VIP</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
       <button class="tab-btn" role="tab" data-main="controlroom" aria-selected="false" id="controlTab" hidden>Control Room</button>
     </div>
     <div class="flip-bar">
       <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
-      <span class="flip-pos" id="flipPos">Section 1 of 9</span>
+      <span class="flip-pos" id="flipPos">Section 1 of 8</span>
       <button class="flip-btn" id="flipNext" type="button"><strong id="nextLabel">Community Leaderboard</strong> →</button>
       <button class="flip-btn nav-expand" id="navExpand" type="button" hidden>Expand tabs</button>
     </div>
@@ -1215,65 +1234,204 @@
 
   <!-- ======== 5. PLAYS OF THE WEEK ======== -->
   <section class="panel" id="panel-playsweek" data-panel="playsweek" aria-labelledby="playsweek-h">
-    <div class="section-head"><h2 id="playsweek-h">Plays of the Week</h2><span class="section-note">Play of the Day · Safe Plays · Long Shots · No odds shown</span></div>
-    <p class="panel-lede">The free plays posted for everyone — the Play of the Day, Welly's and Gordo's Safe Plays, and the bigger-swing Long Shots, under one roof. Each is its own category with its own record, tracked separately and never lumped together. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
+    <div class="section-head"><h2 id="playsweek-h">Plays of the Week</h2><span class="section-note">Play of the Day · Long Shots · VIP · No odds shown</span></div>
+    <p class="panel-lede">The free plays posted for everyone — the Play of the Day and the bigger-swing Long Shots — plus the VIP membership picks in their own subsection, all under one roof. Each is its own category with its own record, tracked separately and never lumped together. Wins and losses are both kept on the record, and no odds are shown on the plays.</p>
     <div class="subtabs" role="tablist" aria-label="Plays of the week subsections">
-      <button class="sub-btn" data-sub="record" aria-selected="true">Track Record</button>
-      <button class="sub-btn" data-sub="potd" aria-selected="false">Play of the Day</button>
-      <button class="sub-btn" data-sub="welly-safe" aria-selected="false">Welly's Safe Play</button>
-      <button class="sub-btn" data-sub="gordo-safe" aria-selected="false">Gordo's Safe Play</button>
+      <button class="sub-btn" data-sub="potd" aria-selected="true">Play of the Day</button>
       <button class="sub-btn" data-sub="longshots" aria-selected="false">Long Shots</button>
+      <button class="sub-btn" data-sub="record-potd" aria-selected="false">Track Record — Play of the Day</button>
+      <button class="sub-btn" data-sub="vip" aria-selected="false">VIP</button>
     </div>
-    <div class="subpanel active" data-subpanel="record">
-      <p class="panel-lede" style="margin-top:0">Every play on the record so far — free plays and VIP picks, hits and misses both shown, grouped by card. Past plays are open for everyone to see. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
+    <div class="subpanel" data-subpanel="record-potd">
+      <p class="panel-lede" style="margin-top:0">Every Play of the Day on the record so far — hits and misses both shown, grouped by card and split into Welly's plays and Gordo's plays, so you can see who bet what. Past plays are open for everyone to see, and signed-in members can tap any play to see the legs that were placed on it. This card's plays stay locked for VIP members until the card is done, then they land here too. Play of the Day and Long Shots stay separate categories with separate records, like always.</p>
 
       <h3 class="rec-group-h">Free Plays</h3>
       <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
       <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>2-Leg Parlay — Kavanagh + Volkanovski</h4><p>Lone'er Kavanagh moneyline · Alexander Volkanovski moneyline</p></li>
-        <li><span class="result-tag hit">HIT</span><h4>5-Leg Parlay</h4><p>Kody Steele moneyline · Alexander Volkov moneyline · Lone'er Kavanagh moneyline · Petr Yan moneyline · Alexander Volkanovski moneyline</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">2-Leg Parlay — Kavanagh + Volkanovski</span><span class="rec-sub">Lone'er Kavanagh moneyline · Alexander Volkanovski moneyline</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Lone'er Kavanagh moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Alexander Volkanovski moneyline</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">5-Leg Parlay</span><span class="rec-sub">Kody Steele moneyline · Alexander Volkov moneyline · Lone'er Kavanagh moneyline · Petr Yan moneyline · Alexander Volkanovski moneyline</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Kody Steele moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Alexander Volkov moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Lone'er Kavanagh moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Petr Yan moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Alexander Volkanovski moneyline</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
       <p class="rec-card-h">Nov 7 — Nov 7, 2026</p>
+      <p class="rec-who-h">Welly's plays</p>
       <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>3-Leg Overs</h4><p>3 legs — overs</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>6-Leg</h4><p>6 legs</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">3-Leg Overs</span><span class="rec-sub">3 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Silva — Over 2.5</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Milosevic — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Suarez — Over 2.5</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">6-Leg</span><span class="rec-sub">6 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Ko</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Bashi</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Milosevic</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Smith</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Kondratavicius</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Degli</span><span class="leg-mark miss">✗</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
       <p class="rec-card-h">UFC 334 — Nov 14, 2026</p>
+      <p class="rec-who-h">Welly's plays</p>
       <ul class="plain-list">
-        <li><span class="result-tag lost">MISSED</span><h4>4-Leg</h4><p>4 legs</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>Diaz Single</h4><p>Diaz — single</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg</span><span class="rec-sub">4 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Johnson</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Harrison</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Hasan</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Costa</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Diaz Single</span><span class="rec-sub">Diaz — single</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Diaz to win by KO/TKO/DQ or submission</span><span class="leg-mark miss">✗</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
       <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <p class="rec-who-h">Welly's plays</p>
       <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>4-Leg Overs</h4><p>4 legs — overs</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">4-Leg Overs</span><span class="rec-sub">4 legs — overs</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Sterling vs Vallejos — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Horiguchi vs Almabayev — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Albazi vs Costa — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Topuria vs Luna — Over 1.5</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
       <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
+      <p class="rec-who-h">Welly's plays</p>
       <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>Rounds 3-Leg</h4><p>3 legs — rounds</p></li>
-        <li><span class="result-tag hit">HIT</span><h4>Gordo's 4-Leg SGP</h4><p>4 legs — same-game parlay</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>Chute Boxe Long Shot</h4><p>Garry · Tulio Silva · Brener · G. Santos</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>Safe 3-Leg</h4><p>3 legs</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>Dogs 4-Leg</h4><p>4 legs — dogs</p></li>
-        <li><span class="result-tag lost">MISSED</span><h4>Gordo's 5-Leg SGP</h4><p>5 legs — same-game parlay</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Rounds 3-Leg</span><span class="rec-sub">3 legs — rounds</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Chokheli vs Dulatov — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
+              <li><span>M. Santos vs Abdullaev — fight to start Round 2</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Rebecki vs Brener — Over 1.5 rounds</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Chute Boxe Long Shot</span><span class="rec-sub">Garry · Tulio Silva · Brener · G. Santos</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Tulio Silva</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Brener</span><span class="leg-mark hit">✓</span></li>
+              <li><span>G. Santos</span><span class="leg-mark miss">✗</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Safe 3-Leg</span><span class="rec-sub">3 legs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Garry</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Dulatov</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Abdullaev</span><span class="leg-mark miss">✗</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Dogs 4-Leg</span><span class="rec-sub">4 legs — dogs</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Hussein</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Daniyalbekov</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Satybaldiev</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Silva</span><span class="leg-mark miss">✗</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
-
-      <h3 class="rec-group-h">VIP Picks</h3>
-      <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <p class="rec-who-h">Gordo's plays</p>
       <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Legs ×3</h4><p>3 plays · 2 legs each</p></li>
-      </ul>
-      <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
-      <ul class="plain-list">
-        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Leg — Hussein + Satybaldiev</h4><p>Hussein · Satybaldiev</p></li>
-        <li><span class="result-tag hit">HIT</span><h4>VIP 2-Leg — Santos + Hussein</h4><p>Santos · Hussein</p></li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 4-Leg SGP</span><span class="rec-sub">4 legs — same-game parlay</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Adesanya — most significant strikes</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Adesanya vs Kopylov — Over 3.5 rounds</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Garry — most significant strikes</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Garry — Under 4.5 rounds</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">Gordo's 5-Leg SGP</span><span class="rec-sub">5 legs — same-game parlay</span></span><span class="result-tag lost">MISSED</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Adesanya moneyline</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Adesanya goes the distance</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Riley moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Riley — Under 2.5 rounds</span><span class="leg-mark miss">✗</span></li>
+              <li><span>Garry moneyline</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
       </ul>
     </div>
-    <div class="subpanel" data-subpanel="potd">
+
+    <div class="subpanel active" data-subpanel="potd">
       <div class="two-col">
         <div class="info-block"><h3>Welly's Play of the Day</h3><p>The clipboard play: Welly at the podcast desk, the legs numbered on the clipboard. One free play per card, posted before the fights.</p></div>
         <div class="info-block"><h3>Gordo's Play of the Day</h3><p>Gordo's version of the same format — his free play for the card, posted alongside Welly's. At Riyadh, both hit.</p></div>
       </div>
-      <p class="bouts-note">Play of the Day is its own category with its own record — it is tracked separately from Long Shots. See the Long Shots tab above for those.</p>
+      <div class="two-col" style="margin-top:12px">
+        <div class="info-block"><h3>Welly's Safe Play</h3><p>Welly's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted before the fights.</p></div>
+        <div class="info-block"><h3>Gordo's Safe Play</h3><p>Gordo's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted alongside Welly's before the fights.</p></div>
+      </div>
+      <p class="bouts-note">The Safe Plays live here too — Welly's and Gordo's safest calls are part of the Play of the Day, in this same area and on the same Play of the Day record. Play of the Day is its own category with its own record — it is tracked separately from Long Shots. See the Long Shots tab above for those.</p>
       <ul class="plain-list" style="margin-top:16px">
         <li><span class="result-tag won">WON</span><h4>Riyadh — Dec 5, 2026</h4><p>Welly and Gordo <strong>each hit one free Play of the Day</strong> at Riyadh.</p></li>
         <li><span class="result-tag won">WON</span><h4>Doha — Nov 21, 2026</h4><p>The Doha 4-leg overs play <strong>won, 4 of 4 legs</strong>.</p></li>
@@ -1285,34 +1443,12 @@
         <div class="lock-content">
           <ul class="plain-list">
             <li><span class="tbd" style="float:right">UFC 335</span><h4>This Card's Plays of the Day</h4><p>Welly's Play of the Day and Gordo's Play of the Day for UFC 335 post here before the fights — the legs listed in the usual clipboard format, no odds shown.</p></li>
+            <li><span class="tbd" style="float:right">Not posted yet</span><h4>Welly's Safe Play — This Week</h4><p>Welly's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
+            <li><span class="tbd" style="float:right">Not posted yet</span><h4>Gordo's Safe Play — This Week</h4><p>Gordo's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
           </ul>
         </div>
-        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once UFC 335 is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once UFC 335 is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP subsection above.</p></div></div>
       </div>
-    </div>
-    <div class="subpanel" data-subpanel="welly-safe">
-      <div class="info-block"><h3>Welly's Safe Play</h3><p>Welly's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted before the fights.</p></div>
-      <div class="lock-wrap" data-lock="locked">
-        <div class="lock-content">
-          <ul class="plain-list">
-            <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Welly's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
-          </ul>
-        </div>
-        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once the card is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
-      </div>
-      <p class="bouts-note">Welly's Safe Play is its own category, tracked separately from Play of the Day and Long Shots once its first play is posted.</p>
-    </div>
-    <div class="subpanel" data-subpanel="gordo-safe">
-      <div class="info-block"><h3>Gordo's Safe Play</h3><p>Gordo's safer play for the card — his most confident call of the week, posted in the same green-and-black play format as the other free plays, with the legs listed out and <strong>no odds shown</strong>. One safe play per card, posted alongside Welly's before the fights.</p></div>
-      <div class="lock-wrap" data-lock="locked">
-        <div class="lock-content">
-          <ul class="plain-list">
-            <li><span class="tbd" style="float:right">Not posted yet</span><h4>This week's safe play</h4><p>Gordo's safe play for this week will appear here once it's posted — the legs will be listed here in the usual play format, and the result will be added after the card.</p></li>
-          </ul>
-        </div>
-        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's plays are for VIP members while the card is upcoming. Once the card is done, they move to the open Track Record for everyone. <strong>VIP is $9.99 CAD / month</strong> — see the VIP section.</p></div></div>
-      </div>
-      <p class="bouts-note">Gordo's Safe Play is its own category, tracked separately from Play of the Day and Long Shots once its first play is posted.</p>
     </div>
     <div class="subpanel" data-subpanel="longshots">
       <ul class="plain-list">
@@ -1325,17 +1461,8 @@
       </ul>
       <p class="bouts-note">Long Shots record: 0–2. Tracked separately from Play of the Day (2–1 in the clipboard era, before Riyadh) — two categories, two records.</p>
     </div>
-  </section>
-
-  <!-- ======== 6. VIP ======== -->
-  <section class="panel" id="panel-vip" data-panel="vip" aria-labelledby="vip-h">
-    <div class="section-head"><h2 id="vip-h">VIP Membership Picks</h2><span class="section-note">Exclusive picks · Tracked results</span></div>
-    <p class="panel-lede">The VIP picks are the membership-only plays — separate from the free Play of the Day — with tracked data on what you could make tailing them.</p>
-    <div class="subtabs" role="tablist" aria-label="VIP subsections">
-      <button class="sub-btn" data-sub="what" aria-selected="true">What VIP Is</button>
-      <button class="sub-btn" data-sub="pricing" aria-selected="false">Pricing</button>
-    </div>
-    <div class="subpanel active" data-subpanel="what">
+    <div class="subpanel" data-subpanel="vip">
+      <p class="panel-lede" style="margin-top:0">The VIP picks are the membership-only plays — separate from the free Play of the Day — with tracked data on what you could make tailing them.</p>
       <div class="two-col">
         <div class="info-block"><h3>Weekly Membership Picks</h3><p>Exclusive picks for members, posted in their own channel — including plays that never go on the free page. At Riyadh, Welly added <strong>two VIP picks</strong> just before the Hussein fight.</p></div>
         <div class="info-block"><h3>Tracked data</h3><p>VIP results are tracked — the record of the membership picks and what tailing them would have returned is kept with the picks, so members can see the full picture, wins and losses.</p></div>
@@ -1343,21 +1470,60 @@
       <p class="bouts-note">Even on a week off from the UFC, the VIPs stay active — no UFC card doesn't mean no plays.</p>
       <div class="lock-wrap" data-lock="locked">
         <div class="lock-content">
-          <div class="info-block"><h3>UFC 335 — This Card's VIP Picks</h3><p>The VIP picks for UFC 335 post here for members before the fights, with the legs listed out. After the card, they join the open track record in Plays of the Week — hits and misses both shown.</p></div>
+          <div class="info-block"><h3>UFC 335 — This Card's VIP Picks</h3><p>The VIP picks for UFC 335 post here for members before the fights, with the legs listed out. After the card, they join the open track record below — hits and misses both shown.</p></div>
         </div>
-        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks are open for everyone in the Plays of the Week track record. <strong>VIP is $9.99 CAD / month</strong> — see Pricing above.</p></div></div>
+        <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks are open for everyone in the Track Record — VIP below. <strong>VIP is $9.99 CAD / month</strong> — see Pricing below.</p></div></div>
       </div>
-    </div>
-    <div class="subpanel" data-subpanel="pricing">
-      <div class="price-grid">
+      <div class="price-grid" style="margin-top:16px">
         <div class="price-card"><h3>VIP Membership</h3><span class="price-value">$9.99 <span class="price-per">CAD / month</span></span><p><strong>$9.99 CAD per month.</strong> One price for full VIP access — the Weekly Membership Picks with tracked data.</p></div>
         <div class="price-card"><h3>What's included</h3><p>Weekly Membership Picks — the exclusive picks with tracked data. Full details to be filled in with the pricing.</p><span class="price-blank" aria-label="Details not set yet">&nbsp;</span></div>
       </div>
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
+
+      <h3 class="rec-group-h">Track Record — VIP</h3>
+      <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, grouped by card and split into Welly's plays and Gordo's plays, so you can see who bet what. Signed-in members can tap any pick to see the legs that were placed on it.</p>
+      <p class="rec-card-h">Doha — Nov 21, 2026</p>
+      <ul class="plain-list">
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Legs ×3</span><span class="rec-sub">3 plays · 2 legs each</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">The 3 plays</p><ul class="rec-legs">
+              <li><span>Play 1 — Stirling moneyline + Stirling most significant strikes</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Play 2 — Stirling moneyline + Horiguchi live moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Play 3 — Hooker to win + Stirling to win</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+      </ul>
+      <p class="rec-card-h">Riyadh — Dec 5, 2026</p>
+      <p class="rec-who-h">Welly's plays</p>
+      <ul class="plain-list">
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Hussein + Satybaldiev</span><span class="rec-sub">Hussein · Satybaldiev</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Satybaldiev moneyline</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">VIP 2-Leg — Santos + Hussein</span><span class="rec-sub">Santos · Hussein</span></span><span class="result-tag hit">HIT</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <p class="rec-locked-note">The legs placed on this play are for members — <a href="#fan-account">create a free account or sign in</a> to see them.</p>
+            <div class="rec-legs-wrap" hidden><p class="rec-legs-h">Legs placed</p><ul class="rec-legs">
+              <li><span>Santos moneyline</span><span class="leg-mark hit">✓</span></li>
+              <li><span>Hussein moneyline</span><span class="leg-mark hit">✓</span></li>
+            </ul></div>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ======== 7. ABOUT ======== -->
+  <!-- ======== 6. ABOUT ======== -->
   <section class="panel" id="panel-about" data-panel="about" aria-labelledby="about-h">
     <div class="section-head"><h2 id="about-h">About Us</h2><span class="section-note">@fade.or.fight</span></div>
     <div class="about-story">
@@ -1599,8 +1765,8 @@ create policy "results update admin" on public.fight_results for update using (
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['pickems','board','ufc335','news','previews','recaps','playsweek','vip','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", board:'Community Leaderboard', ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us', controlroom:'Control Room'};
+  var order = ['pickems','board','ufc335','news','previews','recaps','playsweek','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", board:'Community Leaderboard', ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -1667,6 +1833,32 @@ create policy "results update admin" on public.fight_results for update using (
         subs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
         subpanels.forEach(function(sp){ sp.classList.toggle('active', sp.getAttribute('data-subpanel') === id); });
       });
+    });
+  });
+
+  /* Plays track records — tap an entry to open it. The legs placed on a
+     play show only for a signed-in fan account; everyone else gets the
+     sign-in prompt. Auth changes re-sync any entry already open. */
+  window.__fofRecSync = function(){
+    document.querySelectorAll('.rec-entry').forEach(function(entry){
+      var detail = entry.querySelector('.rec-detail');
+      if(!detail || detail.hidden) return;
+      var user = window.__fofGetUser ? window.__fofGetUser() : null;
+      var note = entry.querySelector('.rec-locked-note');
+      var legs = entry.querySelector('.rec-legs-wrap');
+      if(note) note.hidden = !!user;
+      if(legs) legs.hidden = !user;
+    });
+  };
+  document.querySelectorAll('.rec-entry').forEach(function(entry){
+    var head = entry.querySelector('.rec-head');
+    var detail = entry.querySelector('.rec-detail');
+    if(!head || !detail) return;
+    head.addEventListener('click', function(){
+      var open = detail.hidden;
+      detail.hidden = !open;
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && window.__fofRecSync) window.__fofRecSync();
     });
   });
 
@@ -1992,9 +2184,10 @@ create policy "results update admin" on public.fight_results for update using (
       var nav = document.querySelector('.hub-nav'); if(nav) window.scrollTo({top: nav.offsetTop, behavior: 'smooth'});
     });
   });
-  var hashMap = {leaderboard:'board', 'community-leaderboard':'board', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'vip', about:'about'};
+  var hashMap = {leaderboard:'board', 'community-leaderboard':'board', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false, true);
+  if(h === 'vip' || h === 'vip-membership'){ var vpan = document.querySelector('[data-panel="playsweek"]'); if(vpan){ var vbtn = vpan.querySelector('.sub-btn[data-sub="vip"]'); if(vbtn) vbtn.click(); } }
 
   /* Hero headline rotation — every 10 seconds the big headline cycles
      through the UFC 335 card updates (Oliveira's cut → new fights added →
@@ -2450,6 +2643,7 @@ create policy "results update admin" on public.fight_results for update using (
     });
   }
   window.__fofUserChange = function(user){
+    if(window.__fofRecSync) window.__fofRecSync();
     if(!user){ setLocks(false); return; }
     if(user.email && ADMIN_EMAILS_LC.indexOf(String(user.email).toLowerCase()) !== -1){ setLocks(true); return; }
     var c = client();
