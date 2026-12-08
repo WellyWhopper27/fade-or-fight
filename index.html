@@ -22,8 +22,8 @@
     --fence:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0L56 56M56 0L0 56' fill='none' stroke='%232ee06f' stroke-opacity='0.16' stroke-width='1.4'/%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%232ee06f' stroke-opacity='0.1' stroke-width='2'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background-color:var(--bg);background-image:radial-gradient(1100px 460px at 50% -40px,rgba(46,224,111,.08),rgba(46,224,111,0) 60%);background-size:auto;color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;overflow-x:clip;background-color:var(--bg);background-image:radial-gradient(1100px 460px at 50% -40px,rgba(46,224,111,.08),rgba(46,224,111,0) 60%);background-size:auto;color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -31,14 +31,14 @@
 
   /* Top bar */
   .topbar{background:var(--black);color:var(--on-black);border-bottom:3px solid var(--green-bright)}
-  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:14px;min-width:0}
   .brand-mark{width:42px;height:42px;flex:0 0 42px;background:var(--green-bright);color:#04150a;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;border-radius:6px}
   .brand-logo{width:60px;height:60px;flex:0 0 60px;object-fit:cover;border-radius:50%;border:2px solid var(--green-bright);display:block;background:#000}
   .about-logo{display:block;width:min(260px,72vw);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:3px solid var(--green);margin:0 auto 22px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .footer-brand-wrap{display:flex;align-items:center;gap:14px}
   .footer-logo{width:56px;height:56px;flex:0 0 56px;object-fit:cover;border-radius:50%;border:2px solid var(--green-bright);display:block;background:#000}
-  @media (max-width:680px){ .brand-logo{width:52px;height:52px;flex-basis:52px} }
+  @media (max-width:680px){ .brand-logo{width:52px;height:52px;flex-basis:52px} .brand-name{font-size:27px} .brand-sub{font-size:12px} .top-links{gap:8px} .top-links a{padding:8px 11px;font-size:13px;min-height:36px} }
   .brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
   .brand-name span{color:var(--green-bright)}
   .brand-sub{font-size:12.5px;color:var(--on-black-muted);font-weight:600;letter-spacing:.04em}
@@ -63,9 +63,21 @@
   .tab-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;letter-spacing:.02em;min-height:42px}
   .tab-btn[aria-selected="true"]{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
   .flip-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
-  .flip-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+  .flip-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px;white-space:nowrap}
   .flip-btn strong{color:var(--green-bright)}
   .flip-pos{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* Compact nav — once a section is picked, the sticky tab bar shrinks to a slim strip */
+  .hub-nav.compact{padding:6px 0}
+  .hub-nav.compact .main-tabs{gap:6px}
+  .hub-nav.compact .tab-btn{padding:5px 11px;font-size:12.5px;min-height:30px}
+  .hub-nav.compact .flip-bar{margin-top:6px}
+  .hub-nav.compact .flip-btn{padding:5px 11px;font-size:12px;min-height:30px}
+  .hub-nav.compact .flip-pos{font-size:11px}
+  .hub-nav .nav-expand{flex:0 0 auto;white-space:nowrap}
+  .nav-expand[hidden]{display:none}
+  @media (prefers-reduced-motion: no-preference){ .hub-nav,.hub-nav .tab-btn,.hub-nav .flip-btn{transition:padding .25s ease,min-height .25s ease} }
+  @media (max-width:680px){ .hub-nav.compact .tab-btn{flex:1 1 calc(33.333% - 6px);padding:5px 7px;font-size:12px} }
 
   /* Panels + subsections */
   main{padding:6px 0 10px}
@@ -176,6 +188,22 @@
   .nextup .nu-fights strong{color:var(--ink)}
   .nextup .nu-back{margin:12px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
   .nextup .nu-back strong{color:var(--green)}
+
+  /* Fight News — blog posts */
+  .news-post{max-width:760px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);padding:26px 28px}
+  .news-post .np-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  .news-post h3{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(30px,4.6vw,44px);line-height:1;margin:6px 0 8px}
+  .news-post .np-meta{font-size:14.5px;font-weight:600;color:var(--muted);margin:0}
+  .news-post .np-meta strong{color:var(--ink)}
+  .news-post p{margin:14px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+  .news-fights{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .news-fights li{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .news-fights h4{margin:0 0 3px;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:20px;line-height:1.05}
+  .news-fights h4 .nf-class{color:var(--green)}
+  .news-fights p{margin:0;font-size:14.5px;color:var(--muted)}
+  .news-post .np-close{font-weight:700}
+  .news-post .np-close strong{color:var(--green)}
+  @media (max-width:680px){ .news-post{padding:20px} }
 
   /* Alerts */
   .alert{border-radius:var(--radius);padding:18px 20px;margin-top:16px;display:grid;grid-template-columns:44px 1fr;gap:14px}
@@ -288,8 +316,8 @@
   .fs-cell{padding:10px 11px;display:flex;flex-direction:column;justify-content:center;min-width:0}
   .fs-cell + .fs-cell{border-left:1px solid var(--line)}
   .fs-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;color:var(--green);text-align:center;padding-left:4px;padding-right:4px}
-  .fs-fight{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:17px;line-height:1.05}
-  .pick-w{font-weight:800;font-size:14.5px;line-height:1.15;text-transform:uppercase}
+  .fs-fight{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:17px;line-height:1.05;overflow-wrap:anywhere}
+  .pick-w{font-weight:800;font-size:14.5px;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
   .pick-m{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-top:2px;text-transform:uppercase}
   .pick-out{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
   .fs-pts{font-size:12px;font-weight:800;color:var(--muted);text-align:center;line-height:1.5}
@@ -311,6 +339,95 @@
     .fs-cell.pick-cell:nth-of-type(3){border-left:none}
     .fs-cell.fs-pts{grid-column:1 / -1;border-left:none;border-top:1px solid var(--line);text-align:left}
     .fs-lbl{display:block}
+  }
+
+  /* Community Pick 'Ems — fan Make Your Own Sheet builder */
+  .community-wrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .community-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--black);color:var(--on-black);padding:16px 18px;border-bottom:3px solid var(--green-bright)}
+  .community-banner .cb-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;line-height:1}
+  .community-banner .cb-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
+  .cp-progress{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;border:1px solid var(--green);color:var(--green-bright);background:var(--black-2);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .cp-progress.done{background:var(--green);color:#04150a;border-color:var(--green)}
+  .cp-intro{padding:16px 18px 4px;font-size:14.5px;color:var(--muted);margin:0}
+  .cp-intro strong{color:var(--ink)}
+  .cp-bar{height:10px;border-radius:999px;background:#1b261b;overflow:hidden;margin:12px 18px 2px}
+  .cp-bar i{display:block;height:100%;background:var(--green);width:0%;transition:width .25s ease}
+  .cp-list{display:flex;flex-direction:column}
+  .cp-fight{padding:16px 18px;border-top:1px solid var(--line)}
+  .cp-fight:first-child{border-top:none}
+  .cp-fight-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .cp-num{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--black);color:var(--green-bright);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px}
+  .cp-fight.is-complete .cp-num{background:var(--green);color:#04150a}
+  .cp-fight-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1.05}
+  .cp-fight-detail{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .cp-done-tag{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:4px 9px;white-space:nowrap;display:none}
+  .cp-fight.is-complete .cp-done-tag{display:inline-flex}
+  .cp-group{margin-top:10px}
+  .cp-group:first-of-type{margin-top:0}
+  .cp-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .cp-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .cp-opt{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:800;font-size:14px;min-height:42px;flex:1 1 auto;text-align:center}
+  .cp-opt.winner-opt{font-family:"Barlow Condensed",sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.03em;padding:10px 14px}
+  .cp-opt[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04150a}
+  .cp-opt:disabled{opacity:.38;cursor:not-allowed}
+  .cp-opt:focus-visible,.cp-action:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .cp-yourpick{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:9px 12px}
+  .cp-yourpick strong{color:var(--green)}
+  .cp-yourpick .cp-empty{color:var(--muted);font-weight:600}
+  .cp-summary{border-top:3px solid var(--green-bright);background:var(--black);color:var(--on-black);padding:18px}
+  .cp-summary h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;line-height:1;margin:0 0 4px}
+  .cp-summary .cp-sum-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin:0 0 12px}
+  .cp-sum-row{display:grid;grid-template-columns:30px 1.2fr 1.4fr;gap:10px;padding:9px 0;border-top:1px solid #223022;align-items:baseline}
+  .cp-sum-row:first-of-type{border-top:none}
+  .cp-sum-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--green-bright);font-size:15px;text-align:center}
+  .cp-sum-fight{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;line-height:1.05}
+  .cp-sum-pick{font-size:13.5px;font-weight:700;color:var(--on-black)}
+  .cp-sum-pick .cp-sum-missing{color:var(--on-black-muted);font-weight:600}
+  .cp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .cp-action{appearance:none;border:1px solid var(--green);background:var(--green);color:#04150a;border-radius:8px;padding:10px 16px;font-weight:800;font-size:14px;min-height:44px}
+  .cp-action.secondary{background:transparent;color:var(--on-black);border-color:#2a3a2a}
+  .cp-copy-msg{font-size:13px;font-weight:700;color:var(--green-bright);align-self:center;min-height:20px}
+  /* Community Leaderboard — fan rankings for Community Pick 'Ems */
+  .clb-wrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .clb-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--black);color:var(--on-black);padding:16px 18px;border-bottom:3px solid var(--green-bright)}
+  .clb-banner .clb-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;line-height:1}
+  .clb-banner .clb-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
+  .clb-status{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;border:1px dashed var(--amber);color:var(--amber-ink);background:var(--amber-bg);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .clb-intro{padding:16px 18px 2px;font-size:14.5px;color:var(--muted);margin:0}
+  .clb-intro strong{color:var(--ink)}
+  .clb-table{margin:14px 18px 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .clb-row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+  .clb-row:first-child{border-top:none}
+  .clb-row.head{background:var(--surface-2);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 14px}
+  .clb-rank{width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--green-bright);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;justify-self:center}
+  .clb-row.top .clb-rank{background:var(--green);color:#04150a}
+  .clb-fan{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--muted)}
+  .clb-fan-note{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;font-family:"Barlow",sans-serif;text-transform:none}
+  .clb-score{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--muted);white-space:nowrap;text-align:right}
+  .clb-score small{display:block;font-family:"Barlow",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .clb-empty{margin:0 18px;padding:16px 0 4px;font-size:14.5px;color:var(--muted)}
+  .clb-empty strong{color:var(--ink)}
+  .clb-how{margin:14px 18px 18px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .clb-how h4{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+  .clb-how p{margin:0;font-size:14.5px;color:var(--muted)}
+  .clb-how p strong{color:var(--ink)}
+  .clb-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .clb-link{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:800;font-size:13.5px;color:var(--ink);background:var(--surface)}
+  .clb-link.primary{background:var(--green);color:#04150a;border-color:var(--green)}
+  @media (max-width:680px){
+    .clb-row{grid-template-columns:44px 1fr auto;padding:11px 12px}
+    .clb-table,.clb-intro{margin-left:14px;margin-right:14px}
+    .clb-intro{margin-left:0;margin-right:0;padding-left:14px;padding-right:14px}
+    .clb-empty{margin-left:14px;margin-right:14px}
+    .clb-how{margin-left:14px;margin-right:14px}
+    .clb-link{flex:1 1 auto;justify-content:center}
+  }
+  @media (max-width:680px){
+    .cp-fight{padding:14px 14px}
+    .cp-opt.winner-opt{flex:1 1 calc(50% - 8px)}
+    .cp-sum-row{grid-template-columns:26px 1fr}
+    .cp-sum-pick{grid-column:2}
+    .cp-action{flex:1 1 auto}
   }
 
   /* Fight preview folders */
@@ -410,6 +527,7 @@
     .two-col,.price-grid,.link-cards{grid-template-columns:1fr}
     .tab-btn{flex:1 1 calc(50% - 8px);text-align:center}
     .flip-btn{flex:1}
+    .flip-pos{order:-1;flex:1 1 100%;text-align:center}
     .tr-stats{grid-template-columns:1fr 1fr}
     .tr-score-row{grid-template-columns:1fr 1fr}
     .tr-score-mid{grid-column:1 / -1;order:3}
@@ -417,7 +535,9 @@
     .sheet-row{grid-template-columns:36px 1fr 1fr}
     .sheet-row.head{display:none}
     .sheet-cell{padding:11px 12px}
-    .sheet-cell.result-cell{grid-column:2 / -1;border-left:none;border-top:1px solid var(--line)}
+    .sheet-cell.sheet-num{grid-row:1 / span 2}
+    .sheet-cell:nth-child(4){border-top:1px solid var(--line)}
+    .sheet-cell.result-cell{grid-column:auto;border-top:1px solid var(--line)}
     .sheet-head-lbl{display:block;margin-bottom:4px}
   }
 
@@ -495,6 +615,7 @@
     <div class="main-tabs" role="tablist" aria-label="Main sections" id="mainTabs">
       <button class="tab-btn" role="tab" data-main="pickems" aria-selected="true">Weekly Pick 'Ems</button>
       <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="false">UFC 335</button>
+      <button class="tab-btn" role="tab" data-main="news" aria-selected="false">Fight News</button>
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
       <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
@@ -503,8 +624,9 @@
     </div>
     <div class="flip-bar">
       <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
-      <span class="flip-pos" id="flipPos">Section 1 of 7</span>
+      <span class="flip-pos" id="flipPos">Section 1 of 8</span>
       <button class="flip-btn" id="flipNext" type="button"><strong id="nextLabel">UFC 335</strong> →</button>
+      <button class="flip-btn nav-expand" id="navExpand" type="button" hidden>Expand tabs</button>
     </div>
   </div>
 </div>
@@ -558,10 +680,10 @@
       <p class="bouts-note" style="margin-bottom:12px">Tap a week below to open its full pick 'em sheet — every fight on the card, with Welly's pick, Gordo's pick, the result, and the scoreboard.</p>
       <div class="tr-browser" id="trBrowser">
         <div class="tr-tabs" role="tablist" aria-label="Past events">
-          <button class="tr-tab" type="button" data-tr="0" aria-selected="true">Nov 7 Card</button>
-          <button class="tr-tab" type="button" data-tr="1" aria-selected="false">UFC 334</button>
-          <button class="tr-tab" type="button" data-tr="2" aria-selected="false">Doha</button>
-          <button class="tr-tab" type="button" data-tr="3" aria-selected="false">Riyadh</button>
+          <button class="tr-tab" type="button" data-tr="0" aria-selected="true">Cortes-Acosta v Walker</button>
+          <button class="tr-tab" type="button" data-tr="1" aria-selected="false">Gane v Hokit</button>
+          <button class="tr-tab" type="button" data-tr="2" aria-selected="false">Prochazka v Stirling</button>
+          <button class="tr-tab" type="button" data-tr="3" aria-selected="false">Adesanya v Kopylov</button>
         </div>
 
         <article class="tr-card active" data-trcard="0">
@@ -638,6 +760,52 @@
         <div class="fs-board"><span>Welly <span class="fs-score">TBD</span> / 39</span><span class="fs-mid">Scoreboard — full 13-fight sheet</span><span>Gordo <span class="fs-score">TBD</span> / 39</span></div>
       </div>
       <p class="bouts-note">The full 13-fight sheet — every fight on the card, not just the main card. It stays TBD until picks night — Fri, Dec 11, when Welly and Gordo lock every fight. Bout placement for the prelims follows the card as last confirmed; Phillips vs Ewing's spot is still in dispute — see UFC 335 → Card News. Once it's filled in and scored, this becomes the chart that joins the Track Record after fight night.</p>
+
+      <div class="community-wrap" id="communitySheet">
+        <div class="community-banner">
+          <div><div class="cb-title">Community Pick 'Ems</div><div class="cb-sub">Make Your Own Sheet — UFC 335 · Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas</div></div>
+          <span class="cp-progress" id="cpProgress">0 / 13 picked</span>
+        </div>
+        <p class="cp-intro">Now it's your turn. <strong>Build your own pick 'ems sheet for all 13 UFC 335 fights</strong> — tap a winner, pick the method — <strong>KO, DEC or SUB</strong> — and call the round. Your picks build up live below, and your finished sheet is waiting at the bottom. Leans, not locks.</p>
+        <div class="cp-bar" aria-hidden="true"><i id="cpBarFill"></i></div>
+        <div class="cp-list" id="cpList"></div>
+        <div class="cp-summary" id="cpSummary">
+          <h3>Your Sheet — UFC 335</h3>
+          <p class="cp-sum-sub" id="cpSumSub">No picks yet — start tapping above and your sheet fills in here.</p>
+          <div id="cpSumRows"></div>
+          <div class="cp-actions">
+            <button type="button" class="cp-action" id="cpCopy">Copy my sheet</button>
+            <button type="button" class="cp-action secondary" id="cpClear">Clear sheet</button>
+            <span class="cp-copy-msg" id="cpCopyMsg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <p class="bouts-note">Your Community Pick 'Ems sheet lives on this page only — it isn't sent anywhere. Finish all 13, copy it, and drop it in the Discord to run it against Welly and Gordo on fight night.</p>
+
+      <div class="clb-wrap" id="communityLeaderboard">
+        <div class="clb-banner">
+          <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems — UFC 335 · Ranked by pick 'ems score</div></div>
+          <span class="clb-status">Board opens after UFC 335</span>
+        </div>
+        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner, method and round, 39 points on the board</strong> across all 13 fights — and the top fans sit right here, ranked by score.</p>
+        <div class="clb-table" role="table" aria-label="Community Leaderboard — no scores yet, the board fills in after UFC 335">
+          <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Score</div></div>
+          <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">Top spot is unclaimed until the first sheets are scored</div></div><div class="clb-score">—<small>/ 39</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">2</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 39</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">3</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 39</small></div></div>
+          <div class="clb-row"><div class="clb-rank">4</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 39</small></div></div>
+          <div class="clb-row"><div class="clb-rank">5</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 39</small></div></div>
+        </div>
+        <p class="clb-empty"><strong>No scores on the board yet.</strong> The leaderboard fills in after the fights — once UFC 335 is scored, the first week's fan scores go up here with the recap on Sunday, Dec 13, and the top fans get their spots.</p>
+        <div class="clb-how">
+          <h4>How to get on the board</h4>
+          <p>Build your sheet in <strong>Community Pick 'Ems</strong> above, finish all 13 fights, then <strong>share a screenshot of your finished sheet on the Discord or on Instagram</strong> — tag <strong>@fade.or.fight</strong> — before picks lock on <strong>Fri night, Dec 11</strong>. Sheets shared there are the ones that get scored and ranked here. No screenshot, no spot — that's the board.</p>
+          <div class="clb-links">
+            <a class="clb-link primary" href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener">Share it in the Discord</a>
+            <a class="clb-link" href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="subpanel" data-subpanel="how">
@@ -697,7 +865,28 @@
     </div>
   </section>
 
-  <!-- ======== 3. FIGHT PREVIEWS ======== -->
+  <!-- ======== 3. FIGHT NEWS ======== -->
+  <section class="panel" id="panel-news" data-panel="news" aria-labelledby="news-h">
+    <div class="section-head"><h2 id="news-h">Fight News</h2><span class="section-note">New fights, card changes &amp; fight-week stories</span></div>
+    <p class="panel-lede">The latest from around the cards we're covering — new fights added, bouts moved, and what it all means for pick 'ems.</p>
+
+    <article class="news-post">
+      <div class="np-kicker">Fight News · UFC 335</div>
+      <h3>UFC 335 Just Got Bigger</h3>
+      <p class="np-meta"><strong>Sat, Dec 12 — T-Mobile Arena, Las Vegas.</strong> The last UFC card of 2026 keeps growing.</p>
+      <p>Five fights were added to the UFC 335 card to fill it out to 13 bouts. Here's what landed:</p>
+      <ul class="news-fights">
+        <li><h4>King Green vs Jared Gordon — <span class="nf-class">165-lb catchweight</span></h4><p>The veteran Green (36-18-1) takes on Gordon (21-10) at a 165-lb catchweight. This one was added late in the week, and there's still a question over where it sits on the card — a broadcast bout order had it on the main card, but UFC.com still lists it outside the main-card table.</p></li>
+        <li><h4>Malcolm Wellmaker vs John Yannis — <span class="nf-class">featherweight</span></h4><p>Wellmaker (10-3) vs Yannis (10-5). Another late addition. This one was first reported as bantamweight, but it's featherweight.</p></li>
+        <li><h4>Jacqueline Cavalcanti vs Michelle Montague — <span class="nf-class">women's bantamweight</span></h4><p>Cavalcanti (10-2) vs the undefeated Montague (8-0). This fight was supposed to happen at UFC Doha three weeks ago — it got pushed back to UFC 335 instead.</p></li>
+        <li><h4>Chase Hooper vs Chris Padilla — <span class="nf-class">lightweight</span></h4><p>Hooper (17-5-1) vs Padilla (18-6-1). Padilla is on a nine-fight unbeaten run.</p></li>
+        <li><h4>Chris Gutierrez vs Cody Haddon — <span class="nf-class">bantamweight</span></h4><p>Gutierrez (22-7-2) vs Haddon (9-1). Gutierrez is back after 14 months out, since his loss to Farid Basharat at UFC 320.</p></li>
+      </ul>
+      <p class="np-close"><strong>What it means for pick 'ems:</strong> Thirteen fights now, 39 points on the board. More fights, more chances to separate. Welly leads Gordo 78-58 all time, and Gordo just took Riyadh 19-18 — this is his shot to close the gap again. Previews and pick 'ems go out Thursday, Dec 10. Fade us, or fight with us.</p>
+    </article>
+  </section>
+
+  <!-- ======== 4. FIGHT PREVIEWS ======== -->
   <section class="panel" id="panel-previews" data-panel="previews" aria-labelledby="previews-h">
     <div class="section-head"><h2 id="previews-h">Fight Previews</h2><span class="section-note">One section per fight week — tap any graphic for the full breakdown</span></div>
     <p class="panel-lede">Every fight week gets its own section below — the preview graphics that were made for that card, all in one place. Tap any graphic to open its breakdown: the graphic full size, the fight details, and Welly's breakdown notes in his own words.</p>
@@ -952,16 +1141,26 @@
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['pickems','ufc335','previews','recaps','playsweek','vip','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us'};
+  var order = ['pickems','ufc335','news','previews','recaps','playsweek','vip','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'UFC 335', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', vip:'VIP', about:'About Us'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
   var prevLabel = document.getElementById('prevLabel'), nextLabel = document.getElementById('nextLabel'), flipPos = document.getElementById('flipPos');
 
-  function activate(id, scroll){
+  /* Compact tab bar — shrinks once the reader picks a section; Expand tabs restores it */
+  var hubNav = document.querySelector('.hub-nav');
+  var navExpand = document.getElementById('navExpand');
+  function setCompact(on){
+    if(hubNav) hubNav.classList.toggle('compact', !!on);
+    if(navExpand) navExpand.hidden = !on;
+  }
+  if(navExpand) navExpand.addEventListener('click', function(){ setCompact(false); });
+
+  function activate(id, scroll, keepFull){
     var idx = order.indexOf(id); if(idx < 0) idx = 0;
     current = idx;
+    if(!keepFull) setCompact(true);
     tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-main') === id ? 'true' : 'false'); });
     panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === id); });
     prevLabel.textContent = labels[order[(idx - 1 + order.length) % order.length]];
@@ -1082,13 +1281,201 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
   })();
 
+  /* Community Pick 'Ems — Make Your Own Sheet builder (in-page only, nothing is saved or sent) */
+  (function(){
+    var list = document.getElementById('cpList');
+    if(!list) return;
+    var fights = [
+      {a:'Oliveira', b:'Lopes', fight:'Oliveira vs Lopes', detail:'Main event · BMF title · Lightweight', rounds:5},
+      {a:'Pereira', b:'Pavlovich', fight:'Pereira vs Pavlovich', detail:'Co-main · Heavyweight', rounds:5},
+      {a:'Moreno', b:'Johnson', fight:'Moreno vs Johnson', detail:'Flyweight', rounds:3},
+      {a:'Pinas', b:'Ewert', fight:'Pinas vs Ewert', detail:'Light heavyweight', rounds:3},
+      {a:'Phillips', b:'Ewing', fight:'Phillips vs Ewing', detail:'Bantamweight', rounds:3},
+      {a:'Green', b:'Gordon', fight:'Green vs Gordon', detail:'165 lb catchweight', rounds:3},
+      {a:'Wellmaker', b:'Yannis', fight:'Wellmaker vs Yannis', detail:'Prelim', rounds:3},
+      {a:'Cavalcanti', b:'Montague', fight:'Cavalcanti vs Montague', detail:"Women's bantamweight · Prelim", rounds:3},
+      {a:'Pasley', b:'Tafa', fight:'Pasley vs Tafa', detail:'Light heavyweight · Prelim', rounds:3},
+      {a:'Conceição Jr.', b:'Rojas', fight:'Conceição Jr. vs Rojas', detail:'Flyweight · Prelim', rounds:3},
+      {a:'Hooper', b:'Padilla', fight:'Hooper vs Padilla', detail:'Lightweight · Prelim', rounds:3},
+      {a:'Hill', b:'Dyer', fight:'Hill vs Dyer', detail:"Women's strawweight · Prelim", rounds:3},
+      {a:'Gutiérrez', b:'Haddon', fight:'Gutiérrez vs Haddon', detail:'Bantamweight · Prelim', rounds:3}
+    ];
+    var methods = ['KO','DEC','SUB'];
+    var picks = fights.map(function(){ return {winner:null, method:null, round:null}; });
+    var progress = document.getElementById('cpProgress');
+    var barFill = document.getElementById('cpBarFill');
+    var sumRows = document.getElementById('cpSumRows');
+    var sumSub = document.getElementById('cpSumSub');
+    var copyMsg = document.getElementById('cpCopyMsg');
+    var cards = [];
+
+    function isComplete(i){
+      var p = picks[i];
+      return !!(p.winner && p.method && (p.method === 'DEC' || p.round));
+    }
+    function pickText(i){
+      var p = picks[i];
+      if(!p.winner && !p.method) return null;
+      var t = '';
+      if(p.winner) t += p.winner;
+      if(p.method){
+        t += (t ? ' by ' : '') + p.method;
+        if(p.method !== 'DEC' && p.round) t += ' · R' + p.round;
+      }
+      return t;
+    }
+    function refreshCard(i){
+      var p = picks[i], card = cards[i];
+      card.el.classList.toggle('is-complete', isComplete(i));
+      card.winnerBtns.forEach(function(btn){
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-val') === p.winner ? 'true' : 'false');
+      });
+      card.methodBtns.forEach(function(btn){
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-val') === p.method ? 'true' : 'false');
+      });
+      var roundOff = p.method !== 'KO' && p.method !== 'SUB';
+      card.roundBtns.forEach(function(btn){
+        btn.disabled = roundOff;
+        btn.setAttribute('aria-pressed', String(p.round) === btn.getAttribute('data-val') ? 'true' : 'false');
+      });
+      if(p.method === 'DEC') card.roundNote.textContent = 'Decision — goes the distance, no round to call.';
+      else if(roundOff) card.roundNote.textContent = 'Pick KO or SUB first, then call the round.';
+      else card.roundNote.textContent = 'Tap the round it ends in.';
+      var t = pickText(i);
+      if(isComplete(i)) card.yourPick.innerHTML = 'Your pick: <strong></strong>';
+      else if(t) card.yourPick.innerHTML = 'So far: <strong></strong><span> — keep going</span>';
+      else card.yourPick.innerHTML = '<span class="cp-empty">No pick yet — tap a winner to start.</span>';
+      var strong = card.yourPick.querySelector('strong');
+      if(strong) strong.textContent = t || '';
+    }
+    function refreshSummary(){
+      var done = 0;
+      sumRows.innerHTML = '';
+      fights.forEach(function(f, i){
+        if(isComplete(i)) done++;
+        var row = document.createElement('div'); row.className = 'cp-sum-row';
+        var num = document.createElement('div'); num.className = 'cp-sum-num'; num.textContent = i + 1;
+        var fn = document.createElement('div'); fn.className = 'cp-sum-fight'; fn.textContent = f.fight;
+        var pk = document.createElement('div'); pk.className = 'cp-sum-pick';
+        var t = pickText(i);
+        if(t && isComplete(i)) pk.textContent = t;
+        else if(t){ pk.textContent = t + ' — unfinished'; }
+        else pk.innerHTML = '<span class="cp-sum-missing">Not picked yet</span>';
+        row.appendChild(num); row.appendChild(fn); row.appendChild(pk);
+        sumRows.appendChild(row);
+      });
+      progress.textContent = done + ' / 13 picked';
+      progress.classList.toggle('done', done === 13);
+      barFill.style.width = (done / 13 * 100) + '%';
+      if(done === 0) sumSub.textContent = 'No picks yet — start tapping above and your sheet fills in here.';
+      else if(done === 13) sumSub.textContent = 'Sheet complete — all 13 fights picked. Screenshot it and share it on the Discord or Instagram to get on the Community Leaderboard.';
+      else sumSub.textContent = done + ' of 13 fights locked in — ' + (13 - done) + ' to go.';
+    }
+    function refresh(i){ refreshCard(i); refreshSummary(); }
+
+    fights.forEach(function(f, i){
+      var card = document.createElement('div'); card.className = 'cp-fight';
+      var head = document.createElement('div'); head.className = 'cp-fight-head';
+      var num = document.createElement('div'); num.className = 'cp-num'; num.textContent = i + 1;
+      var nameWrap = document.createElement('div');
+      var nm = document.createElement('div'); nm.className = 'cp-fight-name'; nm.textContent = f.fight;
+      var dt = document.createElement('div'); dt.className = 'cp-fight-detail'; dt.textContent = f.detail;
+      nameWrap.appendChild(nm); nameWrap.appendChild(dt);
+      var tag = document.createElement('span'); tag.className = 'cp-done-tag'; tag.textContent = 'Picked ✓';
+      head.appendChild(num); head.appendChild(nameWrap); head.appendChild(tag);
+      card.appendChild(head);
+
+      function makeGroup(label){
+        var g = document.createElement('div'); g.className = 'cp-group';
+        var l = document.createElement('div'); l.className = 'cp-label'; l.textContent = label;
+        var opts = document.createElement('div'); opts.className = 'cp-opts';
+        g.appendChild(l); g.appendChild(opts); card.appendChild(g);
+        return opts;
+      }
+      var winnerOpts = makeGroup('Winner — who takes it?');
+      var winnerBtns = [f.a, f.b].map(function(name){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cp-opt winner-opt'; b.textContent = name;
+        b.setAttribute('data-val', name); b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', 'Pick ' + name + ' to win ' + f.fight);
+        b.addEventListener('click', function(){ picks[i].winner = name; refresh(i); });
+        winnerOpts.appendChild(b); return b;
+      });
+      var methodOpts = makeGroup('Method — how does it end?');
+      var methodBtns = methods.map(function(m){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cp-opt'; b.textContent = m;
+        b.setAttribute('data-val', m); b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', 'Pick method ' + m + ' for ' + f.fight);
+        b.addEventListener('click', function(){
+          picks[i].method = m;
+          if(m === 'DEC') picks[i].round = null;
+          refresh(i);
+        });
+        methodOpts.appendChild(b); return b;
+      });
+      var roundOpts = makeGroup('Round — when does it end?');
+      var roundBtns = [];
+      for(var r = 1; r <= f.rounds; r++){
+        (function(rd){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'cp-opt'; b.textContent = 'R' + rd;
+          b.setAttribute('data-val', String(rd)); b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', 'Pick round ' + rd + ' for ' + f.fight);
+          b.addEventListener('click', function(){ picks[i].round = rd; refresh(i); });
+          roundOpts.appendChild(b); roundBtns.push(b);
+        })(r);
+      }
+      var roundNote = document.createElement('div');
+      roundNote.className = 'cp-fight-detail'; roundNote.style.marginTop = '6px';
+      card.appendChild(roundNote);
+      var yourPick = document.createElement('div'); yourPick.className = 'cp-yourpick';
+      card.appendChild(yourPick);
+      list.appendChild(card);
+      cards.push({el:card, winnerBtns:winnerBtns, methodBtns:methodBtns, roundBtns:roundBtns, roundNote:roundNote, yourPick:yourPick});
+      refreshCard(i);
+    });
+    refreshSummary();
+
+    document.getElementById('cpClear').addEventListener('click', function(){
+      picks = fights.map(function(){ return {winner:null, method:null, round:null}; });
+      cards.forEach(function(c, i){ refreshCard(i); });
+      refreshSummary();
+      copyMsg.textContent = 'Sheet cleared — start again.';
+    });
+    document.getElementById('cpCopy').addEventListener('click', function(){
+      var lines = ['FADE OR FIGHT — MY UFC 335 SHEET', 'Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas', ''];
+      var done = 0;
+      fights.forEach(function(f, i){
+        var t = pickText(i);
+        if(isComplete(i)) done++;
+        lines.push((i + 1) + '. ' + f.fight + ' — ' + (t ? t : 'No pick'));
+      });
+      lines.push('');
+      lines.push(done + ' / 13 picked · Leans, not locks. Fade us, or fight with us.');
+      var text = lines.join('\n');
+      function ok(){ copyMsg.textContent = 'Copied — paste it in the Discord or Instagram.'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); }
+        catch(e){ copyMsg.textContent = 'Copy didn\u2019t work here — screenshot your sheet below instead.'; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } else fallback();
+    });
+  })();
+
   /* Footer / hash jumps */
   document.querySelectorAll('[data-goto]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); activate(a.getAttribute('data-goto'), true); });
   });
-  var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'vip', about:'about'};
+  var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'vip', about:'about'};
   var h = (location.hash || '').replace('#','');
-  if(hashMap[h]) activate(hashMap[h], false);
+  if(hashMap[h]) activate(hashMap[h], false, true);
 })();
 </script>
 </body>
