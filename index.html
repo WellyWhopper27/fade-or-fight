@@ -430,6 +430,40 @@
     .cp-action{flex:1 1 auto}
   }
 
+  /* Fan accounts — Supabase Auth sign-up / sign-in */
+  .auth-wrap{margin-top:20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);scroll-margin-top:130px}
+  .auth-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--black);color:var(--on-black);padding:16px 18px;border-bottom:3px solid var(--green-bright)}
+  .auth-banner .ab-title{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;font-size:24px;line-height:1}
+  .auth-banner .ab-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
+  .auth-status{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--on-black-muted);background:var(--black-2);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .auth-status.in{border-color:var(--green);color:var(--green-bright)}
+  .auth-body{padding:18px}
+  .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .auth-form h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;margin:0 0 4px;line-height:1.05}
+  .auth-form .af-note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .auth-field{margin-bottom:12px}
+  .auth-field label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .auth-field input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 12px;font:inherit;font-size:15px;min-height:44px}
+  .auth-field input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .auth-btn{appearance:none;border:1px solid var(--green);background:var(--green);color:#04150a;border-radius:8px;padding:10px 16px;font-weight:800;font-size:14.5px;min-height:44px;width:100%}
+  .auth-btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .auth-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .auth-btn:disabled{opacity:.55;cursor:wait}
+  .auth-msg{font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0;color:var(--muted)}
+  .auth-msg.ok{color:var(--green)}
+  .auth-msg.err{color:#f0a3a3}
+  .auth-signedin{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .auth-signedin .as-who{font-size:15.5px}
+  .auth-signedin .as-who strong{color:var(--green);font-family:"Barlow Condensed",sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+  .auth-signedin .as-email{color:var(--muted);font-size:13.5px;font-weight:600}
+  .auth-signedin .auth-btn{width:auto;margin-left:auto}
+  .top-account{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:6px 8px 6px 14px;border:1px solid var(--green);border-radius:999px;font-weight:700;font-size:13.5px;color:var(--on-black)}
+  .top-account strong{color:var(--green-bright)}
+  .top-account button{appearance:none;border:1px solid #2a3a2a;background:var(--black-2);color:var(--on-black);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;min-height:30px;cursor:pointer}
+  .top-account[hidden]{display:none}
+  #topSignUp[hidden]{display:none}
+  @media (max-width:680px){ .auth-grid{grid-template-columns:1fr} .auth-signedin .auth-btn{margin-left:0;width:100%} }
+
   /* Fight preview folders */
   .folder-shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 18px}
   .folder-card{appearance:none;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:26px 14px 13px;position:relative;color:var(--ink);min-height:44px}
@@ -593,6 +627,8 @@
     <nav class="top-links" aria-label="Community links">
       <a href="https://discord.gg/MdfbQPZ2D" target="_blank" rel="noopener" class="primary">Join the Discord</a>
       <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
+      <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
+      <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><button type="button" id="topSignOut">Sign Out</button></span>
     </nav>
   </div>
 </header>
@@ -632,6 +668,42 @@
 </div>
 
 <main class="wrap" id="panels">
+
+  <!-- ======== FAN ACCOUNT — SIGN UP / SIGN IN (Supabase Auth) ======== -->
+  <section class="auth-wrap" id="fan-account" aria-labelledby="fan-account-h">
+    <div class="auth-banner">
+      <div><div class="ab-title" id="fan-account-h">Fan Account</div><div class="ab-sub">Create a free Fade or Fight account — your username is your name in the community.</div></div>
+      <span class="auth-status" id="authStatus">Signed out</span>
+    </div>
+    <div class="auth-body">
+      <div id="authSignedOut">
+        <div class="auth-grid">
+          <form class="auth-form" id="signUpForm">
+            <h3>Create Account / Sign Up</h3>
+            <p class="af-note">New here? Make your free fan account.</p>
+            <div class="auth-field"><label for="suEmail">Email</label><input id="suEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="auth-field"><label for="suUsername">Username</label><input id="suUsername" name="username" type="text" autocomplete="username" required placeholder="Pick a username"></div>
+            <div class="auth-field"><label for="suPassword">Password</label><input id="suPassword" name="password" type="password" autocomplete="new-password" required placeholder="At least 6 characters"></div>
+            <button type="submit" class="auth-btn" id="signUpBtn">Create Account</button>
+          </form>
+          <form class="auth-form" id="signInForm">
+            <h3>Sign In</h3>
+            <p class="af-note">Already have an account? Welcome back.</p>
+            <div class="auth-field"><label for="siEmail">Email</label><input id="siEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="auth-field"><label for="siPassword">Password</label><input id="siPassword" name="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+            <button type="submit" class="auth-btn secondary" id="signInBtn">Sign In</button>
+          </form>
+        </div>
+        <p class="auth-msg" id="authMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div id="authSignedIn" hidden>
+        <div class="auth-signedin">
+          <div><div class="as-who">Signed in as <strong id="authUsername">Fan</strong></div><div class="as-email" id="authEmail"></div></div>
+          <button type="button" class="auth-btn secondary" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ======== 1. WEEKLY PICK 'EMS ======== -->
   <section class="panel active" id="panel-pickems" data-panel="pickems" aria-labelledby="pickems-h">
@@ -1476,6 +1548,128 @@
   var hashMap = {leaderboard:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'vip', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false, true);
+})();
+</script>
+
+<!-- Supabase JS client (CDN) — powers the Fan Account sign-up / sign-in below -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  /* ================================================================
+     SUPABASE CONFIG — connected to the live Fade or Fight project.
+     Values from the Supabase dashboard: Project Settings → API.
+       SUPABASE_URL:      the project URL.
+       SUPABASE_ANON_KEY: the publishable key — it is safe to ship on a
+                          static site; Row Level Security protects the data.
+     ================================================================ */
+  var SUPABASE_URL = "https://nrcreqyynpzjcoiavzqf.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_ZwMP7cihQ7YmBykZDxAy2Q_L9ESCBw6";
+
+  var configured = SUPABASE_URL.indexOf("https://") === 0 &&
+    SUPABASE_URL.indexOf("YOUR_") === -1 &&
+    SUPABASE_ANON_KEY.indexOf("YOUR_") === -1 &&
+    SUPABASE_ANON_KEY.length > 20;
+  var client = null;
+  if(configured && window.supabase && window.supabase.createClient){
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  var signedOutEl = document.getElementById('authSignedOut');
+  var signedInEl = document.getElementById('authSignedIn');
+  var statusEl = document.getElementById('authStatus');
+  var usernameEl = document.getElementById('authUsername');
+  var emailEl = document.getElementById('authEmail');
+  var msgEl = document.getElementById('authMsg');
+  var topSignUp = document.getElementById('topSignUp');
+  var topAccount = document.getElementById('topAccount');
+  var topUsername = document.getElementById('topUsername');
+  if(!signedOutEl || !signedInEl) return;
+
+  function setMsg(text, kind){
+    msgEl.textContent = text || '';
+    msgEl.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function usernameOf(user){
+    if(!user) return 'Fan';
+    var meta = user.user_metadata || {};
+    return meta.username || meta.user_name || (user.email ? user.email.split('@')[0] : 'Fan');
+  }
+
+  function render(user){
+    if(user){
+      var name = usernameOf(user);
+      signedOutEl.hidden = true;
+      signedInEl.hidden = false;
+      usernameEl.textContent = name;
+      emailEl.textContent = user.email || '';
+      statusEl.textContent = 'Signed in';
+      statusEl.classList.add('in');
+      if(topSignUp) topSignUp.hidden = true;
+      if(topAccount){ topAccount.hidden = false; topUsername.textContent = name; }
+    } else {
+      signedOutEl.hidden = false;
+      signedInEl.hidden = true;
+      statusEl.textContent = 'Signed out';
+      statusEl.classList.remove('in');
+      if(topSignUp) topSignUp.hidden = false;
+      if(topAccount) topAccount.hidden = true;
+    }
+  }
+
+  function notLive(){
+    setMsg("Couldn't reach the account service — check your connection and try again.", 'err');
+  }
+
+  document.getElementById('signUpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!client){ notLive(); return; }
+    var email = document.getElementById('suEmail').value.trim();
+    var username = document.getElementById('suUsername').value.trim();
+    var password = document.getElementById('suPassword').value;
+    if(!email || !username || !password){ setMsg('Fill in your email, a username and a password to create your account.', 'err'); return; }
+    var btn = document.getElementById('signUpBtn');
+    btn.disabled = true; setMsg('Creating your account…');
+    client.auth.signUp({ email: email, password: password, options: { data: { username: username } } }).then(function(res){
+      btn.disabled = false;
+      if(res.error){ setMsg(res.error.message, 'err'); return; }
+      if(res.data && res.data.session){ setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
+      else { setMsg('Account created — check your email to confirm it, then sign in.', 'ok'); }
+    }, function(){ btn.disabled = false; setMsg('Something went wrong creating your account — try again.', 'err'); });
+  });
+
+  document.getElementById('signInForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!client){ notLive(); return; }
+    var email = document.getElementById('siEmail').value.trim();
+    var password = document.getElementById('siPassword').value;
+    if(!email || !password){ setMsg('Enter your email and password to sign in.', 'err'); return; }
+    var btn = document.getElementById('signInBtn');
+    btn.disabled = true; setMsg('Signing you in…');
+    client.auth.signInWithPassword({ email: email, password: password }).then(function(res){
+      btn.disabled = false;
+      if(res.error){ setMsg(res.error.message, 'err'); return; }
+      setMsg('Signed in — welcome back.', 'ok');
+    }, function(){ btn.disabled = false; setMsg('Something went wrong signing in — try again.', 'err'); });
+  });
+
+  function doSignOut(){
+    if(!client){ render(null); return; }
+    client.auth.signOut().then(function(){ render(null); setMsg('Signed out.', 'ok'); });
+  }
+  document.getElementById('signOutBtn').addEventListener('click', doSignOut);
+  var topSignOut = document.getElementById('topSignOut');
+  if(topSignOut) topSignOut.addEventListener('click', doSignOut);
+
+  render(null);
+  if(client){
+    client.auth.getSession().then(function(res){
+      render(res.data && res.data.session ? res.data.session.user : null);
+    });
+    client.auth.onAuthStateChange(function(event, session){
+      render(session ? session.user : null);
+    });
+  }
 })();
 </script>
 </body>
