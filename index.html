@@ -710,6 +710,23 @@
   .pv-locked-note a{color:var(--green);font-weight:800}
   .lb-notes .pv-locked-note{font-size:15px;line-height:1.55;color:#9fb89f}
   .lb-notes .pv-locked-note a{color:var(--green-bright)}
+  /* Fight preview notes — every fight but each card's main event is blurred
+     and locked behind a "Locked — VIP Members Only" veil for everyone but
+     VIP members and admins. Graphics, details, records and leans stay open. */
+  .pv-note-lock{position:relative;border-radius:8px;overflow:hidden}
+  .pv-note-lock.has-details{margin-top:auto}
+  .pv-note-lock .pv-note-content>details{margin-top:0}
+  .pv-note-lock[data-lock="locked"]{min-height:62px}
+  .pv-note-lock[data-lock="locked"] .pv-note-content{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;user-select:none}
+  .pv-note-veil{position:absolute;inset:0;display:none;place-items:center;background:rgba(7,10,7,.55);padding:12px;text-align:center;z-index:2}
+  .pv-note-lock[data-lock="locked"] .pv-note-veil{display:grid}
+  .pv-note-veil .lock-title{font-size:18px}
+  .pv-note-veil .lock-card p{font-size:12.5px}
+  .pv-body .pv-note-veil .lock-card p{display:none}
+  .lb-notes .pv-note-lock{border:1px solid #223022}
+  .lb-notes .pv-note-veil{padding:20px}
+  .lb-notes .pv-note-veil .lock-title{font-size:24px}
+  .lb-notes .pv-note-veil .lock-card p{font-size:14px}
   @media (max-width:760px){ .lb-sheet{grid-template-columns:1fr} .lb-media img{max-height:54vh} .lb-info{padding:18px 17px 22px} }
   .lb-close{position:fixed;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #2a3a2a;background:var(--black-2);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .lb-close:hover,.lb-close:focus-visible{border-color:var(--green-bright);color:var(--green-bright);outline:none}
@@ -827,7 +844,7 @@
     </div>
     <nav class="top-links" aria-label="Community links">
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join the Discord</a>
-      <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
+      <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
       <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><button type="button" id="topSignOut">Sign Out</button></span>
       <a href="#controlroom" id="topControl" data-goto="controlroom" class="primary" hidden>Control Room</a>
@@ -1008,7 +1025,7 @@
   <!-- ======== 3. FIGHT PREVIEWS ======== -->
   <section class="panel" id="panel-previews" data-panel="previews" aria-labelledby="previews-h">
     <div class="section-head"><h2 id="previews-h">Fight Previews</h2><span class="section-note">One section per fight week — tap a card title to open its previews, tap any graphic for the full breakdown</span></div>
-    <p class="panel-lede">Every fight week gets its own section below — the preview graphics that were made for that card, all in one place. Tap any graphic to open its breakdown: the graphic full size, the fight details, and Welly's breakdown notes in his own words. Breakdown notes from past cards are for members — create a free account or sign in to read them.</p>
+    <p class="panel-lede">Every fight week gets its own section below — the preview graphics that were made for that card, all in one place. Tap any graphic to open its breakdown: the graphic full size, the fight details, and Welly's breakdown notes in his own words. Each card's main event breakdown is free for everyone — every other fight's breakdown notes are locked for VIP members only, so the full card is a VIP read.</p>
 
     <div class="pv-week" id="pv-ufc335">
       <div class="pv-week-head"><h3><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pvbody-ufc335">OLIVEIRA <span class="pv-v">v</span> LOPES<span class="pv-chev" aria-hidden="true">▾</span></button></h3><span class="pv-week-meta">Sat, Dec 12 · T-Mobile Arena, Las Vegas</span><span class="pv-count">13 graphics</span></div>
@@ -1032,7 +1049,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-riyadh" data-notes-members="1">
+    <div class="pv-week" id="pv-riyadh">
       <div class="pv-week-head"><h3><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pvbody-riyadh">ADESANYA <span class="pv-v">v</span> KOPYLOV<span class="pv-chev" aria-hidden="true">▾</span></button></h3><span class="pv-week-meta">Sat, Dec 5 · UFC Fight Night · Riyadh</span><span class="pv-count">6 graphics</span></div>
       <div class="pv-week-body" id="pvbody-riyadh" hidden>
       <div class="folder-note"><h4>Riyadh — main card previews</h4><p>Welly's main card preview, in his words: <strong>“All 6 Riyadh main card fights broken down. Which pick am I most wrong on? Tell me in the comments. Predictions, not bets.”</strong> The notes under each graphic are from the breakdowns he sent Dec 4 — tap a graphic for the full breakdown. Main event changed late — Kopylov stepped in for Magomedov on three days' notice.</p></div>
@@ -1047,7 +1064,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-doha" data-notes-members="1">
+    <div class="pv-week" id="pv-doha">
       <div class="pv-week-head"><h3><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pvbody-doha">PROCHAZKA <span class="pv-v">v</span> STIRLING<span class="pv-chev" aria-hidden="true">▾</span></button></h3><span class="pv-week-meta">Sat, Nov 21 · UFC Fight Night · ABHA Arena, Doha</span><span class="pv-count">5 graphics</span></div>
       <div class="pv-week-body" id="pvbody-doha" hidden>
       <div class="folder-note"><h4>Doha — main card previews</h4><p>The set that set the format every section here follows. Welly's preview caption: <strong>“Doha main card starts at 11 AM. 5 fights, my leans are on the poster — Stirling KO headlines it. Who you got?”</strong> Each lean is printed on its graphic. Square and landscape fit versions of all five were also built for the carousel. Doha has one shared main-card caption rather than per-fight notes — tap any graphic to read it in the breakdown.</p></div>
@@ -1061,7 +1078,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-ufc334" data-notes-members="1">
+    <div class="pv-week" id="pv-ufc334">
       <div class="pv-week-head"><h3><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pvbody-ufc334">GANE <span class="pv-v">v</span> HOKIT<span class="pv-chev" aria-hidden="true">▾</span></button></h3><span class="pv-week-meta">Sat, Nov 14 · Madison Square Garden, New York</span><span class="pv-count">13 graphics</span></div>
       <div class="pv-week-body" id="pvbody-ufc334" hidden>
       <div class="folder-note"><h4>UFC 334 — all 13 fights</h4><p>All 13 fight-by-fight previews for Madison Square Garden, with the full note Welly sent for every fight — tap a graphic for the breakdown, or tap <strong>“Read Welly's note”</strong> on any card.</p></div>
@@ -1083,7 +1100,7 @@
       </div>
     </div>
 
-    <div class="pv-week" id="pv-nov7" data-notes-members="1">
+    <div class="pv-week" id="pv-nov7">
       <div class="pv-week-head"><h3><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pvbody-nov7">CORTES-ACOSTA <span class="pv-v">v</span> WALKER<span class="pv-chev" aria-hidden="true">▾</span></button></h3><span class="pv-week-meta">Sat, Nov 7 · UFC Fight Night · Meta APEX, Las Vegas</span><span class="pv-count">13 graphics</span></div>
       <div class="pv-week-body" id="pvbody-nov7" hidden>
       <div class="folder-note"><h4>Nov 7 Card — the first full set</h4><p>The first full preview set — UFC Fight Night at the Meta APEX, Las Vegas. Prelims 4 PM, main card 7 PM Edmonton. Welly went through his breakdowns 1–14 before the card; the 13 feed-fit graphics are below with his leans — tap any graphic for the full breakdown.</p></div>
@@ -1850,7 +1867,7 @@
           <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before picks lock on <strong>Fri night, Dec 11</strong>. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
           <div class="clb-links">
             <a class="clb-link primary" href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Share it in the Discord</a>
-            <a class="clb-link" href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
+            <a class="clb-link" href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
           </div>
         </div>
       </div>
@@ -2109,7 +2126,7 @@ create policy "results update admin" on public.fight_results for update using (
     </div>
     <div class="footer-links">
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Discord — Join us</a>
-      <a href="https://www.instagram.com/fade.or.fight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
+      <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#pickems" data-goto="pickems">Back to the tally ↑</a>
     </div>
   </div>
@@ -2342,25 +2359,39 @@ create policy "results update admin" on public.fight_results for update using (
         lbMeta = document.getElementById('lbMeta'), lbRecords = document.getElementById('lbRecords'), lbLean = document.getElementById('lbLean'),
         lbNotes = document.getElementById('lbNotes'), lbClose = document.getElementById('lbClose');
     var lastFocus = null;
-    /* Past-card breakdown notes (weeks marked data-notes-members) are for
-       signed-in fan accounts only. Signed-out visitors still get the
-       graphic, the fight details and the lean, but the notes themselves —
-       in this breakdown view and inline on the cards — are swapped for a
-       prompt to create a free account or sign in. Signed-in fans see every
-       note exactly as written. Auth changes re-sync the cards and any
-       breakdown already open. */
+    /* Breakdown notes are VIP-locked on every fight except each card's
+       main event, which stays free for everyone. On every other fight —
+       co-main, main card and prelims, on every card — the note text sits
+       blurred behind a "Locked — VIP Members Only" veil, inline on the
+       card and in this breakdown view, and only VIP members and admins
+       see it clearly. The graphic, the fight details, the records and
+       the lean stay visible either way. Admins are recognised by email
+       here; VIP status is resolved by the account script and published
+       as window.__fofVipUnlocked, which re-syncs this view when it lands.
+       Auth changes re-sync the cards and any breakdown already open. */
     var openCard = null;
-    function notesLocked(card){ return !!(card && card.closest('.pv-week[data-notes-members]')); }
-    function fanSignedIn(){ return !!(window.__fofGetUser && window.__fofGetUser()); }
-    var LB_LOCKED_HTML = '<p class="pv-locked-note">Welly\'s breakdown notes for past cards are for members — <a href="#fan-account">create a free account or sign in</a> to read them.</p>';
+    var PV_ADMIN_EMAILS = ['daniel_osborne01@hotmail.com', 'danielosborne0127@gmail.com', 'gordono6000@gmail.com'];
+    function pvUnlocked(){
+      var u = (window.__fofGetUser && window.__fofGetUser()) || null;
+      if(u && u.email && PV_ADMIN_EMAILS.indexOf(String(u.email).toLowerCase()) !== -1) return true;
+      return !!window.__fofVipUnlocked;
+    }
+    function isMainEvent(card){
+      var meta = ((card && card.getAttribute('data-meta')) || '').toLowerCase();
+      if(meta.indexOf('co-main') !== -1) return false;
+      return meta.indexOf('main event') !== -1;
+    }
+    function noteLocked(card){ return !!card && !isMainEvent(card) && !pvUnlocked(); }
+    var PV_VEIL_HTML = '<div class="pv-note-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>Full card breakdowns are for VIP members — each card\'s main event note stays free. <strong>VIP is $9.99 CAD / month</strong>.</p></div></div>';
     function fillNotes(card){
-      if(notesLocked(card) && !fanSignedIn()){ lbNotes.innerHTML = LB_LOCKED_HTML; return; }
       var notes = card.querySelector('.pv-notes');
-      lbNotes.innerHTML = notes ? notes.innerHTML : '';
+      var html = notes ? notes.innerHTML : '';
+      if(!noteLocked(card)){ lbNotes.innerHTML = html; return; }
+      lbNotes.innerHTML = '<div class="pv-note-lock" data-lock="locked"><div class="pv-note-content">' + html + '</div>' + PV_VEIL_HTML + '</div>';
     }
     window.__fofPvSync = function(){
-      var user = fanSignedIn();
-      document.querySelectorAll('.pv-week[data-notes-members] .pv-card').forEach(function(card){
+      var unlocked = pvUnlocked();
+      document.querySelectorAll('.pv-week .pv-card').forEach(function(card){
         var body = card.querySelector('.pv-body');
         if(!body) return;
         var targets = [];
@@ -2368,16 +2399,44 @@ create policy "results update admin" on public.fight_results for update using (
         if(det) targets.push(det);
         var excerpt = body.querySelector('.pv-note');
         if(excerpt && excerpt.textContent.replace(/^\s+/, '').charAt(0) === '\u201C') targets.push(excerpt);
-        if(!targets.length) return;
-        targets.forEach(function(t){ t.hidden = !user; });
-        var prompt = body.querySelector('.pv-locked-note');
-        if(!prompt){
-          prompt = document.createElement('p');
-          prompt.className = 'pv-locked-note';
-          prompt.innerHTML = 'Welly\'s note is for members — <a href="#fan-account">create a free account or sign in</a> to read it.';
-          body.insertBefore(prompt, targets[0]);
+        if(!targets.length){
+          /* Cards whose note lives only in the breakdown view (Doha's
+             shared caption, UFC 335's pending notes) still get an inline
+             locked veil, so every non-main fight shows the lock on the
+             card itself, not just in the breakdown. VIPs and admins read
+             the real note in the breakdown, so the placeholder hides. */
+          var ph = body.querySelector('.pv-note-lock.pv-note-ph-lock');
+          var notesEl = card.querySelector('.pv-notes');
+          if(!isMainEvent(card) && notesEl && notesEl.textContent.replace(/\s+/g, '')){
+            if(!ph){
+              ph = document.createElement('div');
+              ph.className = 'pv-note-lock pv-note-ph-lock';
+              ph.innerHTML = '<div class="pv-note-content"><p class="pv-note">Welly\'s breakdown note for this fight.</p></div>' + PV_VEIL_HTML;
+              body.appendChild(ph);
+            }
+            ph.hidden = unlocked;
+            ph.setAttribute('data-lock', unlocked ? 'open' : 'locked');
+          } else if(ph){ ph.hidden = true; }
+          return;
         }
-        prompt.hidden = user;
+        var wrap = body.querySelector('.pv-note-lock');
+        if(isMainEvent(card)){
+          if(wrap) wrap.setAttribute('data-lock', 'open');
+          return;
+        }
+        if(!wrap){
+          wrap = document.createElement('div');
+          wrap.className = 'pv-note-lock' + (det ? ' has-details' : '');
+          var content = document.createElement('div');
+          content.className = 'pv-note-content';
+          body.insertBefore(wrap, targets[0]);
+          targets.forEach(function(t){ content.appendChild(t); });
+          wrap.appendChild(content);
+          var veilHost = document.createElement('div');
+          veilHost.innerHTML = PV_VEIL_HTML;
+          wrap.appendChild(veilHost.firstChild);
+        }
+        wrap.setAttribute('data-lock', unlocked ? 'open' : 'locked');
       });
       if(!lb.hidden && openCard) fillNotes(openCard);
     };
@@ -3119,9 +3178,13 @@ create policy "results update admin" on public.fight_results for update using (
      a signed-in fan unlocks it with an active VIP membership row. */
   var ADMIN_EMAILS_LC = ['daniel_osborne01@hotmail.com', 'danielosborne0127@gmail.com', 'gordono6000@gmail.com'];
   function setLocks(open){
+    /* The same VIP/admin result also unlocks the Fight Previews notes —
+       publish it and re-sync that gate whenever it lands. */
+    window.__fofVipUnlocked = !!open;
     document.querySelectorAll('.lock-wrap').forEach(function(w){
       w.setAttribute('data-lock', open ? 'open' : 'locked');
     });
+    if(window.__fofPvSync) window.__fofPvSync();
   }
   window.__fofUserChange = function(user){
     if(window.__fofRecSync) window.__fofRecSync();
