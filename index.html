@@ -38,20 +38,20 @@
   .about-logo{display:block;width:min(260px,72vw);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:3px solid var(--green);margin:0 auto 22px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .footer-brand-wrap{display:flex;align-items:center;gap:14px}
   .footer-logo{width:56px;height:56px;flex:0 0 56px;object-fit:cover;border-radius:50%;border:2px solid var(--green-bright);display:block;background:#000}
-  @media (max-width:680px){ .brand-logo{width:52px;height:52px;flex-basis:52px} .brand-name{font-size:27px} .brand-sub{font-size:12px} .top-links{gap:8px} .top-links a{padding:8px 11px;font-size:13px;min-height:36px} }
+  @media (max-width:680px){ .brand-logo{width:52px;height:52px;flex-basis:52px} .brand-name{font-size:27px} .brand-sub{font-size:12px} .top-links{gap:8px} .top-links a,.top-account{padding:8px 11px;font-size:13px;min-height:36px} .top-account button{font-size:13px} }
   .brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
   .brand-name span{color:var(--green-bright)}
   .brand-sub{font-size:12.5px;color:var(--on-black-muted);font-weight:600;letter-spacing:.04em}
-  .top-links{display:flex;gap:10px;flex-wrap:wrap}
-  .top-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border:1px solid #2a3a2a;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--on-black)}
-  .top-links a.primary{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
-  .top-links a.discord{background:#1c2a1c}
+  .top-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .top-links a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #2a3a2a;background:transparent;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;line-height:1;color:var(--on-black);white-space:nowrap}
+  /* Every top bar item uses this exact same style — no green fills or standouts */
+  .top-links a.primary,.top-links a.discord,.top-links a.submit-cta{background:transparent;color:var(--on-black);border-color:#2a3a2a}
 
-  /* Submit Your Picks — direct jump to the Community Pick 'Ems sheet */
-  .top-links a.submit-cta{background:var(--green-bright);color:#04150a;border-color:var(--green-bright);font-size:14.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:9px 18px}
+  /* Submit Your Picks — direct jump to the Community Pick 'Ems sheet.
+     Uses the standard .top-links a style so the top bar stays uniform. */
   .hero-cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
   .hero-cta{display:inline-flex;align-items:center;gap:9px;background:var(--green-bright);color:#04150a;border:1px solid var(--green-bright);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:22px;line-height:1;padding:14px 26px;min-height:54px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
-  .hero-cta-note{font-size:13.5px;font-weight:600;color:var(--on-black-muted);max-width:350px}
+  .hero-cta-note{font-size:13.5px;font-weight:600;color:var(--on-black-muted);max-width:640px}
   .hero-cta-note strong{color:var(--on-black)}
   @media (max-width:680px){ .hero-cta{flex:1 1 100%;justify-content:center} .hero-cta-note{max-width:none} }
 
@@ -502,9 +502,9 @@
   .auth-signedin .as-who strong{color:var(--green);font-family:"Barlow Condensed",sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
   .auth-signedin .as-email{color:var(--muted);font-size:13.5px;font-weight:600}
   .auth-signedin .auth-btn{width:auto;margin-left:auto}
-  .top-account{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:6px 8px 6px 14px;border:1px solid var(--green);border-radius:999px;font-weight:700;font-size:13.5px;color:var(--on-black)}
-  .top-account strong{color:var(--green-bright)}
-  .top-account button{appearance:none;border:1px solid #2a3a2a;background:var(--black-2);color:var(--on-black);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;min-height:30px;cursor:pointer}
+  .top-account{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:8px 14px;border:1px solid #2a3a2a;background:transparent;border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);font-weight:700;font-size:13.5px;line-height:1;color:var(--on-black);white-space:nowrap}
+  .top-account strong{color:inherit;font-weight:700}
+  .top-account button{appearance:none;border:none;background:transparent;color:inherit;border-radius:0;padding:0;font-weight:700;font-size:13.5px;line-height:1;min-height:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .top-account[hidden]{display:none}
   #topSignUp[hidden]{display:none}
   #topControl[hidden]{display:none}
@@ -837,7 +837,7 @@
   .event-banner,.link-card{clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
   .cards-table,.sheet-wrap,.tr-browser,.timeline,.about-story,.cum-chart,.folder-note,.tr-score-box{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
   .pill,.fight-badge,.fc-count,.snap-chip{border-radius:0;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
-  .tab-btn,.sub-btn,.tr-tab,.flip-btn,.top-links a,.footer-links a{border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+  .tab-btn,.sub-btn,.tr-tab,.flip-btn,.top-links a,.top-account,.footer-links a{border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 
   /* Octagon-framed fighter preview images — clean frame, octagon-clipped graphic */
   .pv-card{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
@@ -879,7 +879,6 @@
       <span class="snap-chip">Next card — <strong>UFC 335 · Sat, Dec 12</strong></span>
     </div>
     <div class="hero-cta-row">
-      <a class="hero-cta" href="#pickems" data-goto-sheet>Submit Your Picks →</a>
       <span class="hero-cta-note">Fill out <strong>your own UFC 335 pick 'ems sheet</strong> — all 13 fights. Sign in with a free fan account, then submit before picks lock <strong>Fri night, Dec 11</strong>.</span>
     </div>
   </div>
