@@ -47,6 +47,14 @@
   .top-links a.primary{background:var(--green-bright);color:#04150a;border-color:var(--green-bright)}
   .top-links a.discord{background:#1c2a1c}
 
+  /* Submit Your Picks — direct jump to the Community Pick 'Ems sheet */
+  .top-links a.submit-cta{background:var(--green-bright);color:#04150a;border-color:var(--green-bright);font-size:14.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:9px 18px}
+  .hero-cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .hero-cta{display:inline-flex;align-items:center;gap:9px;background:var(--green-bright);color:#04150a;border:1px solid var(--green-bright);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:22px;line-height:1;padding:14px 26px;min-height:54px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
+  .hero-cta-note{font-size:13.5px;font-weight:600;color:var(--on-black-muted);max-width:350px}
+  .hero-cta-note strong{color:var(--on-black)}
+  @media (max-width:680px){ .hero-cta{flex:1 1 100%;justify-content:center} .hero-cta-note{max-width:none} }
+
   /* Snapshot strip */
   .snapshot{background:var(--black);color:var(--on-black);padding:22px 0 18px;border-bottom:1px solid #223022}
   .snapshot h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,5.4vw,54px);line-height:.95;margin:8px 0 6px;font-weight:700;text-transform:uppercase}
@@ -363,10 +371,16 @@
   }
 
   /* Community Pick 'Ems — fan Make Your Own Sheet builder */
-  .community-wrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
-  .community-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--black);color:var(--on-black);padding:16px 18px;border-bottom:3px solid var(--green-bright)}
-  .community-banner .cb-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;line-height:1}
-  .community-banner .cb-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
+  .community-wrap{margin-top:26px;border:2px solid var(--green);border-radius:var(--radius);overflow:hidden;background:var(--surface);scroll-margin-top:150px}
+  .community-wrap.sheet-flash{animation:sheetFlash 1.8s ease-out}
+  @keyframes sheetFlash{0%,55%{box-shadow:0 0 0 5px var(--green-bright)}100%{box-shadow:0 0 0 0 rgba(46,224,111,0)}}
+  @media (prefers-reduced-motion: reduce){ .community-wrap.sheet-flash{animation:none} }
+  .sheet-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;padding:13px 16px;background:var(--green);color:#04150a;border-radius:8px;text-decoration:none;font-weight:800;font-size:15px;text-align:center;min-height:48px}
+  .community-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--green);color:#04150a;padding:16px 18px;border-bottom:3px solid var(--black)}
+  .community-banner .cb-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;line-height:1}
+  .community-banner .cb-sub{font-size:13px;color:#0a3d1c;font-weight:700;margin-top:3px}
+  .community-banner .cp-progress{background:#04150a;border-color:#04150a}
+  .community-banner .cp-progress.done{background:#fff;color:#04150a;border-color:#fff}
   .cp-progress{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;border:1px solid var(--green);color:var(--green-bright);background:var(--black-2);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
   .cp-progress.done{background:var(--green);color:#04150a;border-color:var(--green)}
   .cp-intro{padding:16px 18px 4px;font-size:14.5px;color:var(--muted);margin:0}
@@ -843,6 +857,7 @@
       </div>
     </div>
     <nav class="top-links" aria-label="Community links">
+      <a href="#pickems" class="submit-cta" data-goto-sheet>Submit Your Picks</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join the Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
@@ -862,6 +877,10 @@
     <div class="snap-chips">
       <span class="snap-chip">All-time pick 'ems — <strong>Welly 78 · Gordo 58</strong></span>
       <span class="snap-chip">Next card — <strong>UFC 335 · Sat, Dec 12</strong></span>
+    </div>
+    <div class="hero-cta-row">
+      <a class="hero-cta" href="#pickems" data-goto-sheet>Submit Your Picks →</a>
+      <span class="hero-cta-note">Fill out <strong>your own UFC 335 pick 'ems sheet</strong> — all 13 fights. Sign in with a free fan account, then submit before picks lock <strong>Fri night, Dec 11</strong>.</span>
     </div>
   </div>
 </div>
@@ -1777,9 +1796,10 @@
       </div>
       <p class="bouts-note">The full 13-fight sheet — every fight on the card, not just the main card. It stays TBD until picks night — Fri, Dec 11, when Welly and Gordo lock every fight. Bout placement for the prelims follows the card as last confirmed; Phillips vs Ewing's spot is still in dispute — see UFC 335 → Card News. Once it's filled in and scored, this becomes the chart that joins the Track Record after fight night.</p>
 
+      <a class="sheet-jump" href="#communitySheet" data-goto-sheet>Playing along? Fill out your own sheet — jump to Community Pick 'Ems ↓</a>
       <div class="community-wrap" id="communitySheet">
         <div class="community-banner">
-          <div><div class="cb-title">Community Pick 'Ems</div><div class="cb-sub">Make Your Own Sheet — UFC 335 · Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas</div></div>
+          <div><div class="cb-title">Community Pick 'Ems — Your Turn</div><div class="cb-sub">Make Your Own Sheet — UFC 335 · Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas</div></div>
           <span class="cp-progress" id="cpProgress">0 / 13 picked</span>
         </div>
         <p class="cp-intro">Now it's your turn. <strong>Build your own pick 'ems sheet for all 13 UFC 335 fights</strong> — tap a winner, pick the method — <strong>KO, DEC or SUB</strong> — and call the round. Your picks build up live below, and your finished sheet is waiting at the bottom. Leans, not locks.</p>
@@ -2716,6 +2736,27 @@ create policy "results update admin" on public.fight_results for update using (
       if(panel){ var b = panel.querySelector('.sub-btn[data-sub="' + parts[1] + '"]'); if(b) b.click(); }
       var nav = document.querySelector('.hub-nav'); if(nav) window.scrollTo({top: nav.offsetTop, behavior: 'smooth'});
     });
+  });
+  /* "Submit Your Picks" jumps — open Weekly Pick 'Ems on the Next Sheet
+     subsection and land right on the Community Pick 'Ems sheet builder,
+     with a brief highlight ring so the eye catches it. */
+  function gotoSheet(){
+    activate('pickems', false);
+    var panel = document.getElementById('panel-pickems');
+    if(panel){ var b = panel.querySelector('.sub-btn[data-sub="nextsheet"]'); if(b) b.click(); }
+    var sheet = document.getElementById('communitySheet');
+    if(!sheet) return;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setTimeout(function(){
+      sheet.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      sheet.classList.remove('sheet-flash');
+      void sheet.offsetWidth;
+      sheet.classList.add('sheet-flash');
+      setTimeout(function(){ sheet.classList.remove('sheet-flash'); }, 2000);
+    }, 80);
+  }
+  document.querySelectorAll('[data-goto-sheet]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); gotoSheet(); });
   });
   var hashMap = {leaderboard:'board', 'community-leaderboard':'board', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', about:'about'};
   var h = (location.hash || '').replace('#','');
