@@ -529,6 +529,11 @@
   .top-account strong{color:inherit;font-weight:700}
   .top-account button{appearance:none;border:none;background:transparent;color:inherit;border-radius:0;padding:0;font-weight:700;font-size:13.5px;line-height:1;min-height:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .top-account[hidden]{display:none}
+  /* Gold VIP badge in the top bar — shown only once the signed-in
+     account's VIP/admin access has actually been confirmed and the
+     locks have opened, so the owner can see his privileges are live. */
+  .top-vip{display:inline-flex;align-items:center;padding:3px 9px;background:var(--gold-bg-grad);background-color:#d4af37;color:var(--gold-ink);font-size:11px;font-weight:800;letter-spacing:.09em;line-height:1.2}
+  .top-vip[hidden]{display:none}
   #topSignUp[hidden]{display:none}
   #topControl[hidden]{display:none}
   .tab-btn[hidden]{display:none}
@@ -1005,7 +1010,7 @@
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join the Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
-      <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><button type="button" id="topSignOut">Sign Out</button></span>
+      <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><span class="top-vip" id="topVip" hidden>VIP</span><button type="button" id="topSignOut">Sign Out</button></span>
       <a href="#controlroom" id="topControl" data-goto="controlroom" class="primary" hidden>Control Room</a>
     </nav>
   </div>
@@ -2205,7 +2210,7 @@
 
     <details class="cr-setup">
       <summary>Control Room setup — turn on the live lists (one-time, in Supabase)</summary>
-      <p>The fan list, VIP tracker, submitted sheets and saved results read from tables in your Supabase project, and the locked VIP content (the upcoming VIP pick and the locked preview notes) lives in its own table that only admins and active VIP members can read. If a list above says it isn't switched on yet, paste this into <strong>Supabase → SQL Editor → New query</strong>, run it once, then hit Refresh — every list lights up, and new fan accounts land in the fan list as they sign up. The policies in the script lock the fan list, VIP records and result posting to the three admin emails only — fans can only ever touch their own account row and their own submitted sheet.</p>
+      <p>The fan list, VIP tracker, submitted sheets and saved results read from tables in your Supabase project, and the locked VIP content (the upcoming VIP pick and the locked preview notes) lives in its own table that only admins and active VIP members can read. If a list above says it isn't switched on yet, paste this into <strong>Supabase → SQL Editor → New query</strong>, run it once, then hit Refresh — every list lights up, and new fan accounts land in the fan list as they sign up. Running it also grants an active VIP membership to your own emails and Gordo's, so your own privileges are on the tracker too — it is safe to run again any time. The policies in the script lock the fan list, VIP records and result posting to the three admin emails only — fans can only ever touch their own account row and their own submitted sheet.</p>
       <pre id="crSql">create table if not exists public.profiles (
   id uuid primary key,
   username text,
@@ -2313,7 +2318,23 @@ create policy "vip content write admin" on public.vip_content for insert with ch
 drop policy if exists "vip content update admin" on public.vip_content;
 create policy "vip content update admin" on public.vip_content for update using (
   lower(auth.jwt() ->> 'email') in ('daniel_osborne01@hotmail.com','danielosborne0127@gmail.com','gordono6000@gmail.com')
-);</pre>
+);
+
+-- The owners' own VIP: Welly & Gordo always hold an active VIP
+-- membership under their own emails, so their privileges show in the
+-- VIP tracker itself and the membership-based unlock works for them
+-- exactly like it does for any member, on top of the admin access
+-- their emails already carry. Safe to re-run — each grant is only
+-- inserted while no active row for that email exists.
+insert into public.vip_memberships (email, username, note, status)
+select 'daniel_osborne01@hotmail.com', 'WELLY', 'Owner — Fade or Fight', 'active'
+where not exists (select 1 from public.vip_memberships where lower(email) = 'daniel_osborne01@hotmail.com' and status = 'active');
+insert into public.vip_memberships (email, username, note, status)
+select 'danielosborne0127@gmail.com', 'WELLY', 'Owner — Fade or Fight', 'active'
+where not exists (select 1 from public.vip_memberships where lower(email) = 'danielosborne0127@gmail.com' and status = 'active');
+insert into public.vip_memberships (email, username, note, status)
+select 'gordono6000@gmail.com', 'GORDO', 'Owner — Fade or Fight', 'active'
+where not exists (select 1 from public.vip_memberships where lower(email) = 'gordono6000@gmail.com' and status = 'active');</pre>
       <button type="button" class="cr-btn" id="crSqlCopy">Copy the setup SQL</button>
       <span class="cp-copy-msg" id="crSqlMsg" role="status" aria-live="polite"></span>
     </details>
@@ -3718,17 +3739,43 @@ create policy "vip content update admin" on public.vip_content for update using 
      blurred until the card is done. Admins always see through the lock;
      a signed-in fan unlocks it with an active VIP membership row. */
   var ADMIN_EMAILS_LC = ['daniel_osborne01@hotmail.com', 'danielosborne0127@gmail.com', 'gordono6000@gmail.com'];
+  /* How the signed-in account earned its unlock — 'admin' for Welly &
+     Gordo's own emails, 'vip' for an active VIP membership row, null
+     for everyone else. The gated sections below key off this, so an
+     entitled account is visibly unlocked even before (and even when)
+     the VIP store has nothing in it yet. */
+  var vipEntitlement = null;
+  function setVipPill(){
+    var pill = document.getElementById('topVip');
+    if(pill) pill.hidden = !vipEntitlement;
+  }
   function setLocks(open){
     /* The same VIP/admin result also unlocks the Fight Previews notes —
-       publish it and re-sync that gate whenever it lands. Wraps marked
-       data-vip-gated are excluded here: their content is not in the page
-       to unveil — the gated-content loader below fills and opens them
-       only once the Supabase fetch returns their rows. */
+       publish it and re-sync that gate whenever it lands. Non-gated
+       wraps unveil straight away. Gated wraps (data-vip-gated) carry
+       no content in the page to unveil, so they open through the
+       gated-content states below instead: the moment an account is
+       entitled, its gated wraps lift to a loading state, and the
+       fetch then swaps in either the stored picks or a clear
+       "unlocked, nothing stored yet" note. An entitled account must
+       never be left staring at the locked veil — that was the bug
+       behind "my VIP privileges are not loading": the owner signed
+       in as admin, the non-gated locks opened, but the VIP sections
+       stayed blurred behind a "sign in" message because the store
+       was still empty, so the fetch had nothing to open them with. */
     window.__fofVipUnlocked = !!open;
     document.querySelectorAll('.lock-wrap:not([data-vip-gated])').forEach(function(w){
       w.setAttribute('data-lock', open ? 'open' : 'locked');
     });
-    if(open) loadVipContent();
+    if(open){
+      /* If an earlier fetch already finished (the preview-notes sync
+         can trigger one before the entitlement lands), re-apply it
+         under the entitlement now known instead of fetching again —
+         otherwise those slots would keep the signed-out placeholder
+         even though the content check already ran. */
+      if(vipContentLoaded) applyVipContent();
+      else { showVipLoading(); loadVipContent(); }
+    }
     else clearVipContent();
     if(window.__fofPvSync) window.__fofPvSync();
   }
@@ -3749,7 +3796,42 @@ create policy "vip content update admin" on public.vip_content for update using 
      nothing stored for this card yet", so an empty or failed fetch can
      never leave a note hanging on "Loading…" forever. */
   var vipContentLoaded = false;
-  function finishVipContent(map){
+  /* Bumped every time the gated content is cleared (sign-out, or an
+     account that turns out not to be entitled). A fetch that was in
+     flight across that change is stale — its result is dropped
+     instead of re-opening sections for someone now signed out. */
+  var vipFetchGen = 0;
+  function slotWrap(slot){ return slot.closest ? slot.closest('.lock-wrap') : null; }
+  /* Entitled and the fetch is on its way: lift the veil now and say
+     the picks are loading, rather than leaving the locked card up
+     until the fetch lands. Slots already holding real content or a
+     finished state are left alone, so a token refresh never flashes
+     the sections back to a spinner. */
+  function showVipLoading(){
+    if(!vipEntitlement || vipContentLoaded) return;
+    document.querySelectorAll('[data-vip-slot]').forEach(function(slot){
+      var st = slot.getAttribute('data-vip-state');
+      if(st === 'loaded' || st === 'empty') return;
+      slot.setAttribute('data-vip-state', 'loading');
+      slot.innerHTML = '<p class="vip-gated-note">VIP access confirmed \u2014 loading this card\u2019s VIP picks\u2026</p>';
+      var wrap = slotWrap(slot);
+      if(wrap) wrap.setAttribute('data-lock', 'open');
+    });
+  }
+  /* Entitled, the fetch finished, and the store has no row for this
+     slot: a terminal, visible state — the section is OPEN, it is
+     simply empty. Admins are pointed at the Control Room import;
+     VIP members are told the picks post here once they are added. */
+  function vipEmptyHtml(slotName){
+    if(vipEntitlement === 'admin'){
+      return slotName === 'ufc335-vip-welly-list'
+        ? '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>Welly\u2019s VIP Picks \u2014 UFC 335</h4><p>You\u2019re signed in as admin, so this is unlocked for you \u2014 but no VIP picks are in the VIP store yet, so there is nothing to show here. Add them in the Control Room under Locked Content: paste the notes with the VIP Pick sections and click Import, and they will load here for you, Gordo and VIP members.</p>'
+        : '<p class="vip-gated-note">You\u2019re signed in as admin, so this is unlocked for you \u2014 but no VIP picks are in the VIP store yet, so there is nothing to show here. Add them in the Control Room under Locked Content: paste the notes with the VIP Pick sections and click Import, and they will load here for you, Gordo and VIP members.</p>';
+    }
+    return '<p class="vip-gated-note">You\u2019re signed in with VIP access, so this is unlocked for you. Welly\u2019s UFC 335 VIP picks have not been posted yet \u2014 they will load here as soon as they are added.</p>';
+  }
+  function finishVipContent(map, gen){
+    if(gen != null && gen !== vipFetchGen) return;
     vipContentBusy = false;
     vipContentMap = map;
     vipContentLoaded = true;
@@ -3759,14 +3841,15 @@ create policy "vip content update admin" on public.vip_content for update using 
   }
   function loadVipContent(){
     if(vipContentLoaded || vipContentBusy) return;
+    var gen = vipFetchGen;
     var c = client();
-    if(!c){ finishVipContent({}); return; }
+    if(!c){ finishVipContent({}, gen); return; }
     vipContentBusy = true;
     var settled = false;
     var timer = setTimeout(function(){
       if(settled) return;
       settled = true;
-      finishVipContent({});
+      finishVipContent({}, gen);
     }, 10000);
     c.from('vip_content').select('content_key,payload').then(function(res){
       if(settled) return;
@@ -3776,12 +3859,12 @@ create policy "vip content update admin" on public.vip_content for update using 
       if(!res.error && res.data){
         res.data.forEach(function(r){ map[r.content_key] = r.payload; });
       }
-      finishVipContent(map);
+      finishVipContent(map, gen);
     }, function(){
       if(settled) return;
       settled = true;
       clearTimeout(timer);
-      finishVipContent({});
+      finishVipContent({}, gen);
     });
   }
   window.__fofLoadVipContent = loadVipContent;
@@ -3790,41 +3873,60 @@ create policy "vip content update admin" on public.vip_content for update using 
     document.querySelectorAll('[data-vip-slot]').forEach(function(slot){
       var slotName = slot.getAttribute('data-vip-slot');
       var html = vipContentMap['vip:' + slotName];
-      if(html == null) return;
-      if(slotName === 'ufc335-vip-welly-article' || slotName === 'ufc335-vip-welly-list'){
-        for(var k = 2; k <= 20; k++){
-          var extra = vipContentMap['vip:' + slotName + '-' + k];
-          if(extra != null) html += extra;
+      if(html != null){
+        if(slotName === 'ufc335-vip-welly-article' || slotName === 'ufc335-vip-welly-list'){
+          for(var k = 2; k <= 20; k++){
+            var extra = vipContentMap['vip:' + slotName + '-' + k];
+            if(extra != null) html += extra;
+          }
         }
+        slot.setAttribute('data-vip-state', 'loaded');
+        slot.innerHTML = html;
+        var wrap = slotWrap(slot);
+        if(wrap) wrap.setAttribute('data-lock', 'open');
+        return;
       }
-      slot.innerHTML = html;
-      var wrap = slot.closest ? slot.closest('.lock-wrap') : null;
-      if(wrap) wrap.setAttribute('data-lock', 'open');
+      /* No stored row for this slot. For an entitled account that is
+         an empty section, not a locked one — open it and say so. For
+         everyone else the signed-out placeholder and veil stay. */
+      if(vipEntitlement){
+        slot.setAttribute('data-vip-state', 'empty');
+        slot.innerHTML = vipEmptyHtml(slotName);
+        var ewrap = slotWrap(slot);
+        if(ewrap) ewrap.setAttribute('data-lock', 'open');
+      }
     });
     if(window.__fofPvSync) window.__fofPvSync();
   }
   function clearVipContent(){
+    vipFetchGen++;
+    vipContentBusy = false;
     vipContentLoaded = false;
     window.__fofVipContentLoaded = false;
-    if(!vipContentMap && !window.__fofVipContent) return;
     vipContentMap = null;
     window.__fofVipContent = null;
     document.querySelectorAll('[data-vip-slot]').forEach(function(slot){
+      slot.removeAttribute('data-vip-state');
       slot.innerHTML = '<p class="vip-gated-note">Members only \u2014 this loads once a VIP or admin account is signed in.</p>';
-      var wrap = slot.closest ? slot.closest('.lock-wrap') : null;
+      var wrap = slotWrap(slot);
       if(wrap) wrap.setAttribute('data-lock', 'locked');
     });
   }
   window.__fofUserChange = function(user){
     if(window.__fofRecSync) window.__fofRecSync();
     if(window.__fofPvSync) window.__fofPvSync();
-    if(!user){ setLocks(false); return; }
-    if(user.email && ADMIN_EMAILS_LC.indexOf(String(user.email).toLowerCase()) !== -1){ setLocks(true); return; }
+    if(!user){ vipEntitlement = null; setVipPill(); setLocks(false); return; }
+    if(user.email && ADMIN_EMAILS_LC.indexOf(String(user.email).toLowerCase()) !== -1){
+      /* The owner's own emails ARE the VIP grant — no membership row
+         or store content is needed for Welly & Gordo to be unlocked. */
+      vipEntitlement = 'admin'; setVipPill(); setLocks(true); return;
+    }
     var c = client();
-    if(!c || !user.email){ setLocks(false); return; }
+    if(!c || !user.email){ vipEntitlement = null; setVipPill(); setLocks(false); return; }
     c.from('vip_memberships').select('id').ilike('email', user.email).eq('status', 'active').limit(1).then(function(res){
-      setLocks(!!(!res.error && res.data && res.data.length));
-    }, function(){ setLocks(false); });
+      var vip = !!(!res.error && res.data && res.data.length);
+      vipEntitlement = vip ? 'vip' : null; setVipPill(); setLocks(vip);
+    }, function(){ vipEntitlement = null; setVipPill(); setLocks(false); });
   };
 
   /* ---------- Control Room ---------- */
@@ -4576,6 +4678,24 @@ create policy "vip content update admin" on public.vip_content for update using 
     if(!crBuilt || !lastAdminId) return;
     loadAllAdminLists();
   };
+  /* Session-restore self-sync — the fix for privileges "not loading"
+     on a plain page open. The auth script runs BEFORE this script, and
+     its first callbacks (the restored session, the initial auth event)
+     can fire in between the two scripts, while __fofUserChange and
+     __fofAdminChange do not exist yet — so a signed-in owner got his
+     top bar and Control Room link, but nothing ever ran the VIP
+     unlock or loaded the Control Room lists, and the locks stayed
+     shut until some later auth event happened to fire. Now that both
+     hooks exist, replay them once for whoever is already signed in.
+     Both are safe to re-run: the loaders keep good data on screen,
+     and the VIP fetch ignores a second call while one is in flight
+     or finished. */
+  (function(){
+    var cur = window.__fofGetUser ? window.__fofGetUser() : null;
+    if(!cur) return;
+    window.__fofUserChange(cur);
+    if(cur.email && ADMIN_EMAILS_LC.indexOf(String(cur.email).toLowerCase()) !== -1) window.__fofAdminChange(cur);
+  })();
   /* Coming back to the tab/app with the Control Room open re-pulls the
      lists, so accounts made while the admin was away show up without
      a manual refresh. */
