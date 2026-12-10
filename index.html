@@ -1462,34 +1462,6 @@
         </div>
       </div>
 
-      <div class="money-wrap" id="moneyGraph">
-        <h3 class="money-h">Money In vs Money Won</h3>
-        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. Plays with no recorded figures are left out entirely. Long Shots join the chart from the new year, for cards on or after January 16, 2027. This card's VIP money joins the VIP chart for VIP members and admins once their picks load.</p>
-        <div class="money-panels">
-          <div class="money-panel vip">
-            <h4 class="money-panel-h">VIP Money</h4>
-            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
-            <div class="money-chart" id="moneyVipChart"></div>
-            <p class="money-empty" id="moneyVipEmpty" hidden>No recorded VIP money figures on the record yet.</p>
-            <p class="money-totals" id="moneyVipTotals"></p>
-          </div>
-          <div class="money-panel">
-            <h4 class="money-panel-h">Long Shot Money</h4>
-            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
-            <div class="money-chart" id="moneyLongChart"></div>
-            <p class="money-empty" id="moneyLongEmpty" hidden>Long Shots join the money chart from the new year (Dallas, Jan 16, 2027).</p>
-            <p class="money-totals" id="moneyLongTotals"></p>
-          </div>
-          <div class="money-panel">
-            <h4 class="money-panel-h">Play of the Day Money</h4>
-            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
-            <div class="money-chart" id="moneyPotdChart"></div>
-            <p class="money-empty" id="moneyPotdEmpty" hidden>No recorded Play of the Day money figures on the record yet.</p>
-            <p class="money-totals" id="moneyPotdTotals"></p>
-          </div>
-        </div>
-      </div>
-
       <h3 class="rec-group-h">Welly's Free Plays</h3>
       <p class="rec-cat-h">Welly's Play of the Day</p>
       <p class="rec-card-h">Oct 24 — Oct 24, 2026</p>
@@ -1832,7 +1804,7 @@
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
 
       <h3 class="rec-group-h">VIP Track Record</h3>
-      <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, in one flat list grouped by card, newest first, with Welly's picks then Gordo's in each week. Each pick shows its legs, odds and result in one place — signed-in members see the legs that were placed on it, and this week's UFC 335 pick sits at the top, locked for VIP members until the card is done.</p>
+      <p class="panel-lede" style="margin-top:0">Every VIP pick on the record so far — hits and misses both shown, in one flat list grouped by card, newest first, with Welly's picks then Gordo's in each week. Each pick shows its legs, odds and result in one place — signed-in members see the legs that were placed on it. Only finished cards sit on the record — this week's UFC 335 picks live in VIP Plays until the card is done, then they move here.</p>
       <div class="rec-week" role="group" aria-label="VIPs — VIP wins and losses by week">
         <h4 class="rec-week-h">Week by Week — VIPs Wins &amp; Losses</h4>
         <p class="rec-week-sub">VIP picks only. Free Play of the Day plays are tracked separately in Track Record — Play of the Day and don't count here. Each week's VIP record, counted from the VIP picks on the record below — a HIT is a win, a MISSED is a loss.</p>
@@ -1867,7 +1839,33 @@
           <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">2 picks on the record</span></div>
         </div>
       </div>
-      <div class="vip-week"><div class="vip-week-head"><h4 class="vip-week-title">UFC 335</h4><span class="vip-week-meta">Sat, Dec 12, 2026</span><span class="vip-week-rec">Upcoming</span></div><h5 class="vip-who">Welly</h5><div class="lock-wrap" data-lock="locked" data-vip-gated="1"><div class="lock-content"><div data-vip-slot="ufc335-vip-welly-article"><p class="vip-gated-note">Welly’s UFC 335 VIP pick — members only. It loads here once a VIP or admin account is signed in.</p></div></div><div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks are open for everyone in the Track Record — VIP below. <strong>VIP is $9.99 CAD / month</strong> — see Pricing below.</p></div></div></div><h5 class="vip-who">Gordo</h5><p class="vip-none">No VIP picks from Gordo on the record for UFC 335 yet.</p></div>
+      <div class="money-wrap" id="moneyGraph">
+        <h3 class="money-h">Money In vs Money Won</h3>
+        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. Plays with no recorded figures are left out entirely. Long Shots join the chart from the new year, for cards on or after January 16, 2027. This card's VIP money joins the VIP chart for VIP members and admins once their picks load.</p>
+        <div class="money-panels">
+          <div class="money-panel vip">
+            <h4 class="money-panel-h">VIP Money</h4>
+            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
+            <div class="money-chart" id="moneyVipChart"></div>
+            <p class="money-empty" id="moneyVipEmpty" hidden>No recorded VIP money figures on the record yet.</p>
+            <p class="money-totals" id="moneyVipTotals"></p>
+          </div>
+          <div class="money-panel">
+            <h4 class="money-panel-h">Long Shot Money</h4>
+            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
+            <div class="money-chart" id="moneyLongChart"></div>
+            <p class="money-empty" id="moneyLongEmpty" hidden>Long Shots join the money chart from the new year (Dallas, Jan 16, 2027).</p>
+            <p class="money-totals" id="moneyLongTotals"></p>
+          </div>
+          <div class="money-panel">
+            <h4 class="money-panel-h">Play of the Day Money</h4>
+            <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
+            <div class="money-chart" id="moneyPotdChart"></div>
+            <p class="money-empty" id="moneyPotdEmpty" hidden>No recorded Play of the Day money figures on the record yet.</p>
+            <p class="money-totals" id="moneyPotdTotals"></p>
+          </div>
+        </div>
+      </div>
       <div class="vip-week"><div class="vip-week-head"><h4 class="vip-week-title">Riyadh</h4><span class="vip-week-meta">Dec 5, 2026</span><span class="vip-week-rec">Welly 2–2 · Gordo 0–2</span></div><h5 class="vip-who">Welly<span>2–2</span></h5><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP 2-Leg — Hussein + Satybaldiev</span><span class="vip-badge hit">HIT</span></div><p class="vip-pick-sub">Hussein · Satybaldiev</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Hussein</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Satybaldiev</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>$10.00 CAD</strong></span><span>Payout<strong>$24.47 CAD</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">Dogs 4-Leg</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">4 legs — dogs</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Hussein</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Daniyalbekov</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">3</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Satybaldiev</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-miss"><span class="leg-num" aria-hidden="true">4</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Silva</span></span></span><span class="leg-status miss">✗ MISSED</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP 2-Leg — Santos + Hussein</span><span class="vip-badge hit">HIT</span></div><p class="vip-pick-sub">Santos · Hussein</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Santos</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-main"><span class="leg-title">Hussein</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>$4.27 CAD</strong></span><span>Payout<strong>$20.96 CAD</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><h5 class="vip-who">Gordo<span>0–2</span></h5><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article></div>
       <div class="vip-week"><div class="vip-week-head"><h4 class="vip-week-title">Doha</h4><span class="vip-week-meta">Nov 21, 2026</span><span class="vip-week-rec">Welly 3–1 · Gordo — no picks</span></div><h5 class="vip-who">Welly<span>3–1</span></h5><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP 2-Leg — Stirling + Strikes</span><span class="vip-badge hit">HIT</span></div><p class="vip-pick-sub">Stirling moneyline · Stirling most significant strikes</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Prochazka vs Stirling</span><span class="leg-main"><span class="leg-title">Stirling</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Prochazka vs Stirling</span><span class="leg-main"><span class="leg-title">Stirling</span><span class="leg-market">Most significant strikes</span></span></span><span class="leg-status hit">✓ HIT</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP 2-Leg — Stirling + Horiguchi</span><span class="vip-badge hit">HIT</span></div><p class="vip-pick-sub">Stirling moneyline · Horiguchi live moneyline</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Prochazka vs Stirling</span><span class="leg-main"><span class="leg-title">Stirling</span><span class="leg-market">Moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Horiguchi vs Almabayev</span><span class="leg-main"><span class="leg-title">Horiguchi</span><span class="leg-market">Live moneyline</span></span></span><span class="leg-status hit">✓ HIT</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP 2-Leg — Hooker + Stirling</span><span class="vip-badge hit">HIT</span></div><p class="vip-pick-sub">Hooker to win · Stirling to win</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><ul class="slip-legs"><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Hooker vs Ortega</span><span class="leg-main"><span class="leg-title">Hooker</span><span class="leg-market">Win by KO/TKO/DQ or Decision</span></span></span><span class="leg-status hit">✓ HIT</span></li><li class="slip-leg is-hit"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Prochazka vs Stirling</span><span class="leg-main"><span class="leg-title">Stirling</span><span class="leg-market">Win by KO/TKO/DQ or Decision</span></span></span><span class="leg-status hit">✓ HIT</span></li></ul><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><h5 class="vip-who">Gordo<span>—</span></h5><p class="vip-none">No picks on the record this week.</p></div>
       <div class="vip-week"><div class="vip-week-head"><h4 class="vip-week-title">UFC 334</h4><span class="vip-week-meta">Nov 14, 2026</span><span class="vip-week-rec">Welly 0–2 · Gordo 0–1</span></div><h5 class="vip-who">Welly<span>0–2</span></h5><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article><h5 class="vip-who">Gordo<span>0–1</span></h5><article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">VIP Pick — Details not recorded</span><span class="vip-badge miss">MISSED</span></div><p class="vip-pick-sub">Details not recorded</p><p class="rec-locked-note vip-gate-note">This play's bet slip is for members — <a href="#fan-account">create a free account or sign in</a> to see the legs placed on it.</p><div class="vip-legs-wrap" hidden><p class="slip-empty">Legs not recorded for this pick.</p><div class="vip-pick-foot"><span>Parlay odds<strong>Not recorded</strong></span><span>Wager<strong>Not recorded</strong></span><span>Payout<strong>Not recorded</strong></span></div></div></article></div>
@@ -4845,14 +4843,15 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
    far, so the outcome moves on its own as results land. A play counts
    only when both its wager and its payout are recorded figures; plays
    whose figures are not recorded are left out entirely.
-   VIP money comes from the VIP Track Record weeks: the past weeks in
-   the page, plus this card's picks, which only exist in the DOM once
-   the gated vip_content store has loaded them for a signed-in VIP
-   member or admin (the VIP loader calls __fofMoneySync after applying
-   or clearing that content, so the UFC 335 bars appear and disappear
-   with the picks themselves). Every article.vip-pick inside a week is
-   read, so all of this card's stored VIP picks sum into that week's
-   wagered bar, not just the first one. Play of the Day money comes
+   VIP money comes from the settled weeks on the VIP Track Record,
+   plus this card's picks, which sit in VIP Plays (not on the track
+   record) until the card is done and only exist in the DOM once the
+   gated vip_content store has loaded them for a signed-in VIP member
+   or admin (the VIP loader calls __fofMoneySync after applying or
+   clearing that content, so the UFC 335 bars appear and disappear
+   with the picks themselves). Every article.vip-pick is read, so all
+   of this card's stored VIP picks sum into that week's wagered bar,
+   not just the first one. Play of the Day money comes
    from the Play of the Day entries in the free track record. Long
    Shot money comes from the Long Shot entries in the same record,
    but only for cards dated on or after January 16, 2027; earlier
@@ -4882,6 +4881,21 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     if(status === 'HIT' || status === 'WON') w.won += payout;
     else if(status === 'MISSED' || status === 'LOST') w.lost += wager;
   }
+  function readVipPick(pick){
+    var foot = pick.querySelector('.vip-pick-foot');
+    if(!foot) return null;
+    var wager = null, payout = null;
+    foot.querySelectorAll('span').forEach(function(sp){
+      var strong = sp.querySelector('strong');
+      if(!strong) return;
+      var key = sp.textContent.replace(strong.textContent, '').trim().toLowerCase();
+      if(key.indexOf('wager') === 0) wager = parseMoney(strong.textContent);
+      else if(key.indexOf('payout') === 0) payout = parseMoney(strong.textContent);
+    });
+    if(wager == null || payout == null) return null;
+    var badge = pick.querySelector('.vip-badge');
+    return { wager: wager, payout: payout, status: badge ? badge.textContent.trim().toUpperCase() : '' };
+  }
   function collectVipWeeks(){
     var map = {}, order = [];
     document.querySelectorAll('[data-subpanel="vip"] .vip-week').forEach(function(wk){
@@ -4889,25 +4903,27 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(!titleEl) return;
       var label = titleEl.textContent.trim();
       wk.querySelectorAll('article.vip-pick').forEach(function(pick){
-        var foot = pick.querySelector('.vip-pick-foot');
-        if(!foot) return;
-        var wager = null, payout = null;
-        foot.querySelectorAll('span').forEach(function(sp){
-          var strong = sp.querySelector('strong');
-          if(!strong) return;
-          var key = sp.textContent.replace(strong.textContent, '').trim().toLowerCase();
-          if(key.indexOf('wager') === 0) wager = parseMoney(strong.textContent);
-          else if(key.indexOf('payout') === 0) payout = parseMoney(strong.textContent);
-        });
-        if(wager == null || payout == null) return;
-        var badge = pick.querySelector('.vip-badge');
-        var status = badge ? badge.textContent.trim().toUpperCase() : '';
-        addPlay(newWeek(map, order, label), wager, payout, status);
+        var r = readVipPick(pick);
+        if(r) addPlay(newWeek(map, order, label), r.wager, r.payout, r.status);
       });
     });
     /* The VIP weeks sit newest first on the record; the chart reads
        oldest to newest, left to right. */
-    return order.reverse();
+    var weeks = order.reverse();
+    /* This card's picks are not on the track record yet — they live
+       in VIP Plays until the card is done — so the current card's
+       money is read from the picks loaded there and added as the
+       newest week. The same picks are never counted twice: the
+       track record above only holds settled weeks. */
+    var cur = null;
+    document.querySelectorAll('[data-subpanel="vipplays"] article.vip-pick').forEach(function(pick){
+      var r = readVipPick(pick);
+      if(!r) return;
+      if(!cur) cur = { label: 'UFC 335', wagered: 0, won: 0, lost: 0, plays: 0 };
+      addPlay(cur, r.wager, r.payout, r.status);
+    });
+    if(cur) weeks.push(cur);
+    return weeks;
   }
   function collectFreeWeeks(catTest, minTs){
     var panel = document.querySelector('[data-subpanel="record-potd"]');
