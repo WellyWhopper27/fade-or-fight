@@ -18,6 +18,9 @@
     --black:#070a07; --black-2:#0e140e; --black-3:#151d15;
     --on-black:#eef5ee; --on-black-muted:#9db3a0;
     --amber:#e3a82b; --amber-bg:#2a2108; --amber-ink:#f5d78a;
+    --gold:#d4af37; --gold-bright:#f5d76e; --gold-pale:#fff3b0; --gold-deep:#9a7b1e; --gold-ink:#241a02;
+    --gold-text-grad:linear-gradient(180deg,#fff7cc 0%,#f9e27d 32%,#eec643 58%,#c9962e 82%,#f3d267 100%);
+    --gold-bg-grad:linear-gradient(135deg,#f9e27d 0%,#e8c547 30%,#c9a227 55%,#f5d76e 78%,#a67c00 100%);
     --radius:10px;
     --fence:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0L56 56M56 0L0 56' fill='none' stroke='%232ee06f' stroke-opacity='0.16' stroke-width='1.4'/%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%232ee06f' stroke-opacity='0.1' stroke-width='2'/%3E%3C/svg%3E");
   }
@@ -843,6 +846,42 @@
   .pv-card{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
   .pv-card button.pv-img{background-color:#0a130a;padding:7px}
   .pv-card img{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+
+  /* ===== VIP in gold — the premium tier =====
+     Every "VIP" word on the page is wrapped in .vip-gold by the script at
+     the end of the body and rendered in a metallic gold gradient; the
+     VIP-only components below get gold framing, badges and pricing too. */
+  .vip-gold{background-image:var(--gold-text-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .vip-gold{background:none;color:var(--gold-bright);-webkit-text-fill-color:currentColor} }
+  /* VIP sub-section tabs — gold lettering, and a solid gold fill when active */
+  .sub-btn[data-sub="vip"],.sub-btn[data-sub="vipplays"]{border-color:rgba(212,175,55,.55)}
+  .sub-btn[data-sub="vip"][aria-selected="true"],.sub-btn[data-sub="vipplays"][aria-selected="true"]{background:var(--gold-bg-grad);background-color:#d4af37;color:var(--gold-ink);-webkit-text-fill-color:var(--gold-ink);border-color:var(--gold);box-shadow:0 2px 12px rgba(212,175,55,.35)}
+  .sub-btn[data-sub="vip"][aria-selected="true"] .vip-gold,.sub-btn[data-sub="vipplays"][aria-selected="true"] .vip-gold{background:none;color:var(--gold-ink);-webkit-text-fill-color:var(--gold-ink)}
+  /* VIP pick cards — gold frame so the premium picks stand off the page */
+  .vip-pick{border-color:rgba(212,175,55,.45);box-shadow:0 0 0 1px rgba(212,175,55,.08),0 6px 18px rgba(0,0,0,.25)}
+  .vip-week-head{border-bottom-color:rgba(212,175,55,.5)}
+  .vip-week-rec{color:var(--gold-bright)}
+  .vip-pick-foot strong{color:var(--gold-bright)}
+  .vip-badge.upcoming{background:var(--gold-bg-grad);background-color:var(--gold);color:var(--gold-ink);box-shadow:0 1px 8px rgba(212,175,55,.35)}
+  /* Week-by-Week VIP charts get the gold frame too */
+  .rec-week[aria-label^="VIPs"]{border-color:rgba(212,175,55,.45)}
+  /* Locked veils are all VIP gates — gold title and gold price line */
+  .lock-title{background-image:var(--gold-text-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .lock-title{background:none;color:var(--gold-bright);-webkit-text-fill-color:currentColor} }
+  .lock-card p strong{color:var(--gold-bright)}
+  .lock-card p strong .vip-gold{background:none;color:var(--gold-bright);-webkit-text-fill-color:var(--gold-bright)}
+  /* VIP membership pricing — gold card, gold price */
+  .price-card.vip-price{border-color:rgba(212,175,55,.6);box-shadow:0 0 0 1px rgba(212,175,55,.15),0 10px 26px rgba(212,175,55,.08)}
+  .price-card.vip-price .price-value{background-image:var(--gold-text-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .price-card.vip-price .price-value{background:none;color:var(--gold-bright);-webkit-text-fill-color:currentColor} }
+  .price-card.vip-price .price-value .price-per{-webkit-text-fill-color:var(--ink);color:var(--ink)}
+  /* Control Room VIP tools */
+  #crVipGrant{background:var(--gold-bg-grad);background-color:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  #crVipGrant .vip-gold{background:none;color:var(--gold-ink);-webkit-text-fill-color:var(--gold-ink)}
+  #crVipCount{border-color:rgba(212,175,55,.6);color:var(--gold-bright)}
+  #crVipCount .vip-gold{background:none;color:var(--gold-bright);-webkit-text-fill-color:var(--gold-bright)}
+  /* Gold words stay readable on solid green/gold pills and buttons */
+  .pill-win .vip-gold,.cp-progress.done .vip-gold{background:none;color:#04150a;-webkit-text-fill-color:#04150a}
 </style>
 </head>
 <body>
@@ -1603,7 +1642,7 @@
         <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks are open for everyone in the Track Record — VIP below. <strong>VIP is $9.99 CAD / month</strong> — see Pricing below.</p></div></div>
       </div>
       <div class="price-grid" style="margin-top:16px">
-        <div class="price-card"><h3>VIP Membership</h3><span class="price-value">$9.99 <span class="price-per">CAD / month</span></span><p><strong>$9.99 CAD per month.</strong> One price for full VIP access — the Weekly Membership Picks with tracked data.</p></div>
+        <div class="price-card vip-price"><h3>VIP Membership</h3><span class="price-value">$9.99 <span class="price-per">CAD / month</span></span><p><strong>$9.99 CAD per month.</strong> One price for full VIP access — the Weekly Membership Picks with tracked data.</p></div>
         <div class="price-card"><h3>What's included</h3><p>Weekly Membership Picks — the exclusive picks with tracked data. Full details to be filled in with the pricing.</p><span class="price-blank" aria-label="Details not set yet">&nbsp;</span></div>
       </div>
       <p class="bouts-note">Questions about VIP go through the Discord or Instagram — links are in the About section and at the top of this page.</p>
@@ -3718,6 +3757,62 @@ create policy "results update admin" on public.fight_results for update using (
     loadCommunity();
     loadResults();
   };
+})();
+</script>
+<script>
+/* VIP in gold — wrap every visible "VIP" / "VIPs" word in a .vip-gold span
+   so the lettering renders in the metallic gold gradient defined in the CSS.
+   Display only: it never changes the underlying text, and it skips code,
+   form fields and anything already wrapped. Dynamically added content
+   (lock veils, Control Room rows) is picked up by the observer. */
+(function(){
+  var SKIP = {SCRIPT:1, STYLE:1, PRE:1, CODE:1, TEXTAREA:1, INPUT:1, SELECT:1, OPTION:1, NOSCRIPT:1};
+  var RE = /\bVIPs?\b/g;
+  var busy = false;
+  function highlight(root){
+    if(!root || busy) return;
+    busy = true;
+    try{
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          if(!node.nodeValue || !/VIP/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          var p = node.parentNode;
+          if(!p || SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
+          if(p.closest && (p.closest('.vip-gold') || p.closest('pre,code,script,style,textarea,select'))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+        RE.lastIndex = 0;
+        while((m = RE.exec(text))){
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var s = document.createElement('span');
+          s.className = 'vip-gold';
+          s.textContent = m[0];
+          frag.appendChild(s);
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    } finally { busy = false; }
+  }
+  highlight(document.body);
+  if(window.MutationObserver){
+    var obs = new MutationObserver(function(muts){
+      if(busy) return;
+      muts.forEach(function(mu){
+        mu.addedNodes.forEach(function(n){
+          if(n.nodeType === 1 && !(n.classList && n.classList.contains('vip-gold'))) highlight(n);
+          else if(n.nodeType === 3) highlight(n.parentNode);
+        });
+      });
+    });
+    obs.observe(document.body, {childList:true, subtree:true});
+  }
 })();
 </script>
 </body>
