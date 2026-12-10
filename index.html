@@ -2976,7 +2976,7 @@ create policy "results update admin" on public.fight_results for update using (
     if(!email || !username || !password){ setMsg('Fill in your email, a username and a password to create your account.', 'err'); return; }
     var btn = document.getElementById('signUpBtn');
     btn.disabled = true; setMsg('Creating your account…');
-    client.auth.signUp({ email: email, password: password, options: { data: { username: username } } }).then(function(res){
+    client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
       btn.disabled = false;
       if(res.error){ setMsg(res.error.message, 'err'); return; }
       if(res.data && res.data.session){ setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
