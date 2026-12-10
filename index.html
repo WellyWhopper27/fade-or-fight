@@ -4363,7 +4363,12 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var sections = [];
     var cur = null;
     lines.forEach(function(line){
-      if(line.indexOf('## ') === 0){ cur = { header: line.slice(3).trim(), lines: [] }; sections.push(cur); }
+      /* Section headers work with or without the markdown "## " prefix:
+         a copy pasted from a formatted preview loses the "## " markers,
+         leaving plain headers like "Fight 01: ..." and "VIP Pick". */
+      var plain = line.replace(/^##\s+/, '').trim();
+      var isHeader = line.indexOf('## ') === 0 || /^Fight\s+\d+\s*:/i.test(plain) || /^VIP Pick$/i.test(plain);
+      if(isHeader){ cur = { header: plain, lines: [] }; sections.push(cur); }
       else if(cur) cur.lines.push(line);
     });
     /* Map the UFC 335 Fight Previews cards by fight number, and collect
@@ -4435,7 +4440,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var built = null;
     try { built = vcBuildImportRows(text); } catch(e){ built = null; }
     if(!built || !built.sawSection){
-      msg.textContent = 'That paste does not look like the notes text. Paste the full notes, with the fight sections and the VIP Pick section at the end, and try again.';
+      msg.textContent = 'That paste does not look like the notes text. Paste the full notes, with the fight sections and the VIP Pick section at the end, and try again. If you copied it from a formatted preview, the section headings may have been lost — try copying from the plain-text file instead.';
       msg.className = 'cr-note err';
       return;
     }
