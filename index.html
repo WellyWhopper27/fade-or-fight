@@ -3415,7 +3415,7 @@ create policy "vip content update admin" on public.vip_content for update using 
     var pts = 0;
     if(pick.winner === result.winner) pts++;
     if(pick.method && result.method && normMethod(pick.method) === normMethod(result.method)) pts++;
-    if(result.method !== 'DEC' && pick.method && pick.method !== 'DEC' && pick.round && result.round && String(pick.round) === String(result.round)) pts++;
+    if((pick.method === 'DEC' && result.method === 'DEC') || (result.method !== 'DEC' && pick.method && pick.method !== 'DEC' && pick.round && result.round && String(pick.round) === String(result.round))) pts++;
     return pts;
   }
   function pickText(p){
