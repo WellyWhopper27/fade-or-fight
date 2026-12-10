@@ -882,6 +882,87 @@
   #crVipCount .vip-gold{background:none;color:var(--gold-bright);-webkit-text-fill-color:var(--gold-bright)}
   /* Gold words stay readable on solid green/gold pills and buttons */
   .pill-win .vip-gold,.cp-progress.done .vip-gold{background:none;color:#04150a;-webkit-text-fill-color:#04150a}
+
+  /* ===== iPhone / mobile smoothness pass =====
+     Fixes diagnosed from the iPhone build: ghost text bleeding through the
+     sticky tab bar, the "compact" bar still taking three rows on phones,
+     the VIP lock message getting sliced off, sections flipping while fans
+     fill in their pick sheets, iOS auto-zoom on form fields, and the
+     breakdown lightbox scrolling the page behind it. */
+
+  /* Stop iOS inflating text in landscape, and kill tap-delay / double-tap
+     zoom on every tappable element so taps feel instant. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  button,a,summary,select,label,[role="button"],[role="tab"]{touch-action:manipulation}
+  img{max-width:100%}
+
+  /* Sticky tab bar — fully opaque so nothing scrolling underneath can
+     ghost through it (the old bar was 97% black), no padding animation
+     for Safari to trail repaints with, and its own paint layer so the
+     blurred lock cards below it never bleed into it while scrolling. */
+  .hub-nav{background:var(--bg);box-shadow:0 10px 24px rgba(0,0,0,.45);isolation:isolate;transform:translateZ(0);-webkit-transform:translateZ(0)}
+  @media (prefers-reduced-motion: no-preference){ .hub-nav{transition:none} }
+
+  /* Locked picks — the veil sizes the card, not the blurred picks under
+     it. A locked wrap always leaves room for the full lock message, the
+     veil scrolls internally instead of clipping if it ever needs more,
+     its backing is darker so blurred text stops competing with the
+     message, and paint is contained so iOS can't smear the blur outside
+     the card while scrolling. */
+  .lock-wrap{isolation:isolate;contain:paint}
+  .lock-wrap[data-lock="locked"]{min-height:208px}
+  .lock-veil{background:rgba(7,10,7,.74);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .lock-card{margin:auto}
+  .pv-note-lock{isolation:isolate;contain:paint}
+  .lb-notes .pv-note-lock[data-lock="locked"]{min-height:156px}
+  .lb-notes .pv-note-veil{overflow-y:auto}
+  /* Safe centering for the veils: flex + auto margins keeps the whole
+     lock card reachable when it scrolls, where grid centering can strand
+     its top edge off-screen on iOS. */
+  .lock-wrap[data-lock="locked"] .lock-veil{display:flex}
+  .pv-note-lock[data-lock="locked"] .pv-note-veil{display:flex}
+  .pv-note-veil .lock-card{margin:auto}
+
+  /* Lightbox — respect the notch / Dynamic Island, use the visible
+     viewport height (dvh) instead of 100vh under Safari's chrome, keep
+     scroll chained inside the sheet, and pad for the home indicator. */
+  .lightbox{overscroll-behavior:contain;padding-bottom:max(36px,env(safe-area-inset-bottom,0px))}
+  .lb-close{top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+  .lb-media img{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
+
+  /* Side safe areas in landscape + footer clear of the home indicator */
+  .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  footer{padding-bottom:max(env(safe-area-inset-bottom,0px),30px)}
+
+  /* Anchored blocks land below the sticky bar, never hidden under it */
+  #trBrowser,.clb-wrap,.sheet-wrap,.folder-shelf{scroll-margin-top:118px}
+
+  @media (max-width:680px){
+    /* iOS auto-zooms any focused field under 16px and never zooms back —
+       every form field reads at 16px on phones so sign-up, sign-in and
+       the pick sheet hold their layout while typing. */
+    input,select,textarea{font-size:16px}
+
+    /* Expanded tab bar: three even columns instead of two, so the full
+       bar is three rows, not five. */
+    .tab-btn{flex:1 1 calc(33.333% - 8px);font-size:12.5px;padding:8px 6px;text-align:center}
+
+    /* Compact means compact on phones: once a section is picked the tab
+       grid leaves the screen entirely (this is what "Expand tabs" is
+       for) and the sticky bar shrinks to the position line plus one row
+       of Prev / Next / Expand — no more three rows of tabs riding along
+       over the picks, and no Expand button wrapping onto its own row. */
+    .hub-nav.compact .main-tabs{display:none}
+    .hub-nav.compact .flip-bar{flex-wrap:wrap;gap:8px}
+    .hub-nav.compact .flip-pos{order:-1;flex:1 1 100%;text-align:center}
+    .hub-nav.compact .flip-btn,.hub-nav.compact .nav-expand{flex:1 1 0;min-width:0;padding:5px 4px;white-space:normal;line-height:1.15;font-size:11.5px;text-align:center}
+
+    /* The lock message wraps to more lines in a phone-width card, so a
+       locked wrap reserves more height for it — nothing gets sliced. */
+    .lock-wrap[data-lock="locked"]{min-height:264px}
+    .lock-veil{padding:18px 16px}
+    .lock-title{font-size:26px}
+  }
 </style>
 </head>
 <body>
@@ -2370,14 +2451,30 @@ create policy "results update admin" on public.fight_results for update using (
     if(next) next.addEventListener('click', function(){ show(cur + 1); });
   })();
 
-  /* Swipe to flip sections on touch devices */
-  var startX = null;
+  /* Swipe to flip sections on touch devices — deliberately strict so it
+     never fires while someone is scrolling or filling in a sheet: the
+     swipe has to be long and clearly horizontal (at least twice as wide
+     as it is tall), and a touch that starts on any control, form, pick
+     sheet, leaderboard, sign-in area or locked card never flips. A
+     diagonal scroll through the pick 'ems sheet used to throw fans into
+     another section mid-picks; now it just scrolls. */
+  var startX = null, startY = null, swipeBlocked = false;
   var main = document.getElementById('panels');
-  main.addEventListener('touchstart', function(e){ startX = e.changedTouches[0].clientX; }, {passive:true});
+  main.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0];
+    startX = t.clientX; startY = t.clientY;
+    var el = e.target;
+    swipeBlocked = !!(el && el.closest && el.closest('button, a, input, select, textarea, summary, details, form, .community-wrap, .clb-wrap, .auth-wrap, .lock-wrap, .lightbox'));
+  }, {passive:true});
   main.addEventListener('touchend', function(e){
     if(startX === null) return;
-    var dx = e.changedTouches[0].clientX - startX; startX = null;
-    if(Math.abs(dx) < 70) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - startX, dy = t.clientY - startY;
+    var blocked = swipeBlocked;
+    startX = null; startY = null; swipeBlocked = false;
+    if(blocked) return;
+    if(Math.abs(dx) < 80) return;
+    if(Math.abs(dx) < 2 * Math.abs(dy)) return;
     if(dx < 0) activate(order[(current + 1) % order.length], false);
     else activate(order[(current - 1 + order.length) % order.length], false);
   }, {passive:true});
@@ -2519,7 +2616,10 @@ create policy "results update admin" on public.fight_results for update using (
       fillNotes(card);
       lb.hidden = false;
       lb.scrollTop = 0;
+      /* Lock both roots — iOS Safari ignores body overflow alone and
+         keeps rubber-banding the page behind the breakdown sheet. */
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
       lbClose.focus();
     }
     function closeLb(){
@@ -2527,6 +2627,7 @@ create policy "results update admin" on public.fight_results for update using (
       openCard = null;
       lbImg.removeAttribute('src');
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       if(lastFocus && lastFocus.focus) lastFocus.focus();
     }
     document.querySelectorAll('.pv-card button.pv-img').forEach(function(btn){
