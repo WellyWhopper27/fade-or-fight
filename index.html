@@ -3788,8 +3788,15 @@ create policy "vip content update admin" on public.vip_content for update using 
   function applyVipContent(){
     if(!vipContentMap) return;
     document.querySelectorAll('[data-vip-slot]').forEach(function(slot){
-      var html = vipContentMap['vip:' + slot.getAttribute('data-vip-slot')];
+      var slotName = slot.getAttribute('data-vip-slot');
+      var html = vipContentMap['vip:' + slotName];
       if(html == null) return;
+      if(slotName === 'ufc335-vip-welly-article' || slotName === 'ufc335-vip-welly-list'){
+        for(var k = 2; k <= 20; k++){
+          var extra = vipContentMap['vip:' + slotName + '-' + k];
+          if(extra != null) html += extra;
+        }
+      }
       slot.innerHTML = html;
       var wrap = slot.closest ? slot.closest('.lock-wrap') : null;
       if(wrap) wrap.setAttribute('data-lock', 'open');
@@ -4212,7 +4219,8 @@ create policy "vip content update admin" on public.vip_content for update using 
     var n = card.querySelector('.pv-notes[data-gated-note]');
     return n ? n.getAttribute('data-gated-note') : null;
   }
-  function vcBuildVipRows(lines){
+  function vcBuildVipRows(lines, suffix){
+    var suf = suffix || '';
     var title = '', legs = [], parlay = '', wager = '', payout = '';
     lines.forEach(function(raw){
       var line = String(raw).trim();
@@ -4221,6 +4229,7 @@ create policy "vip content update admin" on public.vip_content for update using 
       else if((m = line.match(/^Leg\s+\d+:\s*(.+)$/))){
         var parts = m[1].split(' | ').map(function(s){ return s.trim(); });
         if(parts.length >= 4) legs.push({ matchup: parts[0], winner: parts[1], market: parts[2], odds: parts[3] });
+        else if(parts.length === 3) legs.push({ matchup: parts[0], winner: parts[1], market: parts[2], odds: '' });
       }
       else if((m = line.match(/^Parlay:\s*(.+)$/))){
         var pp = m[1].split(' | ').map(function(s){ return s.trim(); });
@@ -4231,15 +4240,19 @@ create policy "vip content update admin" on public.vip_content for update using 
     });
     if(!legs.length) return null;
     var n = legs.length;
+    var isSingle = (n === 1);
+    var pickLabel = isSingle ? 'Single' : (n + ' Pick Parlay');
+    var oddsLabel = isSingle ? 'Odds' : 'Parlay odds';
     var legsHtml = legs.map(function(leg, i){
-      return '<li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">' + (i + 1) + '</span><span class="leg-body"><span class="leg-matchup">' + vcEsc(leg.matchup) + '</span><span class="leg-main"><span class="leg-title">' + vcEsc(leg.winner) + '</span><span class="leg-market">' + vcEsc(leg.market) + '</span></span></span><span class="leg-odds">' + vcEsc(leg.odds) + '</span></li>';
+      var oddsHtml = leg.odds ? '<span class="leg-odds">' + vcEsc(leg.odds) + '</span>' : '';
+      return '<li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">' + (i + 1) + '</span><span class="leg-body"><span class="leg-matchup">' + vcEsc(leg.matchup) + '</span><span class="leg-main"><span class="leg-title">' + vcEsc(leg.winner) + '</span><span class="leg-market">' + vcEsc(leg.market) + '</span></span></span>' + oddsHtml + '</li>';
     }).join('');
     var t = vcEsc(title);
-    var article = '<article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">' + t + '</span><span class="vip-badge upcoming">UPCOMING</span></div><p class="vip-pick-sub">' + n + ' Pick Parlay \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><ul class="slip-legs">' + legsHtml + '</ul><div class="vip-pick-foot"><span>Parlay odds<strong>' + vcEsc(parlay) + '</strong></span><span>Wager<strong>' + vcEsc(wager) + '</strong></span><span>Payout<strong>' + vcEsc(payout) + '</strong></span></div></article>';
-    var list = '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>' + t + '</h4><p>' + n + ' Pick Parlay \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><div class="rec-legs-wrap" style="margin-top:12px"><div class="slip-head"><span class="slip-title">Bet Slip \u2014 ' + n + ' Pick Parlay</span><span class="slip-odds">Parlay odds<strong>' + vcEsc(parlay) + '</strong></span></div><ul class="slip-legs">' + legsHtml + '</ul><p class="slip-foot slip-money">Wager: ' + vcEsc(wager) + ' &nbsp;\u00B7&nbsp; Total Payout: ' + vcEsc(payout) + '</p></div>';
+    var article = '<article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">' + t + '</span><span class="vip-badge upcoming">UPCOMING</span></div><p class="vip-pick-sub">' + pickLabel + ' \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><ul class="slip-legs">' + legsHtml + '</ul><div class="vip-pick-foot"><span>' + oddsLabel + '<strong>' + vcEsc(parlay) + '</strong></span><span>Wager<strong>' + vcEsc(wager) + '</strong></span><span>Payout<strong>' + vcEsc(payout) + '</strong></span></div></article>';
+    var list = '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>' + t + '</h4><p>' + pickLabel + ' \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><div class="rec-legs-wrap" style="margin-top:12px"><div class="slip-head"><span class="slip-title">Bet Slip \u2014 ' + pickLabel + '</span><span class="slip-odds">' + oddsLabel + '<strong>' + vcEsc(parlay) + '</strong></span></div><ul class="slip-legs">' + legsHtml + '</ul><p class="slip-foot slip-money">Wager: ' + vcEsc(wager) + ' &nbsp;\u00B7&nbsp; Total Payout: ' + vcEsc(payout) + '</p></div>';
     return [
-      { content_key: 'vip:ufc335-vip-welly-article', payload: article },
-      { content_key: 'vip:ufc335-vip-welly-list', payload: list }
+      { content_key: 'vip:ufc335-vip-welly-article' + suf, payload: article },
+      { content_key: 'vip:ufc335-vip-welly-list' + suf, payload: list }
     ];
   }
   function vcBuildImportRows(text){
@@ -4265,7 +4278,7 @@ create policy "vip content update admin" on public.vip_content for update using 
       var mm = meta.match(/^Fight\s+(\d+)\s+of\s+13/);
       if(mm) byNum[parseInt(mm[1], 10)] = card;
     });
-    var rows = [], notesSaved = 0, publicSkipped = 0, unmatched = [], vipSaved = false, sawSection = false;
+    var rows = [], notesSaved = 0, publicSkipped = 0, unmatched = [], vipSaved = false, vipCount = 0, sawSection = false;
     sections.forEach(function(sec){
       var fm = sec.header.match(/^Fight\s+(\d+)\s*:\s*(.+)$/i);
       if(fm){
@@ -4304,11 +4317,12 @@ create policy "vip content update admin" on public.vip_content for update using 
       }
       if(/^VIP Pick$/i.test(sec.header)){
         sawSection = true;
-        var vipRows = vcBuildVipRows(sec.lines);
-        if(vipRows){ vipRows.forEach(function(r){ rows.push(r); }); vipSaved = true; }
+        var vipSuffix = vipCount === 0 ? '' : '-' + (vipCount + 1);
+        var vipRows = vcBuildVipRows(sec.lines, vipSuffix);
+        if(vipRows){ vipRows.forEach(function(r){ rows.push(r); }); vipSaved = true; vipCount++; }
       }
     });
-    return { rows: rows, notesSaved: notesSaved, publicSkipped: publicSkipped, unmatched: unmatched, vipSaved: vipSaved, sawSection: sawSection };
+    return { rows: rows, notesSaved: notesSaved, publicSkipped: publicSkipped, unmatched: unmatched, vipSaved: vipSaved, vipCount: vipCount, sawSection: sawSection };
   }
   function importVipPaste(){
     var box = document.getElementById('crVcPaste');
@@ -4342,8 +4356,10 @@ create policy "vip content update admin" on public.vip_content for update using 
       btn.disabled = false;
       if(res.error){ msg.textContent = "Couldn't save \u2014 make sure you're signed in as an admin and try again."; msg.className = 'cr-note err'; return; }
       var out;
-      if(built.notesSaved && built.vipSaved) out = 'Saved! ' + built.notesSaved + (built.notesSaved === 1 ? ' preview note' : ' preview notes') + ' and the VIP pick are now in the VIP store.';
+      var vipN = built.vipCount || (built.vipSaved ? 1 : 0);
+      if(built.notesSaved && built.vipSaved) out = 'Saved! ' + built.notesSaved + (built.notesSaved === 1 ? ' preview note' : ' preview notes') + ' and ' + (vipN > 1 ? vipN + ' VIP picks' : 'the VIP pick') + ' are now in the VIP store.';
       else if(built.notesSaved) out = 'Saved! ' + built.notesSaved + (built.notesSaved === 1 ? ' preview note is' : ' preview notes are') + ' now in the VIP store.';
+      else if(vipN > 1) out = 'Saved! ' + vipN + ' VIP picks are now in the VIP store.';
       else out = 'Saved! The VIP pick is now in the VIP store.';
       if(built.notesSaved && !built.vipSaved) out += ' The paste had no VIP Pick section, so no VIP pick was saved.';
       if(built.publicSkipped) out += ' ' + built.publicSkipped + (built.publicSkipped === 1 ? ' main-card note was' : ' main-card notes were') + ' already public, so ' + (built.publicSkipped === 1 ? 'it was' : 'they were') + ' skipped.';
