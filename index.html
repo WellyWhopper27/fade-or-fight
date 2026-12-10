@@ -2130,7 +2130,7 @@
 
     <div class="cr-block">
       <div class="cr-banner">
-        <div><div class="cr-title">Community Pick 'Ems — Submitted Sheets</div><div class="cr-sub">Every sheet fans have sent in for UFC 335</div></div>
+        <div><div class="cr-title">Community Pick 'Ems — Submitted Sheets</div><div class="cr-sub">Every sheet fans have sent in — all cards, newest first</div></div>
         <button type="button" class="cr-btn" id="crCommRefresh">Refresh</button>
       </div>
       <div class="cr-body">
@@ -2851,13 +2851,28 @@ create policy "results update admin" on public.fight_results for update using (
       }
       submitBtn.disabled = true;
       copyMsg.textContent = 'Sending your sheet in…';
-      window.__fofSubmitSheet({
-        event: 'UFC 335',
-        picks: picks.map(function(p){ return {winner: p.winner, method: p.method, round: p.round}; })
-      }, function(msg){
+      var settled = false;
+      var watchdog = setTimeout(function(){
+        if(settled) return;
+        settled = true;
+        submitBtn.disabled = false;
+        copyMsg.textContent = 'Submit is taking too long — it may not have saved. Check your connection and hit Submit again, or copy your sheet and drop it in the Discord.';
+      }, 20000);
+      function settle(msg){
+        if(settled) return;
+        settled = true;
+        clearTimeout(watchdog);
         submitBtn.disabled = false;
         copyMsg.textContent = msg;
-      });
+      }
+      try {
+        window.__fofSubmitSheet({
+          event: 'UFC 335',
+          picks: picks.map(function(p){ return {winner: p.winner, method: p.method, round: p.round}; })
+        }, settle);
+      } catch(err){
+        settle('Submit did not go through — try again, or copy your sheet and drop it in the Discord.');
+      }
     });
   })();
 
@@ -3012,17 +3027,54 @@ create policy "results update admin" on public.fight_results for update using (
     return meta.username || meta.user_name || (user.email ? user.email.split('@')[0] : 'Fan');
   }
 
-  /* Keep a profiles row for this account so the Control Room fan list can
-     show sign-ups (username, email, joined date). Silent no-op until the
-     profiles table exists — see Control Room setup. */
-  function touchProfile(user){
-    if(!client || !user) return;
+  /* Make sure this account has a row in the profiles table so the
+     Control Room fan list can show it (username, email, joined date).
+     Creating a Supabase Auth user does NOT create a profile row on its
+     own, so the row is written explicitly here: look up the account's
+     row, insert it when missing, and refresh username / email when
+     they have drifted. Runs after sign-up (when a session comes
+     straight back), on every sign-in, and on session restore — so
+     accounts created before this existed get their row backfilled the
+     next time they sign in. Silent no-op until the profiles table
+     exists — see Control Room setup. */
+  var profileDone = {};
+  var profileBusy = {};
+  function ensureProfile(user, usernameHint){
+    if(!client || !user || !user.id) return;
+    if(profileDone[user.id] || profileBusy[user.id]) return;
+    profileBusy[user.id] = true;
+    var username = usernameHint || usernameOf(user);
+    var email = user.email || null;
+    function finish(ok){
+      delete profileBusy[user.id];
+      if(ok) profileDone[user.id] = true;
+    }
     try {
-      client.from('profiles').upsert(
-        { id: user.id, email: user.email, username: usernameOf(user) },
-        { onConflict: 'id' }
-      ).then(function(){}, function(){});
-    } catch(e){}
+      client.from('profiles').select('id,username,email').eq('id', user.id).maybeSingle().then(function(res){
+        if(res.error){ finish(false); return; }
+        var row = res.data;
+        if(row){
+          if(row.username === username && row.email === email){ finish(true); return; }
+          client.from('profiles').update({ username: username, email: email }).eq('id', user.id).then(
+            function(u){ finish(!u.error); },
+            function(){ finish(false); }
+          );
+          return;
+        }
+        client.from('profiles').insert({ id: user.id, email: email, username: username }).then(function(ins){
+          if(!ins.error){ finish(true); return; }
+          if(ins.error.code === '23505'){
+            /* The row landed in the meantime — just refresh it. */
+            client.from('profiles').update({ username: username, email: email }).eq('id', user.id).then(
+              function(){ finish(true); },
+              function(){ finish(true); }
+            );
+            return;
+          }
+          finish(false);
+        }, function(){ finish(false); });
+      }, function(){ finish(false); });
+    } catch(e){ finish(false); }
   }
 
   function render(user){
@@ -3038,7 +3090,7 @@ create policy "results update admin" on public.fight_results for update using (
        chain is unavailable. */
     if(window.__fofRecSync) window.__fofRecSync();
     if(window.__fofPvSync) window.__fofPvSync();
-    if(user) touchProfile(user);
+    if(user) ensureProfile(user);
     if(user){
       var name = usernameOf(user);
       /* Signed in: hide the whole Fan Account panel — the top bar's
@@ -3080,7 +3132,7 @@ create policy "results update admin" on public.fight_results for update using (
     client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
       btn.disabled = false;
       if(res.error){ setMsg(res.error.message, 'err'); return; }
-      if(res.data && res.data.session){ setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
+      if(res.data && res.data.session){ if(res.data.user) ensureProfile(res.data.user, username); setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
       else { setMsg('Account created — check your email to confirm it, then sign in.', 'ok'); }
     }, function(){ btn.disabled = false; setMsg('Something went wrong creating your account — try again.', 'err'); });
   });
@@ -3096,6 +3148,7 @@ create policy "results update admin" on public.fight_results for update using (
     client.auth.signInWithPassword({ email: email, password: password }).then(function(res){
       btn.disabled = false;
       if(res.error){ setMsg(res.error.message, 'err'); return; }
+      if(res.data && res.data.user) ensureProfile(res.data.user);
       setMsg('Signed in — welcome back.', 'ok');
     }, function(){ btn.disabled = false; setMsg('Something went wrong signing in — try again.', 'err'); });
   });
@@ -3180,29 +3233,55 @@ create policy "results update admin" on public.fight_results for update using (
     return n;
   }
 
-  /* ---------- Fan sheet submission (called by the builder) ---------- */
+  /* ---------- Fan sheet submission (called by the builder) ----------
+     Save path: a plain INSERT first (the write the entries insert
+     policy is built around); if this fan already has a sheet for the
+     event, the unique (user_id, event) key rejects it and that row is
+     UPDATED instead. After the write, the row is read back — success is
+     only reported once the saved sheet is actually in the table, and
+     every failure path hands the builder a clear error to show, so a
+     submit can never fail silently. */
   window.__fofSubmitSheet = function(sheet, done){
+    var finished = false;
+    function finish(msg){ if(finished) return; finished = true; done(msg); }
     var c = client();
-    if(!c){ done('Could not reach the account service — copy your sheet and drop it in the Discord instead.'); return; }
+    if(!c){ finish('Could not reach the account service — check your connection, or copy your sheet and drop it in the Discord instead.'); return; }
     var user = window.__fofGetUser ? window.__fofGetUser() : null;
     if(!user){
-      done('You need a free fan account to submit — create one or sign in in the Fan Account area, then hit Submit again.');
+      finish('You need a free fan account to submit — create one or sign in in the Fan Account area, then hit Submit again.');
       var fa = document.getElementById('fan-account');
       if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
-    c.from('community_entries').upsert(
-      { user_id: user.id, username: usernameOf(user), event: sheet.event, picks: sheet.picks },
-      { onConflict: 'user_id,event' }
-    ).then(function(res){
-      if(res.error){
-        if(isMissing(res.error)) done('Submissions are not switched on yet — copy your sheet and drop it in the Discord for now.');
-        else done('Submit did not go through: ' + res.error.message);
-        return;
-      }
-      done('Sheet submitted — you are in for UFC 335. Your score lands on the Community Leaderboard after the fights.');
-      loadBoard();
-    }, function(){ done('Submit did not go through — check your connection and try again.'); });
+    var row = { user_id: user.id, username: usernameOf(user), event: sheet.event, picks: sheet.picks };
+    function fail(err){
+      if(isMissing(err)){ finish('Submissions are not switched on yet — copy your sheet and drop it in the Discord for now.'); return; }
+      finish('Your sheet did NOT save' + (err && err.message ? ': ' + err.message : '') + ' — your picks are still on the sheet above. Hit Submit again, or copy the sheet and drop it in the Discord.');
+    }
+    function verify(){
+      c.from('community_entries').select('id').eq('user_id', user.id).eq('event', sheet.event).maybeSingle().then(function(v){
+        if(v.error){ fail(v.error); return; }
+        if(!v.data){ finish('Your sheet did NOT save — nothing landed on the site. Hit Submit again, or copy the sheet and drop it in the Discord.'); return; }
+        finish('Sheet submitted — you are in for ' + sheet.event + '. Your score lands on the Community Leaderboard after the fights.');
+        loadBoard();
+      }, function(){ finish('Your sheet may not have saved — check the Community Leaderboard to be sure, or copy the sheet and drop it in the Discord.'); });
+    }
+    function doUpdate(){
+      c.from('community_entries').update({ username: row.username, picks: row.picks, submitted_at: new Date().toISOString() })
+        .eq('user_id', user.id).eq('event', sheet.event).then(function(res){
+          if(res.error){ fail(res.error); return; }
+          verify();
+        }, function(){ finish('Submit did not go through — check your connection and try again. Your picks are still on the sheet above.'); });
+    }
+    function doInsert(){
+      c.from('community_entries').insert(row).then(function(res){
+        if(!res.error){ verify(); return; }
+        if(res.error.code === '23505'){ doUpdate(); return; }
+        fail(res.error);
+      }, function(){ finish('Submit did not go through — check your connection and try again. Your picks are still on the sheet above.'); });
+    }
+    try { doInsert(); }
+    catch(e){ finish('Submit did not go through — try again, or copy your sheet and drop it in the Discord.'); }
   };
 
   /* ---------- Public Community Leaderboard — Weekly & All-Time views ----------
@@ -3631,6 +3710,41 @@ create policy "results update admin" on public.fight_results for update using (
     });
   }
 
+  function renderCommRow(listEl, e){
+    var noteEl = document.getElementById('crCommNote');
+    var picks = e.picks || [];
+    if(typeof picks === 'string'){ try { picks = JSON.parse(picks); } catch(err){ picks = []; } }
+    if(!Array.isArray(picks)) picks = [];
+    var done = picks.filter(function(p){ return p && p.winner && p.method && (p.method === 'DEC' || p.round); }).length;
+    var row = el('div', 'cr-row');
+    var left = el('div');
+    left.appendChild(el('div', 'cr-who', e.username || 'Fan'));
+    left.appendChild(el('div', 'cr-meta', (e.event || EVENT) + ' · Submitted ' + fmtWhen(e.submitted_at) + ' · ' + done + ' / ' + picks.length + ' fights picked'));
+    row.appendChild(left);
+    var cell = el('div', 'cr-actions-cell');
+    var del = el('button', 'cr-btn', 'Remove sheet');
+    del.type = 'button';
+    del.addEventListener('click', function(){
+      del.disabled = true;
+      client().from('community_entries').delete().eq('id', e.id).then(function(d){
+        if(d.error){ del.disabled = false; noteEl.textContent = 'Could not remove that sheet: ' + d.error.message; return; }
+        loadCommunity(); loadBoard();
+      });
+    });
+    cell.appendChild(del);
+    row.appendChild(cell);
+    var detail = el('div', 'cr-sheet-picks');
+    var named = (e.event || EVENT) === EVENT;
+    picks.forEach(function(p, i){
+      if(i) detail.appendChild(document.createTextNode(' · '));
+      var s = el('strong', null, (named && FIGHTS[i] ? FIGHTS[i].fight : 'Fight ' + (i + 1)) + ': ');
+      detail.appendChild(s);
+      detail.appendChild(document.createTextNode(pickText(p)));
+    });
+    row.appendChild(detail);
+    listEl.appendChild(row);
+  }
+
   function loadCommunity(){
     var listEl = document.getElementById('crCommList');
     var noteEl = document.getElementById('crCommNote');
@@ -3638,7 +3752,13 @@ create policy "results update admin" on public.fight_results for update using (
     if(!listEl) return;
     var c = client();
     if(!c){ noteEl.textContent = 'Account service unreachable right now.'; return; }
-    c.from('community_entries').select('id,username,picks,submitted_at').eq('event', EVENT).order('submitted_at', {ascending: false}).then(function(res){
+    /* Every row in community_entries, newest first — no event filter, so
+       a saved sheet can never sit in the table unseen here because of an
+       event mismatch. commEntries keeps just the current card's sheets,
+       which is what Score all sheets scores against this card's results.
+       Each row renders behind its own guard so one odd row can never
+       blank the whole list. */
+    c.from('community_entries').select('id,username,event,picks,submitted_at').order('submitted_at', {ascending: false}).then(function(res){
       listEl.innerHTML = '';
       commEntries = [];
       if(res.error){
@@ -3648,39 +3768,13 @@ create policy "results update admin" on public.fight_results for update using (
           : 'Could not load submitted sheets: ' + res.error.message;
         return;
       }
-      commEntries = res.data || [];
-      countEl.textContent = commEntries.length + (commEntries.length === 1 ? ' sheet submitted' : ' sheets submitted');
-      if(!commEntries.length){ noteEl.textContent = 'No sheets submitted yet — they show up here the moment a fan sends one in.'; return; }
+      var rows = res.data || [];
+      commEntries = rows.filter(function(e){ return (e.event || EVENT) === EVENT; });
+      countEl.textContent = rows.length + (rows.length === 1 ? ' sheet submitted' : ' sheets submitted');
+      if(!rows.length){ noteEl.textContent = 'No sheets submitted yet — they show up here the moment a fan sends one in.'; return; }
       noteEl.textContent = '';
-      commEntries.forEach(function(e){
-        var picks = e.picks || [];
-        var done = picks.filter(function(p){ return p && p.winner && p.method && (p.method === 'DEC' || p.round); }).length;
-        var row = el('div', 'cr-row');
-        var left = el('div');
-        left.appendChild(el('div', 'cr-who', e.username || 'Fan'));
-        left.appendChild(el('div', 'cr-meta', 'Submitted ' + fmtWhen(e.submitted_at) + ' · ' + done + ' / ' + FIGHTS.length + ' fights picked'));
-        row.appendChild(left);
-        var cell = el('div', 'cr-actions-cell');
-        var del = el('button', 'cr-btn', 'Remove sheet');
-        del.type = 'button';
-        del.addEventListener('click', function(){
-          del.disabled = true;
-          client().from('community_entries').delete().eq('id', e.id).then(function(d){
-            if(d.error){ del.disabled = false; noteEl.textContent = 'Could not remove that sheet: ' + d.error.message; return; }
-            loadCommunity(); loadBoard();
-          });
-        });
-        cell.appendChild(del);
-        row.appendChild(cell);
-        var detail = el('div', 'cr-sheet-picks');
-        FIGHTS.forEach(function(f, i){
-          if(i) detail.appendChild(document.createTextNode(' · '));
-          var s = el('strong', null, f.fight + ': ');
-          detail.appendChild(s);
-          detail.appendChild(document.createTextNode(pickText(picks[i])));
-        });
-        row.appendChild(detail);
-        listEl.appendChild(row);
+      rows.forEach(function(e){
+        try { renderCommRow(listEl, e); } catch(err){}
       });
     });
   }
