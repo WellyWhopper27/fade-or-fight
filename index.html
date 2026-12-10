@@ -2149,11 +2149,11 @@
       <div class="cr-body">
         <p class="cr-count" id="crVcCount"></p>
         <div class="cr-form">
-          <div class="auth-field full"><label for="crVcUrl">Import from — a page that still shows the content</label><input id="crVcUrl" type="url" value="https://wellywhopper27.github.io/fade-or-fight/"></div>
+          <div class="auth-field full"><label for="crVcUrl">Import from — a page that still shows the content</label><input id="crVcUrl" type="url" value="https://raw.githubusercontent.com/WellyWhopper27/fade-or-fight/d4c76a585a71e9b267263337907e950afad34925/index.html"></div>
         </div>
         <button type="button" class="cr-btn solid" id="crVcImport">Import locked content into Supabase</button>
         <p class="cr-note" id="crVcMsg" role="status" aria-live="polite"></p>
-        <p class="cr-note">One-time move: run the setup SQL at the bottom of this page first (it creates the locked-content table), then import <strong>before</strong> pushing this version of the site — the importer reads the pick and the notes off the page above and stores them behind the VIP gate. After the import, no version of the page carries them again.</p>
+        <p class="cr-note">One-time move: run the setup SQL at the bottom of this page first (it creates the locked-content table), then hit Import. The address above points at the last version of the site that still showed the pick and the notes — the live page no longer carries them, but that version is kept in the site's GitHub history — and the importer reads them off it and stores them behind the VIP gate.</p>
       </div>
     </div>
 
@@ -3993,9 +3993,10 @@ create policy "vip content update admin" on public.vip_content for update using 
   }
 
   /* One-time import: read the VIP pick and the locked preview notes off
-     a page that still shows them (the live site before this gated
-     version is pushed, or an older saved copy) and upsert them into
-     vip_content behind the read policy. Mirrors the page's own lock
+     a page that still shows them (the last pre-gate version of the site,
+     pinned by commit in the URL field above — the live page is already
+     gated and carries none of it) and upsert them into vip_content
+     behind the read policy. Mirrors the page's own lock
      rules: every non-main-event note, its inline note/details, the VIP
      parlay article and the VIP-subsection slip. */
   function importVipContent(){
