@@ -1400,7 +1400,7 @@
 
       <div class="money-wrap" id="moneyGraph">
         <h3 class="money-h">Money In vs Money Won</h3>
-        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart or the button below for the full history.</p>
+        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart or the button below for the full history.</p>
         <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 7 weeks</button>
         <div class="money-person">
           <h4 class="money-person-h">Welly</h4>
@@ -5171,10 +5171,12 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
 /* Money In vs Money Won, counted live from the track record itself.
    Each week gets two bars: a grey Wagered bar (the total put in) and
    an Outcome bar on a diverging scale with a zero baseline in the
-   middle of the chart. The outcome is the week's HIT payouts won
-   minus its MISSED wagers lost: a HIT counts its payout as won, a
-   MISSED counts its wager as lost, and an UPCOMING pick counts $0 so
-   far, so the outcome moves on its own as results land. A play counts
+   middle of the chart. The outcome bar shows the week's gross
+   winnings: a HIT counts its full payout as won, a MISSED counts
+   its wager as lost, and an UPCOMING pick counts $0 so far. A loss
+   in the same week never reduces the won figure — the won bar shows
+   the full payout, and the loss counts in the wagered total and
+   the net instead — so the outcome moves on its own as results land. A play counts
    only when both its wager and its payout are recorded figures; plays
    whose figures are not recorded are left out entirely.
    VIP money comes from the settled weeks on the VIP Track Record,
@@ -5441,18 +5443,23 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var scope = moneyExpanded ? ('All ' + weeks.length + ' weeks') : ('Last ' + shown.length + ' weeks');
     var max = 0, tw = 0, two = 0, tl = 0;
     shown.forEach(function(w){
-      var outcome = w.won - w.lost;
       if(w.wagered > max) max = w.wagered;
-      if(Math.abs(outcome) > max) max = Math.abs(outcome);
+      if(w.won > max) max = w.won;
+      if(w.lost > max) max = w.lost;
       tw += w.wagered; two += w.won; tl += w.lost;
     });
     if(empty) empty.hidden = weeks.length > 0;
     shown.forEach(function(w){
-      var outcome = w.won - w.lost;
+      /* The outcome bar shows the week's gross winnings, never net
+         of losses: a week with a win shows its full payout above
+         the line, even if another bet in the same week lost; a
+         week with no win shows its losses below the line. The
+         loss still counts in the wagered total and the net. */
+      var outcome = w.won > 0 ? w.won : -w.lost;
       var group = document.createElement('div');
       group.className = 'money-group';
       group.setAttribute('role', 'img');
-      group.setAttribute('aria-label', w.label + ': wagered ' + fmt(w.wagered) + ', outcome ' + fmtNet(outcome));
+      group.setAttribute('aria-label', w.label + ': wagered ' + fmt(w.wagered) + ', won ' + fmt(w.won) + (w.lost > 0 ? ', lost ' + fmtLost(w.lost) : ''));
       var bars = document.createElement('div');
       bars.className = 'money-bars';
       var zero = document.createElement('div');
