@@ -641,6 +641,8 @@
   .money-wrap{margin:28px 0 4px}
   .money-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:0 0 4px;line-height:1}
   .money-sub{font-size:13.5px;color:var(--muted);margin:0 0 14px;max-width:700px}
+  .money-toggle{display:inline-block;margin:0 0 16px;padding:8px 16px;border:1px solid var(--green);border-radius:999px;background:transparent;color:var(--green-bright);font-family:inherit;font-size:13px;font-weight:800;line-height:1.2;cursor:pointer}
+  .money-toggle:hover{background:rgba(46,160,67,.14)}
   .money-panels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
   @media (max-width:980px){ .money-panels{grid-template-columns:1fr 1fr} }
   @media (max-width:680px){ .money-panels{grid-template-columns:1fr} }
@@ -656,6 +658,11 @@
   .money-legend .ml-won::before{background:var(--green)}
   .money-legend .ml-lost::before{background:#d64545}
   .money-chart{display:flex;gap:20px}
+  #moneyGraph.expanded .money-chart{gap:8px}
+  #moneyGraph.expanded .money-bars{gap:4px;padding:0 2px}
+  #moneyGraph.expanded .money-bar-val{font-size:11px}
+  #moneyGraph.expanded .money-week-label{font-size:14px}
+  .money-gate[data-lock="open"] .money-chart{cursor:pointer}
   .money-group{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
   .money-bars{position:relative;display:flex;gap:8px;height:204px;padding:0 4px}
   .money-zero{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#46543f;z-index:1}
@@ -1393,7 +1400,8 @@
 
       <div class="money-wrap" id="moneyGraph">
         <h3 class="money-h">Money In vs Money Won</h3>
-        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. Plays with no recorded figures are left out entirely. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath.</p>
+        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart or the button below for the full history.</p>
+        <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 7 weeks</button>
         <div class="money-person">
           <h4 class="money-person-h">Welly</h4>
           <div class="money-panels">
@@ -5187,7 +5195,14 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
    sit under a Welly or Gordo heading inside each week, and the free
    record's category headings name the person ("Welly's Play of the
    Day", "Gordo's Long Shots", and so on). A week where a person has
-   no recorded wagers simply never appears on their chart.
+   no recorded wagers still appears on their chart as $0.00 wagered
+   and $0 won — every week on the record shows a wagered figure,
+   even when it is $0.00. By default each chart shows only the last
+   3 weeks (newest three: UFC 335, Riyadh, Doha), so the labels fit
+   cleanly with room to spare; tapping a chart, or the button above
+   the charts, opens the full history — all 7 weeks — and the track
+   record below it, and tapping again goes back to the last 3.
+   Totals under each chart cover only the weeks shown.
    The charts follow the site's usual gates. The Play of the Day and
    Long Shot charts render only for a signed-in fan account; the VIP
    charts render only when window.__fofVipUnlocked says the account
@@ -5198,6 +5213,26 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
    through the VIP content loader's __fofMoneySync calls, exactly
    like the other gated sections. */
 (function(){
+  /* Every week on the record, oldest first. Each chart is seeded
+     with all seven at $0, so a week with no recorded wager for
+     that person and category still shows as $0.00 wagered / $0
+     won instead of disappearing. Recorded figures then add on
+     top of the seeded zeros, so nothing recorded ever changes. */
+  var MONEY_WEEKS = ['Oct 24', 'Oct 31', 'Nov 7', 'UFC 334', 'Doha', 'Riyadh', 'UFC 335'];
+  var MONEY_DEFAULT_WEEKS = 3;
+  var moneyExpanded = false;
+  function seedWeeks(map, order){
+    MONEY_WEEKS.forEach(function(label){ newWeek(map, order, label); });
+  }
+  function sortWeeksOldestFirst(order){
+    return order.slice().sort(function(a, b){
+      var ia = MONEY_WEEKS.indexOf(a.label), ib = MONEY_WEEKS.indexOf(b.label);
+      if(ia === -1 && ib === -1) return 0;
+      if(ia === -1) return 1;
+      if(ib === -1) return -1;
+      return ia - ib;
+    });
+  }
   function parseMoney(text){
     var m = String(text == null ? '' : text).replace(/,/g, '').match(/\$\s*(\d+(?:\.\d{1,2})?)/);
     return m ? parseFloat(m[1]) : null;
@@ -5245,6 +5280,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   }
   function collectVipWeeks(person){
     var map = {}, order = [];
+    seedWeeks(map, order);
     var countedTitles = {};
     document.querySelectorAll('[data-subpanel="vip"] .vip-week').forEach(function(wk){
       var titleEl = wk.querySelector('.vip-week-title');
@@ -5286,30 +5322,26 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
         addPlay(newWeek(map, order, h.week), wager, payout, String(h.status || '').toUpperCase());
       });
     }
-    /* The VIP weeks sit newest first on the record; the chart reads
-       oldest to newest, left to right. */
-    var weeks = order.reverse();
     /* This card's picks are not on the track record yet — they live
        in VIP Plays until the card is done — so the current card's
-       money is read from the picks loaded there and added as the
-       newest week, under the same Welly / Gordo headings there. The
-       same picks are never counted twice: the track record above
-       only holds settled weeks. */
-    var cur = null, curWho = null;
+       money is read from the picks loaded there and added to the
+       seeded UFC 335 week, under the same Welly / Gordo headings
+       there. The same picks are never counted twice: the track
+       record above only holds settled weeks. */
+    var curWho = null;
     document.querySelectorAll('[data-subpanel="vipplays"] .vip-who, [data-subpanel="vipplays"] article.vip-pick').forEach(function(node){
       if(node.classList.contains('vip-who')){ curWho = whoOf(node.textContent); return; }
       if(curWho !== person) return;
       var r = readVipPick(node);
       if(!r) return;
-      if(!cur) cur = { label: 'UFC 335', wagered: 0, won: 0, lost: 0, plays: 0 };
-      addPlay(cur, r.wager, r.payout, r.status);
+      addPlay(newWeek(map, order, 'UFC 335'), r.wager, r.payout, r.status);
     });
-    if(cur) weeks.push(cur);
-    return weeks;
+    return sortWeeksOldestFirst(order);
   }
   function collectFreeWeeks(catTest, minTs, person){
     var panel = document.querySelector('[data-subpanel="record-potd"]');
     var map = {}, order = [];
+    seedWeeks(map, order);
     if(!panel) return order;
     var cat = '', card = '', cardOk = false, who = null;
     panel.querySelectorAll('.rec-cat-h, .rec-card-h, li.rec-entry').forEach(function(node){
@@ -5336,8 +5368,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var status = tag ? tag.textContent.trim().toUpperCase() : '';
       addPlay(newWeek(map, order, card), parseFloat(wm[1].replace(/,/g, '')), parseFloat(pm[1].replace(/,/g, '')), status);
     });
-    /* The free record lists its cards oldest first already. */
-    return order;
+    /* The free record lists its cards oldest first already; the
+       sort keeps the seeded weeks in that order even if a card
+       heading ever arrives under an unexpected label. */
+    return sortWeeksOldestFirst(order);
   }
   function collectPotdWeeks(person){
     return collectFreeWeeks(function(cat){ return cat.indexOf('Play of the Day') !== -1; }, null, person);
@@ -5401,15 +5435,19 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var totals = document.getElementById(totalsId);
     chart.removeAttribute('aria-hidden');
     chart.innerHTML = '';
+    /* Default view is the last 3 weeks (newest three); the full
+       history shows all weeks. Totals cover only the weeks shown. */
+    var shown = moneyExpanded ? weeks : weeks.slice(-MONEY_DEFAULT_WEEKS);
+    var scope = moneyExpanded ? ('All ' + weeks.length + ' weeks') : ('Last ' + shown.length + ' weeks');
     var max = 0, tw = 0, two = 0, tl = 0;
-    weeks.forEach(function(w){
+    shown.forEach(function(w){
       var outcome = w.won - w.lost;
       if(w.wagered > max) max = w.wagered;
       if(Math.abs(outcome) > max) max = Math.abs(outcome);
       tw += w.wagered; two += w.won; tl += w.lost;
     });
     if(empty) empty.hidden = weeks.length > 0;
-    weeks.forEach(function(w){
+    shown.forEach(function(w){
       var outcome = w.won - w.lost;
       var group = document.createElement('div');
       group.className = 'money-group';
@@ -5431,10 +5469,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       chart.appendChild(group);
     });
     if(totals){
-      if(!weeks.length){ totals.textContent = ''; }
+      if(!shown.length){ totals.textContent = ''; }
       else {
         var net = two - tw;
-        totals.innerHTML = 'Total wagered <strong>' + fmt(tw) + '</strong> &nbsp;\u00B7&nbsp; Total won <strong' + (two > 0 ? ' class="pos"' : '') + '>' + fmt(two) + '</strong> &nbsp;\u00B7&nbsp; Total lost <strong' + (tl > 0 ? ' class="neg"' : '') + '>' + fmtLost(tl) + '</strong> &nbsp;\u00B7&nbsp; Net <strong class="' + (net < 0 ? 'neg' : 'pos') + '">' + fmtNet(net) + '</strong>';
+        totals.innerHTML = scope + ' &nbsp;\u00B7&nbsp; Total wagered <strong>' + fmt(tw) + '</strong> &nbsp;\u00B7&nbsp; Total won <strong' + (two > 0 ? ' class="pos"' : '') + '>' + fmt(two) + '</strong> &nbsp;\u00B7&nbsp; Total lost <strong' + (tl > 0 ? ' class="neg"' : '') + '>' + fmtLost(tl) + '</strong> &nbsp;\u00B7&nbsp; Net <strong class="' + (net < 0 ? 'neg' : 'pos') + '">' + fmtNet(net) + '</strong>';
       }
     }
   }
@@ -5500,9 +5538,34 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     renderGated('moneyPotdWellyChart', 'moneyPotdWellyEmpty', 'moneyPotdWellyTotals', signedIn ? collectPotdWeeks('welly') : [], signedIn);
     renderGated('moneyPotdGordoChart', 'moneyPotdGordoEmpty', 'moneyPotdGordoTotals', signedIn ? collectPotdWeeks('gordo') : [], signedIn);
   }
+  function syncMoneyToggle(){
+    var wrap = document.getElementById('moneyGraph');
+    if(wrap) wrap.classList.toggle('expanded', moneyExpanded);
+    var btn = document.getElementById('moneyToggle');
+    if(btn){
+      btn.setAttribute('aria-expanded', moneyExpanded ? 'true' : 'false');
+      btn.textContent = moneyExpanded ? 'Show last 3 weeks' : 'Show full history — all 7 weeks';
+    }
+  }
+  function toggleMoneyExpanded(){
+    moneyExpanded = !moneyExpanded;
+    syncMoneyToggle();
+    syncMoney();
+  }
+  function wireMoneyToggle(){
+    var btn = document.getElementById('moneyToggle');
+    if(btn && !btn.__fofWired){ btn.__fofWired = true; btn.addEventListener('click', toggleMoneyExpanded); }
+    /* Tapping an unlocked chart opens the same deeper dive. Locked
+       charts sit behind their veil, so a tap there never reaches
+       the chart and never toggles anything. */
+    ['moneyVipWellyChart', 'moneyVipGordoChart', 'moneyLongWellyChart', 'moneyLongGordoChart', 'moneyPotdWellyChart', 'moneyPotdGordoChart'].forEach(function(id){
+      var c = document.getElementById(id);
+      if(c && !c.__fofWired){ c.__fofWired = true; c.addEventListener('click', toggleMoneyExpanded); c.setAttribute('title', 'Tap to see the full history'); }
+    });
+  }
   window.__fofMoneySync = syncMoney;
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncMoney);
-  else syncMoney();
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ wireMoneyToggle(); syncMoneyToggle(); syncMoney(); });
+  else { wireMoneyToggle(); syncMoneyToggle(); syncMoney(); }
 })();
 </script>
 </body>
