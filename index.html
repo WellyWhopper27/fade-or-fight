@@ -663,6 +663,37 @@
   #moneyGraph.expanded .money-bar-val{font-size:11px}
   #moneyGraph.expanded .money-week-label{font-size:14px}
   .money-gate[data-lock="open"] .money-chart{cursor:pointer}
+  /* One chart, big: tapping a money chart opens just that chart in
+     a large modal with all 7 weeks and roomy bars, so the week
+     labels and the won and wagered figures never overlap. The
+     modal chart scrolls sideways on a narrow phone screen rather
+     than squeezing the labels together. */
+  .money-modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
+  .money-modal.open{display:flex}
+  .money-modal-backdrop{position:fixed;inset:0;background:rgba(4,7,4,.78)}
+  .money-modal-card{position:relative;width:100%;max-width:960px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  .money-modal.vip .money-modal-card{border-color:rgba(212,175,55,.55)}
+  .money-modal.vip .money-modal-h{color:var(--gold-bright)}
+  .money-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .money-modal-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;line-height:1;margin:0}
+  .money-modal-close{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);width:36px;height:36px;font-size:16px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .money-modal-close:hover{background:rgba(46,160,67,.14)}
+  .money-modal-chart{overflow-x:auto;padding-bottom:4px}
+  .money-modal .money-chart{gap:26px;min-width:560px}
+  .money-modal .money-bars{height:280px;gap:14px;padding:0 6px}
+  .money-modal .money-bar{max-width:64px}
+  .money-modal .money-bar-val{font-size:14px}
+  .money-modal .money-week-label{font-size:19px}
+  .money-modal .money-group{min-width:64px}
+  @media (max-width:680px){
+    .money-modal{padding:12px 8px}
+    .money-modal-card{padding:16px 14px 14px}
+    .money-modal-h{font-size:24px}
+    .money-modal .money-chart{gap:20px;min-width:620px}
+    .money-modal .money-bars{height:240px}
+    .money-modal .money-bar-val{font-size:11.5px}
+    .money-modal .money-week-label{font-size:16px}
+  }
   .money-group{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
   .money-bars{position:relative;display:flex;gap:8px;height:204px;padding:0 4px}
   .money-zero{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#46543f;z-index:1}
@@ -1400,7 +1431,7 @@
 
       <div class="money-wrap" id="moneyGraph">
         <h3 class="money-h">Money In vs Money Won</h3>
-        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart or the button below for the full history.</p>
+        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts $0 so far. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart to open it bigger, or the button below for the full history.</p>
         <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 7 weeks</button>
         <div class="money-person">
           <h4 class="money-person-h">Welly</h4>
@@ -5430,7 +5461,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     col.appendChild(bar);
     return col;
   }
-  function renderPanel(chartId, emptyId, totalsId, weeks){
+  function renderPanel(chartId, emptyId, totalsId, weeks, forceAll){
     var chart = document.getElementById(chartId);
     if(!chart) return;
     var empty = document.getElementById(emptyId);
@@ -5438,9 +5469,11 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     chart.removeAttribute('aria-hidden');
     chart.innerHTML = '';
     /* Default view is the last 3 weeks (newest three); the full
-       history shows all weeks. Totals cover only the weeks shown. */
-    var shown = moneyExpanded ? weeks : weeks.slice(-MONEY_DEFAULT_WEEKS);
-    var scope = moneyExpanded ? ('All ' + weeks.length + ' weeks') : ('Last ' + shown.length + ' weeks');
+       history shows all weeks. Totals cover only the weeks shown.
+       The big modal view always shows all weeks. */
+    var showAll = forceAll || moneyExpanded;
+    var shown = showAll ? weeks : weeks.slice(-MONEY_DEFAULT_WEEKS);
+    var scope = showAll ? ('All ' + weeks.length + ' weeks') : ('Last ' + shown.length + ' weeks');
     var max = 0, tw = 0, two = 0, tl = 0;
     shown.forEach(function(w){
       if(w.wagered > max) max = w.wagered;
@@ -5544,6 +5577,9 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     renderGated('moneyLongGordoChart', 'moneyLongGordoEmpty', 'moneyLongGordoTotals', signedIn ? collectLongShotWeeks('gordo') : [], signedIn);
     renderGated('moneyPotdWellyChart', 'moneyPotdWellyEmpty', 'moneyPotdWellyTotals', signedIn ? collectPotdWeeks('welly') : [], signedIn);
     renderGated('moneyPotdGordoChart', 'moneyPotdGordoEmpty', 'moneyPotdGordoTotals', signedIn ? collectPotdWeeks('gordo') : [], signedIn);
+    /* Keep an open modal in step: re-render it from the same
+       collectors, or shut it if its gate has locked. */
+    if(moneyModalChartId) renderMoneyModal();
   }
   function syncMoneyToggle(){
     var wrap = document.getElementById('moneyGraph');
@@ -5559,21 +5595,97 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     syncMoneyToggle();
     syncMoney();
   }
+  /* One chart, big: tapping a chart opens just that chart in a
+     large modal with all 7 weeks and roomy bars, so the week
+     labels and the won and wagered figures never overlap. The
+     modal re-collects the chart's weeks on open, so it always
+     shows the same data as the chart itself. */
+  var MONEY_MODAL_SPECS = {
+    moneyVipWellyChart: { title: 'VIP Money — Welly', vip: true, collect: function(){ return collectVipWeeks('welly'); }, unlocked: function(){ return !!window.__fofVipUnlocked; } },
+    moneyVipGordoChart: { title: 'VIP Money — Gordo', vip: true, collect: function(){ return collectVipWeeks('gordo'); }, unlocked: function(){ return !!window.__fofVipUnlocked; } },
+    moneyLongWellyChart: { title: 'Long Shot Money — Welly', vip: false, collect: function(){ return collectLongShotWeeks('welly'); }, unlocked: function(){ return !!(window.__fofGetUser && window.__fofGetUser()); } },
+    moneyLongGordoChart: { title: 'Long Shot Money — Gordo', vip: false, collect: function(){ return collectLongShotWeeks('gordo'); }, unlocked: function(){ return !!(window.__fofGetUser && window.__fofGetUser()); } },
+    moneyPotdWellyChart: { title: 'Play of the Day Money — Welly', vip: false, collect: function(){ return collectPotdWeeks('welly'); }, unlocked: function(){ return !!(window.__fofGetUser && window.__fofGetUser()); } },
+    moneyPotdGordoChart: { title: 'Play of the Day Money — Gordo', vip: false, collect: function(){ return collectPotdWeeks('gordo'); }, unlocked: function(){ return !!(window.__fofGetUser && window.__fofGetUser()); } }
+  };
+  var moneyModalChartId = null;
+  var moneyModalReturnFocus = null;
+  function moneyModalEl(){ return document.getElementById('moneyModal'); }
+  function renderMoneyModal(){
+    var modal = moneyModalEl();
+    if(!modal || !moneyModalChartId) return;
+    var spec = MONEY_MODAL_SPECS[moneyModalChartId];
+    if(!spec) return;
+    if(!spec.unlocked()){ closeMoneyModal(); return; }
+    var title = document.getElementById('moneyModalTitle');
+    if(title) title.textContent = spec.title;
+    modal.classList.toggle('vip', !!spec.vip);
+    renderPanel('moneyModalChart', 'moneyModalEmpty', 'moneyModalTotals', spec.collect(), true);
+  }
+  function openMoneyModal(chartId){
+    var modal = moneyModalEl();
+    var spec = MONEY_MODAL_SPECS[chartId];
+    if(!modal || !spec) return;
+    /* Only an unlocked chart opens: the gate is the ground
+       truth, so a locked chart can never open its figures. */
+    var chart = document.getElementById(chartId);
+    var gate = chart && chart.closest ? chart.closest('.money-gate') : null;
+    if(!gate || gate.getAttribute('data-lock') !== 'open') return;
+    if(!spec.unlocked()) return;
+    moneyModalChartId = chartId;
+    moneyModalReturnFocus = document.activeElement;
+    renderMoneyModal();
+    modal.hidden = false;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if(!modal.__fofWired){
+      modal.__fofWired = true;
+      var closeBtn = document.getElementById('moneyModalClose');
+      if(closeBtn) closeBtn.addEventListener('click', closeMoneyModal);
+      modal.querySelectorAll('[data-money-close]').forEach(function(el){ el.addEventListener('click', closeMoneyModal); });
+    }
+    var closeBtn2 = document.getElementById('moneyModalClose');
+    if(closeBtn2) closeBtn2.focus();
+  }
+  function closeMoneyModal(){
+    var modal = moneyModalEl();
+    if(!modal) return;
+    moneyModalChartId = null;
+    modal.classList.remove('open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(moneyModalReturnFocus && moneyModalReturnFocus.focus) moneyModalReturnFocus.focus();
+    moneyModalReturnFocus = null;
+  }
   function wireMoneyToggle(){
     var btn = document.getElementById('moneyToggle');
     if(btn && !btn.__fofWired){ btn.__fofWired = true; btn.addEventListener('click', toggleMoneyExpanded); }
-    /* Tapping an unlocked chart opens the same deeper dive. Locked
-       charts sit behind their veil, so a tap there never reaches
-       the chart and never toggles anything. */
-    ['moneyVipWellyChart', 'moneyVipGordoChart', 'moneyLongWellyChart', 'moneyLongGordoChart', 'moneyPotdWellyChart', 'moneyPotdGordoChart'].forEach(function(id){
+    /* Tapping an unlocked chart opens that one chart big, on its
+       own, in the modal. Locked charts sit behind their veil, so
+       a tap there never reaches the chart and never opens it. */
+    Object.keys(MONEY_MODAL_SPECS).forEach(function(id){
       var c = document.getElementById(id);
-      if(c && !c.__fofWired){ c.__fofWired = true; c.addEventListener('click', toggleMoneyExpanded); c.setAttribute('title', 'Tap to see the full history'); }
+      if(c && !c.__fofWired){ c.__fofWired = true; c.addEventListener('click', function(){ openMoneyModal(id); }); c.setAttribute('title', 'Tap to open a bigger view'); }
     });
+    if(!document.__fofMoneyModalEsc){ document.__fofMoneyModalEsc = true; document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMoneyModal(); }); }
   }
   window.__fofMoneySync = syncMoney;
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ wireMoneyToggle(); syncMoneyToggle(); syncMoney(); });
   else { wireMoneyToggle(); syncMoneyToggle(); syncMoney(); }
 })();
 </script>
+<div class="money-modal" id="moneyModal" hidden role="dialog" aria-modal="true" aria-labelledby="moneyModalTitle">
+  <div class="money-modal-backdrop" data-money-close></div>
+  <div class="money-modal-card">
+    <div class="money-modal-head">
+      <h3 class="money-modal-h" id="moneyModalTitle"></h3>
+      <button class="money-modal-close" id="moneyModalClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="money-legend"><span class="ml-in">Wagered</span><span class="ml-won">Outcome won</span><span class="ml-lost">Outcome lost</span></div>
+    <div class="money-modal-chart"><div class="money-chart" id="moneyModalChart"></div></div>
+    <p class="money-empty" id="moneyModalEmpty" hidden></p>
+    <p class="money-totals" id="moneyModalTotals"></p>
+  </div>
+</div>
 </body>
 </html>
