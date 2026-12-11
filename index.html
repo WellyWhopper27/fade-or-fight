@@ -4027,7 +4027,21 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
          under the entitlement now known instead of fetching again —
          otherwise those slots would keep the signed-out placeholder
          even though the content check already ran. */
-      if(vipContentLoaded) applyVipContent();
+      if(vipContentLoaded && vipContentMap && !Object.keys(vipContentMap).length){
+        /* An earlier fetch finished empty — e.g. it ran while the
+           sign-in token was stale or mid-refresh, so the store
+           returned no rows to an entitled account. Never cache that
+           empty result for the whole visit: this auth event (sign-in,
+           token refresh, session restore) is a fresh chance, so
+           fetch again instead of leaving the VIP picks, track
+           record, notes and money chart blank until a manual reload. */
+        vipContentLoaded = false;
+        window.__fofVipContentLoaded = false;
+        vipFetchAttempts = 0;
+        document.querySelectorAll('[data-vip-slot]').forEach(function(slot){ slot.removeAttribute('data-vip-state'); });
+        showVipLoading(); loadVipContent();
+      }
+      else if(vipContentLoaded) applyVipContent();
       else { showVipLoading(); loadVipContent(); }
     }
     else clearVipContent();
@@ -4055,6 +4069,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
      flight across that change is stale — its result is dropped
      instead of re-opening sections for someone now signed out. */
   var vipFetchGen = 0;
+  /* Bounded retries for a fetch that comes back empty or failed
+     while an entitled account is signed in — see finishVipContent. */
+  var vipFetchAttempts = 0;
+  var vipRetryTimer = null;
   function slotWrap(slot){ return slot.closest ? slot.closest('.lock-wrap') : null; }
   /* Entitled and the fetch is on its way: lift the veil now and say
      the picks are loading, rather than leaving the locked card up
@@ -4090,9 +4108,26 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     }
     return '<p class="vip-gated-note">You\u2019re signed in with VIP access, so this is unlocked for you. Welly\u2019s UFC 335 VIP picks have not been posted yet \u2014 they will load here as soon as they are added.</p>';
   }
-  function finishVipContent(map, gen){
+  function finishVipContent(map, gen, retryable){
     if(gen != null && gen !== vipFetchGen) return;
     vipContentBusy = false;
+    /* Empty, failed or timed-out fetch for an entitled account:
+       that is a transient state (stale/refreshing token, a network
+       blip), not proof the store is empty — the store holds the
+       VIP picks, track record, notes and money history. Retry a
+       few times with a growing pause instead of caching the empty
+       result as "loaded" and leaving every VIP section and the
+       VIP money chart at $0.00 for the rest of the visit. Only
+       after the retries run out does the empty state settle, and
+       even then the next auth event re-fetches (see setLocks). */
+    if(retryable && vipEntitlement && vipFetchAttempts < 4){
+      if(vipRetryTimer) clearTimeout(vipRetryTimer);
+      vipRetryTimer = setTimeout(function(){
+        vipRetryTimer = null;
+        if(vipEntitlement && !vipContentLoaded) loadVipContent();
+      }, 1500 * vipFetchAttempts);
+      return;
+    }
     vipContentMap = map;
     vipContentLoaded = true;
     window.__fofVipContent = map;
@@ -4100,32 +4135,51 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     applyVipContent();
   }
   function loadVipContent(){
-    if(vipContentLoaded || vipContentBusy) return;
+    if(vipContentLoaded || vipContentBusy || vipRetryTimer) return;
     var gen = vipFetchGen;
     var c = client();
-    if(!c){ finishVipContent({}, gen); return; }
+    if(!c){ finishVipContent({}, gen, true); return; }
     vipContentBusy = true;
+    vipFetchAttempts++;
     var settled = false;
     var timer = setTimeout(function(){
       if(settled) return;
       settled = true;
-      finishVipContent({}, gen);
+      finishVipContent({}, gen, true);
     }, 10000);
-    c.from('vip_content').select('content_key,payload').then(function(res){
+    function query(){
       if(settled) return;
-      settled = true;
-      clearTimeout(timer);
-      var map = {};
-      if(!res.error && res.data){
-        res.data.forEach(function(r){ map[r.content_key] = r.payload; });
-      }
-      finishVipContent(map, gen);
-    }, function(){
-      if(settled) return;
-      settled = true;
-      clearTimeout(timer);
-      finishVipContent({}, gen);
-    });
+      c.from('vip_content').select('content_key,payload').then(function(res){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        var map = {};
+        if(!res.error && res.data){
+          res.data.forEach(function(r){ map[r.content_key] = r.payload; });
+        }
+        finishVipContent(map, gen, !!res.error || !Object.keys(map).length);
+      }, function(){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        finishVipContent({}, gen, true);
+      });
+    }
+    /* Ask the client for the current session first, so an expired
+       access token is refreshed before the store query goes out
+       with it and the read policy returns no rows. */
+    if(c.auth && c.auth.getSession){
+      c.auth.getSession().then(function(res){
+        if(settled) return;
+        if(vipEntitlement && !(res && res.data && res.data.session)){
+          settled = true;
+          clearTimeout(timer);
+          finishVipContent({}, gen, true);
+          return;
+        }
+        query();
+      }, function(){ query(); });
+    } else query();
   }
   window.__fofLoadVipContent = loadVipContent;
   /* Settled VIP money figures are not shipped in this page either.
@@ -4209,6 +4263,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   }
   function clearVipContent(){
     vipFetchGen++;
+    vipFetchAttempts = 0;
+    if(vipRetryTimer){ clearTimeout(vipRetryTimer); vipRetryTimer = null; }
     vipContentBusy = false;
     vipContentLoaded = false;
     window.__fofVipContentLoaded = false;
