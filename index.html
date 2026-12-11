@@ -187,6 +187,13 @@
   .countdown .cd-label{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--on-black-muted)}
   .countdown .cd-value{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1.1;color:#fff}
   .countdown .cd-value span{color:var(--green-bright)}
+  .pick-last-call{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#000;color:#fff;border:1px solid #223022;border-left:5px solid var(--green-bright);border-radius:12px;padding:13px 16px;margin:14px 0}
+  .pick-last-call .plc-label{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;line-height:1;color:var(--green-bright)}
+  .pick-last-call .plc-sub{font-size:13px;font-weight:700;color:#c9d8c9;margin-top:3px}
+  .pick-last-call .plc-value{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:32px;line-height:1;color:#fff;white-space:nowrap}
+  .pick-last-call .plc-value span{color:var(--green-bright)}
+  .pick-last-call.is-locked{border-left-color:#d33}
+  .pick-last-call.is-locked .plc-label,.pick-last-call.is-locked .plc-value{color:#ff6b6b}
   .fight-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
   .fight{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center}
   .fight-num{width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--green-bright);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px}
@@ -1132,14 +1139,14 @@
     <div class="eyebrow">Fade or Fight — Hub</div>
     <div class="hero-rot" id="heroRot">
       <h1 id="heroHead">Welly leads.<br><em>Gordo's closing.</em></h1>
-      <p id="heroSub">Welly leads Gordo 78 to 58 all time, and UFC 335 picks lock Friday night. Get your sheet in and chase the board.</p>
+      <p id="heroSub">Welly leads Gordo 78 to 58 all time, and UFC 335 sheets are due Saturday 2:00 PM Edmonton. Get your sheet in and chase the board.</p>
     </div>
     <div class="snap-chips">
       <span class="snap-chip">All-time pick 'ems — <strong>Welly 78 · Gordo 58</strong></span>
       <span class="snap-chip">Next card — <strong>UFC 335 · Sat, Dec 12</strong></span>
     </div>
     <div class="hero-cta-row">
-      <span class="hero-cta-note">Fill out <strong>your own UFC 335 pick 'ems sheet</strong> — all 13 fights. Sign in with a free fan account, then submit before picks lock <strong>Fri night, Dec 11</strong>.</span>
+      <span class="hero-cta-note">Fill out <strong>your own UFC 335 pick 'ems sheet</strong> — all 13 fights. Sign in with a free fan account, then submit before last call <strong>Saturday 2:00 PM Edmonton</strong>, 2 hours before early prelims.</span>
     </div>
   </div>
 </div>
@@ -1238,7 +1245,7 @@
       <div class="timeline">
         <div class="tl-row"><div class="tl-date"><span class="dow">Wednesday</span><span class="dnum">Dec 9</span></div><div class="tl-body"><h4>Cut-watch checkpoint</h4><p>The midweek checkpoint on Oliveira's eyebrow cut — see Card News for the latest.</p></div></div>
         <div class="tl-row"><div class="tl-date"><span class="dow">Thursday</span><span class="dnum">Dec 10</span></div><div class="tl-body"><h4>Fight previews + pick 'ems</h4><p>All 5 main-card previews go out, plus the Fight Pick 'Ems post for Oliveira vs Lopes. Thursdays are when fight previews and pick 'ems go out — every fight week. All 5 preview drafts are already built — Phillips/Ewing, Pinas/Ewert, Moreno/Johnson, Pereira/Pavlovich, Oliveira/Lopes.</p><span class="lean-chip">Leans: TBD — none posted yet</span></div></div>
-        <div class="tl-row"><div class="tl-date"><span class="dow">Friday</span><span class="dnum">Dec 11</span></div><div class="tl-body"><h4>Picks night &amp; weigh-ins</h4><p>Weigh-ins during the day, then Welly and Gordo lock their full-card pick 'ems — every fight on the 13-bout card, head-to-head.</p></div></div>
+        <div class="tl-row"><div class="tl-date"><span class="dow">Friday</span><span class="dnum">Dec 11</span></div><div class="tl-body"><h4>Weigh-ins</h4><p>Weigh-ins during the day. Pick 'ems sheets are due Saturday 2:00 PM Edmonton, 2 hours before early prelims, every fight on the 13-bout card.</p></div></div>
         <div class="tl-row fight-night"><div class="tl-date"><span class="dow">Saturday</span><span class="dnum">Dec 12</span></div><div class="tl-body"><h4>Fight night — UFC 335</h4><p>T-Mobile Arena, Las Vegas. Main card at 8 PM Edmonton. Welly's 20-point lead is on the line — Gordo needs a Riyadh-sized night, and then some.</p></div></div>
         <div class="tl-row"><div class="tl-date"><span class="dow">Sunday</span><span class="dnum">Dec 13</span></div><div class="tl-body"><h4>Recap</h4><p>Scored pick 'ems sheet, results, and the updated all-time tally — the leaderboard gets its new numbers.</p></div></div>
       </div>
@@ -1306,7 +1313,7 @@
       </ul>
       <h4>What is left</h4>
       <p>Ceremonial faceoffs go down Friday night at T-Mobile Arena, and then it is just the wait. UFC 335 is the final card of 2026, Saturday December 12 in Las Vegas. Early prelims start at 4 PM, prelims at 6 PM, main card at 8 PM Edmonton time.</p>
-      <p>Pick 'ems lock Friday night, so if you are getting a sheet in, now is the time. Fade with us or fight with us.</p>
+      <p>Pick 'ems sheets are due Saturday 2:00 PM Edmonton, 2 hours before early prelims, so if you are getting a sheet in, now is the time. Fade with us or fight with us.</p>
     </article>
 
     <article class="news-post">
@@ -2213,7 +2220,7 @@
     <div class="subpanel" data-subpanel="nextsheet">
       <div class="sheet-wrap">
         <div class="sheet-banner">
-          <div><div class="sb-title">UFC 335 — Pick 'Ems Sheet</div><div class="sb-sub">Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas · Picks lock Fri night, Dec 11</div></div>
+          <div><div class="sb-title">UFC 335 — Pick 'Ems Sheet</div><div class="sb-sub">Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas · Sheets due Sat 2:00 PM Edmonton</div></div>
           <span class="sheet-status">Welly's picks in · Gordo's picks in</span>
         </div>
         <div class="sheet-row head" aria-hidden="true"><div class="sheet-cell">#</div><div class="sheet-cell">Fight</div><div class="sheet-cell">Welly — Winner / Method / Round</div><div class="sheet-cell">Gordo — Winner / Method / Round</div><div class="sheet-cell">Result — Winner / Method / Round</div></div>
@@ -2240,6 +2247,7 @@
           <div><div class="cb-title">Community Pick 'Ems — Your Turn</div><div class="cb-sub">Make Your Own Sheet — UFC 335 · Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas</div></div>
           <span class="cp-progress" id="cpProgress">0 / 13 picked</span>
         </div>
+        <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday 2:00 PM Edmonton, 2 hours before early prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
         <p class="cp-intro">Now it's your turn. <strong>Build your own pick 'ems sheet for all 13 UFC 335 fights</strong> — tap a winner, pick the method — <strong>KO, DEC or SUB</strong> — and call the round. Your picks build up live below, and your finished sheet is waiting at the bottom. Leans, not locks.</p>
         <div class="cp-bar" aria-hidden="true"><i id="cpBarFill"></i></div>
         <div class="cp-list" id="cpList"></div>
@@ -2255,7 +2263,7 @@
           </div>
         </div>
       </div>
-      <p class="bouts-note">Finish all 13 fights, sign in with your free fan account and hit <strong>Submit my sheet</strong> to send it in — your sheet runs against Welly and Gordo on fight night, and your score lands on the <a href="#board" data-goto="board" style="color:var(--green);font-weight:800">Community Leaderboard</a> once the results are in. You can still copy your sheet and drop it in the Discord too.</p>
+      <p class="bouts-note">Finish all 13 fights and hit <strong>Submit my sheet</strong> before Saturday 2:00 PM Edmonton to send it in — your sheet runs against Welly and Gordo on fight night, and your score lands on the <a href="#board" data-goto="board" style="color:var(--green);font-weight:800">Community Leaderboard</a> once the results are in. You can still copy your sheet and drop it in the Discord too.</p>
 
     </div>
 
@@ -2278,7 +2286,7 @@
       </div>
       <div class="two-col">
         <div class="info-block"><h3>Every fight, every card</h3><p>Pick 'ems cover <strong>every single fight</strong> on the card — not just the main card. Welly vs Gordo, head-to-head, scored on winner and method.</p></div>
-        <div class="info-block"><h3>Picks night</h3><p>Picks lock on <strong>Friday night of fight week</strong>. For UFC 335 that's Fri, Dec 11 — all 13 bouts. The full card gets picked in the Discord on fight week.</p></div>
+        <div class="info-block"><h3>Pick 'Ems Last Call</h3><p>Sheets are due <strong>Saturday 2:00 PM Edmonton</strong>, 2 hours before early prelims. For UFC 335 that is Sat, Dec 12, all 13 bouts. After 2:00 PM Edmonton, submissions lock.</p></div>
       </div>
     </div>
   </section>
@@ -2293,6 +2301,7 @@
           <span class="clb-status">Board opens after UFC 335</span>
         </div>
         <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, 52 points on the board</strong> across all 13 fights — and the top fans sit right here, ranked by score. Welly's sheet is on the board too — tap any row to see that person's full 13 picks.</p>
+        <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday 2:00 PM Edmonton, 2 hours before early prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
         <div class="clb-views" role="tablist" aria-label="Leaderboard views">
           <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
           <button type="button" class="clb-view-btn" data-clb-view="alltime" role="tab" aria-selected="false">All-Time</button>
@@ -2322,7 +2331,7 @@
         </div>
         <div class="clb-how">
           <h4>How to get on the board</h4>
-          <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before picks lock on <strong>Fri night, Dec 11</strong>. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
+          <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before last call on <strong>Saturday 2:00 PM Edmonton</strong>, 2 hours before early prelims. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
           <div class="clb-links">
             <a class="clb-link primary" href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Share it in the Discord</a>
             <a class="clb-link" href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
@@ -2659,6 +2668,47 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
 
 <script>
 (function(){
+  /* Pick 'Ems Last Call deadline: Sat Dec 12, 2026 2:00 PM in
+     America/Edmonton, 2 hours before early prelims (4:00 PM Edmonton).
+     Converted through Intl with the Edmonton zone named explicitly, so
+     every visitor locks at the same absolute moment regardless of their
+     own clock or timezone. */
+  function zonedTimeToUtcMs(year, month, day, hour, minute, timeZone){
+    var guess = Date.UTC(year, month - 1, day, hour, minute, 0);
+    var parts = new Intl.DateTimeFormat('en-US', {timeZone: timeZone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date(guess));
+    var got = {};
+    parts.forEach(function(part){ got[part.type] = parseInt(part.value, 10); });
+    var asUtc = Date.UTC(got.year, got.month - 1, got.day, got.hour, got.minute, got.second);
+    return guess + (guess - asUtc);
+  }
+  window.__fofPickEmsDeadlineMs = zonedTimeToUtcMs(2026, 12, 12, 14, 0, 'America/Edmonton');
+  window.__fofPickEmsLocked = function(nowMs){
+    return (typeof nowMs === 'number' ? nowMs : Date.now()) >= window.__fofPickEmsDeadlineMs;
+  };
+  (function(){
+    var boxes = document.querySelectorAll('[data-pick-last-call]');
+    if(!boxes.length) return;
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+    function tickLastCall(){
+      var diff = window.__fofPickEmsDeadlineMs - Date.now();
+      var locked = diff <= 0;
+      boxes.forEach(function(box){
+        var value = box.querySelector('[data-pick-last-call-value]');
+        var label = box.querySelector('.plc-label');
+        box.classList.toggle('is-locked', locked);
+        if(label) label.textContent = locked ? "Pick 'Ems Locked" : "Pick 'Ems Last Call";
+        if(!value) return;
+        if(locked){ value.textContent = 'Locked'; return; }
+        var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
+        value.innerHTML = h + '<span>h</span> ' + pad2(m) + '<span>m</span> ' + pad2(s) + '<span>s</span>';
+      });
+      var btn = document.getElementById('cpSubmit');
+      if(btn && locked){ btn.disabled = true; btn.textContent = "Pick 'Ems Locked"; }
+      setTimeout(tickLastCall, 1000);
+    }
+    tickLastCall();
+  })();
+
   /* Countdown */
   var target = new Date('2026-12-12T20:00:00-06:00').getTime();
   var el = document.getElementById('countdown');
@@ -3304,6 +3354,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     /* Submit the finished sheet to the site (Supabase) — needs a fan account */
     var submitBtn = document.getElementById('cpSubmit');
     if(submitBtn) submitBtn.addEventListener('click', function(){
+      if(window.__fofPickEmsLocked && window.__fofPickEmsLocked()){
+        copyMsg.textContent = "Pick 'Ems Locked. Sheets were due Saturday 2:00 PM Edmonton, 2 hours before early prelims. Submitted sheets are unaffected.";
+        return;
+      }
       var done = 0;
       fights.forEach(function(f, i){ if(isComplete(i)) done++; });
       if(done < fights.length){
@@ -3399,9 +3453,9 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Weigh-ins done.<br><em>All 13 official.</em>', sub:'Oliveira survived a brutal cut, Lopes looked smooth, and Tafa missed by a mile. The full weigh-in story is in Fight News.', go:'news' },
       { head:'Public plays<br><em>are printing.</em>', sub:'Play of the Day and Long Shot winnings, tracked on the money bar graph. Every dollar in, every dollar won, right in the Track Record.', go:'money' },
       { head:'Winner worth 2<br><em>starting now.</em>', sub:'UFC 335 scores winner 2, method 1, round 1. Underdog and clean sweep bonuses drop Jan 16. See how it works.', go:'how' },
-      { head:'Picks lock<br><em>Friday night.</em>', sub:'UFC 335 sheets are in and the Welly vs Gordo battle is set. Check the next sheet before the cage door closes.', go:'nextsheet' },
+      { head:'Pick \'ems last call<br><em>Saturday 2 PM.</em>', sub:'Sheets due Saturday 2:00 PM Edmonton, 2 hours before early prelims. Get your sheet in before submissions lock.', go:'nextsheet' },
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets, ranked fight by fight on the Community Leaderboard. Tap any row to see their full 13 picks.', go:'board' },
-      { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 78 to 58 all time, and UFC 335 picks lock Friday night. Get your sheet in and chase the board.', go:'tally' }
+      { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 78 to 58 all time, and UFC 335 sheets are due Saturday 2:00 PM Edmonton. Get your sheet in and chase the board.', go:'tally' }
     ];
     var i = 5, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3772,6 +3826,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
      every failure path hands the builder a clear error to show, so a
      submit can never fail silently. */
   window.__fofSubmitSheet = function(sheet, done){
+    if(window.__fofPickEmsLocked && window.__fofPickEmsLocked()){
+      done("Pick 'Ems Locked. Sheets were due Saturday 2:00 PM Edmonton, 2 hours before early prelims. Submitted sheets are unaffected.");
+      return;
+    }
     var finished = false;
     function finish(msg){ if(finished) return; finished = true; done(msg); }
     var c = client();
