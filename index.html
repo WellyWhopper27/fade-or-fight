@@ -539,6 +539,18 @@
   .top-account strong{color:inherit;font-weight:700}
   .top-account button{appearance:none;border:none;background:transparent;color:inherit;border-radius:0;padding:0;font-weight:700;font-size:13.5px;line-height:1;min-height:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .top-account[hidden]{display:none}
+  .top-account{max-width:100%}
+  .top-account .top-who{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .top-account .top-settings{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border:1px solid #2a3a2a;border-radius:50%;text-decoration:none;font-size:17px;line-height:1}
+  .top-account .top-settings:hover,.top-account .top-settings:focus-visible{border-color:var(--green);color:var(--green-bright);outline:none}
+  .profile-modal-card{max-width:460px}
+  .profile-current{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 16px}
+  .profile-current strong{color:var(--green)}
+  .profile-modal-card .af-note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .profile-actions{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:4px}
+  .profile-actions .auth-btn{width:auto}
+  .profile-actions .auth-btn:first-child{width:100%}
+  @media (max-width:480px){ .profile-actions{grid-template-columns:1fr} .profile-actions .auth-btn{width:100%} }
   /* Gold VIP badge in the top bar — shown only once the signed-in
      account's VIP/admin access has actually been confirmed and the
      locks have opened, so the owner can see his privileges are live. */
@@ -1128,7 +1140,7 @@
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join the Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram — @fade.or.fight</a>
       <a href="#fan-account" id="topSignUp">Create Account / Sign Up</a>
-      <span class="top-account" id="topAccount" hidden><span>Signed in as <strong id="topUsername">Fan</strong></span><span class="top-vip" id="topVip" hidden>VIP</span><button type="button" id="topSignOut">Sign Out</button></span>
+      <span class="top-account" id="topAccount" hidden><span class="top-who">Signed in as <strong id="topUsername">Fan</strong></span><span class="top-vip" id="topVip" hidden>VIP</span><button type="button" class="top-settings" id="topSettings" aria-label="Settings, edit profile" title="Settings">&#9881;</button><button type="button" id="topSignOut">Sign Out</button></span>
       <a href="#controlroom" id="topControl" data-goto="controlroom" class="primary" hidden>Control Room</a>
     </nav>
   </div>
@@ -1205,11 +1217,30 @@
       <div id="authSignedIn" hidden>
         <div class="auth-signedin">
           <div><div class="as-who">Signed in as <strong id="authUsername">Fan</strong></div><div class="as-email" id="authEmail"></div></div>
+          <button type="button" class="auth-btn secondary" id="editProfileBtn">Edit Profile</button>
           <button type="button" class="auth-btn secondary" id="signOutBtn">Sign Out</button>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="sheet-modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="sheet-modal-card profile-modal-card">
+      <button type="button" class="sheet-modal-close" id="profileModalClose" aria-label="Close edit profile">&times;</button>
+      <h3 class="sheet-modal-title" id="profileModalTitle">Edit Profile</h3>
+      <p class="sheet-modal-sub">Settings</p>
+      <p class="profile-current">Current username: <strong id="profileCurrentUsername">Fan</strong></p>
+      <form id="changeUsernameForm">
+        <div class="auth-field"><label for="newUsername">New username</label><input id="newUsername" name="newUsername" type="text" autocomplete="username" maxlength="24" placeholder="Pick a username"></div>
+        <p class="af-note">3 to 24 characters. Letters, numbers, underscore and dot only. Do not use your email address.</p>
+        <div class="profile-actions">
+          <button type="submit" class="auth-btn" id="changeUsernameBtn">Save Username</button>
+          <button type="button" class="auth-btn secondary" id="profileModalCancel">Cancel</button>
+        </div>
+        <p class="auth-msg" id="profileMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 
   <!-- ======== 1. UFC 335 ======== -->
   <section class="panel active" id="panel-ufc335" data-panel="ufc335" aria-labelledby="ufc335-h">
@@ -3551,6 +3582,12 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   var topAccount = document.getElementById('topAccount');
   var topUsername = document.getElementById('topUsername');
   var topControl = document.getElementById('topControl');
+  var profileModal = document.getElementById('profileModal');
+  var profileCurrentUsername = document.getElementById('profileCurrentUsername');
+  var newUsernameInput = document.getElementById('newUsername');
+  var profileMsg = document.getElementById('profileMsg');
+  var changeUsernameBtn = document.getElementById('changeUsernameBtn');
+  var profileLastFocus = null;
   if(!signedOutEl || !signedInEl) return;
 
   function setMsg(text, kind){
@@ -3612,6 +3649,133 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
         }, function(){ finish(false); });
       }, function(){ finish(false); });
     } catch(e){ finish(false); }
+  }
+
+
+  function validateUsername(value){
+    var username = String(value || '').trim();
+    if(!username) return { ok: false, error: 'Enter a username first.' };
+    if(username.indexOf('@') !== -1 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){
+      return { ok: false, error: 'Use a username, not an email address.' };
+    }
+    if(username.length < 3 || username.length > 24){
+      return { ok: false, error: 'Username must be 3 to 24 characters.' };
+    }
+    if(!/^[A-Za-z0-9_.]+$/.test(username)){
+      return { ok: false, error: 'Username can only use letters, numbers, underscore and dot.' };
+    }
+    return { ok: true, username: username };
+  }
+  window.__fofValidateUsername = validateUsername;
+
+  function setProfileMsg(text, kind){
+    if(!profileMsg) return;
+    profileMsg.textContent = text || '';
+    profileMsg.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function openProfileModal(){
+    if(!currentUser || !profileModal) return;
+    profileLastFocus = document.activeElement;
+    if(profileCurrentUsername) profileCurrentUsername.textContent = usernameOf(currentUser);
+    if(newUsernameInput) newUsernameInput.value = '';
+    setProfileMsg('');
+    profileModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(newUsernameInput) newUsernameInput.focus();
+  }
+
+  function closeProfileModal(){
+    if(!profileModal) return;
+    profileModal.hidden = true;
+    document.body.style.overflow = '';
+    if(profileLastFocus && profileLastFocus.focus) profileLastFocus.focus();
+  }
+
+  async function changeUsername(event){
+    event.preventDefault();
+    if(!client || !currentUser){
+      setProfileMsg('Sign in first, then change your username.', 'err');
+      return;
+    }
+    var checked = validateUsername(newUsernameInput ? newUsernameInput.value : '');
+    if(!checked.ok){ setProfileMsg(checked.error, 'err'); return; }
+    var username = checked.username;
+    var oldUsername = usernameOf(currentUser);
+    if(username === oldUsername){
+      setProfileMsg('That is already your username.', 'err');
+      return;
+    }
+    if(changeUsernameBtn) changeUsernameBtn.disabled = true;
+    setProfileMsg('Checking that username...');
+    var profileSaved = false;
+    var entriesSaved = false;
+    try {
+      var checks = await Promise.all([
+        client.from('profiles').select('id,username'),
+        client.from('community_entries').select('user_id,username')
+      ]);
+      if(checks[0].error) throw new Error('Could not check existing usernames. Try again.');
+      if(checks[1].error) throw new Error('Could not check leaderboard usernames. Try again.');
+      var wanted = username.toLowerCase();
+      var reserved = (wanted === 'welly' || wanted === 'gordo') && oldUsername.toLowerCase() !== wanted;
+      var profileTaken = (checks[0].data || []).some(function(row){
+        return row.id !== currentUser.id && String(row.username || '').toLowerCase() === wanted;
+      });
+      var entryTaken = (checks[1].data || []).some(function(row){
+        return row.user_id !== currentUser.id && String(row.username || '').toLowerCase() === wanted;
+      });
+      if(reserved || profileTaken || entryTaken){
+        setProfileMsg('That username is already taken. Pick another one.', 'err');
+        return;
+      }
+
+      setProfileMsg('Saving your new username...');
+      var profileRes = await client.from('profiles')
+        .upsert({ id: currentUser.id, email: currentUser.email || null, username: username }, { onConflict: 'id' })
+        .select('id,username');
+      if(profileRes.error){
+        if(profileRes.error.code === '23505') throw new Error('That username is already taken. Pick another one.');
+        throw new Error('Could not save your profile username. Try again.');
+      }
+      profileSaved = true;
+
+      var entriesRes = await client.from('community_entries')
+        .update({ username: username })
+        .eq('user_id', currentUser.id)
+        .select('id,username');
+      if(entriesRes.error) throw new Error('Your profile saved, but your leaderboard name could not update. Try again.');
+      entriesSaved = true;
+
+      var authRes = await client.auth.updateUser({ data: { username: username } });
+      if(authRes.error) throw new Error('Could not finish saving your username. Try again.');
+
+      if(authRes.data && authRes.data.user) currentUser = authRes.data.user;
+      if(!currentUser.user_metadata) currentUser.user_metadata = {};
+      currentUser.user_metadata.username = username;
+      profileDone[currentUser.id] = true;
+      usernameEl.textContent = username;
+      if(topUsername) topUsername.textContent = username;
+      if(profileCurrentUsername) profileCurrentUsername.textContent = username;
+      if(newUsernameInput) newUsernameInput.value = '';
+      if(window.__fofRefreshBoard) window.__fofRefreshBoard();
+      if(isAdmin(currentUser) && window.__fofAdminChange) window.__fofAdminChange(currentUser);
+      setProfileMsg('Username changed to ' + username + '. Your leaderboard name is updated too.', 'ok');
+    } catch(err) {
+      var message = err && err.message ? err.message : 'Something went wrong changing your username. Try again.';
+      if(profileSaved || entriesSaved){
+        try {
+          await client.from('profiles').update({ username: oldUsername }).eq('id', currentUser.id);
+          if(entriesSaved) await client.from('community_entries').update({ username: oldUsername }).eq('user_id', currentUser.id);
+          message += ' Your old username was restored.';
+        } catch(rollbackErr) {
+          message += ' Refresh the page to check which username saved.';
+        }
+      }
+      setProfileMsg(message, 'err');
+    } finally {
+      if(changeUsernameBtn) changeUsernameBtn.disabled = false;
+    }
   }
 
   function render(user, event){
@@ -3676,6 +3840,9 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var username = document.getElementById('suUsername').value.trim();
     var password = document.getElementById('suPassword').value;
     if(!email || !username || !password){ setMsg('Fill in your email, a username and a password to create your account.', 'err'); return; }
+    var checkedUsername = validateUsername(username);
+    if(!checkedUsername.ok){ setMsg(checkedUsername.error, 'err'); return; }
+    username = checkedUsername.username;
     var btn = document.getElementById('signUpBtn');
     btn.disabled = true; setMsg('Creating your account…');
     client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
@@ -3709,6 +3876,21 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.getElementById('signOutBtn').addEventListener('click', doSignOut);
   var topSignOut = document.getElementById('topSignOut');
   if(topSignOut) topSignOut.addEventListener('click', doSignOut);
+
+  var topSettings = document.getElementById('topSettings');
+  if(topSettings) topSettings.addEventListener('click', openProfileModal);
+  var editProfileBtn = document.getElementById('editProfileBtn');
+  if(editProfileBtn) editProfileBtn.addEventListener('click', openProfileModal);
+  var changeUsernameForm = document.getElementById('changeUsernameForm');
+  if(changeUsernameForm) changeUsernameForm.addEventListener('submit', changeUsername);
+  var profileModalClose = document.getElementById('profileModalClose');
+  if(profileModalClose) profileModalClose.addEventListener('click', closeProfileModal);
+  var profileModalCancel = document.getElementById('profileModalCancel');
+  if(profileModalCancel) profileModalCancel.addEventListener('click', closeProfileModal);
+  if(profileModal) profileModal.addEventListener('click', function(e){ if(e.target === profileModal) closeProfileModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && profileModal && !profileModal.hidden) closeProfileModal();
+  });
 
   render(null);
   if(client){
@@ -4052,6 +4234,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       });
     });
   }
+  window.__fofRefreshBoard = loadBoard;
   loadBoard();
 
   /* ---------- Leaderboard sheet view — tap any row for the full 13 picks ----------
