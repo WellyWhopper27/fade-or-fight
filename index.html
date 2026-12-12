@@ -2003,6 +2003,15 @@
           </ul>
         </div>
       </div>
+      <p class="rec-card-h">UFC 335: Dec 12, 2026</p>
+      <ul class="plain-list">
+        <li class="rec-entry">
+          <button type="button" class="rec-head" aria-expanded="false"><span class="rec-head-text"><span class="rec-title">3-Leg KO Long Shot</span><span class="rec-sub">Damian Pinas by KO/TKO · Alex Pereira by KO/TKO · Diego Lopes by KO/TKO</span></span><span class="result-tag upcoming">UPCOMING</span><span class="rec-caret" aria-hidden="true">▾</span></button>
+          <div class="rec-detail" hidden>
+            <div class="rec-slip-open"><div class="slip-head"><span class="slip-title">Bet Slip</span><span class="slip-meta">3 legs</span><span class="slip-odds">Parlay odds<strong>+1722</strong></span></div><ul class="slip-legs"><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Damian Pinas vs Chris Ewert · Sat 8:15 PM</span><span class="leg-main"><span class="leg-title">Damian Pinas by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">-340</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Alex Pereira vs Sergei Pavlovich · Sat 9:45 PM</span><span class="leg-main"><span class="leg-title">Alex Pereira by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">+220</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">3</span><span class="leg-body"><span class="leg-matchup">Diego Lopes vs Charles Oliveira · Sat 10:30 PM</span><span class="leg-main"><span class="leg-title">Diego Lopes by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">+340</span></li></ul><p class="slip-foot slip-money">Wager: $10.00 CAD &nbsp;·&nbsp; Total Payout: $182.21 CAD</p></div>
+          </div>
+        </li>
+      </ul>
         </div>
         <div class="fan-gate-veil"><div class="lock-card"><div class="lock-title">Locked — Members Only</div><p>The track record and the money charts are for members — <a href="#fan-account">create a free account or sign in</a> to open them. The VIP money charts inside stay locked for VIP members and admins only.</p></div></div>
       </div>
@@ -2060,6 +2069,12 @@
       <p class="bouts-note">Long Shots record: 2–9 — Welly 1–5, Gordo 1–4. Tracked separately from Play of the Day (2–1 in the clipboard era, before Riyadh) — two categories, two records.</p>
       <h3 class="rec-group-h">Gordo's Long Shot</h3>
       <ul class="plain-list">
+        <li>
+          <span class="pill pill-tie" style="float:right">Upcoming</span>
+          <h4>Gordo's 3-Leg KO Long Shot: UFC 335</h4>
+          <p>3 Pick Parlay · Sat, Dec 12, 2026 · Not yet played</p>
+          <div class="rec-legs-wrap" style="margin-top:12px"><div class="slip-head"><span class="slip-title">Bet Slip: 3 Pick Parlay</span><span class="slip-odds">Parlay odds<strong>+1722</strong></span></div><ul class="slip-legs"><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">1</span><span class="leg-body"><span class="leg-matchup">Damian Pinas vs Chris Ewert · Sat 8:15 PM</span><span class="leg-main"><span class="leg-title">Damian Pinas by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">-340</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">2</span><span class="leg-body"><span class="leg-matchup">Alex Pereira vs Sergei Pavlovich · Sat 9:45 PM</span><span class="leg-main"><span class="leg-title">Alex Pereira by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">+220</span></li><li class="slip-leg is-open"><span class="leg-num" aria-hidden="true">3</span><span class="leg-body"><span class="leg-matchup">Diego Lopes vs Charles Oliveira · Sat 10:30 PM</span><span class="leg-main"><span class="leg-title">Diego Lopes by KO/TKO</span><span class="leg-market">Method of Victory</span></span></span><span class="leg-odds">+340</span></li></ul><p class="slip-foot slip-money">Wager: $10.00 CAD &nbsp;·&nbsp; Total Payout: $182.21 CAD</p></div>
+        </li>
         <li><h4>Gordo's Long Shot</h4><p>Gordo's long shots are on the record in the Track Record above — his Oct 31 5-leg and his two UFC 334 Hokit plays (the Hokit SGP and the Hokit + Nunes 2-pick), all lost.</p></li>
       </ul>
     </div>
@@ -5780,7 +5795,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(node.classList.contains('rec-cat-h')){ cat = node.textContent; who = whoOf(cat); card = ''; cardOk = false; return; }
       if(node.classList.contains('rec-card-h')){
         var txt = node.textContent;
-        card = txt.split('\u2014')[0].trim();
+        card = txt.split(/\s*[\u2014:]\s+/)[0].trim();
         cardOk = true;
         if(minTs != null){
           var dm = txt.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s*\d{4}/);
