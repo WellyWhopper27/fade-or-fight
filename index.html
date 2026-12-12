@@ -2102,6 +2102,10 @@
           <ul class="plain-list">
             <li data-vip-slot="ufc335-vip-welly-list"><span class="pill pill-tie" style="float:right">Upcoming</span><h4>Welly’s VIP Pick — UFC 335</h4><p>Members only — the slip loads here once a VIP or admin account is signed in.</p></li>
           </ul>
+          <h3 class="rec-who-h">Gordo's VIP Picks: UFC 335</h3>
+          <ul class="plain-list">
+            <li data-vip-slot="ufc335-vip-gordo-list"><span class="pill pill-tie" style="float:right">Upcoming</span><h4>Gordo's VIP Picks: UFC 335</h4><p>Members only. The slips load here once a VIP or admin account is signed in.</p></li>
+          </ul>
         </div>
         <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This card's VIP picks are members-only while the card is upcoming. Past VIP picks sit in the VIP Track Record below, blurred for everyone but VIP members and admins. <strong>VIP is $9.99 CAD / month</strong> — see Pricing below.</p></div></div>
       </div>
@@ -2161,7 +2165,7 @@
         <h3 class="vip-who" style="margin-top:2px">Welly</h3>
         <div data-vip-slot="ufc335-vip-welly-article"><p class="vip-gated-note">Welly’s UFC 335 VIP pick — members only. It loads here once a VIP or admin account is signed in.</p></div>
         <h3 class="vip-who">Gordo</h3>
-        <p class="vip-none">No VIP picks from Gordo on the record for UFC 335 yet.</p>
+        <div data-vip-slot="ufc335-vip-gordo-article"><p class="vip-gated-note">Gordo's UFC 335 VIP picks are members only. They load here once a VIP or admin account is signed in.</p></div>
       </div>
       <div class="lock-veil"><div class="lock-card"><div class="lock-title">Locked — VIP Members Only</div><p>This week's VIP picks are members-only while the card is upcoming. Past VIP picks sit in the VIP Track Record, right beside this, blurred for everyone but VIP members and admins. <strong>VIP is $9.99 CAD / month</strong>.</p></div></div>
     </div>
@@ -2547,7 +2551,7 @@
         <p class="cr-note" id="crVcMsg" role="status" aria-live="polite"></p>
         <label class="cr-paste-label" for="crVcPaste">Paste the UFC 335 notes here</label>
         <textarea class="cr-paste" id="crVcPaste" rows="12" placeholder="Paste the full notes text here"></textarea>
-        <p class="cr-note">Paste the full notes text, including the VIP Pick section at the end, then click Import. One paste does it all — the locked notes and the VIP pick get saved to the VIP store, where they stay. Pasting again later is safe. Settled VIP wager and payout figures are never typed into the page itself — add a <strong>VIP Money History</strong> section to the paste instead, one pick per line: <strong>Week: &lt;card name&gt; | Who: welly | Title: &lt;the pick's title on the track record&gt; | Wager: &lt;wager, e.g. $0.00 CAD&gt; | Payout: &lt;payout&gt; | Status: HIT</strong> — and those figures live only in the VIP store, filling the track-record slips and the VIP money charts for VIP members and admins only.</p>
+        <p class="cr-note">Paste the full notes text, including the VIP Pick section at the end, then click Import. One paste does it all — the locked notes and the VIP pick get saved to the VIP store, where they stay. Pasting again later is safe. A VIP Pick section can start with a <strong>Who: Gordo</strong> line to file that pick under Gordo instead of Welly, and each person's picks number separately, so a paste with only Gordo's picks leaves Welly's stored picks untouched. Settled VIP wager and payout figures are never typed into the page itself — add a <strong>VIP Money History</strong> section to the paste instead, one pick per line: <strong>Week: &lt;card name&gt; | Who: welly | Title: &lt;the pick's title on the track record&gt; | Wager: &lt;wager, e.g. $0.00 CAD&gt; | Payout: &lt;payout&gt; | Status: HIT</strong> — and those figures live only in the VIP store, filling the track-record slips and the VIP money charts for VIP members and admins only.</p>
         <div class="cp-actions">
           <button type="button" class="cp-action" id="crVcImport">Import into VIP store</button>
         </div>
@@ -4427,11 +4431,11 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       return '<p class="vip-gated-note">You\u2019re signed in with VIP access, so this is unlocked for you. The settled VIP track record has not been added to the VIP store yet \u2014 it will load here as soon as it is added.</p>';
     }
     if(vipEntitlement === 'admin'){
-      return slotName === 'ufc335-vip-welly-list'
-        ? '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>Welly\u2019s VIP Picks \u2014 UFC 335</h4><p>You\u2019re signed in as admin, so this is unlocked for you \u2014 but no VIP picks are in the VIP store yet, so there is nothing to show here. Add them in the Control Room under Locked Content: paste the notes with the VIP Pick sections and click Import, and they will load here for you, Gordo and VIP members.</p>'
+      return (slotName === 'ufc335-vip-welly-list' || slotName === 'ufc335-vip-gordo-list')
+        ? '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>' + (slotName === 'ufc335-vip-gordo-list' ? 'Gordo\u2019s VIP Picks: UFC 335' : 'Welly\u2019s VIP Picks \u2014 UFC 335') + '</h4><p>You\u2019re signed in as admin, so this is unlocked for you \u2014 but no VIP picks are in the VIP store yet, so there is nothing to show here. Add them in the Control Room under Locked Content: paste the notes with the VIP Pick sections and click Import, and they will load here for you, Gordo and VIP members.</p>'
         : '<p class="vip-gated-note">You\u2019re signed in as admin, so this is unlocked for you \u2014 but no VIP picks are in the VIP store yet, so there is nothing to show here. Add them in the Control Room under Locked Content: paste the notes with the VIP Pick sections and click Import, and they will load here for you, Gordo and VIP members.</p>';
     }
-    return '<p class="vip-gated-note">You\u2019re signed in with VIP access, so this is unlocked for you. Welly\u2019s UFC 335 VIP picks have not been posted yet \u2014 they will load here as soon as they are added.</p>';
+    return '<p class="vip-gated-note">You\u2019re signed in with VIP access, so this is unlocked for you. The UFC 335 VIP picks have not been posted yet \u2014 they will load here as soon as they are added.</p>';
   }
   function finishVipContent(map, gen, retryable){
     if(gen != null && gen !== vipFetchGen) return;
@@ -4561,7 +4565,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var slotName = slot.getAttribute('data-vip-slot');
       var html = vipContentMap['vip:' + slotName];
       if(html != null){
-        if(slotName === 'ufc335-vip-welly-article' || slotName === 'ufc335-vip-welly-list'){
+        if(slotName === 'ufc335-vip-welly-article' || slotName === 'ufc335-vip-welly-list' || slotName === 'ufc335-vip-gordo-article' || slotName === 'ufc335-vip-gordo-list'){
           for(var k = 2; k <= 20; k++){
             var extra = vipContentMap['vip:' + slotName + '-' + k];
             if(extra != null) html += extra;
@@ -5020,7 +5024,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var n = card.querySelector('.pv-notes[data-gated-note]');
     return n ? n.getAttribute('data-gated-note') : null;
   }
-  function vcBuildVipRows(lines, suffix){
+  function vcBuildVipRows(lines, suffix, who){
+    var person = (who === 'gordo') ? 'gordo' : 'welly';
     var suf = suffix || '';
     var title = '', legs = [], parlay = '', wager = '', payout = '';
     lines.forEach(function(raw){
@@ -5052,8 +5057,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var article = '<article class="vip-pick"><div class="vip-pick-head"><span class="vip-pick-title">' + t + '</span><span class="vip-badge upcoming">UPCOMING</span></div><p class="vip-pick-sub">' + pickLabel + ' \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><ul class="slip-legs">' + legsHtml + '</ul><div class="vip-pick-foot"><span>' + oddsLabel + '<strong>' + vcEsc(parlay) + '</strong></span><span>Wager<strong>' + vcEsc(wager) + '</strong></span><span>Payout<strong>' + vcEsc(payout) + '</strong></span></div></article>';
     var list = '<span class="pill pill-tie" style="float:right">Upcoming</span><h4>' + t + '</h4><p>' + pickLabel + ' \u00B7 Sat, Dec 12, 2026 \u00B7 Not yet played</p><div class="rec-legs-wrap" style="margin-top:12px"><div class="slip-head"><span class="slip-title">Bet Slip \u2014 ' + pickLabel + '</span><span class="slip-odds">' + oddsLabel + '<strong>' + vcEsc(parlay) + '</strong></span></div><ul class="slip-legs">' + legsHtml + '</ul><p class="slip-foot slip-money">Wager: ' + vcEsc(wager) + ' &nbsp;\u00B7&nbsp; Total Payout: ' + vcEsc(payout) + '</p></div>';
     return [
-      { content_key: 'vip:ufc335-vip-welly-article' + suf, payload: article },
-      { content_key: 'vip:ufc335-vip-welly-list' + suf, payload: list }
+      { content_key: 'vip:ufc335-vip-' + person + '-article' + suf, payload: article },
+      { content_key: 'vip:ufc335-vip-' + person + '-list' + suf, payload: list }
     ];
   }
   /* Settled VIP Track Record weeks, pasted as a "VIP Track Record"
@@ -5176,7 +5181,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var mm = meta.match(/^Fight\s+(\d+)\s+of\s+13/);
       if(mm) byNum[parseInt(mm[1], 10)] = card;
     });
-    var rows = [], notesSaved = 0, publicSkipped = 0, unmatched = [], vipSaved = false, vipCount = 0, sawSection = false, moneySaved = 0, trackRecordHtml = '', trackRecordWeeks = 0;
+    var rows = [], notesSaved = 0, publicSkipped = 0, unmatched = [], vipSaved = false, vipCount = 0, vipCounts = { welly: 0, gordo: 0 }, sawSection = false, moneySaved = 0, trackRecordHtml = '', trackRecordWeeks = 0;
     sections.forEach(function(sec){
       var fm = sec.header.match(/^Fight\s+(\d+)\s*:\s*(.+)$/i);
       if(fm){
@@ -5215,9 +5220,19 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       }
       if(/^VIP Pick$/i.test(sec.header)){
         sawSection = true;
-        var vipSuffix = vipCount === 0 ? '' : '-' + (vipCount + 1);
-        var vipRows = vcBuildVipRows(sec.lines, vipSuffix);
-        if(vipRows){ vipRows.forEach(function(r){ rows.push(r); }); vipSaved = true; vipCount++; }
+        /* A "Who: Gordo" line files the pick under Gordo; no Who
+           line means Welly, matching every earlier paste. Each
+           person's picks number separately, so adding Gordo picks
+           never renumbers or overwrites Welly's stored rows. */
+        var vipWho = 'welly';
+        sec.lines.forEach(function(raw){
+          var wm = String(raw).trim().match(/^Who:\s*(.+)$/i);
+          if(wm && /gordo/i.test(wm[1])) vipWho = 'gordo';
+          else if(wm && /welly/i.test(wm[1])) vipWho = 'welly';
+        });
+        var vipSuffix = vipCounts[vipWho] === 0 ? '' : '-' + (vipCounts[vipWho] + 1);
+        var vipRows = vcBuildVipRows(sec.lines, vipSuffix, vipWho);
+        if(vipRows){ vipRows.forEach(function(r){ rows.push(r); }); vipSaved = true; vipCount++; vipCounts[vipWho]++; }
         return;
       }
       if(/^VIP Money History$/i.test(sec.header)){
