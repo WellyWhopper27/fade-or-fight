@@ -2338,6 +2338,7 @@
         <li><span class="result-tag won">+2 pts</span><h4>Winner</h4><p>The fighter who wins the fight. Call the winner right and that is 2 points on its own. Picking the actual winner matters most.</p></li>
         <li><span class="result-tag won">+1 pt</span><h4>Method</h4><p>How the fight is won, KO/TKO, submission, or decision. Call the method right for 1 point. Each call scores on its own, so the method point counts even if your winner missed.</p></li>
         <li><span class="result-tag won">+1 pt</span><h4>Round</h4><p>The round the fight ends in, worth 1 point. A decision pick calls it as points, so an exact decision call is worth the full 4 points. Pick a decision and the wrong fighter, and you still get 2 points if the fight goes to the judges, 1 for the method and 1 for the round. Winner only is 2 points, winner plus method is 3, and an exact pick is 4.</p></li>
+        <li><span class="result-tag won">Tiebreak</span><h4>Tied scores</h4><p>If scores are tied, the split goes to whoever predicted more winners correctly. A void fight counts for nobody.</p></li>
       </ul>
       <div class="info-block" style="margin-bottom:12px">
         <h3>Bonus points drop Jan 16, 2027</h3>
@@ -2362,7 +2363,7 @@
           <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems — UFC 335 · Ranked by pick 'ems score</div></div>
           <span class="clb-status">Board opens after UFC 335</span>
         </div>
-        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, 52 points on the board</strong> across all 13 fights — and the top fans sit right here, ranked by score. Welly's sheet is on the board too — tap any row to see that person's full 13 picks.</p>
+        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, 52 points on the board</strong> across all 13 fights — and the top fans sit right here, ranked by score. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap any row to see that person's full 13 picks.</p>
         <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday 3:00 PM Edmonton, 1 hour before early prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
         <div class="clb-views" role="tablist" aria-label="Leaderboard views">
           <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
@@ -4141,7 +4142,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(results[i]){
         if(isVoidResult(results[i])) voids++;
         total += scorePick(p, results[i]);
-        if(p && p.winner && results[i].winner && p.winner === results[i].winner) winners++;
+        if(!isVoidResult(results[i]) && p && p.winner && results[i].winner && p.winner === results[i].winner) winners++;
       }
     });
     var fights = (e.picks || []).length;
@@ -4177,13 +4178,14 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     events.forEach(function(ev){
       var resultsIn = resultsCount(ev.results);
       var scored = ev.entries.map(function(e){ return scoreEntry(e, ev.results); });
-      if(resultsIn) scored.sort(function(a, b){ return b.total - a.total; });
+      if(resultsIn) scored.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners); });
       var head = el('div', 'clb-week-head');
       head.appendChild(el('h4', null, ev.event));
       var win = el('span', 'clb-week-win' + (resultsIn ? '' : ' pending'));
       if(resultsIn && scored.length){
         var topScore = scored[0].total;
-        var names = scored.filter(function(s){ return s.total === topScore; }).map(function(s){ return s.username; });
+        var topWinners = scored[0].winners;
+        var names = scored.filter(function(s){ return s.total === topScore && s.winners === topWinners; }).map(function(s){ return s.username; });
         win.textContent = (names.length > 1 ? 'Tied at the top — ' : 'Weekly winner — ') + names.join(' & ') + ' · ' + topScore + ' pts';
       } else {
         win.textContent = 'Winner decided after the fights';
@@ -4224,19 +4226,20 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var resultsIn = resultsCount(ev.results);
       if(resultsIn){ cardsScored++; anyResults = true; }
       var scored = ev.entries.map(function(e){ return scoreEntry(e, ev.results); });
-      if(resultsIn) scored.sort(function(a, b){ return b.total - a.total; });
+      if(resultsIn) scored.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners); });
       var topScore = (resultsIn && scored.length) ? scored[0].total : null;
+      var topWinners = (resultsIn && scored.length) ? scored[0].winners : null;
       scored.forEach(function(s){
-        var f = fans[s.username] || (fans[s.username] = { username: s.username, total: 0, cards: 0, wins: 0, sheet: null });
-        f.total += s.total; f.cards++;
-        if(topScore !== null && s.total === topScore) f.wins++;
+        var f = fans[s.username] || (fans[s.username] = { username: s.username, total: 0, winners: 0, cards: 0, wins: 0, sheet: null });
+        f.total += s.total; f.winners += s.winners; f.cards++;
+        if(topScore !== null && s.total === topScore && s.winners === topWinners) f.wins++;
         /* Keep the fan's sheet for the tap view — the current card's
            sheet when they have one, otherwise their first sheet. */
         if(!f.sheet || ev.event === EVENT) f.sheet = {entry: s.entry, results: ev.results, event: ev.event, total: s.total, scored: !!resultsIn};
       });
     });
     var list = Object.keys(fans).map(function(k){ return fans[k]; });
-    list.sort(function(a, b){ return (b.total - a.total) || (b.wins - a.wins) || (a.username < b.username ? -1 : 1); });
+    list.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners) || (b.wins - a.wins) || (a.username < b.username ? -1 : 1); });
     table.querySelectorAll('.clb-row:not(.head)').forEach(function(r){ r.remove(); });
     list.forEach(function(f, i){
       table.appendChild(boardRow(i + 1, f.username,
@@ -5484,10 +5487,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     if(!anyResult){ msg.textContent = 'Record the fight results above first, then score the sheets.'; return; }
     msg.textContent = '';
     var scored = commEntries.map(function(e){
-      var total = 0;
-      (e.picks || []).forEach(function(p, i){ total += scorePick(p, results[i]); });
-      return { username: e.username || 'Fan', total: total };
-    }).sort(function(a, b){ return b.total - a.total; });
+      var total = 0, winners = 0;
+      (e.picks || []).forEach(function(p, i){ total += scorePick(p, results[i]); if(results[i] && !isVoidResult(results[i]) && p && p.winner === results[i].winner) winners++; });
+      return { username: e.username || 'Fan', total: total, winners: winners };
+    }).sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners); });
     var table = el('div', 'clb-table');
     table.style.margin = '14px 0 0';
     var head = el('div', 'clb-row head');
