@@ -474,6 +474,45 @@
   .clb-row[data-sheet]:hover{background:var(--surface-2)}
   .clb-row[data-sheet]:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
   .clb-row[data-sheet] .clb-fan::after{content:'›';margin-left:6px;color:var(--green)}
+
+  /* Leaderboard podium — top 3, rest of the rankings below */
+  .clb-podium{margin:16px 18px 0;padding:22px 16px 0;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(520px 220px at 50% 0,rgba(46,224,111,.16),rgba(46,224,111,0) 68%),var(--black);overflow:hidden}
+  .clb-podium:empty{display:none}
+  .clb-podium-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;max-width:780px;margin:0 auto}
+  .clb-podium-item{min-width:0;text-align:center;color:var(--on-black)}
+  .clb-podium-item[data-sheet]{cursor:pointer;border-radius:10px 10px 0 0}
+  .clb-podium-item[data-sheet]:hover .clb-podium-name{color:var(--green-bright)}
+  .clb-podium-item[data-sheet]:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+  .clb-medal{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:25px;line-height:1;border:3px solid rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 2px 5px rgba(255,255,255,.55),inset 0 -5px 9px rgba(0,0,0,.28)}
+  .place-1 .clb-medal{background:var(--gold-bg-grad);color:var(--gold-ink);width:66px;height:66px;font-size:31px}
+  .place-2 .clb-medal{background:linear-gradient(135deg,#ffffff 0%,#cfd6dc 38%,#8f9aa3 72%,#e6ebef 100%);color:#20262b}
+  .place-3 .clb-medal{background:linear-gradient(135deg,#f0b27a 0%,#cd7f32 45%,#8c4f1d 78%,#e09a55 100%);color:#2b1605}
+  .clb-podium-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(18px,3.4vw,27px);line-height:1.02;overflow-wrap:anywhere}
+  .place-1 .clb-podium-name{font-size:clamp(21px,4vw,32px);color:var(--gold-pale)}
+  .clb-podium-points{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(27px,4.5vw,38px);line-height:1;color:var(--green-bright);margin-top:5px}
+  .clb-podium-points small{font-family:"Barlow",sans-serif;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--on-black-muted);margin-left:4px}
+  .clb-podium-winners{font-size:12.5px;font-weight:800;color:var(--on-black-muted);margin-top:3px}
+  .clb-podium-note{font-size:11.5px;font-weight:700;color:var(--on-black-muted);margin-top:2px;overflow-wrap:anywhere}
+  .clb-podium-step{margin-top:13px;border:1px solid rgba(255,255,255,.16);border-bottom:none;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px;color:#101510}
+  .clb-podium-step strong{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:.95}
+  .clb-podium-step span{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+  .place-1 .clb-podium-step{height:96px;background:linear-gradient(180deg,#f5d76e,#c9a227 58%,#8f6d12)}
+  .place-2 .clb-podium-step{height:70px;background:linear-gradient(180deg,#e8edf0,#aeb8bf 58%,#77828a)}
+  .place-3 .clb-podium-step{height:54px;background:linear-gradient(180deg,#e09a55,#b96f2e 58%,#7c451a)}
+  @media (max-width:680px){
+    .clb-podium{margin-left:14px;margin-right:14px;padding:18px 8px 0}
+    .clb-podium-grid{gap:6px}
+    .clb-medal{width:44px;height:44px;font-size:21px}
+    .place-1 .clb-medal{width:54px;height:54px;font-size:26px}
+    .clb-podium-name{font-size:17px}
+    .place-1 .clb-podium-name{font-size:20px}
+    .clb-podium-points{font-size:26px}
+    .clb-podium-winners{font-size:11.5px}
+    .place-1 .clb-podium-step{height:78px}
+    .place-2 .clb-podium-step{height:60px}
+    .place-3 .clb-podium-step{height:48px}
+    .clb-podium-step strong{font-size:24px}
+  }
   /* Leaderboard sheet view — one person's full 13 picks */
   .sheet-modal{position:fixed;inset:0;z-index:70;background:rgba(4,8,4,.92);overflow-y:auto;padding:22px 16px 36px}
   .sheet-modal[hidden]{display:none}
@@ -2365,7 +2404,7 @@
           <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems — UFC 335 · Ranked by pick 'ems score</div></div>
           <span class="clb-status">Board opens after UFC 335</span>
         </div>
-        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, 48 points on the board</strong> at UFC 335, with Hooper vs Padilla voided. No bonus points at UFC 335, bonuses start Jan 16, 2027 — and the top fans sit right here, ranked by score. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap any row to see that person's full 13 picks.</p>
+        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, 48 points on the board</strong> at UFC 335, with Hooper vs Padilla voided. No bonus points at UFC 335, bonuses start Jan 16, 2027 — and the top fans sit right here, ranked by score. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap a podium spot or any row to see that person's full 13 picks.</p>
         <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday 3:00 PM Edmonton, 1 hour before early prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
         <div class="clb-views" role="tablist" aria-label="Leaderboard views">
           <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
@@ -2384,6 +2423,7 @@
         <p class="clb-empty"><strong>No scores on the board yet.</strong> The leaderboard fills in after the fights — once UFC 335 is scored, the first week's fan scores go up here with the recap on Sunday, Dec 13, and the top fans get their spots.</p>
         </div>
         <div class="clb-view" id="clbAllTime" hidden>
+        <div class="clb-podium" id="clbAllTimePodium"></div>
         <div class="clb-table" id="clbAllTimeTable" role="table" aria-label="Community Leaderboard — all-time standings, no scores yet">
           <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Total</div></div>
           <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">All-time top spot is unclaimed until the first card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
@@ -4179,6 +4219,47 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     return { username: e.username || 'Fan', total: total, winners: winners, fights: fights, voids: voids, max: (fights - voids) * 4, entry: e, house: !!e.house };
   }
   function resultsCount(results){ var n = 0; results.forEach(function(r){ if(r) n++; }); return n; }
+  function bindSheet(node, name, sheet){
+    if(sheet && sheet.entry && sheet.entry.picks){
+      node.setAttribute('data-sheet', '1');
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.setAttribute('aria-label', 'View ' + name + "'s full sheet — " + sheet.event);
+      node.addEventListener('click', function(){ openSheetModal(sheet); });
+      node.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheetModal(sheet); }
+      });
+    }
+  }
+  /* Top 3 podium: 1st centre and highest in gold, 2nd silver on the
+     left, 3rd bronze on the right. Rankings below start at 4th. */
+  function podiumEl(items, label){
+    var wrap = el('div', 'clb-podium');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', label);
+    var grid = el('div', 'clb-podium-grid');
+    var labels = {1:'First', 2:'Second', 3:'Third'};
+    [items[1], items[0], items[2]].forEach(function(item){
+      if(!item) return;
+      var node = el('div', 'clb-podium-item place-' + item.rank);
+      if(items.length === 1) node.style.gridColumn = '2';
+      node.appendChild(el('div', 'clb-medal', String(item.rank)));
+      node.appendChild(el('div', 'clb-podium-name', item.name));
+      var pts = el('div', 'clb-podium-points', item.pointsText);
+      if(item.pointsSmall) pts.appendChild(el('small', null, item.pointsSmall));
+      node.appendChild(pts);
+      node.appendChild(el('div', 'clb-podium-winners', item.winnersText));
+      if(item.note) node.appendChild(el('div', 'clb-podium-note', item.note));
+      var step = el('div', 'clb-podium-step');
+      step.appendChild(el('strong', null, String(item.rank)));
+      step.appendChild(el('span', null, labels[item.rank] || ''));
+      node.appendChild(step);
+      bindSheet(node, item.name, item.sheet);
+      grid.appendChild(node);
+    });
+    wrap.appendChild(grid);
+    return wrap;
+  }
   function boardRow(rank, name, note, scoreText, scoreSmall, top, sheet){
     var row = el('div', 'clb-row' + (top ? ' top' : ''));
     row.appendChild(el('div', 'clb-rank', String(rank)));
@@ -4190,16 +4271,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     if(scoreSmall) score.appendChild(el('small', null, scoreSmall));
     row.appendChild(score);
     /* Tap / Enter / Space opens that person's full 13-pick sheet. */
-    if(sheet && sheet.entry && sheet.entry.picks){
-      row.setAttribute('data-sheet', '1');
-      row.setAttribute('role', 'button');
-      row.setAttribute('tabindex', '0');
-      row.setAttribute('aria-label', 'View ' + name + "'s full sheet — " + sheet.event);
-      row.addEventListener('click', function(){ openSheetModal(sheet); });
-      row.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheetModal(sheet); }
-      });
-    }
+    bindSheet(row, name, sheet);
     return row;
   }
   function renderWeekly(events){
@@ -4222,6 +4294,16 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       }
       head.appendChild(win);
       box.appendChild(head);
+      var showPodium = !!(resultsIn && scored.length);
+      if(showPodium){
+        box.appendChild(podiumEl(scored.slice(0, 3).map(function(s, i){
+          return { rank: i + 1, name: s.username, pointsText: String(s.total),
+            pointsSmall: '/ ' + s.max + ' pts',
+            winnersText: s.winners + ' winners picked',
+            note: s.house ? 'Host sheet' : '',
+            sheet: {entry: s.entry, results: ev.results, event: ev.event, total: s.total, scored: true} };
+        }), ev.event + ' top 3 podium'));
+      }
       var table = el('div', 'clb-table');
       table.setAttribute('role', 'table');
       table.setAttribute('aria-label', 'Community Leaderboard — ' + ev.event);
@@ -4232,14 +4314,15 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var hs = el('div', null, 'Score'); hs.style.textAlign = 'right';
       hr.appendChild(hs);
       table.appendChild(hr);
-      scored.forEach(function(s, i){
+      (showPodium ? scored.slice(3) : scored).forEach(function(s, j){
+        var i = showPodium ? j + 3 : j;
         table.appendChild(boardRow(i + 1, s.username,
           (s.house ? 'Host sheet — ' : '') + (resultsIn ? s.winners + ' winners picked · scored on ' + resultsIn + ' of ' + s.fights + ' fights'
                     : 'Sheet in — scores land after the fights'),
           resultsIn ? String(s.total) : '—', '/ ' + s.max, i < 3,
           {entry: s.entry, results: ev.results, event: ev.event, total: s.total, scored: !!resultsIn}));
       });
-      box.appendChild(table);
+      if(!showPodium || scored.length > 3) box.appendChild(table);
       if(ev.event === EVENT){
         boardMeta.weekly.status = resultsIn
           ? scored.length + (scored.length === 1 ? ' sheet' : ' sheets') + ' scored'
@@ -4270,10 +4353,29 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     });
     var list = Object.keys(fans).map(function(k){ return fans[k]; });
     list.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners) || (b.wins - a.wins) || (a.username < b.username ? -1 : 1); });
+    var podiumBox = document.getElementById('clbAllTimePodium');
+    var showPodium = !!(anyResults && list.length);
+    if(podiumBox){
+      podiumBox.innerHTML = '';
+      if(showPodium){
+        var pod = podiumEl(list.slice(0, 3).map(function(f, i){
+          return { rank: i + 1, name: f.username, pointsText: String(f.total),
+            pointsSmall: 'total pts',
+            winnersText: f.winners + ' winners picked',
+            note: f.cards + (f.cards === 1 ? ' card' : ' cards') + ' · ' + f.wins + (f.wins === 1 ? ' weekly win' : ' weekly wins'),
+            sheet: f.sheet };
+        }), 'All-time top 3 podium');
+        while(pod.firstChild) podiumBox.appendChild(pod.firstChild);
+        podiumBox.setAttribute('role', 'group');
+        podiumBox.setAttribute('aria-label', 'All-time top 3 podium');
+      }
+    }
     table.querySelectorAll('.clb-row:not(.head)').forEach(function(r){ r.remove(); });
-    list.forEach(function(f, i){
+    table.style.display = (showPodium && list.length <= 3) ? 'none' : '';
+    (showPodium ? list.slice(3) : list).forEach(function(f, j){
+      var i = showPodium ? j + 3 : j;
       table.appendChild(boardRow(i + 1, f.username,
-        f.cards + (f.cards === 1 ? ' card' : ' cards') + ' played · ' + f.wins + (f.wins === 1 ? ' weekly win' : ' weekly wins'),
+        f.cards + (f.cards === 1 ? ' card' : ' cards') + ' played · ' + f.wins + (f.wins === 1 ? ' weekly win' : ' weekly wins') + ' · ' + f.winners + ' winners picked',
         anyResults ? String(f.total) : '—', 'total pts', i < 3, f.sheet));
     });
     if(note) note.style.display = 'none';
