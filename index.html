@@ -563,6 +563,19 @@
   .auth-banner .ab-sub{font-size:13px;color:var(--on-black-muted);font-weight:600;margin-top:3px}
   .auth-status{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--on-black-muted);background:var(--black-2);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
   .auth-status.in{border-color:var(--green);color:var(--green-bright)}
+.auth-toggle{display:none}
+@media (max-width:680px){
+  .auth-wrap{margin-top:14px}
+  .auth-banner{flex-wrap:nowrap;padding:12px 14px;gap:10px}
+  .auth-banner .ab-title{font-size:20px}
+  .auth-banner .ab-sub{display:none}
+  .auth-status{display:none}
+  .auth-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:9px 14px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:#04150a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .auth-toggle:focus-visible{outline:3px solid var(--green-bright);outline-offset:2px}
+  .auth-wrap:not(.auth-open) .auth-body{display:none}
+  .auth-wrap.auth-open .auth-banner .ab-sub{display:block}
+  .auth-body{padding:16px 14px}
+}
   .auth-body{padding:18px}
   .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .auth-form h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;margin:0 0 4px;line-height:1.05}
@@ -1285,8 +1298,9 @@
     <div class="auth-banner">
       <div><div class="ab-title" id="fan-account-h">Fan Account</div><div class="ab-sub">Create a free Fade or Fight account — your username is your name in the community.</div></div>
       <span class="auth-status" id="authStatus">Signed out</span>
+      <button type="button" class="auth-toggle" id="authToggle" aria-expanded="false" aria-controls="authBody">Sign Up / Sign In</button>
     </div>
-    <div class="auth-body">
+    <div class="auth-body" id="authBody">
       <div id="authSignedOut">
         <div class="auth-grid">
           <form class="auth-form" id="signUpForm">
@@ -3513,6 +3527,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       e.preventDefault();
       closeLb();
       var fa = document.getElementById('fan-account');
+      if(window.__fofOpenFanAccount) window.__fofOpenFanAccount();
       if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
     });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
@@ -4198,6 +4213,31 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     }
   }
 
+  /* Phones: Fan Account starts collapsed to a compact bar so content
+     is not pushed down. Desktop always shows the form. Any link to
+     #fan-account (top Sign Up, locked-content prompts) expands it. */
+  var authToggle = document.getElementById('authToggle');
+  function setAuthOpen(open){
+    if(!authWrap || !authToggle) return;
+    authWrap.classList.toggle('auth-open', !!open);
+    authToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    authToggle.textContent = open ? 'Hide' : 'Sign Up / Sign In';
+  }
+  window.__fofOpenFanAccount = function(){ setAuthOpen(true); };
+  if(authToggle){
+    authToggle.addEventListener('click', function(){
+      setAuthOpen(!authWrap.classList.contains('auth-open'));
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#fan-account"]') : null;
+    if(a) setAuthOpen(true);
+  });
+  if(window.location.hash === '#fan-account') setAuthOpen(true);
+  window.addEventListener('hashchange', function(){
+    if(window.location.hash === '#fan-account') setAuthOpen(true);
+  });
+
   function notLive(){
     setMsg("Couldn't reach the account service — check your connection and try again.", 'err');
   }
@@ -4283,6 +4323,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       var fanAccount = document.getElementById('fan-account');
+      setAuthOpen(true);
       if(fanAccount && fanAccount.scrollIntoView) fanAccount.scrollIntoView();
     }
   } catch(e) {}
@@ -4454,6 +4495,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     if(!user){
       finish('You need a free fan account to submit — create one or sign in in the Fan Account area, then hit Submit again.');
       var fa = document.getElementById('fan-account');
+      if(window.__fofOpenFanAccount) window.__fofOpenFanAccount();
       if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
