@@ -150,8 +150,8 @@
   .pill{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;width:fit-content;margin-bottom:5px}
   .pill-tie{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
   .pill-win{background:var(--green);color:#04150a}
-  .pill-missed{background:transparent;color:var(--muted);border:1px dashed var(--line)}
-  .pill-loss{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .pill-missed{background:#d64545;color:#fff;border:1px solid #d64545}
+  .pill-loss{background:#d64545;color:#fff;border:1px solid #d64545}
 
   /* Generic lists / blocks */
   .plain-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -160,7 +160,7 @@
   .plain-list p{margin:0;font-size:14.5px;color:var(--muted)}
   .plain-list p strong{color:var(--ink)}
   .result-tag{float:right;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em}
-  .result-tag.won{color:var(--green)} .result-tag.lost{color:var(--muted)}
+  .result-tag.won{color:var(--green)} .result-tag.lost{color:#ff5a5a}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .info-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
   .info-block h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;margin:0 0 6px;line-height:1.05}
@@ -822,7 +822,7 @@
   .rec-legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
   .plain-list .rec-legs li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:600;color:var(--ink)}
   .leg-mark{font-weight:800;flex:0 0 auto}
-  .leg-mark.hit{color:var(--green)} .leg-mark.miss{color:var(--muted)}
+  .leg-mark.hit{color:var(--green)} .leg-mark.miss{color:#ff5a5a}
   /* Clean bet slip — each leg laid out as matchup, pick + market, result */
   .slip-meta{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--on-black-muted)}
   .slip-legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -837,7 +837,7 @@
   .leg-market::before{content:"· ";color:var(--muted)}
   .leg-status{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.07em;padding:4px 9px;border-radius:999px;white-space:nowrap;margin-top:1px}
   .leg-status.hit{background:var(--green);color:#04150a}
-  .leg-status.miss{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .leg-status.miss{background:#d64545;color:#fff;border:1px solid #d64545}
 .leg-status.void{background:transparent;color:var(--muted);border:1px dashed var(--line)}
 .slip-leg.is-void .leg-num{background:transparent;color:var(--muted);border:1px dashed var(--line)}
   .leg-odds{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--green-bright);margin-top:1px}
@@ -857,7 +857,7 @@
   .vip-pick-title{font-size:16.5px;font-weight:800;line-height:1.3}
   .vip-badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;white-space:nowrap}
   .vip-badge.hit{background:var(--green);color:#04150a}
-  .vip-badge.miss{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .vip-badge.miss{background:#d64545;color:#fff;border:1px solid #d64545}
   .vip-badge.upcoming{background:var(--amber);color:#241a02}
   .vip-pick-sub{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
   .vip-pick .rec-locked-note{margin-top:10px}
@@ -3008,16 +3008,63 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     });
   });
 
-  /* Track record fight groups — tap a fight title to show or hide its plays */
-  document.querySelectorAll('.rec-fight').forEach(function(group){
-    var head = group.querySelector('.rec-fight-head');
-    var body = group.querySelector('.rec-fight-body');
-    if(!head || !body) return;
-    head.addEventListener('click', function(){
-      var open = body.hidden;
-      body.hidden = !open;
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* Recapped parlays grouped under clickable main-event headers.
+     Daniel Dec 14: every card's plays sit under the two last names
+     from the main event, click to open that card. */
+  window.__fofMainEventTitle = function(text){
+    var t = String(text || '');
+    if(/UFC 335|Dec 12/.test(t)) return 'OLIVEIRA v LOPES';
+    if(/Riyadh|Dec 5/.test(t)) return 'ADESANYA v KOPYLOV';
+    if(/Doha|Nov 21/.test(t)) return 'PROCHAZKA v STIRLING';
+    if(/UFC 334|Nov 14/.test(t)) return 'GANE v HOKIT';
+    if(/Nov 7/.test(t)) return 'CORTES-ACOSTA v WALKER';
+    if(/Oct 31/.test(t)) return 'MOICANO v NOLAN';
+    if(/Oct 24/.test(t)) return 'VOLKANOVSKI v EVLOEV';
+    if(/Dallas|Jan 16/.test(t)) return 'RODRIGUEZ v GARCIA';
+    return t.replace(/\s*[\u2014:]\s*.*$/, '').toUpperCase();
+  };
+  (function groupRecappedParlays(){
+    var panel = document.querySelector('[data-subpanel="record-potd"]');
+    if(!panel) return;
+    Array.prototype.slice.call(panel.querySelectorAll('.rec-card-h')).forEach(function(cardH){
+      if(cardH.closest('.rec-fight')) return;
+      var nodes = [], n = cardH.nextElementSibling;
+      while(n && !n.classList.contains('rec-card-h') && !n.classList.contains('rec-cat-h') && !n.classList.contains('rec-group-h')){
+        var next = n.nextElementSibling;
+        nodes.push(n); n = next;
+      }
+      if(!nodes.length) return;
+      var count = 0;
+      nodes.forEach(function(node){ count += node.querySelectorAll('.rec-entry').length; });
+      var wrap = document.createElement('div'); wrap.className = 'rec-fight';
+      var head = document.createElement('button');
+      head.type = 'button'; head.className = 'rec-fight-head'; head.setAttribute('aria-expanded','false');
+      head.innerHTML = '<span class="rec-fight-title"></span><span class="rec-fight-count"></span><span class="rec-caret" aria-hidden="true">\u25BE</span>';
+      head.querySelector('.rec-fight-title').textContent = window.__fofMainEventTitle(cardH.textContent);
+      head.querySelector('.rec-fight-count').textContent = cardH.textContent.trim() + (count ? ' \u00B7 ' + count + (count === 1 ? ' play' : ' plays') : '');
+      var body = document.createElement('div'); body.className = 'rec-fight-body'; body.hidden = true;
+      nodes.forEach(function(node){
+        if(node.classList.contains('rec-fight')){
+          var inner = node.querySelector('.rec-fight-body');
+          if(inner){ while(inner.firstChild) body.appendChild(inner.firstChild); }
+          node.remove();
+        } else body.appendChild(node);
+      });
+      wrap.appendChild(head); wrap.appendChild(body);
+      cardH.replaceWith(wrap);
     });
+  })();
+  /* Track record fight groups — tap a main-event title to show or hide its plays.
+     Delegated so VIP groups loaded later toggle too. */
+  document.addEventListener('click', function(ev){
+    var head = ev.target.closest ? ev.target.closest('.rec-fight-head') : null;
+    if(!head) return;
+    var group = head.closest('.rec-fight');
+    var body = group ? group.querySelector(':scope > .rec-fight-body') : null;
+    if(!body) return;
+    var open = body.hidden;
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   /* Track record — flip through past event charts */
@@ -4916,6 +4963,26 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
         }
         slot.setAttribute('data-vip-state', 'loaded');
         slot.innerHTML = html;
+        if(slotName === 'vip-track-record' && window.__fofMainEventTitle){
+          Array.prototype.slice.call(slot.querySelectorAll('.vip-week')).forEach(function(week){
+            if(week.closest('.rec-fight')) return;
+            var titleEl = week.querySelector('.vip-week-title');
+            var metaEl = week.querySelector('.vip-week-meta');
+            var recEl = week.querySelector('.vip-week-rec');
+            var label = (titleEl ? titleEl.textContent : '') + ' ' + (metaEl ? metaEl.textContent : '');
+            var count = week.querySelectorAll('.vip-pick').length;
+            var wrap = document.createElement('div'); wrap.className = 'rec-fight';
+            var head = document.createElement('button');
+            head.type = 'button'; head.className = 'rec-fight-head'; head.setAttribute('aria-expanded','false');
+            head.innerHTML = '<span class="rec-fight-title"></span><span class="rec-fight-count"></span><span class="rec-caret" aria-hidden="true">\u25BE</span>';
+            head.querySelector('.rec-fight-title').textContent = window.__fofMainEventTitle(label);
+            head.querySelector('.rec-fight-count').textContent = label.trim() + (count ? ' \u00B7 ' + count + (count === 1 ? ' play' : ' plays') : '') + (recEl && recEl.textContent ? ' \u00B7 ' + recEl.textContent.trim() : '');
+            var body = document.createElement('div'); body.className = 'rec-fight-body'; body.hidden = true;
+            week.parentNode.insertBefore(wrap, week);
+            body.appendChild(week);
+            wrap.appendChild(head); wrap.appendChild(body);
+          });
+        }
         var wrap = slotWrap(slot);
         if(wrap) wrap.setAttribute('data-lock', 'open');
         return;
