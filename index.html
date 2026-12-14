@@ -1589,7 +1589,7 @@
 
       <div class="money-wrap" id="moneyGraph">
         <h3 class="money-h">Money In vs Money Won</h3>
-        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, and a pick still to be played counts in the wagered total now, with $0 won until it is played. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart to open it bigger, or the button below for the full history.</p>
+        <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, a reduced payout counts the shortfall as lost too, and a pick still to be played counts in the wagered total now, with $0 won until it is played. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, and every Welly Long Shot loss after Oct 24 counts a $10.00 wager lost. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart to open it bigger, or the button below for the full history.</p>
         <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 7 weeks</button>
         <div class="money-person">
           <h4 class="money-person-h">Welly</h4>
@@ -5961,7 +5961,13 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   function addPlay(w, wager, payout, status){
     w.wagered += wager;
     w.plays += 1;
-    if(status === 'HIT' || status === 'WON') w.won += payout;
+    if(status === 'HIT' || status === 'WON'){
+      w.won += payout;
+      /* A reduced payout (void leg) returns less than the wager:
+         the shortfall is lost too. Montague + Padilla: $25 wagered,
+         $12.88 back, so $12.12 counts as lost. */
+      if(payout < wager) w.lost += wager - payout;
+    }
     else if(status === 'MISSED' || status === 'LOST') w.lost += wager;
   }
   function readVipPick(pick){
