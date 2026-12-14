@@ -1221,7 +1221,6 @@
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
       <button class="tab-btn" role="tab" data-main="pickems" aria-selected="false">Weekly Pick 'Ems</button>
-      <button class="tab-btn" role="tab" data-main="board" aria-selected="false">Community Leaderboard</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
       <button class="tab-btn" role="tab" data-main="controlroom" aria-selected="false" id="controlTab" hidden>Control Room</button>
@@ -2343,6 +2342,7 @@
     <div class="subtabs" role="tablist" aria-label="Pick 'ems subsections">
       <button class="sub-btn" data-sub="how" aria-selected="true">How It Works</button>
       <button class="sub-btn" data-sub="leaderboard" aria-selected="false">Leaderboard</button>
+      <button class="sub-btn" data-sub="community" aria-selected="false">Community Leaderboard</button>
       <button class="sub-btn" data-sub="history" aria-selected="false">Card by Card</button>
       <button class="sub-btn" data-sub="trackrecord" aria-selected="false">Track Record</button>
       <button class="sub-btn" data-sub="nextsheet" aria-selected="false">Next Sheet, Dallas</button>
@@ -2359,6 +2359,68 @@
         <div class="bar-legend"><span><strong>Welly — 102 pts</strong> · won UFC 335</span><span><strong>Gordo — 81 pts</strong> · won Riyadh, his first card</span></div>
       </div>
       <p class="bouts-note">Five cards in. Scoring changed at UFC 335, winner worth 2 from that card on, and past cards were not rescored. Gordo's Doha 0 was a missed week, not picks he got wrong, and that is where most of the gap came from.</p>
+    </div>
+
+
+    <div class="subpanel" data-subpanel="community">
+    <div class="section-head"><h3 id="board-h">Community Leaderboard</h3><span class="section-note">Community Pick 'Ems · Fan rankings</span></div>
+    <p class="panel-lede">Every fan sheet submitted for the card, scored the same way as Welly vs Gordo — winner, method and round — and ranked right here.</p>
+<div class="clb-wrap" id="communityLeaderboard">
+        <div class="clb-banner">
+          <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems, Dallas Jan 16 2027 · Ranked by pick 'ems score</div></div>
+          <span class="clb-status">Sheets open for Dallas</span>
+        </div>
+        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, plus +0.5 underdog and +0.5 clean sweep bonuses</strong> for Dallas. UFC 335 final standings stay archived below — and the top fans sit right here, ranked by score. The point system tracks weekly, monthly and yearly winners, plus all-time standings. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap a podium spot or any row to see that person's full 13 picks.</p>
+        <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
+        <div class="clb-views" role="tablist" aria-label="Leaderboard views">
+          <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
+          <button type="button" class="clb-view-btn" data-clb-view="monthly" role="tab" aria-selected="false">Monthly</button>
+          <button type="button" class="clb-view-btn" data-clb-view="yearly" role="tab" aria-selected="false">Yearly</button>
+          <button type="button" class="clb-view-btn" data-clb-view="alltime" role="tab" aria-selected="false">All-Time</button>
+        </div>
+        <div class="clb-view" id="clbWeekly">
+        <div class="clb-week-head"><h4>UFC 335</h4><span class="clb-week-win pending">Winner decided after the fights</span></div>
+        <div class="clb-table" role="table" aria-label="Community Leaderboard — no scores yet, the board fills in after UFC 335">
+          <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Score</div></div>
+          <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">Top spot is unclaimed until the first sheets are scored</div></div><div class="clb-score">—<small>/ 48</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">2</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">3</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
+          <div class="clb-row"><div class="clb-rank">4</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
+          <div class="clb-row"><div class="clb-rank">5</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
+        </div>
+        <p class="clb-empty"><strong>No scores on the board yet.</strong> The leaderboard fills in after the fights — once UFC 335 is scored, the first week's fan scores go up here with the recap on Sunday, Dec 13, and the top fans get their spots.</p>
+        </div>
+        <div class="clb-view" id="clbAllTime" hidden>
+        <div class="clb-podium" id="clbAllTimePodium"></div>
+        <div class="clb-table" id="clbAllTimeTable" role="table" aria-label="Community Leaderboard — all-time standings, no scores yet">
+          <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Total</div></div>
+          <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">All-time top spot is unclaimed until the first card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">2</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
+          <div class="clb-row top"><div class="clb-rank">3</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
+          <div class="clb-row"><div class="clb-rank">4</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
+          <div class="clb-row"><div class="clb-rank">5</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
+        </div>
+        <p class="clb-empty" id="clbAllTimeEmpty"><strong>No all-time standings yet.</strong> Totals add up across every card — once UFC 335 is scored, the all-time board starts here and grows every fight week, and each card's winner is crowned over in the Weekly view.</p>
+        </div>
+        <div class="clb-view" id="clbMonthly" hidden></div>
+        <div class="clb-view" id="clbYearly" hidden></div>
+        <div class="clb-how">
+          <h4>How to get on the board</h4>
+          <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before last call on <strong>Saturday, Jan 16, 3:00 PM Edmonton</strong>, 1 hour before the prelims. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
+          <div class="clb-links">
+            <a class="clb-link primary" href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Share it in the Discord</a>
+            <a class="clb-link" href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-modal" id="sheetModal" hidden role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+        <div class="sheet-modal-card">
+          <button class="sheet-modal-close" id="sheetModalClose" type="button" aria-label="Close sheet">&times;</button>
+          <h3 class="sheet-modal-title" id="sheetModalTitle"></h3>
+          <p class="sheet-modal-sub" id="sheetModalSub"></p>
+          <div class="sheet-modal-rows" id="sheetModalRows"></div>
+        </div>
+      </div>
     </div>
 
     <div class="subpanel" data-subpanel="history">
@@ -2488,7 +2550,7 @@
           </div>
         </div>
       </div>
-      <p class="bouts-note">Finish all 13 fights and hit <strong>Submit my sheet</strong> before Saturday, Jan 16, 3:00 PM Edmonton to send it in — your sheet runs against Welly and Gordo on fight night, and your score lands on the <a href="#board" data-goto="board" style="color:var(--green);font-weight:800">Community Leaderboard</a> once the results are in. You can still copy your sheet and drop it in the Discord too.</p>
+      <p class="bouts-note">Finish all 13 fights and hit <strong>Submit my sheet</strong> before Saturday, Jan 16, 3:00 PM Edmonton to send it in — your sheet runs against Welly and Gordo on fight night, and your score lands on the <a href="#community-leaderboard" data-goto-sub="pickems:community" style="color:var(--green);font-weight:800">Community Leaderboard</a> once the results are in. You can still copy your sheet and drop it in the Discord too.</p>
 
     </div>
 
@@ -2521,67 +2583,6 @@
     </div>
   </section>
 
-  <!-- ======== 6. COMMUNITY LEADERBOARD ======== -->
-  <section class="panel" id="panel-board" data-panel="board" aria-labelledby="board-h">
-    <div class="section-head"><h2 id="board-h">Community Leaderboard</h2><span class="section-note">Community Pick 'Ems · Fan rankings</span></div>
-    <p class="panel-lede">Every fan sheet submitted for the card, scored the same way as Welly vs Gordo — winner, method and round — and ranked right here.</p>
-<div class="clb-wrap" id="communityLeaderboard">
-        <div class="clb-banner">
-          <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems, Dallas Jan 16 2027 · Ranked by pick 'ems score</div></div>
-          <span class="clb-status">Sheets open for Dallas</span>
-        </div>
-        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, plus +0.5 underdog and +0.5 clean sweep bonuses</strong> for Dallas. UFC 335 final standings stay archived below — and the top fans sit right here, ranked by score. The point system tracks weekly, monthly and yearly winners, plus all-time standings. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap a podium spot or any row to see that person's full 13 picks.</p>
-        <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
-        <div class="clb-views" role="tablist" aria-label="Leaderboard views">
-          <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
-          <button type="button" class="clb-view-btn" data-clb-view="monthly" role="tab" aria-selected="false">Monthly</button>
-          <button type="button" class="clb-view-btn" data-clb-view="yearly" role="tab" aria-selected="false">Yearly</button>
-          <button type="button" class="clb-view-btn" data-clb-view="alltime" role="tab" aria-selected="false">All-Time</button>
-        </div>
-        <div class="clb-view" id="clbWeekly">
-        <div class="clb-week-head"><h4>UFC 335</h4><span class="clb-week-win pending">Winner decided after the fights</span></div>
-        <div class="clb-table" role="table" aria-label="Community Leaderboard — no scores yet, the board fills in after UFC 335">
-          <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Score</div></div>
-          <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">Top spot is unclaimed until the first sheets are scored</div></div><div class="clb-score">—<small>/ 48</small></div></div>
-          <div class="clb-row top"><div class="clb-rank">2</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
-          <div class="clb-row top"><div class="clb-rank">3</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
-          <div class="clb-row"><div class="clb-rank">4</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
-          <div class="clb-row"><div class="clb-rank">5</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Awaiting first week's scores</div></div><div class="clb-score">—<small>/ 48</small></div></div>
-        </div>
-        <p class="clb-empty"><strong>No scores on the board yet.</strong> The leaderboard fills in after the fights — once UFC 335 is scored, the first week's fan scores go up here with the recap on Sunday, Dec 13, and the top fans get their spots.</p>
-        </div>
-        <div class="clb-view" id="clbAllTime" hidden>
-        <div class="clb-podium" id="clbAllTimePodium"></div>
-        <div class="clb-table" id="clbAllTimeTable" role="table" aria-label="Community Leaderboard — all-time standings, no scores yet">
-          <div class="clb-row head" aria-hidden="true"><div>Rank</div><div>Fan</div><div style="text-align:right">Total</div></div>
-          <div class="clb-row top"><div class="clb-rank">1</div><div><div class="clb-fan">Open — could be you</div><div class="clb-fan-note">All-time top spot is unclaimed until the first card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
-          <div class="clb-row top"><div class="clb-rank">2</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
-          <div class="clb-row top"><div class="clb-rank">3</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
-          <div class="clb-row"><div class="clb-rank">4</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
-          <div class="clb-row"><div class="clb-rank">5</div><div><div class="clb-fan">Open</div><div class="clb-fan-note">Standings build as each card is scored</div></div><div class="clb-score">—<small>total pts</small></div></div>
-        </div>
-        <p class="clb-empty" id="clbAllTimeEmpty"><strong>No all-time standings yet.</strong> Totals add up across every card — once UFC 335 is scored, the all-time board starts here and grows every fight week, and each card's winner is crowned over in the Weekly view.</p>
-        </div>
-        <div class="clb-view" id="clbMonthly" hidden></div>
-        <div class="clb-view" id="clbYearly" hidden></div>
-        <div class="clb-how">
-          <h4>How to get on the board</h4>
-          <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before last call on <strong>Saturday, Jan 16, 3:00 PM Edmonton</strong>, 1 hour before the prelims. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
-          <div class="clb-links">
-            <a class="clb-link primary" href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Share it in the Discord</a>
-            <a class="clb-link" href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Share it on Instagram — @fade.or.fight</a>
-          </div>
-        </div>
-      </div>
-      <div class="sheet-modal" id="sheetModal" hidden role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
-        <div class="sheet-modal-card">
-          <button class="sheet-modal-close" id="sheetModalClose" type="button" aria-label="Close sheet">&times;</button>
-          <h3 class="sheet-modal-title" id="sheetModalTitle"></h3>
-          <p class="sheet-modal-sub" id="sheetModalSub"></p>
-          <div class="sheet-modal-rows" id="sheetModalRows"></div>
-        </div>
-      </div>
-  </section>
 
   <!-- ======== 7. RECAPS ======== -->
   <section class="panel" id="panel-recaps" data-panel="recaps" aria-labelledby="recaps-h">
@@ -2987,8 +2988,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['ufc335','news','previews','playsweek','pickems','board','recaps','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", board:'Community Leaderboard', ufc335:'Dallas Jan 16', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
+  var order = ['ufc335','news','previews','playsweek','pickems','recaps','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'Dallas Jan 16', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -3783,9 +3784,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.querySelectorAll('[data-goto-sheet]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); gotoSheet(); });
   });
-  var hashMap = {leaderboard:'board', 'community-leaderboard':'board', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
+  var hashMap = {leaderboard:'pickems', 'community-leaderboard':'pickems', board:'pickems', 'card-by-card':'pickems', pickems:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false, true);
+  if(h === 'leaderboard' || h === 'community-leaderboard' || h === 'board'){ var cpan=document.querySelector('[data-panel="pickems"]'); if(cpan){ var cbtn=cpan.querySelector('.sub-btn[data-sub="community"]'); if(cbtn) cbtn.click(); } }
   if(h === 'vip' || h === 'vip-membership'){ var vpan = document.querySelector('[data-panel="playsweek"]'); if(vpan){ var vbtn = vpan.querySelector('.sub-btn[data-sub="vip"]'); if(vbtn) vbtn.click(); } }
   if(h === 'vip-plays' || h === 'vipplays'){ var ppan = document.querySelector('[data-panel="playsweek"]'); if(ppan){ var pbtn = ppan.querySelector('.sub-btn[data-sub="vipplays"]'); if(pbtn) pbtn.click(); } }
   if(h === 'track-record' || h === 'money' || h === 'money-charts'){ var tpan = document.querySelector('[data-panel="playsweek"]'); if(tpan){ var tbtn = tpan.querySelector('.sub-btn[data-sub="record-potd"]'); if(tbtn) tbtn.click(); } var mg = document.getElementById('moneyGraph'); if(mg) setTimeout(function(){ mg.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); }
@@ -3829,7 +3831,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     function goSlide(go){
       if(window.getSelection && String(window.getSelection())) return;
       if(go === 'news'){ activate('news', true); return; }
-      if(go === 'board'){ activate('board', true); return; }
+      if(go === 'board'){ activate('pickems', true); var bp=document.getElementById('panel-pickems'); if(bp){ var bb=bp.querySelector('.sub-btn[data-sub="community"]'); if(bb) bb.click(); } return; }
       if(go === 'submit'){
         activate('pickems', true);
         var sp = document.getElementById('panel-pickems');
