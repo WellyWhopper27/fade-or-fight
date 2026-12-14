@@ -419,6 +419,15 @@
   .cp-opt[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04150a}
   .cp-opt:disabled{opacity:.38;cursor:not-allowed}
   .cp-opt:focus-visible,.cp-action:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .cp-stats-btn{appearance:none;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:12px;min-height:38px}
+  .cp-stats-btn[aria-expanded="true"]{background:var(--green);color:#04150a}
+  .cp-stats{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2)}
+  .cp-stats-names{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;line-height:1.05;text-align:center;margin-bottom:8px}
+  .cp-stats-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);text-align:center;align-items:center;font-size:14px;font-weight:700}
+  .cp-stats-row .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+  .cp-form{display:inline-flex;gap:5px;justify-content:center}
+  .cp-form i{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid #fff}
+  .cp-form i.w{background:#00c850}.cp-form i.l{background:#dc2828}.cp-form i.d{background:#8a8a8a}
   .cp-yourpick{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:9px 12px}
   .cp-yourpick strong{color:var(--green)}
   .cp-yourpick .cp-empty{color:var(--muted);font-weight:600}
@@ -2400,7 +2409,7 @@
           <span class="cp-progress" id="cpProgress">0 / 13 picked</span>
         </div>
         <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
-        <p class="cp-intro">Now it's your turn. <strong>Build your own pick 'ems sheet for all 13 Dallas fights</strong> — tap a winner, pick the method — <strong>KO, DEC or SUB</strong> — and call the round. Your picks build up live below, and your finished sheet is waiting at the bottom. Leans, not locks.</p>
+        <p class="cp-intro">Now it's your turn. <strong>Build your own pick 'ems sheet for all 13 Dallas fights</strong> — tap View Stats on any fight to compare both fighters, tap a winner, pick the method — <strong>KO, DEC or SUB</strong> — and call the round. Your picks build up live below, and your finished sheet is waiting at the bottom. Leans, not locks.</p>
         <div class="cp-bar" aria-hidden="true"><i id="cpBarFill"></i></div>
         <div class="cp-list" id="cpList"></div>
         <div class="cp-summary" id="cpSummary">
@@ -3423,6 +3432,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     /* Display order only: main card first, then prelims, then early prelims.
        Indexes still point into fights/picks, so submitted pick order is unchanged. */
     var DISPLAY_ORDER = [0,1,2,3,4,5,6,7,8,9,10,11,12];
+    var FIGHTER_STATS = [{"a": ["5'11\"", "71\"", "Orthodox", "13:14", "23.25", "46%", "18.90", "52%", "0.24", "29%", "59%", "0.20"], "b": ["6'0\"", "75\"", "Southpaw", "5:58", "27.30", "48%", "11.10", "59%", "0.26", "40%", "89%", "0.13"], "fa": "WLLWW", "fb": "LWWWW", "debutB": false}, {"a": ["6'1\"", "74\"", "Southpaw", "11:08", "35.95", "49%", "27.20", "57%", "0.17", "50%", "64%", "0.03"], "b": ["5'10\"", "73\"", "Southpaw", "15:00", "31.35", "58%", "9.00", "74%", "1.00", "100%", "N/A", "0.00"], "fa": "LWWWL", "fb": "WWLNW", "debutB": false}, {"a": ["5'11\"", "75\"", "Southpaw", "9:17", "25.10", "50%", "27.50", "57%", "0.18", "45%", "88%", "0.03"], "b": ["5'10\"", "75\"", "Orthodox", "13:00", "27.60", "50%", "28.75", "54%", "0.00", "0%", "65%", "0.00"], "fa": "LLWLL", "fb": "LWLLW", "debutB": false}, {"a": ["6'3\"", "80\"", "Orthodox", "9:41", "28.90", "62%", "17.55", "57%", "0.00", "0%", "76%", "0.03"], "b": ["6'3\"", "75\"", "Orthodox", "11:11", "29.50", "46%", "19.65", "56%", "0.00", "0%", "69%", "0.20"], "fa": "WLLWW", "fb": "WLLWW", "debutB": false}, {"a": ["6'5\"", "79\"", "Orthodox", "5:33", "15.30", "39%", "20.80", "41%", "0.38", "33%", "51%", "0.57"], "b": ["6'3\"", "76\"", "Orthodox", "5:01", "9.00", "69%", "9.75", "35%", "1.50", "40%", "33%", "0.00"], "fa": "LWWLW", "fb": "LWLLW", "debutB": false}, {"a": ["6'5\"", "83\"", "Southpaw", "8:25", "24.70", "47%", "22.75", "51%", "0.16", "45%", "80%", "0.07"], "b": ["6'0\"", "78\"", "Orthodox", "2:13", "18.05", "38%", "78.95", "34%", "0.00", "0%", "100%", "0.00"], "fa": "LDLWW", "fb": "LLWWW", "debutB": false}, {"a": ["6'3\"", "75\"", "Orthodox", "4:24", "33.40", "58%", "23.60", "48%", "0.91", "44%", "0%", "0.23"], "b": ["6'2\"", "77\"", "Orthodox", "5:55", "5.75", "55%", "11.85", "33%", "0.34", "67%", "52%", "0.85"], "fa": "WLLWL", "fb": "WWLLL", "debutB": false}, {"a": ["5'8\"", "67\"", "Orthodox", "11:00", "19.20", "41%", "12.50", "68%", "0.68", "55%", "53%", "0.45"], "b": ["5'5\"", "66\"", "Orthodox", "15:00", "3.35", "31%", "9.35", "43%", "0.00", "0%", "63%", "0.33"], "fa": "LWWWW", "fb": "LNWWW", "debutB": false}, {"a": ["5'9\"", "74\"", "Orthodox", "10:00", "24.75", "41%", "17.90", "57%", "0.36", "33%", "58%", "0.17"], "b": ["5'10\"", "69.5\"", "Orthodox", "11:53", "29.70", "60%", "26.05", "52%", "0.07", "6%", "81%", "0.00"], "fa": "WLLWW", "fb": "WDWWW", "debutB": false}, {"a": ["5'10\"", "68\"", "Orthodox", "15:00", "51.50", "60%", "14.65", "62%", "0.67", "50%", "86%", "0.00"], "b": ["5'8\"", "68.5\"", "Switch", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"], "fa": "WWWWW", "fb": "WWWWW", "debutB": true}, {"a": ["5'7\"", "68\"", "Orthodox", "15:00", "27.35", "44%", "28.65", "36%", "0.00", "N/A", "77%", "0.00"], "b": ["5'7\"", "69\"", "Orthodox", "6:11", "7.45", "53%", "22.80", "38%", "0.65", "16%", "67%", "0.32"], "fa": "LWWWW", "fb": "LWLLW", "debutB": false}, {"a": ["6'5\"", "78\"", "Orthodox", "9:46", "39.40", "53%", "26.25", "48%", "0.00", "0%", "100%", "0.13"], "b": ["6'3\"", "75.5\"", "Orthodox", "9:43", "29.35", "47%", "30.90", "38%", "0.00", "0%", "100%", "0.00"], "fa": "WLWWW", "fb": "WWWWL", "debutB": false}, {"a": ["5'5\"", "64\"", "Orthodox", "13:24", "22.05", "48%", "23.45", "58%", "0.37", "29%", "63%", "0.06"], "b": ["5'3\"", "64\"", "Orthodox", "13:14", "27.70", "43%", "28.85", "57%", "0.12", "23%", "75%", "0.06"], "fa": "LWWWL", "fb": "LLLWW", "debutB": false}];
+    var STAT_LABELS = ['Height','Reach','Stance','Avg Fight Time','Sig Strikes Landed / Round','Striking Accuracy','Sig Strikes Absorbed / Round','Striking Defense','Takedowns / Round','Takedown Accuracy','Takedown Defense','Submissions / Round'];
     var methods = ['KO','DEC','SUB'];
     var picks = fights.map(function(){ return {winner:null, method:null, round:null}; });
     var progress = document.getElementById('cpProgress');
@@ -3509,6 +3520,40 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       var tag = document.createElement('span'); tag.className = 'cp-done-tag'; tag.textContent = 'Picked ✓';
       head.appendChild(num); head.appendChild(nameWrap); head.appendChild(tag);
       card.appendChild(head);
+      var statsBtn = document.createElement('button');
+      statsBtn.type = 'button'; statsBtn.className = 'cp-stats-btn'; statsBtn.textContent = 'View Stats';
+      statsBtn.setAttribute('aria-expanded','false');
+      statsBtn.setAttribute('aria-label','View fighter stats for ' + f.fight);
+      var statsBox = document.createElement('div'); statsBox.className = 'cp-stats'; statsBox.hidden = true;
+      (function(){
+        var st = FIGHTER_STATS[i];
+        var names = document.createElement('div'); names.className = 'cp-stats-names';
+        [f.a, 'Stats', f.b + (st.debutB ? ' (UFC Debut)' : '')].forEach(function(t){ var d=document.createElement('div'); d.textContent=t; names.appendChild(d); });
+        statsBox.appendChild(names);
+        STAT_LABELS.forEach(function(label, k){
+          var row = document.createElement('div'); row.className = 'cp-stats-row';
+          [st.a[k], label, st.b[k]].forEach(function(t, j){ var d=document.createElement('div'); if(j===1) d.className='lbl'; d.textContent=t; row.appendChild(d); });
+          statsBox.appendChild(row);
+        });
+        var frow = document.createElement('div'); frow.className = 'cp-stats-row';
+        [st.fa, 'Last 5, newest first', st.fb].forEach(function(t, j){
+          var d=document.createElement('div');
+          if(j===1){ d.className='lbl'; d.textContent=t; }
+          else { var wrap=document.createElement('span'); wrap.className='cp-form'; wrap.setAttribute('aria-label','Last 5: '+t.split('').join(' '));
+            t.split('').forEach(function(ch){ var dot=document.createElement('i'); dot.className = ch==='W'?'w':(ch==='L'?'l':'d'); dot.title = ch==='W'?'Win':(ch==='L'?'Loss':(ch==='D'?'Draw':'No contest')); wrap.appendChild(dot); });
+            d.appendChild(wrap); }
+          frow.appendChild(d);
+        });
+        statsBox.appendChild(frow);
+      })();
+      statsBtn.addEventListener('click', function(){
+        var open = statsBox.hidden;
+        statsBox.hidden = !open;
+        statsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        statsBtn.textContent = open ? 'Hide Stats' : 'View Stats';
+      });
+      card.appendChild(statsBtn);
+      card.appendChild(statsBox);
 
       function makeGroup(label){
         var g = document.createElement('div'); g.className = 'cp-group';
