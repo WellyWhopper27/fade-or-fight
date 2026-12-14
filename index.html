@@ -1195,6 +1195,27 @@
     .top-links a{flex:1 1 auto;min-height:32px;padding:6px 8px;font-size:12px}
     .top-account{flex:1 1 auto;min-height:32px;padding:5px 8px;font-size:11.5px}
   }
+
+  /* Mobile bug pass Dec 14 2026: tap targets, iOS input zoom, clipping */
+  @media (max-width:680px){
+    .auth-field input,input,select,textarea{font-size:16px}
+    .top-links a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .top-account{min-height:44px}
+    .top-account .top-settings{width:44px;height:44px}
+    .flip-btn,.hub-nav.compact .flip-btn,.hub-nav.compact .nav-expand{min-height:44px}
+    footer a{min-height:44px;display:inline-flex;align-items:center}
+    .sub-btn,.clb-view-btn,.cp-stats-btn,.money-toggle,.tr-tab{min-height:44px}
+    .cp-opt{min-height:44px}
+    .scoreboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .fighter{min-width:0;padding:20px 14px}
+    .fighter .name{font-size:clamp(26px,9vw,40px);overflow-wrap:anywhere}
+    .fighter .score{font-size:clamp(44px,15vw,64px)}
+    .vs{min-width:0}
+    .pv-toggle{max-width:100%;flex-wrap:wrap}
+    .pv-toggle .pv-chev{flex:0 0 auto}
+    .sheet-table td,.sheet-table th,table td,table th{overflow-wrap:anywhere;word-break:break-word}
+    img{max-width:100%;height:auto}
+  }
 </style>
 </head>
 <body>
