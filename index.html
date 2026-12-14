@@ -4184,7 +4184,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.getElementById('signUpForm').addEventListener('submit', function(e){
     e.preventDefault();
     if(!client){ notLive(); return; }
-    var email = document.getElementById('suEmail').value.trim();
+    var email = document.getElementById('suEmail').value.trim().toLowerCase();
     var username = document.getElementById('suUsername').value.trim();
     var password = document.getElementById('suPassword').value;
     if(!email || !username || !password){ setMsg('Fill in your email, a username and a password to create your account.', 'err'); return; }
@@ -4195,7 +4195,15 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     btn.disabled = true; setMsg('Creating your account…');
     client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
       btn.disabled = false;
-      if(res.error){ setMsg(res.error.message, 'err'); return; }
+      if(res.error){
+        if(/already registered|already exists|user already/i.test(res.error.message || '')){ setMsg('An account with that email already exists. Sign in instead, one account per email.', 'err'); return; }
+        setMsg(res.error.message, 'err'); return;
+      }
+      /* Supabase returns a user with no identities when the email is
+         already registered. One account per email, send them to sign in. */
+      if(res.data && res.data.user && res.data.user.identities && res.data.user.identities.length === 0){
+        setMsg('An account with that email already exists. Sign in instead, one account per email.', 'err'); return;
+      }
       if(res.data && res.data.session){ if(res.data.user) ensureProfile(res.data.user, username); setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
       else { setMsg('Account created, sign in with your email and password.', 'ok'); }
     }, function(){ btn.disabled = false; setMsg('Something went wrong creating your account — try again.', 'err'); });
