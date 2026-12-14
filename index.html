@@ -2413,6 +2413,10 @@
         <p><strong>Clean sweep bonus, +0.5 points.</strong> Get all three calls right on one fight, winner, method <em>and</em> round, and you earn an extra half point.</p>
         <p>The bonuses stack. From Jan 16, nail an underdog exactly and that one fight is worth <strong>5 points</strong>: 2 for the winner, 1 for the method, 1 for the round, plus 0.5 for the underdog and 0.5 for the clean sweep. An exact favourite pick is worth <strong>4.5 points</strong>. The bonuses do not apply to UFC 335, where an exact pick is worth 4.</p>
       </div>
+      <div class="info-block" style="margin-bottom:12px">
+        <h3>Weekly, monthly and yearly winners</h3>
+        <p>The point system tracks <strong>weekly, monthly and yearly winners</strong>. Every card crowns a weekly winner, your points from every card in a month add up for the monthly standings, and every card in the year counts toward the yearly standings. UFC 335 counts for December 2026 and the 2026 yearly board. Dallas on Jan 16, 2027 starts the January 2027 monthly board and the 2027 yearly board. Tied scores split on most winners predicted correct, then weekly wins.</p>
+      </div>
       <div class="two-col">
         <div class="info-block"><h3>Every fight, every card</h3><p>Pick 'ems cover <strong>every single fight</strong> on the card — not just the main card. Welly vs Gordo, head-to-head, scored on winner, method and round.</p></div>
         <div class="info-block"><h3>Pick 'Ems Last Call</h3><p>Sheets are due <strong>Saturday, Jan 16, 3:00 PM Edmonton</strong>, 1 hour before the prelims. All 13 bouts. After 3:00 PM Edmonton, submissions lock.</p></div>
@@ -2429,10 +2433,12 @@
           <div><div class="clb-title">Community Leaderboard</div><div class="clb-sub">Community Pick 'Ems, Dallas Jan 16 2027 · Ranked by pick 'ems score</div></div>
           <span class="clb-status">Sheets open for Dallas</span>
         </div>
-        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, plus +0.5 underdog and +0.5 clean sweep bonuses</strong> for Dallas. UFC 335 final standings stay archived below — and the top fans sit right here, ranked by score. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap a podium spot or any row to see that person's full 13 picks.</p>
+        <p class="clb-intro">This is where the fans land. Every Community Pick 'Ems sheet gets scored the same way as Welly vs Gordo — <strong>winner worth 2, method and round 1 each, plus +0.5 underdog and +0.5 clean sweep bonuses</strong> for Dallas. UFC 335 final standings stay archived below — and the top fans sit right here, ranked by score. The point system tracks weekly, monthly and yearly winners, plus all-time standings. Tied scores split on correct winners predicted, and a void fight counts for nobody. Welly's sheet is on the board too — tap a podium spot or any row to see that person's full 13 picks.</p>
         <div class="pick-last-call" data-pick-last-call><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
         <div class="clb-views" role="tablist" aria-label="Leaderboard views">
           <button type="button" class="clb-view-btn" data-clb-view="weekly" role="tab" aria-selected="true">Weekly</button>
+          <button type="button" class="clb-view-btn" data-clb-view="monthly" role="tab" aria-selected="false">Monthly</button>
+          <button type="button" class="clb-view-btn" data-clb-view="yearly" role="tab" aria-selected="false">Yearly</button>
           <button type="button" class="clb-view-btn" data-clb-view="alltime" role="tab" aria-selected="false">All-Time</button>
         </div>
         <div class="clb-view" id="clbWeekly">
@@ -2459,6 +2465,8 @@
         </div>
         <p class="clb-empty" id="clbAllTimeEmpty"><strong>No all-time standings yet.</strong> Totals add up across every card — once UFC 335 is scored, the all-time board starts here and grows every fight week, and each card's winner is crowned over in the Weekly view.</p>
         </div>
+        <div class="clb-view" id="clbMonthly" hidden></div>
+        <div class="clb-view" id="clbYearly" hidden></div>
         <div class="clb-how">
           <h4>How to get on the board</h4>
           <p>Build your sheet in <a href="#pickems" data-goto-sub="pickems:nextsheet" style="color:var(--green);font-weight:800">Community Pick 'Ems</a>, finish all 13 fights, then <strong>sign in with your free fan account and hit Submit my sheet</strong> before last call on <strong>Saturday, Jan 16, 3:00 PM Edmonton</strong>, 1 hour before the prelims. Submitted sheets are the ones that get scored and ranked here once the results are in. No submission, no spot — that's the board.</p>
@@ -3614,14 +3622,16 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var rot = document.getElementById('heroRot'), head = document.getElementById('heroHead'), sub = document.getElementById('heroSub');
     if(!rot || !head || !sub) return;
     var slides = [
-      { head:'Dallas is set.<br><em>Rodriguez vs Garcia.</em>', sub:'Jan 16, 2027 at American Airlines Center. Yair Rodriguez vs Steve Garcia opens the new year, 13 fights on the card.', go:'news' },
-      { head:'Public plays<br><em>are printing.</em>', sub:'Play of the Day and Long Shot winnings, tracked on the money bar graph. Every dollar in, every dollar won, right in the Track Record.', go:'money' },
-      { head:'Winner worth 2<br><em>starting now.</em>', sub:'Dallas scores winner 2, method 1, round 1, plus the new underdog and clean sweep bonuses, half a point each. See how it works.', go:'how' },
-      { head:'Pick \'ems last call<br><em>Saturday 3 PM.</em>', sub:'Dallas sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims. Get your sheet in before submissions lock.', go:'submit' },
-      { head:'Community board<br><em>is live.</em>', sub:'Fan sheets, ranked fight by fight on the Community Leaderboard. Tap any row to see their full 13 picks.', go:'board' },
+      { head:'Dallas is set.<br><em>Rodriguez vs Garcia.</em>', sub:'The Jan 16, 2027 Dallas launch card is set. Yair Rodriguez vs Steve Garcia opens the new year, 13 fights on the card.', go:'news' },
+      { head:'New rules.<br><em>Winner worth 2.</em>', sub:'New scoring: winner 2, method 1, round 1. Call all three right for the exact pick.', go:'how' },
+      { head:'Bonus points<br><em>are live.</em>', sub:'Plus 0.5 for an underdog win, decided by the betting odds at pick lock, and plus 0.5 for a clean sweep on one fight.', go:'how' },
+      { head:'Weekly, monthly<br><em>and yearly winners.</em>', sub:'The point system tracks weekly, monthly and yearly winners. Every card counts toward the month and the year.', go:'board' },
+      { head:'Pick \'ems last call<br><em>Saturday 3 PM.</em>', sub:'Sheets lock 1 hour before the prelims. Dallas sheets are due Saturday, Jan 16, 3:00 PM Edmonton.', go:'submit' },
+      { head:'Tied scores?<br><em>Most winners wins.</em>', sub:'Tiebreaker: tied scores split on most winners predicted correct. A void fight counts for nobody.', go:'how' },
+      { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
       { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' }
     ];
-    var i = 5, timer = null;
+    var i = 7, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function show(n){
       i = n;
@@ -4252,6 +4262,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   var boardView = 'weekly';
   var boardMeta = {
     weekly:  { sub: "Community Pick 'Ems, Dallas Jan 16 2027 · Ranked by pick 'ems score", status: 'Sheets open for Dallas' },
+    monthly: { sub: "Community Pick 'Ems — Monthly · Points added up across every card in the month", status: 'December 2026 and January 2027 boards' },
+    yearly:  { sub: "Community Pick 'Ems — Yearly · Points added up across every card in the year", status: '2026 and 2027 boards' },
     alltime: { sub: "Community Pick 'Ems — All-Time · Ranked by total score across every card", status: 'UFC 335 final standings archived below' }
   };
   function applyBoardMeta(){
@@ -4259,7 +4271,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var sub = wrap.querySelector('.clb-sub'); if(sub) sub.textContent = boardMeta[boardView].sub;
     var status = wrap.querySelector('.clb-status'); if(status) status.textContent = boardMeta[boardView].status;
     var w = document.getElementById('clbWeekly'), a = document.getElementById('clbAllTime');
+    var mo = document.getElementById('clbMonthly'), yr = document.getElementById('clbYearly');
     if(w) w.hidden = boardView !== 'weekly';
+    if(mo) mo.hidden = boardView !== 'monthly';
+    if(yr) yr.hidden = boardView !== 'yearly';
     if(a) a.hidden = boardView !== 'alltime';
     wrap.querySelectorAll('.clb-view-btn').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-clb-view') === boardView ? 'true' : 'false');
@@ -4450,6 +4465,103 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       : list.length + (list.length === 1 ? ' sheet' : ' sheets') + ' in — totals land after the first scored card';
     applyBoardMeta();
   }
+
+  /* Monthly / yearly winners: weekly card scores added up by the
+     month and year the card ran in. UFC 335 is December 2026 / 2026,
+     Dallas is January 2027 / 2027. */
+  var EVENT_PERIODS = {
+    'UFC 335': { month: 'December 2026', monthKey: '2026-12', year: '2026' },
+    'Dallas Jan 16 2027': { month: 'January 2027', monthKey: '2027-01', year: '2027' }
+  };
+  function eventPeriod(evName){
+    if(EVENT_PERIODS[evName]) return EVENT_PERIODS[evName];
+    var months = {jan:'January',feb:'February',mar:'March',apr:'April',may:'May',jun:'June',jul:'July',aug:'August',sep:'September',oct:'October',nov:'November',dec:'December'};
+    var m = String(evName).match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\D*(\d{4})/i);
+    if(m){
+      var mon = months[m[1].slice(0,3).toLowerCase()];
+      var num = String(Object.keys(months).indexOf(m[1].slice(0,3).toLowerCase()) + 1);
+      if(num.length < 2) num = '0' + num;
+      return { month: mon + ' ' + m[2], monthKey: m[2] + '-' + num, year: m[2] };
+    }
+    var y = String(evName).match(/(\d{4})/);
+    return { month: evName, monthKey: evName, year: y ? y[1] : evName };
+  }
+  function renderPeriod(events, kind){
+    var box = document.getElementById(kind === 'monthly' ? 'clbMonthly' : 'clbYearly');
+    if(!box) return;
+    box.innerHTML = '';
+    var groups = {}, order = [];
+    events.forEach(function(ev){
+      var per = eventPeriod(ev.event);
+      var key = kind === 'monthly' ? per.monthKey : per.year;
+      var label = kind === 'monthly' ? per.month : per.year;
+      if(!groups[key]){ groups[key] = { label: label, fans: {}, cards: 0, scoredCards: 0 }; order.push(key); }
+      var g = groups[key];
+      var resultsIn = resultsCount(ev.results);
+      g.cards++; if(resultsIn) g.scoredCards++;
+      var scored = ev.entries.map(function(e){ return scoreEntry(e, ev.results, ev.event); });
+      if(resultsIn) scored.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners); });
+      var topScore = (resultsIn && scored.length) ? scored[0].total : null;
+      var topWinners = (resultsIn && scored.length) ? scored[0].winners : null;
+      scored.forEach(function(s){
+        var f = g.fans[s.username] || (g.fans[s.username] = { username: s.username, total: 0, winners: 0, cards: 0, wins: 0, sheet: null });
+        f.total += s.total; f.winners += s.winners; f.cards++;
+        if(topScore !== null && s.total === topScore && s.winners === topWinners) f.wins++;
+        if(!f.sheet || ev.event === EVENT) f.sheet = {entry: s.entry, results: ev.results, event: ev.event, total: s.total, scored: !!resultsIn};
+      });
+    });
+    order.sort(); order.reverse();
+    if(!order.length){
+      box.appendChild(el('p', 'clb-empty', 'No standings yet. Points land here once a card is scored.'));
+      return;
+    }
+    order.forEach(function(key){
+      var g = groups[key];
+      var list = Object.keys(g.fans).map(function(k){ return g.fans[k]; });
+      list.sort(function(a, b){ return (b.total - a.total) || (b.winners - a.winners) || (b.wins - a.wins) || (a.username < b.username ? -1 : 1); });
+      var head = el('div', 'clb-week-head');
+      head.appendChild(el('h4', null, g.label));
+      var win = el('span', 'clb-week-win' + (g.scoredCards ? '' : ' pending'));
+      if(g.scoredCards && list.length){
+        var tied = list.filter(function(f){ return f.total === list[0].total && f.winners === list[0].winners; });
+        win.textContent = (kind === 'monthly' ? 'Monthly leader — ' : 'Yearly leader — ') +
+          tied.map(function(f){ return f.username; }).join(' & ') + ' · ' + list[0].total + ' pts';
+      } else {
+        win.textContent = (kind === 'monthly' ? 'Monthly winner' : 'Yearly winner') + ' decided after the fights';
+      }
+      head.appendChild(win);
+      box.appendChild(head);
+      var showPodium = !!(g.scoredCards && list.length);
+      if(showPodium){
+        box.appendChild(podiumEl(list.slice(0, 3).map(function(f, i){
+          return { rank: i + 1, name: f.username, pointsText: String(f.total),
+            pointsSmall: 'total pts',
+            winnersText: f.winners + ' winners picked',
+            note: f.cards + (f.cards === 1 ? ' card' : ' cards') + ' · ' + f.wins + (f.wins === 1 ? ' weekly win' : ' weekly wins'),
+            sheet: f.sheet };
+        }), g.label + ' top 3 podium'));
+      }
+      var table = el('div', 'clb-table');
+      table.setAttribute('role', 'table');
+      table.setAttribute('aria-label', 'Community Leaderboard — ' + g.label);
+      var hr = el('div', 'clb-row head'); hr.setAttribute('aria-hidden', 'true');
+      hr.appendChild(el('div', null, 'Rank')); hr.appendChild(el('div', null, 'Fan'));
+      var hs = el('div', null, 'Total'); hs.style.textAlign = 'right'; hr.appendChild(hs);
+      table.appendChild(hr);
+      (showPodium ? list.slice(3) : list).forEach(function(f, j){
+        var i = showPodium ? j + 3 : j;
+        table.appendChild(boardRow(i + 1, f.username,
+          f.cards + (f.cards === 1 ? ' card' : ' cards') + ' played · ' + f.wins + (f.wins === 1 ? ' weekly win' : ' weekly wins') + ' · ' + f.winners + ' winners picked',
+          g.scoredCards ? String(f.total) : '—', 'total pts', i < 3, f.sheet));
+      });
+      if(!showPodium || list.length > 3) box.appendChild(table);
+    });
+    var note = el('p', 'clb-empty');
+    note.textContent = kind === 'monthly'
+      ? 'Monthly winners: points from every card in the month added up. UFC 335 counts for December 2026, Dallas counts for January 2027.'
+      : 'Yearly winners: points from every card in the year added up. UFC 335 counts for 2026, Dallas starts 2027.';
+    box.appendChild(note);
+  }
   function loadBoard(){
     var c = client(); if(!c) return;
     var wrap = document.getElementById('communityLeaderboard'); if(!wrap) return;
@@ -4465,7 +4577,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     function render(){
       order.sort(function(a, b){ if(a === EVENT) return -1; if(b === EVENT) return 1; return 0; });
       var events = order.map(function(evName){ return byEvent[evName]; }).filter(function(ev){ return ev.entries.length; });
-      if(events.length){ renderWeekly(events); renderAllTime(events); }
+      if(events.length){ renderWeekly(events); renderPeriod(events, 'monthly'); renderPeriod(events, 'yearly'); renderAllTime(events); }
     }
     /* House sheets first, so Welly (and Gordo, once his picks are in) are
        on the board even before any fan sheet lands — and stay on it. A
