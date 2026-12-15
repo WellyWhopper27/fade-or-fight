@@ -187,7 +187,7 @@ td,th{overflow-wrap:anywhere}
 <div class="dash" aria-label="Fantasy dashboard">
 <div class="dashcard"><span>Next lock, Dallas</span><b id="dashCountdown">Jan 16</b><span>3:00 PM Edmonton</span></div>
 <div class="dashcard"><span>Salary lineup</span><b id="dashLineup">0 / 4</b><span>fighters picked</span></div>
-<div class="dashcard"><span>My leagues</span><b id="dashLeagues">0</b><span>on this device</span></div>
+<div class="dashcard"><span>My leagues</span><b id="dashLeagues">0</b><span>in your account</span></div>
 <div class="dashcard"><span>Top projection</span><b id="dashTop">Soldic 16.96</b><span>small sample, 1 fight</span></div>
 </div>
 <div class="slots"><div class="slot"><b>1</b>Main card</div><div class="slot"><b>1</b>Prelim</div><div class="slot"><b>1</b>Early prelim</div><div class="slot"><b>1</b>Flex, anywhere</div></div>
@@ -277,7 +277,7 @@ td,th{overflow-wrap:anywhere}
 </div></section>
 <section id="salary"><button type="button" class="backlink" data-go="formats">Back to Formats</button><h2>Salary Cap, Dallas Jan 16</h2><p>Pick <strong>4 fighters</strong> under a <strong>$35,000 cap</strong>: <strong>1 main card, 1 prelim, 1 early prelim, and 1 flex</strong> from anywhere. One per fight. Locks Jan 16, 3:00 PM Edmonton. Opening salaries can move fight week.</p><p>Dallas note: the card is listed as main card plus prelims, with no separate early prelim start time. For fantasy, fights 1 to 5 are main card, fights 6 to 9 are prelims, and fights 10 to 13 are early prelims. If the bout order moves fight week, the slots move with it.</p>
 <div class="summary"><div class="stat">Picks<b id="count">0 / 4</b></div><div class="stat">Salary used<b id="used">$0</b></div><div class="stat">Cap left<b id="left">$35,000</b></div></div>
-<p id="msg" role="status">Tap 4 fighters: 1 main card, 1 prelim, 1 early prelim, 1 flex. Your lineup saves on this device.</p><div class="actions"><button id="saveEntry">Save lineup to my account</button><button id="copy">Copy my lineup</button><button id="clear">Clear lineup</button></div><p id="entryMsg" role="status"></p>
+<p id="msg" role="status">Tap 4 fighters: 1 main card, 1 prelim, 1 early prelim, 1 flex. Account saving is live. Sign in, then save your lineup to your account.</p><div class="actions"><button id="saveEntry">Save lineup to my account</button><button id="copy">Copy my lineup</button><button id="clear">Clear lineup</button></div><p id="entryMsg" role="status"></p>
 <div class="grid">
 <div class="fight"><h4>Fight 1, Main event, featherweight, 5 rounds</h4><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Yair Rodriguez" data-salary="10200" aria-pressed="false"><span>Yair Rodriguez</span><span class="salary">$10,200</span></button><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Steve Garcia" data-salary="9800" aria-pressed="false"><span>Steve Garcia</span><span class="salary">$9,800</span></button></div>
 <div class="fight"><h4>Fight 2, Co-main, welterweight</h4><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Daniel Rodriguez" data-salary="9500" aria-pressed="false"><span>Daniel Rodriguez</span><span class="salary">$9,500</span></button><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Roberto Soldic" data-salary="9600" aria-pressed="false"><span>Roberto Soldic</span><span class="salary">$9,600</span></button></div>
@@ -314,7 +314,7 @@ td,th{overflow-wrap:anywhere}
 <h3>Bid order, Dallas Jan 16</h3>
 <p class="note">Fight 1: Yair Rodriguez, then Steve Garcia. Then Daniel Rodriguez, Roberto Soldic, Geoff Neal, Chris Curtis, Chidi Njokuani, Ignacio Bahamondes, Ryan Spann, Louie Sutherland, Kennedy Nzechukwu, Elisha Ellison, Gilbert Urbina, Robert Valentin, Alden Coria, Michael Aljarouj, Carlos Diego Ferreira, MarQuel Mederos, Magomed Zaynukov, Piero Guaylupo, John Garza, Toshiomi Kazama, Steven Asplund, Gokhan Saricam, Sam Hughes, and last Karolina Kowalkiewicz.</p>
 <h3>Budget planner</h3>
-<p>Plan your winning bids here. It saves on this device and warns you if you go over 100.</p>
+<p>Plan your winning bids here. It saves as you plan and warns you if you go over 100.</p>
 <div class="summary"><div class="stat">Bid spent<b id="bidUsed">0 / 100</b></div><div class="stat">Points left<b id="bidLeft">100</b></div><div class="stat">Spots filled<b id="bidCount">0 / 4</b></div></div>
 <div id="bidRows"></div>
 <p id="bidMsg" role="status">Keep at least 1 point back for every empty spot.</p>
@@ -341,7 +341,7 @@ td,th{overflow-wrap:anywhere}
 <div class="hqcard"><h3>Team settings</h3>
 <div class="field"><label for="hqNameInput">Team name</label><input id="hqNameInput" maxlength="32" placeholder="My Team"></div>
 <div class="actions"><button type="button" id="hqSaveName">Save name</button><button type="button" id="hqImport">Import salary lineup</button><button type="button" id="hqClear">Clear roster</button></div>
-<p class="note">Roster saves on this device now. Account sync switches on when the fantasy database tables are live, same login as the main site.</p></div>
+<p class="note">Account saving is live for lineups and leagues, same login as the main site. This roster planner saves on this device.</p></div>
 <div class="hqcard"><h3>Add a free agent</h3><div class="field"><label for="hqFreeAgent">Available Dallas fighters</label><select id="hqFreeAgent"></select></div>
 <button type="button" class="bigbtn" id="hqAddFree">Add to roster</button>
 <p class="note">Preseason adds are free. In season, prelim and early prelim pickups go through waivers, 3 per card.</p></div>
@@ -686,7 +686,7 @@ td,th{overflow-wrap:anywhere}
 <h3>League chat and activity</h3>
 <div class="chatbox" id="chatBox"></div>
 <div class="chatrow"><input id="chatInput" maxlength="240" placeholder="Talk trash, respectfully" aria-label="League chat message"><button id="chatSend" type="button">Send</button></div>
-<p class="note">Chat and activity save on this device for now and switch to your league account when league accounts turn on. Activity from drafts, waivers and trades shows in My Team, Alerts.</p>
+<p class="note">League accounts are live. Chat and activity in this preview save on this device. Activity from drafts, waivers and trades shows in My Team, Alerts.</p>
 <h3>FAQ</h3>
 <details class="faq"><summary>How do I start?</summary><p>Create your free account, same login as the main Fade or Fight site. Join a public league or create a Fight League and send friends the invite code.</p></details>
 <details class="faq"><summary>What is my roster?</summary><p>Start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 10 and benches 6.</p></details>
@@ -723,7 +723,7 @@ function render(note){
   picks.forEach(p=>{const on=chosen.has(p.dataset.name);p.setAttribute('aria-pressed',on);if(on)used+=+p.dataset.salary});
   usedEl=used;count.textContent=chosen.size+' / '+MAX;
   document.getElementById('used').textContent=money(used);left.textContent=money(cap-used);
-  msg.textContent=note||(chosen.size===MAX?'Lineup full: 1 main card, 1 prelim, 1 early prelim, 1 flex. Copy it and drop it in the Discord.':'Still need: '+needed(sel).join(', ')+'. Saves on this device.');
+  msg.textContent=note||(chosen.size===MAX?'Lineup full: 1 main card, 1 prelim, 1 early prelim, 1 flex. Copy it and drop it in the Discord.':'Still need: '+needed(sel).join(', ')+'. Account saving is live, tap Save lineup to my account.');
   localStorage.setItem(key,JSON.stringify([...chosen]));
 }
 picks.forEach(p=>p.onclick=()=>{
@@ -841,7 +841,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
   function loadEntry(){
     if(!client||!currentUser)return;
     client.from('fantasy_entries').select('lineup,salary_used,submitted_at').eq('user_id',currentUser.id).eq('event','Dallas Jan 16 2027').eq('mode','salary').maybeSingle().then(function(res){
-      if(res.error){if(tableMissing(res.error))entryMsg('Account entry saving switches on soon. For now your lineup saves on this device.');return;}
+      if(res.error){if(tableMissing(res.error))entryMsg('Account saving is live, but your saved lineup could not be loaded right now. Try again in a moment.');return;}
       if(res.data&&Array.isArray(res.data.lineup)&&res.data.lineup.length){
         if(window.__ffSetLineup)window.__ffSetLineup(res.data.lineup.map(function(x){return x.name;}));
         entryMsg('Loaded your saved Dallas lineup from your account.');
@@ -856,7 +856,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     saveBtn.disabled=true;entryMsg('Saving your lineup...');
     client.from('fantasy_entries').upsert({user_id:currentUser.id,username:usernameOf(currentUser),event:'Dallas Jan 16 2027',mode:'salary',lineup:lineup,salary_used:window.__ffUsed?window.__ffUsed():null,submitted_at:new Date().toISOString()},{onConflict:'user_id,event,mode'}).then(function(res){
       saveBtn.disabled=false;
-      if(res.error){entryMsg(tableMissing(res.error)?'Account entry saving switches on soon. Your lineup is saved on this device for now.':'Could not save right now. Your lineup is still saved on this device.');return;}
+      if(res.error){entryMsg('Could not save to your account right now. Your lineup is still saved on this device, try again.');return;}
       entryMsg('Saved to your account as '+usernameOf(currentUser)+'. Locks Jan 16, 3:00 PM Edmonton.');
     });
   };
@@ -1030,7 +1030,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     state.public=dev.pub;state.mine=dev.mine;render();
     if(!client)return;
     client.from('fantasy_leagues').select('*').eq('visibility','public').order('created_at',{ascending:true}).then(function(res){
-      if(res.error){state.device=true;setMsg('League accounts switch on soon. For now leagues you create or join save on this device.');render();return;}
+      if(res.error){state.device=true;setMsg('League account saving is live, but leagues could not be loaded right now. Showing leagues saved on this device.');render();return;}
       var seen={},pub=OFFICIAL.slice();
       OFFICIAL.forEach(function(l){seen[l.id]=1;});
       (res.data||[]).forEach(function(l){if(!seen[l.id]){seen[l.id]=1;pub.push(l);}});
@@ -1082,7 +1082,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     if(!client||state.device){deviceSave();return;}
     var row={name:league.name,format:league.format,size:league.size,visibility:league.visibility,draft_at:league.draft_at,owner_id:user.id,owner_username:league.owner_username,invite_code:league.invite_code};
     client.from('fantasy_leagues').insert(row).select('*').single().then(function(res){
-      if(res.error){deviceSave('League created on this device. Invite code '+league.invite_code+'. Account leagues switch on soon.');return;}
+      if(res.error){deviceSave('League created on this device because account saving could not be reached. Invite code '+league.invite_code+'. Try again when you are back online.');return;}
       client.from('fantasy_league_members').insert({league_id:res.data.id,user_id:user.id,username:league.owner_username,role:'commissioner'}).then(function(){
         var cv=commLocal();cv[res.data.id]=defaultSettings(league);saveCommLocal(cv);btn.disabled=false;setMsg('League created. Invite code '+league.invite_code+'. Share it with your crew.','ok');load();
       });
@@ -1210,8 +1210,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
       g('cmSave').disabled=true;
       persistLeague(l,{name:c.name,format:c.format,size:c.size,visibility:c.visibility,draft_at:c.draft_at},c.settings,function(where){
         setMsg(where==='account'?'Commissioner settings saved to your league account.':
-          where==='basic'?'League saved. Full settings save on this device until the settings update switches on.':
-          'Commissioner settings saved on this device. They switch to your account when league accounts turn on.','ok');
+          where==='basic'?'League saved to your account. Full settings are saved on this device, try saving again.':
+          'Commissioner settings saved on this device. Sign in to your league account to save them there.','ok');
         load();setTimeout(function(){openComm(l.id,true);},60);
       });
     };
@@ -1245,7 +1245,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
         function fin(){setMsg(name+' removed from '+l.name+'.','ok');render();openComm(l.id,true);}
         if(client&&!state.device&&target&&target.user_id)
           client.from('fantasy_league_members').delete().eq('league_id',l.id).eq('user_id',target.user_id).then(function(res){
-            if(res.error)setMsg(name+' removed on this device. Account removal switches on with the settings update.','ok'),render(),openComm(l.id,true);
+            if(res.error)setMsg(name+' removed on this device. Account removal could not be reached, try again.','ok'),render(),openComm(l.id,true);
             else fin();});
         else fin();
       };
@@ -1276,7 +1276,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     if(!client||state.device||l.official||String(l.id).indexOf('local-')===0){deviceJoin();return;}
     client.from('fantasy_league_members').insert({league_id:l.id,user_id:user.id,username:window.__ffUsername||'Fan',role:'member'}).then(function(res){
       btn.disabled=false;
-      if(res.error){if(res.error.code==='23505'){setMsg('You are already in '+l.name+'.','ok');load();}else deviceJoin('You are in on this device. Welcome to '+l.name+'.');return;}
+      if(res.error){if(res.error.code==='23505'){setMsg('You are already in '+l.name+'.','ok');load();}else deviceJoin('You are in on this device because account saving could not be reached. Welcome to '+l.name+'.');return;}
       setMsg('You are in. Welcome to '+l.name+'. Draft '+fmtDate(l.draft_at)+'.','ok');load();
     });
   }
@@ -1299,7 +1299,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     var hit=all.filter(function(l){return (l.invite_code||'').toUpperCase()===code;})[0];
     if(hit){joinLeague(hit.id,this);return;}
     var client=window.__ffClient;
-    if(!client||state.device){setMsg('No league found with that code on this device. Check the code and try again.','err');return;}
+    if(!client||state.device){setMsg('No league found with that code. Check the code and try again.','err');return;}
     var self=this;self.disabled=true;setMsg('Finding your league...');
     client.rpc('join_fantasy_league',{p_code:code,p_username:window.__ffUsername||'Fan'}).then(function(res){
       self.disabled=false;
