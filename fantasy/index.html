@@ -286,6 +286,7 @@ td,th{overflow-wrap:anywhere}
 <div class="dashcard"><span>My leagues</span><b id="dashLeagues">0</b><span>in your account</span></div>
 <div class="dashcard"><span>Top projection</span><b id="dashTop">Soldic 16.96</b><span>small sample, 1 fight</span></div>
 </div>
+<div class="ffdepth" id="homeTrend"><div class="ffhead"><h3>Trending fighters</h3><button type="button" class="fflink" data-go="players">See all players</button></div><p class="note">Best projection value on the Dallas card right now. Ownership rates switch on when lineups lock Jan 16.</p><div class="ffstrip" id="trendStrip"></div></div>
 <div class="slots"><div class="slot"><b>1</b>Main card</div><div class="slot"><b>1</b>Prelim</div><div class="slot"><b>1</b>Early prelim</div><div class="slot"><b>1</b>Flex, anywhere</div></div>
 <div class="modegrid">
 <button type="button" class="mode" data-go="account"><b>Create your account</b><span>Free, one account for pick 'ems and fantasy. Save your lineup to your name.</span></button>
@@ -809,6 +810,11 @@ td,th{overflow-wrap:anywhere}
 <div class="pcontrols"><input id="pSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">
 <select id="pSection" aria-label="Card section"><option value="">All sections</option><option value="main">Main card</option><option value="prelim">Prelims</option><option value="early">Early prelims</option></select>
 <select id="pSort" aria-label="Sort players"><option value="proj">Sort: Projection</option><option value="value">Sort: Value</option><option value="salary">Sort: Salary</option><option value="name">Sort: Name</option></select></div>
+<div class="ffseg" role="tablist" aria-label="Player views"><button type="button" data-ffview="all" aria-selected="true">All</button><button type="button" data-ffview="trending" aria-selected="false">Trending</button><button type="button" data-ffview="watch" aria-selected="false">Watchlist <span id="watchCount"></span></button></div>
+<div class="ffdepth"><div class="ffhead"><h3>Compare fighters</h3><span class="note">Head to head, Dallas Jan 16</span></div>
+<div class="ffcmpPick"><select id="cmpA" aria-label="Compare fighter A"></select><span class="ffvs">VS</span><select id="cmpB" aria-label="Compare fighter B"></select></div>
+<div id="cmpOut"></div></div>
+<div class="ffdepth"><div class="ffhead"><h3>News and notes</h3><span class="note">Fantasy notes, Dec 15</span></div><div id="newsNotes"></div></div>
 <p class="note" id="pCount"></p><div class="pgrid" id="pGrid"></div>
 <p class="note">Projections are last 5 fantasy averages where a reliable stat line exists. N/A is never counted as zero. Tap Projections for the full fight by fight breakdown, Leaders for 5 year history.</p></section>
 
@@ -2109,14 +2115,14 @@ var players=[].slice.call(document.querySelectorAll('[data-pick]')).map(function
 var secLabel={main:'Main card',prelim:'Prelim',early:'Early prelim'};
 function renderPlayers(){
  var q=($('pSearch').value||'').toLowerCase(),sec=$('pSection').value,sort=$('pSort').value;
- var list=players.filter(function(p){return(!q||p.name.toLowerCase().indexOf(q)>-1)&&(!sec||p.section===sec)});
- list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);var k=sort==='salary'?'salary':sort==='value'?'value':'proj';var av=a[k]==null?-999:a[k],bv=b[k]==null?-999:b[k];return bv-av});
+ var view=window.__ffView||'all';var wl=[];try{wl=JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){} var list=players.filter(function(p){return(!q||p.name.toLowerCase().indexOf(q)>-1)&&(!sec||p.section===sec)&&(view!=='watch'||wl.indexOf(p.name)>-1)&&(view!=='trending'||(window.__ffTrend||[]).indexOf(p.name)>-1)}); if(view==='trending'){list.sort(function(a,b){return (window.__ffTrend||[]).indexOf(a.name)-(window.__ffTrend||[]).indexOf(b.name)});}
+ if(view!=='trending')list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);var k=sort==='salary'?'salary':sort==='value'?'value':'proj';var av=a[k]==null?-999:a[k],bv=b[k]==null?-999:b[k];return bv-av});
  $('pCount').textContent=list.length+' fighters shown';
  $('pGrid').innerHTML=list.map(function(p){
-  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button></div></article>'}).join('')||'<p>No fighters match. Clear the search.</p>';
+  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button><div class="ffcardBtns"><button type="button" class="ffmini" data-watch="'+esc(p.name)+'">'+((wl.indexOf(p.name)>-1)?'★ Watching':'☆ Watch')+'</button><button type="button" class="ffmini" data-compare="'+esc(p.name)+'">Compare</button></div><p class="note ffown">Ownership: switches on Jan 16 lock</p></div></article>'}).join('')||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here for add and drop decisions.</p>':'<p>No fighters match. Clear the search.</p>');
 }
 ['pSearch','pSection','pSort'].forEach(function(id){$(id).addEventListener('input',renderPlayers);$(id).addEventListener('change',renderPlayers)});
-renderPlayers();
+window.__ffRenderPlayers=renderPlayers;renderPlayers();
 // league chat, device saved
 var KEY='fof-fantasy-chat-v1';
 function msgs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -2239,6 +2245,74 @@ footer{color:var(--mut);padding:10px 20px 36px}
  sheet.onclick=function(e){if(e.target===sheet)sheet.classList.remove('open');};
  new MutationObserver(sync).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['class','hidden']});
  sync();
+})();
+</script>
+
+<style id="ff-depth-css">
+.ffdepth{background:linear-gradient(180deg,var(--panel2,#151c16),var(--panel,#101511));border:1px solid var(--line,#232d24);border-radius:20px;padding:16px;margin:14px 0}
+.ffhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.ffhead h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
+.fflink{background:none;border:0;color:var(--green,#2ee66b);font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.ffstrip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
+.fftrend{min-width:150px;scroll-snap-align:start;background:#0d130d;border:1px solid var(--line,#232d24);border-radius:16px;padding:12px;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.fftrend b{display:block;color:var(--green,#2ee66b);font-size:1.3rem}.fftrend span{color:#9aa79b;font-size:.85rem}
+.ffseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line,#232d24);border-radius:16px;padding:6px;margin:14px 0}
+.ffseg button{border:0;background:transparent;color:#9aa79b;border-radius:12px;font:inherit;font-weight:800;min-height:48px;cursor:pointer}
+.ffseg button[aria-selected=true]{background:var(--green,#2ee66b);color:#031207}
+.ffcmpPick{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 0}
+.ffcmpPick select{width:100%;min-height:48px;font-size:16px;border-radius:12px;background:#0d130d;color:#fff;border:1px solid var(--line,#232d24);padding:0 10px}
+.ffvs{font-weight:900;color:var(--green,#2ee66b)}
+.ffcmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:center}
+.ffcmp div{background:#0d130d;border:1px solid var(--line,#232d24);border-radius:12px;padding:10px 6px}
+.ffcmp b{display:block;font-size:1.15rem}.ffcmp .win{color:var(--green,#2ee66b)}.ffcmp .lbl{align-self:center;color:#9aa79b;font-size:.8rem;background:none;border:0}
+.ffnote{border-top:1px solid var(--line,#232d24);padding:12px 0}.ffnote:first-child{border-top:0}
+.ffnote b{color:#fff}.ffnote p{margin:4px 0 0;color:#c9d4c9}
+.ffcardBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ffmini{min-height:44px;border-radius:12px;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.ffown{margin:8px 0 0;font-size:.82rem}
+@media(max-width:680px){.fftrend{min-width:138px}.ffcmpPick{grid-template-columns:1fr}.ffvs{text-align:center}}
+</style>
+<script id="ff-depth">
+(function(){
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var photos={};document.querySelectorAll('img.fphoto').forEach(function(im){if(!photos[im.alt])photos[im.alt]=im.src});
+var proj={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2){var n=c[0].textContent.trim();var v=parseFloat(c[1].textContent);if(n&&!(n in proj))proj[n]=isNaN(v)?null:v}});
+var P=[].slice.call(document.querySelectorAll('[data-pick]')).map(function(b){var n=b.dataset.name,pr=(n in proj)?proj[n]:null,sal=+b.dataset.salary;return{name:n,section:b.dataset.section,fight:+b.dataset.fight,salary:sal,proj:pr,value:(pr==null||!sal)?null:pr/(sal/1000),photo:photos[n]||''}});
+var sec={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+// Trending: projection weighted with value, honest formula, no fake ownership
+var trend=P.filter(function(p){return p.proj!=null}).map(function(p){return{name:p.name,score:p.proj+2*p.value,p:p}}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+window.__ffTrend=trend.map(function(t){return t.name});
+if($('trendStrip'))$('trendStrip').innerHTML=trend.map(function(t,i){return '<button type="button" class="fftrend" data-trend="'+esc(t.name)+'"><span>#'+(i+1)+' trending</span><b>'+t.p.proj.toFixed(2)+'</b>'+esc(t.name)+'<br><span>'+sec[t.p.section]+' · $'+t.p.salary.toLocaleString()+' · value '+t.p.value.toFixed(2)+'</span></button>'}).join('');
+// Watchlist add/drop
+var WK='fof-fantasy-watchlist-v1';
+function wl(){try{return JSON.parse(localStorage.getItem(WK)||'[]')}catch(e){return[]}}
+function setWl(a){localStorage.setItem(WK,JSON.stringify(a));if($('watchCount'))$('watchCount').textContent=a.length?'('+a.length+')':''}
+setWl(wl());
+document.addEventListener('click',function(e){
+ var w=e.target.closest('[data-watch]');if(w){var a=wl(),n=w.dataset.watch;var i=a.indexOf(n);if(i>-1)a.splice(i,1);else a.push(n);setWl(a);if(window.__ffRenderPlayers)window.__ffRenderPlayers();return}
+ var c=e.target.closest('[data-compare]');if(c){$('cmpA').value=c.dataset.compare;renderCmp();$('cmpA').scrollIntoView({behavior:'smooth',block:'center'});return}
+ var t=e.target.closest('[data-trend]');if(t){window.__ffView='trending';syncSeg();if(typeof showTab==='function')showTab('players');if(window.__ffRenderPlayers)window.__ffRenderPlayers();return}
+ var v=e.target.closest('[data-ffview]');if(v){window.__ffView=v.dataset.ffview;syncSeg();if(window.__ffRenderPlayers)window.__ffRenderPlayers()}
+});
+function syncSeg(){document.querySelectorAll('[data-ffview]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ffview===(window.__ffView||'all'))})}
+// Compare
+var names=P.map(function(p){return p.name}).sort();
+[$('cmpA'),$('cmpB')].forEach(function(sel){if(sel)sel.innerHTML=names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')});
+if($('cmpA')&&trend[0])$('cmpA').value=trend[0].name;
+if($('cmpB')&&trend[1])$('cmpB').value=trend[1].name;
+function byName(n){return P.filter(function(p){return p.name===n})[0]}
+function fmt(v,d){return v==null?'N/A':v.toFixed(d==null?2:d)}
+function row(lbl,a,b,better){var aw=a!=null&&b!=null&&(better==='low'?a<b:a>b),bw=a!=null&&b!=null&&(better==='low'?b<a:b>a);
+ return '<div class="'+(aw?'win':'')+'"><b>'+esc(a==null?'N/A':a)+'</b></div><div class="lbl">'+lbl+'</div><div class="'+(bw?'win':'')+'"><b>'+esc(b==null?'N/A':b)+'</b></div>'}
+function renderCmp(){if(!$('cmpOut'))return;var a=byName($('cmpA').value),b=byName($('cmpB').value);if(!a||!b)return;
+ $('cmpOut').innerHTML='<div class="ffcmp">'+row('Projection',fmt(a.proj),fmt(b.proj))+row('Salary','$'+a.salary.toLocaleString(),'$'+b.salary.toLocaleString(),'low')+row('Value / $1k',fmt(a.value),fmt(b.value))+row('Card slot',sec[a.section],sec[b.section])+row('Fight','Fight '+a.fight,'Fight '+b.fight)+row('Ownership','Jan 16','Jan 16')+'</div><p class="note">Green wins the row. Ownership and start rates switch on when lineups lock Jan 16, no fake percentages before then. N/A is never counted as zero.</p>'}
+if($('cmpA')){$('cmpA').addEventListener('change',renderCmp);$('cmpB').addEventListener('change',renderCmp);renderCmp()}
+// News and notes: derived from real projection data only
+var notes=trend.slice(0,5).map(function(t){return{t:t.name+' is trending',b:'Projects '+t.p.proj.toFixed(2)+' at $'+t.p.salary.toLocaleString()+' ('+sec[t.p.section].toLowerCase()+', fight '+t.p.fight+'). Value '+t.p.value.toFixed(2)+' points per $1,000, one of the best rates on the card.'}});
+notes.push({t:'Roberto Soldic, small sample warning',b:'Top projection on the card comes off 1 UFC fight. Ceiling is real, floor is unknown. Watchlist him, do not build around him blind.'});
+notes.push({t:'Piero Guaylupo, UFC debut',b:'No UFC stat line yet, so his projection stays N/A instead of a made up number. Cheap early prelim dart throw only.'});
+notes.push({t:'Ownership coming Jan 16',b:'Roster and start percentages switch on when salary lineups lock, 3:00 PM Edmonton. Until then trending is projection value only.'});
+if($('newsNotes'))$('newsNotes').innerHTML=notes.map(function(n){return '<div class="ffnote"><b>'+esc(n.t)+'</b><p>'+esc(n.b)+'</p></div>'}).join('');
 })();
 </script>
 </body></html>
