@@ -1881,6 +1881,11 @@
           <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–0</span><span class="rec-week-detail">1 play on the record</span></div>
           <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">1</span>–0</span><span class="rec-week-detail">1 play on the record</span></div>
         </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">UFC 335<span>Dec 12, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">0</span>–1</span><span class="rec-week-detail">1 play on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–1</span><span class="rec-week-detail">1 play on the record</span></div>
+        </div>
       </div>
 
       <div class="rec-week" role="group" aria-label="Long Shots — weekly wins and losses by card">
@@ -1917,6 +1922,11 @@
           <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">0</span>–1</span><span class="rec-week-detail">1 play on the record</span></div>
           <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–1</span><span class="rec-week-detail">1 play on the record</span></div>
         </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">UFC 335<span>Dec 12, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">0</span>–1</span><span class="rec-week-detail">1 play on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">1</span>–0</span><span class="rec-week-detail">1 play on the record</span></div>
+        </div>
       </div>
 
       <div class="rec-week" role="group" aria-label="VIPs — VIP wins and losses by week">
@@ -1950,6 +1960,11 @@
         <div class="rec-week-row">
           <div class="rec-week-card">Riyadh<span>Dec 5, 2026</span></div>
           <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">2</span>–2</span><span class="rec-week-detail">4 picks on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">2 picks on the record</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">UFC 335<span>Dec 12, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–5</span><span class="rec-week-detail">6 picks on the record</span></div>
           <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">2 picks on the record</span></div>
         </div>
       </div>
@@ -2389,6 +2404,11 @@
         <div class="rec-week-row">
           <div class="rec-week-card">Riyadh<span>Dec 5, 2026</span></div>
           <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">2</span>–2</span><span class="rec-week-detail">4 picks on the record</span></div>
+          <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">2 picks on the record</span></div>
+        </div>
+        <div class="rec-week-row">
+          <div class="rec-week-card">UFC 335<span>Dec 12, 2026</span></div>
+          <div><span class="rec-week-who">Welly</span><span class="rec-week-rec"><span class="rw">1</span>–5</span><span class="rec-week-detail">6 picks on the record</span></div>
           <div><span class="rec-week-who">Gordo</span><span class="rec-week-rec"><span class="rw">0</span>–2</span><span class="rec-week-detail">2 picks on the record</span></div>
         </div>
       </div>
@@ -3211,7 +3231,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(!nodes.length) return;
       var count = 0;
       nodes.forEach(function(node){ count += node.querySelectorAll('.rec-entry').length; });
-      var wrap = document.createElement('div'); wrap.className = 'rec-fight';
+      var wrap = document.createElement('div'); wrap.className = 'rec-fight'; wrap.setAttribute('data-card', cardH.textContent.trim());
       var head = document.createElement('button');
       head.type = 'button'; head.className = 'rec-fight-head'; head.setAttribute('aria-expanded','false');
       head.innerHTML = '<span class="rec-fight-title"></span><span class="rec-fight-count"></span><span class="rec-caret" aria-hidden="true">\u25BE</span>';
@@ -6483,10 +6503,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     seedWeeks(map, order);
     if(!panel) return order;
     var cat = '', card = '', cardOk = false, who = null;
-    panel.querySelectorAll('.rec-cat-h, .rec-card-h, li.rec-entry').forEach(function(node){
+    panel.querySelectorAll('.rec-cat-h, .rec-card-h, .rec-fight[data-card], li.rec-entry').forEach(function(node){
       if(node.classList.contains('rec-cat-h')){ cat = node.textContent; who = whoOf(cat); card = ''; cardOk = false; return; }
-      if(node.classList.contains('rec-card-h')){
-        var txt = node.textContent;
+      if(node.classList.contains('rec-card-h') || node.classList.contains('rec-fight')){
+        var txt = node.getAttribute('data-card') || node.textContent;
         card = txt.split(/\s*[\u2014:]\s+/)[0].trim();
         cardOk = true;
         if(minTs != null){
