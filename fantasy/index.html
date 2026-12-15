@@ -2127,4 +2127,118 @@ renderChat();
 if(location.hash==='#players')showTab('players');if(location.hash==='#help')showTab('help');
 })();
 </script>
+
+<style id="fof-overhaul">
+/* FOF app overhaul Dec 15: brand-new professional app, Sleeper clean */
+:root{--bg:#050705;--panel:#101511;--panel2:#151c16;--line:#232d24;--green:#2ee66b;--green2:#19b954;--mut:#9aa79b;--txt:#f4f7f3;--r:20px}
+*{ -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1000px 500px at 85% -120px,rgba(46,230,107,.20),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(46,230,107,.08),transparent 55%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em;line-height:1.45}
+header{max-width:980px;margin:auto;padding:22px 20px 4px;text-align:left;display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center}
+.logo{width:64px;height:64px;border-radius:18px;border:1px solid #2c5c36;margin:0;grid-row:span 2;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+header h1{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+header h1 span{color:var(--green)}
+.lede{margin:6px 0 0;color:var(--mut);font-size:.98rem;max-width:560px}
+.acctbar{grid-column:1/-1;justify-content:flex-start;margin:16px 0 2px}
+.acctpill{background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(8px);padding:9px 14px;font-size:.9rem}
+main{max-width:980px;padding:8px 16px 40px}
+nav{top:8px;border:1px solid var(--line);border-radius:18px;padding:6px;background:rgba(10,14,10,.88);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+nav button{border:0;background:transparent;color:var(--mut);border-radius:13px;font-weight:750;transition:.15s}
+nav button[aria-selected=true]{background:var(--green);color:#031207;box-shadow:0 6px 18px rgba(46,230,107,.28)}
+section{padding-top:22px;animation:fofin .25s ease}
+@keyframes fofin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section>h2{font-size:clamp(1.8rem,6vw,2.5rem);font-weight:900;letter-spacing:-.03em;margin:0 0 6px}
+section>p{color:var(--mut);max-width:720px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#173d22 0%,#0c1a0f 52%,#070b07 100%);border:1px solid #2b5a36;border-radius:28px;padding:30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero:before{content:"FOF";position:absolute;right:-8px;top:-38px;font-size:9rem;font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.045);pointer-events:none}
+.hero .note{color:var(--green);font-weight:900;letter-spacing:.14em;font-size:.78rem}
+.hero h2{font-size:clamp(2rem,7vw,3.1rem);line-height:.98;letter-spacing:-.035em;max-width:620px}
+.hero p{color:#c9d6c9;position:relative}
+.card,.authcard,.leaguecard,.fight,.stat,.slot,.step,.dashcard,.pcard,.mode,.fmt,.bout,.yearcard,.bmatch,details.faq,.proj{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.mode,.fmt{transition:transform .15s,border-color .15s}
+.mode:hover,.fmt:hover{transform:translateY(-2px);border-color:#356b40}
+.mode b,.fmt b{letter-spacing:-.02em}
+.dashcard b,.stat b{font-size:1.45rem;letter-spacing:-.03em}
+.slot{padding:16px 8px}.slot b{font-size:1.5rem}
+.badge{background:rgba(46,230,107,.10);border-color:rgba(46,230,107,.45)}
+.bigbtn,.histsearch button,.chatrow button{border-radius:16px;box-shadow:0 10px 24px rgba(46,230,107,.22)}
+.bigbtn.secondary{box-shadow:none;background:rgba(255,255,255,.05);border-color:var(--line)}
+.field input,.field select,.histsearch input,.pcontrols input,.pcontrols select,.chatrow input,textarea.commNotes{background:#0a0f0a;border-color:var(--line);border-radius:14px}
+.field input:focus,.field select:focus,.histsearch input:focus{outline:2px solid rgba(46,230,107,.55);outline-offset:1px}
+.pick{border-radius:16px;background:rgba(255,255,255,.035);border-color:var(--line)}
+.pick[aria-pressed=true]{background:var(--green);box-shadow:0 8px 22px rgba(46,230,107,.25)}
+/* no boring tables: separated card rows everywhere */
+table{background:transparent;border:0;border-collapse:separate;border-spacing:0 8px;overflow:visible}
+thead th{color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;border:0;padding:4px 14px}
+tbody td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px}
+tbody td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px}
+tbody td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+.leadctl button,.fptabs button{border-color:var(--line);background:rgba(255,255,255,.04)}
+.leadctl button[aria-pressed=true],.fptabs button[aria-selected=true]{background:var(--green)}
+.fprofile{border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pcard img{height:200px}
+footer{color:var(--mut);padding:10px 20px 36px}
+#install{max-width:948px;margin:12px auto;border-radius:20px}
+/* bottom nav, mobile app shell */
+#bnav,#moreSheet{display:none}
+@media(max-width:680px){
+ header{grid-template-columns:52px 1fr;padding:18px 16px 2px;column-gap:12px}
+ .logo{width:52px;height:52px;border-radius:15px}
+ header h1{font-size:1.75rem}.lede{font-size:.88rem}
+ main{padding:4px 14px 118px}
+ main>nav{display:none!important}
+ .hero{padding:24px 20px;border-radius:24px}
+ .dash{grid-template-columns:1fr 1fr}
+ footer{padding-bottom:118px}
+ #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(13,18,13,.92);backdrop-filter:blur(18px);border:1px solid #2a382b;border-radius:24px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+ #bnav button{border:0;background:transparent;color:#93a194;border-radius:17px;min-height:56px;font:inherit;font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+ #bnav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #bnav button.on{background:var(--green);color:#031207}
+ #moreSheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+ #moreSheet.open{display:block}
+ .morecard{position:absolute;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom));background:#111711;border:1px solid #2a382b;border-radius:26px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+ .morecard h3{margin:0 0 12px;font-size:1.25rem;letter-spacing:-.02em}
+ .moregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .moregrid button{min-height:58px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+ .moregrid button.on{border-color:var(--green);color:var(--green)}
+}
+@media(prefers-reduced-motion:reduce){section{animation:none}.mode,.fmt{transition:none}}
+</style>
+
+<div id="moreSheet" aria-hidden="true"><div class="morecard"><h3>More</h3><div class="moregrid">
+<button type="button" data-more="players">Players</button><button type="button" data-more="formats">Formats</button>
+<button type="button" data-more="projections">Projections</button><button type="button" data-more="scoring">Scoring</button>
+<button type="button" data-more="help">Help</button><button type="button" data-more="account">Account</button>
+</div></div></div>
+<nav id="bnav" aria-label="FOF Fantasy app">
+<button type="button" data-bnav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+<button type="button" data-bnav="leagues"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.8 5.3 4.8"/></svg>Leagues</button>
+<button type="button" data-bnav="players" id="bnavMid"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Players</span></button>
+<button type="button" data-bnav="leaders"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8 21h8M12 18v3"/></svg>Leaders</button>
+<button type="button" id="bnavMore"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+</nav>
+<script>
+(function(){
+ var sheet=document.getElementById('moreSheet'),mid=document.getElementById('bnavMid');
+ function go(id){sheet.classList.remove('open');
+   if(id==='leaders'){var b=document.querySelector('main nav [data-tab="leaders"]');if(b){b.click();sync();return;}}
+   if(window.showTab)showTab(id);sync();}
+ function sync(){
+   var teamBtn=document.getElementById('navTeam'),hasTeam=teamBtn&&!teamBtn.hidden;
+   mid.dataset.bnav=hasTeam?'team':'players';
+   mid.querySelector('span').textContent=hasTeam?'My Team':'Players';
+   var act=document.querySelector('main section.active'),id=act?act.id:'home';
+   if(['salary','snake','bid'].indexOf(id)>-1)id='formats';
+   document.querySelectorAll('#bnav [data-bnav]').forEach(function(b){b.classList.toggle('on',b.dataset.bnav===id);});
+   document.getElementById('bnavMore').classList.toggle('on',['formats','projections','scoring','help','account'].indexOf(id)>-1||(hasTeam&&id==='players'));
+   document.querySelectorAll('[data-more]').forEach(function(b){b.classList.toggle('on',b.dataset.more===id);});
+ }
+ document.querySelectorAll('#bnav [data-bnav]').forEach(function(b){b.onclick=function(){go(b.dataset.bnav);};});
+ document.querySelectorAll('[data-more]').forEach(function(b){b.onclick=function(){go(b.dataset.more);};});
+ document.getElementById('bnavMore').onclick=function(){sheet.classList.toggle('open');};
+ sheet.onclick=function(e){if(e.target===sheet)sheet.classList.remove('open');};
+ new MutationObserver(sync).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+ sync();
+})();
+</script>
 </body></html>
