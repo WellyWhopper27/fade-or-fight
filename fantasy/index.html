@@ -957,7 +957,7 @@ img,svg,video{max-width:100%}
 <p>Every Dallas fighter in one place. Search a name, filter by card section, sort by projection, salary or value. Value is projected points per $1,000 of salary, so cheap prelim sleepers can beat expensive stars.</p>
 <div class="pcontrols"><input id="pSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">
 <select id="pSection" aria-label="Card section"><option value="">All sections</option><option value="main">Main card</option><option value="prelim">Prelims</option><option value="early">Early prelims</option></select>
-<select id="pSort" aria-label="Sort players"><option value="proj">Sort: Projection</option><option value="value">Sort: Value</option><option value="salary">Sort: Salary</option><option value="name">Sort: Name</option></select></div>
+<select id="pSort" aria-label="Sort players"><option value="proj">Sort: Projection</option><option value="value">Sort: Value</option><option value="salary">Sort: Salary</option><option value="activity">Sort: Activity</option><option value="name">Sort: Name</option></select></div>
 <div class="ffseg" role="tablist" aria-label="Player views"><button type="button" data-ffview="all" aria-selected="true">All</button><button type="button" data-ffview="trending" aria-selected="false">Trending</button><button type="button" data-ffview="watch" aria-selected="false">Watchlist <span id="watchCount"></span></button></div>
 <div class="ffdepth"><div class="ffhead"><h3>Compare fighters</h3><span class="note">Head to head, Dallas Jan 16</span></div>
 <div class="ffcmpPick"><select id="cmpA" aria-label="Compare fighter A"></select><span class="ffvs">VS</span><select id="cmpB" aria-label="Compare fighter B"></select></div>
@@ -978,7 +978,7 @@ img,svg,video{max-width:100%}
 <input id="dbSearch" type="search" placeholder="Search fighters" aria-label="Search draft board fighters">
 <select id="dbDiv" aria-label="Filter by division"><option value="">All divisions</option></select>
 <select id="dbSlot" aria-label="Filter by roster slot"><option value="">All slots</option><option value="main">Main card slot</option><option value="prelim">Prelim slot</option><option value="early">Early prelim slot</option><option value="flex">Flex, anyone</option></select>
-<select id="dbSort" aria-label="Sort draft board"><option value="rank">Sort: FOF rank</option><option value="proj">Sort: Projection</option><option value="adp">Sort: ADP</option><option value="avg">Sort: Pts / fight</option><option value="l5">Sort: Last 5 avg</option><option value="name">Sort: Name</option></select>
+<select id="dbSort" aria-label="Sort draft board"><option value="rank">Sort: FOF rank</option><option value="proj">Sort: Projection</option><option value="adp">Sort: ADP</option><option value="avg">Sort: Pts / fight</option><option value="l5">Sort: Last 5 avg</option><option value="activity">Sort: Activity</option><option value="name">Sort: Name</option></select>
 </div>
 <label class="dbhide"><input type="checkbox" id="dbHideDrafted"> Hide drafted fighters</label>
 <p class="note" id="dbNote"></p>
@@ -1113,7 +1113,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=30',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v28'))return;sessionStorage.setItem('fof-fantasy-v28','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=31',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -1885,6 +1885,94 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=30',{
 })();
 </script>
 
+<style id="ff-activity-css">
+.actCard{margin:12px 0;padding:14px;border:1px solid #2b5a36;border-radius:16px;background:linear-gradient(180deg,rgba(46,230,107,.08),rgba(255,255,255,.015))}
+.actHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.actHead h4{margin:0}
+.actBadge{flex:none;border:1px solid #356b40;background:#0f3d22;color:#b9f4c8;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:950}
+.actBadge.quiet{background:#2a2110;border-color:#6b5a2b;color:#f4e3b9}
+.actBadge.inactive{background:#2a1010;border-color:#6b2b2b;color:#f4b9b9}
+.actGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.actGrid div{background:#10160f;border:1px solid var(--line,#232d24);border-radius:12px;padding:10px;text-align:center;min-width:0}
+.actGrid b{display:block;color:var(--green,#2ee66b);font-size:1.25rem;line-height:1.15}
+.actGrid span{color:var(--mut,#9aa79b);font-size:.76rem;font-weight:800}
+.actGrid small{display:block;color:#cfe5cf;font-size:.72rem;margin-top:2px}
+.actNote{color:var(--mut,#9aa79b);font-size:.82rem;line-height:1.45;margin:10px 0 0}
+.actLine{color:#9fd8ae;font-size:.82rem;font-weight:750;line-height:1.4;margin-top:7px}
+.pcard .actLine{border-top:1px solid var(--line,#232d24);padding-top:8px}
+.slProw .actLine{font-size:.78rem;margin-top:5px}
+.dbmeta.actLine{color:#9fd8ae}
+@media(max-width:680px){.actGrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script id="ff-activity">
+/* Fighter activity: fights last 12 months and last 5 years, fights/year,
+   days since last bout, activity rating. One source: history-data.js. */
+(function(){
+ var map=null,loading=false,cbs=[];
+ function parse(d){var p=String(d).split('-');return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function build(){
+  map={};
+  (window.FOF_HISTORY?window.FOF_HISTORY.rows:[]).forEach(function(r){(map[r[1]]=map[r[1]]||[]).push(r[0]);});
+  Object.keys(map).forEach(function(k){map[k].sort();});
+ }
+ function ensure(cb){
+  if(window.FOF_HISTORY){if(!map)build();if(cb)cb();return;}
+  if(cb)cbs.push(cb);
+  if(loading)return;
+  loading=true;
+  var sc=document.createElement('script');sc.src='history-data.js';
+  sc.onload=function(){loading=false;build();var q=cbs;cbs=[];q.forEach(function(f){f();});};
+  sc.onerror=function(){loading=false;cbs=[];};
+  document.head.appendChild(sc);
+ }
+ function get(name){
+  if(window.FOF_HISTORY&&!map)build();
+  if(!map)return null;
+  var dates=map[name]||[];
+  var now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var n=dates.length;
+  if(!n)return{name:name,n:0,last12:0,perYear:0,spanRate:0,last:null,days:null,rating:'UFC debut',small:true};
+  var last=dates[n-1],days=Math.max(0,Math.round((today-parse(last))/864e5));
+  var last12=dates.filter(function(d){return today-parse(d)<=365*864e5;}).length;
+  var spanYears=Math.max(1,(today-parse(dates[0]))/(365.25*864e5));
+  var rating;
+  if(last12>=3||(last12>=2&&days<=180))rating='Very active';
+  else if(last12>=2||(last12===1&&days<=180))rating='Active';
+  else if(last12===1||days<=365)rating='Moderate';
+  else if(days<=730)rating='Quiet';
+  else rating='Inactive';
+  return{name:name,n:n,last12:last12,perYear:n/5,spanRate:n/spanYears,first:dates[0],last:last,days:days,rating:rating,small:n<3};
+ }
+ function fmtDate(d){
+  if(!d)return 'N/A';
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=d.split('-');
+  return m[+p[1]-1]+' '+(+p[2])+', '+p[0];
+ }
+ function line(name){
+  var a=get(name);
+  if(!a)return 'Activity loading...';
+  if(!a.n)return 'Activity: UFC debut, 0 fights last 12 mo, 0 in 5 yrs';
+  return 'Activity: '+a.rating+(a.small?' (small sample)':'')+' \u00b7 '+a.last12+' last 12 mo \u00b7 '+a.n+' in 5 yrs \u00b7 '+a.perYear.toFixed(1)+'/yr \u00b7 last bout '+a.days+'d ago';
+ }
+ function card(name){
+  var a=get(name);
+  if(!a)return '<div class="actCard"><div class="actHead"><h4>Activity</h4></div><p class="actNote">Loading fight history...</p></div>';
+  var cls=a.rating==='Quiet'?' quiet':a.rating==='Inactive'?' inactive':'';
+  var note=a.n
+   ? 'UFC bouts only, Jan 1, 2022 to '+(window.FOF_HISTORY?fmtDate(window.FOF_HISTORY.meta.end):'Dec 12, 2026')+'. Fights/yr is his 5 year total divided by 5. Since his first tracked bout he is at '+a.spanRate.toFixed(1)+' fights/yr. Rating blends fights in the last 12 months with how long since his last bout, so a busy newcomer can still rate Very active. Active fighters are gold in dynasty, quiet fighters need bench cover.'
+   : 'No UFC bouts in the last 5 years yet. Activity, fights/yr and last bout fill in after his first UFC fight. Treat him as an unknown in dynasty until then.';
+  return '<div class="actCard"><div class="actHead"><h4>Activity</h4><span class="actBadge'+cls+'">'+esc(a.rating)+(a.small&&a.n?' \u00b7 small sample':'')+'</span></div>'
+   +'<div class="actGrid">'
+   +'<div><b>'+a.last12+'</b><span>Fights, last 12 mo</span></div>'
+   +'<div><b>'+a.n+'</b><span>Fights, last 5 yrs</span></div>'
+   +'<div><b>'+a.perYear.toFixed(1)+'</b><span>Fights / yr</span></div>'
+   +'<div><b>'+(a.days==null?'N/A':a.days+'d')+'</b><span>Since last bout</span>'+(a.last?'<small>'+fmtDate(a.last)+'</small>':'')+'</div>'
+   +'</div><p class="actNote">'+note+'</p></div>';
+ }
+ window.FOF_ACTIVITY={ensure:ensure,get:get,line:line,card:card};
+})();
+</script>
 <script>
 (function(){
   var loaded=false,loading=false,win='all',met='total';
@@ -1957,7 +2045,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=30',{
         +'<div class="fpwho"><span class="fptag">'+esc(dbio.wc||'UFC')+(dbio.record?' · '+esc(dbio.record):'')+' · UFC debut</span><h3>'+esc(name)+'</h3>'
         +(dbio.gym?'<p class="fpgym">'+esc(dbio.gym)+'</p>':'')
         +'<div class="fpbio">'+[['Age',dbio.age],['Height',dbio.height],['Weight',dbio.weight],['Stance',dbio.stance]].map(function(c){return '<div><span>'+c[0]+'</span><b>'+esc(c[1]||'N/A')+'</b></div>';}).join('')+'</div></div></div>'
-        +'<div class="fppanel"><p class="fpproj">Dallas Jan 16 projection <b>N/A, UFC debut</b></p><p class="note">No UFC fights in the last 5 years yet, so no fantasy points, ranks or depth chart spot. His profile fills in after his first UFC bout.</p></div></article>';
+        +'<div class="fppanel">'+(window.FOF_ACTIVITY?FOF_ACTIVITY.card(name):'')+'<p class="fpproj">Dallas Jan 16 projection <b>N/A, UFC debut</b></p><p class="note">No UFC fights in the last 5 years yet, so no fantasy points, ranks or depth chart spot. His profile fills in after his first UFC bout.</p></div></article>';
       document.getElementById('fprofile').scrollIntoView({behavior:'smooth',block:'start'});return;
     }
     var all=allAgg(),me=all.filter(function(a){return a.name===name;})[0];
@@ -1987,6 +2075,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=30',{
     // Summary
     html+='<div class="fppanel" data-fppanel="0">';
     html+='<div class="summary"><div class="stat"><b>'+fmt(total)+'</b>total pts, 5 yrs</div><div class="stat"><b>'+fmt(l5avg)+'</b>last 5 avg</div><div class="stat"><b>'+fmt(best)+'</b>best fight</div></div>';
+    html+=(window.FOF_ACTIVITY?FOF_ACTIVITY.card(name):'');
     if(name in DPROJ)html+='<p class="fpproj">Dallas Jan 16 projection <b>'+(DPROJ[name]==null?'N/A, UFC debut':fmt(DPROJ[name]))+'</b></p>';
     html+='<h4>Points by year</h4><div class="yeargrid">'+years.map(function(y){var yy=me.years[y];
       return '<div class="yearcard"><span>'+y+'</span><b>'+fmt(yy.total)+'</b><small>'+yy.n+' fights · '+fmt(yy.total/yy.n)+' avg · '+yy.w+'-'+yy.l+' · #'+yearRank(y)+' that year</small></div>';}).join('')+'</div>';
@@ -2545,13 +2634,13 @@ var secLabel={main:'Main card',prelim:'Prelim',early:'Early prelim'};
 function renderPlayers(){
  var q=($('pSearch').value||'').toLowerCase(),sec=$('pSection').value,sort=$('pSort').value;
  var view=window.__ffView||'all';var wl=[];try{wl=JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){} var list=players.filter(function(p){return(!q||p.name.toLowerCase().indexOf(q)>-1)&&(!sec||p.section===sec)&&(view!=='watch'||wl.indexOf(p.name)>-1)&&(view!=='trending'||(window.__ffTrend||[]).indexOf(p.name)>-1)}); if(view==='trending'){list.sort(function(a,b){return (window.__ffTrend||[]).indexOf(a.name)-(window.__ffTrend||[]).indexOf(b.name)});}
- if(view!=='trending')list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);var k=sort==='salary'?'salary':sort==='value'?'value':'proj';var av=a[k]==null?-999:a[k],bv=b[k]==null?-999:b[k];return bv-av});
+ if(view!=='trending')list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);if(sort==='activity'){var aa=window.FOF_ACTIVITY?FOF_ACTIVITY.get(a.name):null,bb=window.FOF_ACTIVITY?FOF_ACTIVITY.get(b.name):null;return ((bb?bb.last12*10+bb.perYear:-1)-(aa?aa.last12*10+aa.perYear:-1))||((aa&&aa.days!=null?aa.days:9999)-(bb&&bb.days!=null?bb.days:9999));}var k=sort==='salary'?'salary':sort==='value'?'value':'proj';var av=a[k]==null?-999:a[k],bv=b[k]==null?-999:b[k];return bv-av});
  $('pCount').textContent=list.length+' fighters shown';
  $('pGrid').innerHTML=list.map(function(p){
-  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button><div class="ffcardBtns"><button type="button" class="ffmini" data-watch="'+esc(p.name)+'">'+((wl.indexOf(p.name)>-1)?'★ Watching':'☆ Watch')+'</button><button type="button" class="ffmini" data-compare="'+esc(p.name)+'">Compare</button></div><p class="note ffown">Ownership: switches on Jan 16 lock</p></div></article>'}).join('')||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here for add and drop decisions.</p>':'<p>No fighters match. Clear the search.</p>');
+  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button><div class="ffcardBtns"><button type="button" class="ffmini" data-watch="'+esc(p.name)+'">'+((wl.indexOf(p.name)>-1)?'★ Watching':'☆ Watch')+'</button><button type="button" class="ffmini" data-compare="'+esc(p.name)+'">Compare</button></div><p class="note ffown">Ownership: switches on Jan 16 lock</p></div></article>'}).join('')||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here for add and drop decisions.</p>':'<p>No fighters match. Clear the search.</p>');
 }
 ['pSearch','pSection','pSort'].forEach(function(id){$(id).addEventListener('input',renderPlayers);$(id).addEventListener('change',renderPlayers)});
-window.__ffRenderPlayers=renderPlayers;renderPlayers();
+window.__ffRenderPlayers=renderPlayers;renderPlayers();if(window.FOF_ACTIVITY)FOF_ACTIVITY.ensure(renderPlayers);
 // league chat, device saved
 var KEY='fof-fantasy-chat-v1';
 function msgs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -2877,13 +2966,13 @@ function dynastyPool(){
  return Object.keys(hist).map(function(k){return hist[k]})
   .filter(function(a){return a.last>='2025-01-01'})
   .sort(function(a,b){return b.value-a.value})
-  .map(function(a,i){return{name:a.name,rank:i+1,adp:i+1,proj:a.l5avg,avg:a.avg,l5avg:a.l5avg,last5:a.last5,n:a.n,w:a.w,l:a.l,total:a.total,division:divisionOf(a.name),photo:photoOf(a.name)}});
+  .map(function(a,i){return{name:a.name,rank:i+1,adp:i+1,proj:a.l5avg,avg:a.avg,l5avg:a.l5avg,last5:a.last5,n:a.n,w:a.w,l:a.l,total:a.total,division:divisionOf(a.name),photo:photoOf(a.name),act:window.FOF_ACTIVITY?FOF_ACTIVITY.get(a.name):null}});
 }
 function redraftPool(){
  return dallas.map(function(p){
   var h=hist[p.name];
   return{name:p.name,rank:p.rank,adp:p.adp,proj:p.proj,section:p.section,fight:p.fight,salary:p.salary,division:divisionOf(p.name),photo:photoOf(p.name,p.photo),
-   avg:h?h.avg:null,l5avg:h?h.l5avg:null,last5:h?h.last5:[],n:h?h.n:0,w:h?h.w:0,l:h?h.l:0,total:h?h.total:null};
+   avg:h?h.avg:null,l5avg:h?h.l5avg:null,last5:h?h.last5:[],n:h?h.n:0,w:h?h.w:0,l:h?h.l:0,total:h?h.total:null,act:window.FOF_ACTIVITY?FOF_ACTIVITY.get(p.name):null};
  });
 }
 function pool(){return mode==='dynasty'?dynastyPool():redraftPool()}
@@ -2952,8 +3041,8 @@ function render(){
   ?'Dynasty rank blends last 5 form and career pts/fight, small samples adjusted. Projection is his last 5 average. Opening ADP matches FOF rank until real dynasty drafts run, then it moves with actual picks.'
   :'FOF rank is projection order. Opening ADP prices slot scarcity, value over replacement in his section, so a top early prelim fighter can go before a bigger main card name. ADP moves with real league drafts once they run.';
  $('dbMethod').textContent=mode==='dynasty'
-  ?'Pool: '+list.length+' active fighters, fought in 2025 or 2026, scored under FOF rules from UFCStats lines, Jan 1, 2022 to Dec 12, 2026. Inactive and retired fighters stay in Leaders with every fighter tracked. Tap a name for points by year, average per fight, total points accumulated, fight log, team and depth chart.'
-  :'Projection is his last 5 fantasy average where a reliable stat line exists, N/A is never zero. Pts/fight and Last 5 are UFC only, last 5 years, so a small sample projection can sit above them. Tap a name for points by year, average per fight, total points accumulated, fight log, team and depth chart.';
+  ?'Pool: '+list.length+' active fighters, fought in 2025 or 2026, scored under FOF rules from UFCStats lines, Jan 1, 2022 to Dec 12, 2026. Inactive and retired fighters stay in Leaders with every fighter tracked. Tap a name for points by year, average per fight, total points accumulated, activity, fight log, team and depth chart. Activity is fights last 12 months and last 5 years, fights/yr, days since last bout and a rating.'
+  :'Projection is his last 5 fantasy average where a reliable stat line exists, N/A is never zero. Pts/fight and Last 5 are UFC only, last 5 years, so a small sample projection can sit above them. Tap a name for points by year, average per fight, total points accumulated, activity, fight log, team and depth chart. Activity is fights last 12 months and last 5 years, fights/yr, days since last bout and a rating.';
  var q=($('dbSearch').value||'').toLowerCase(),div=$('dbDiv').value,slot=$('dbSlot').value,sort=$('dbSort').value;
  var hide=$('dbHideDrafted').checked,taken=st.taken||{};
  var shown=list.filter(function(p){
@@ -2968,6 +3057,7 @@ function render(){
   if(sort==='proj')return (b.proj==null?-999:b.proj)-(a.proj==null?-999:a.proj);
   if(sort==='avg')return (b.avg==null?-999:b.avg)-(a.avg==null?-999:a.avg);
   if(sort==='l5')return (b.l5avg==null?-999:b.l5avg)-(a.l5avg==null?-999:a.l5avg);
+  if(sort==='activity')return ((b.act?b.act.last12*10+b.act.perYear:-1)-(a.act?a.act.last12*10+a.act.perYear:-1))||((a.act&&a.act.days!=null?a.act.days:9999)-(b.act&&b.act.days!=null?b.act.days:9999));
   return a.rank-b.rank;
  });
  var total=shown.length;
@@ -2988,7 +3078,7 @@ function render(){
   return '<div class="dbrow'+(draftedBy?' drafted':'')+(queued[p.name]?' queued':'')+'">'
    +'<div class="dbrank">'+p.rank+'<span>Rank</span></div>'
    +'<div class="dbwho">'+(p.photo?'<img alt="" src="'+p.photo+'">':'<span class="dbinit">'+initials(p.name)+'</span>')
-   +'<div style="min-width:0"><button type="button" class="dbname" data-dbprofile="'+esc(p.name)+'">'+esc(p.name)+'</button><span class="dbmeta">'+esc(draftedBy?('Drafted by '+draftedBy+' · '+meta):meta)+'</span></div></div>'
+   +'<div style="min-width:0"><button type="button" class="dbname" data-dbprofile="'+esc(p.name)+'">'+esc(p.name)+'</button><span class="dbmeta">'+esc(draftedBy?('Drafted by '+draftedBy+' · '+meta):meta)+'</span><span class="dbmeta actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</span></div></div>'
    +'<div class="dbstat dbproj"><b>'+fmt(p.proj)+'</b><span>Proj</span></div>'
    +'<div class="dbstat dbadp"><b>'+p.adp+'</b><span>ADP</span></div>'
    +'<div class="dbstat dbavg"><b>'+fmt(p.avg)+'</b><span>Pts / fight</span></div>'
@@ -3263,7 +3353,7 @@ function prow(p,i,extra){
  +(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'<span class="ini">'+esc(initials(p.name))+'</span>')
  +'<div style="min-width:0"><button type="button" class="linkbtn" data-slprofile="'+esc(p.name)+'" style="padding:0;text-align:left"><b>'+esc(p.name)+'</b></button>'
  +'<span class="meta">'+esc(p.division)+' - '+SEC[p.section]+', fight '+p.fight+'</span>'
- +'<div class="nums"><span>Rost<b>Jan 16</b></span><span>Start<b>Jan 16</b></span><span>Proj<b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b></span></div></div>'
+ +'<div class="nums"><span>Rost<b>Jan 16</b></span><span>Start<b>Jan 16</b></span><span>Proj<b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b></span></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div></div>'
  +'<div class="trend">'+(extra||((p.proj==null?'N/A':'+'+p.proj.toFixed(2))+'<small>$'+p.salary.toLocaleString()+'</small>'))+'</div></div>';
 }
 function renderPlayers(){
@@ -3306,7 +3396,7 @@ function renderTeam(){
 }
 function ordinal(n){return n===1?'st':n===2?'nd':n===3?'rd':'th'}
 function renderAll(){renderLeague();renderPlayers();renderWaivers();renderTeam()}
-renderAll();go('standings');
+renderAll();go('standings');if(window.FOF_ACTIVITY)FOF_ACTIVITY.ensure(renderAll);
 setInterval(function(){if(teamSec.classList.contains('active'))renderAll()},1500);
 })();
 </script>
