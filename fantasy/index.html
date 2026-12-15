@@ -149,10 +149,21 @@ nav{grid-template-columns:repeat(8,1fr)}
 @media(max-width:680px){.subnav{grid-template-columns:repeat(4,1fr);top:104px}.hqgrid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}.rbtns{justify-content:flex-start}.murow{grid-template-columns:1fr 44px 1fr}}
 
 /* League flow Sleeper mimic Dec 15 */
-.lgsubnav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;position:sticky;top:0;z-index:5;background:#070a07;padding:8px 0}
+.lgsubnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;position:sticky;top:0;z-index:5;background:#070a07;padding:8px 0}
 .lgsubnav button{min-height:52px;border-radius:14px;border:1px solid #2c5c36;background:#10160f;color:#fff;font:inherit;font-weight:900;cursor:pointer;padding:8px 4px}
 .lgsubnav button[aria-selected=true]{background:#35e065;color:#041006;border-color:#35e065}
 .lgview{display:none}.lgview.active{display:block}
+.teamgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.teamcard{text-align:left;width:100%;font:inherit;color:inherit;background:linear-gradient(180deg,var(--panel2,#151c16),var(--panel,#101511));border:1px solid var(--line,#232d24);border-radius:20px;padding:16px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.teamcard:hover,.teamcard:focus-visible{border-color:#35e065;outline:none}
+.teamcard .teamname{display:block;margin:6px 0 2px;color:#fff;font-size:1.25rem;font-weight:900;letter-spacing:-.02em}
+.teamcard .meta{display:block;color:#aeb8ad;line-height:1.45;margin:0}
+.teamstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.teamstat{background:rgba(53,224,101,.07);border:1px solid #263326;border-radius:14px;padding:10px;text-align:center}
+.teamstat b{display:block;color:#fff;font-size:1.05rem}
+.teamstat span{display:block;color:#93a194;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.teamcard .openline{color:#35e065;font-weight:900;margin-top:10px;display:block}
+@media(max-width:680px){.teamgrid{grid-template-columns:1fr}.lgsubnav button{font-size:.85rem;padding:8px 2px}}
 .lghead{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0 6px}
 .lghead h3{margin:0;font-size:1.35rem;color:#fff}
 .lockcard{border-style:dashed!important;opacity:.96}
@@ -363,6 +374,7 @@ td,th{overflow-wrap:anywhere}
 <div class="slots"><div class="slot"><b>1</b>Main card</div><div class="slot"><b>1</b>Prelim</div><div class="slot"><b>1</b>Early prelim</div><div class="slot"><b>1</b>Flex, anywhere</div></div>
 <div class="modegrid">
 <button type="button" class="mode" data-go="account"><b>Create your account</b><span>Free, one account for pick 'ems and fantasy. Save your lineup to your name.</span></button>
+<button type="button" class="mode" data-go="leagues" data-lggo="teams"><b>My Teams</b><span>Every team you own across your leagues, record, projection and draft in one place. Tap a team to open it.</span></button>
 <button type="button" class="mode" data-go="leagues" data-lggo="my"><b>My Leagues</b><span>Your leagues and teams. Open a league to get to your roster, draft and matchup.</span></button>
 <button type="button" class="mode" data-go="leagues" data-lggo="join"><b>Join a League</b><span>Public leagues anyone can join, locked private leagues, and invite codes.</span></button>
 <button type="button" class="mode" data-go="leagues" data-lggo="create"><b>Create a Fight League</b><span>Start a dynasty, redraft, budget or snake bid league with your friends.</span></button>
@@ -399,12 +411,18 @@ td,th{overflow-wrap:anywhere}
 <p class="note">Same account as the main Fade or Fight site and pick 'ems. Sign in once here and you are signed in there too on this device.</p></section>
 
 <section id="leagues"><h2>Fight Leagues</h2>
-<p>Like the fantasy apps you already know: your leagues live in <strong>My Leagues</strong>, new ones start in <strong>Join a League</strong> or <strong>Create</strong>. My Team only shows up once you are in a league and have created your team.</p>
+<p>Like the fantasy apps you already know: your teams live in <strong>My Teams</strong>, your leagues in <strong>My Leagues</strong>, new ones start in <strong>Join a League</strong> or <strong>Create</strong>. My Team only shows up once you are in a league and have created your team.</p>
 <p class="authmsg" id="leagueMsg" role="status" aria-live="polite"></p>
 <div class="lgsubnav" role="tablist" aria-label="League areas">
+<button type="button" data-lgview="teams" aria-selected="false">My Teams</button>
 <button type="button" data-lgview="my" aria-selected="true">My Leagues</button>
 <button type="button" data-lgview="join" aria-selected="false">Join a League</button>
 <button type="button" data-lgview="create" aria-selected="false">Create</button>
+</div>
+
+<div class="lgview" id="lgview-teams">
+<div class="lghead"><div><h3>My Teams</h3><p class="note" style="margin:4px 0 0">Every team you own, across every league. Tap a team to open its league home: roster, draft, waivers, trades, standings and matchup.</p></div></div>
+<div id="myTeams"></div>
 </div>
 
 <div class="lgview active" id="lgview-my">
@@ -1259,7 +1277,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
   }
   function setLgView(v){
     document.querySelectorAll('[data-lgview]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.lgview===v?'true':'false');});
-    ['my','join','create','team'].forEach(function(k){var el=document.getElementById('lgview-'+k);if(el)el.classList.toggle('active',k===v);});
+    ['teams','my','join','create','team'].forEach(function(k){var el=document.getElementById('lgview-'+k);if(el)el.classList.toggle('active',k===v);});
   }
   window.__ffSetLgView=setLgView;
   function renderLeagueHome(l){
@@ -1350,6 +1368,41 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
       +'<h3>'+esc(l.name)+(l.visibility==='private'?'<span class="lockbadge">Locked</span>':'')+'</h3>'+(mine&&teamFor(l.id)?'<p class="meta">Your team: <strong style="color:#35e065">'+esc(teamFor(l.id).teamName)+'</strong></p>':'')+'<p class="meta">'+esc(BLURB[l.format]||'')+'<br>Draft: <strong style="color:#fff">'+esc(fmtDate(l.draft_at))+'</strong><br>'+esc(spots)+' · Commissioner: '+esc(l.owner_username||'Fan')+'</p>'+summary+notes+code+commBtn+btn+'</div>';
   }
 
+  function renderMyTeams(){
+    var box=document.getElementById('myTeams');if(!box)return;
+    var tt=teams(),entries=[],seen={};
+    state.mine.forEach(function(l){if(teamFor(l.id)&&!seen[l.id]){seen[l.id]=1;entries.push({league:l,team:teamFor(l.id)});}});
+    Object.keys(tt).forEach(function(id){if(!seen[id]){seen[id]=1;entries.push({league:{id:id,name:tt[id].leagueName||'League',format:'',visibility:'',draft_at:null,size:null},team:tt[id]});}});
+    if(!entries.length){
+      box.innerHTML='<div class="empty">No teams yet. Join a league or create your own and your team shows up here, ready to open.<p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="bigbtn" data-lggo2="join">Join a League</button><button type="button" class="bigbtn secondary" data-lggo2="create">Create a Fight League</button></p></div>';
+      return;
+    }
+    var active=null;try{active=localStorage.getItem('fof-fantasy-active-league');}catch(e){}
+    box.innerHTML='<div class="teamgrid">'+entries.map(function(e){
+      var l=e.league,isActive=active!=null&&String(l.id)===String(active);
+      var proj=null;
+      if(isActive&&window.__ffStarterProj){try{proj=window.__ffStarterProj();}catch(err){}}
+      var projTxt=(proj==null||isNaN(proj))?'Set starters':(Math.round(proj*100)/100).toFixed(2);
+      var draftTxt=l.draft_at?fmtDate(l.draft_at):'See league';
+      var count=state.counts[l.id];
+      var sizeTxt=(count!=null&&l.size)?count+' / '+l.size+' teams':(l.size?l.size+' team league':'');
+      return '<button type="button" class="teamcard" data-openleague="'+esc(l.id)+'" aria-label="Open '+esc(e.team.teamName)+' in '+esc(l.name)+'">'
+        +'<span class="badge">'+esc(FORMATS[l.format]||'League')+'</span>'
+        +(l.visibility?'<span class="badge grey">'+esc(l.visibility)+'</span>':'')
+        +(isComm(l)?'<span class="badge">Commissioner</span>':'')
+        +(isActive?'<span class="badge grey">Last opened</span>':'')
+        +'<span class="teamname">'+esc(e.team.teamName)+'</span>'
+        +'<span class="meta">'+esc(l.name)+(sizeTxt?' · '+esc(sizeTxt):'')+'</span>'
+        +'<span class="teamstats">'
+        +'<span class="teamstat"><b>0-0</b><span>Record</span></span>'
+        +'<span class="teamstat"><b>'+esc(projTxt)+'</b><span>Starter proj</span></span>'
+        +'<span class="teamstat"><b>'+esc(l.draft_at?'Draft set':'Draft')+'</b><span>'+esc(draftTxt)+'</span></span>'
+        +'</span>'
+        +'<span class="openline">Open team &rarr;</span></button>';
+    }).join('')+'</div>'
+    +'<p class="note">Preseason: every record starts 0-0 and points land after Dallas, Jan 16. Starter projection shows for the team you last opened, once its starters are set.</p>';
+  }
+
   function render(){
     var filter=document.getElementById('lgFilter').value;
     var mine=myIds();
@@ -1362,6 +1415,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     var pv=document.getElementById('privateLeagues');
     if(pv)pv.innerHTML=priv.length?'<div class="leaguegrid">'+priv.map(function(l){return card(l,true);}).join('')+'</div>'
       :'<div class="empty">No private leagues of yours yet. Create a private league and it shows here locked, with its invite code. Got a code from a friend? Use it below.</div>';
+    renderMyTeams();
     updateTeamGate();
     var __act=null;try{__act=localStorage.getItem('fof-fantasy-active-league');}catch(e){}
     if(__act&&teamFor(__act)){var __l=findLeague(__act);if(__l){state.activeLeagueId=__l.id;renderLeagueHome(__l);}}
@@ -2091,6 +2145,7 @@ function slotOf(name){
   return'Flex';
 }
 function starterProj(){return S.starters.map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f)*(S.captain===f.name?1.5:1);},0);}
+window.__ffStarterProj=function(){return S.starters.length?starterProj():null;};
 function fixStarters(){
   S.starters=S.starters.filter(function(n){return S.roster.indexOf(n)>=0||n===S.tempSlot;}).slice(0,4);
   if(S.captain&&S.starters.indexOf(S.captain)<0)S.captain=S.starters[0]||'';
@@ -2584,15 +2639,17 @@ footer{color:var(--mut);padding:10px 20px 36px}
 (function(){
  var sheet=document.getElementById('moreSheet'),mid=document.getElementById('bnavMid');
  function go(id){sheet.classList.remove('open');
+   if(id==='myteams'){if(window.showTab)showTab('leagues');if(window.__ffSetLgView)__ffSetLgView('teams');sync();return;}
    if(id==='leaders'){var b=document.querySelector('main nav [data-tab="leaders"]');if(b){b.click();sync();return;}}
    if(window.showTab)showTab(id);sync();}
  function sync(){
    var teamBtn=document.getElementById('navTeam'),hasTeam=teamBtn&&!teamBtn.hidden;
-   mid.dataset.bnav=hasTeam?'team':'players';
-   mid.querySelector('span').textContent=hasTeam?'My Team':'Players';
+   mid.dataset.bnav=hasTeam?'myteams':'players';
+   mid.querySelector('span').textContent=hasTeam?'My Teams':'Players';
    var act=document.querySelector('main section.active'),id=act?act.id:'home';
    if(['salary','snake','bid'].indexOf(id)>-1)id='formats';
-   document.querySelectorAll('#bnav [data-bnav]').forEach(function(b){b.classList.toggle('on',b.dataset.bnav===id);});
+   var teamsView=document.getElementById('lgview-teams'),onTeams=id==='leagues'&&teamsView&&teamsView.classList.contains('active');
+    document.querySelectorAll('#bnav [data-bnav]').forEach(function(b){b.classList.toggle('on',b.dataset.bnav===id||(b.dataset.bnav==='myteams'&&onTeams));});
    document.getElementById('bnavMore').classList.toggle('on',['formats','projections','scoring','help','account','draftboard'].indexOf(id)>-1||(hasTeam&&id==='players'));
    document.querySelectorAll('[data-more]').forEach(function(b){b.classList.toggle('on',b.dataset.more===id);});
  }
