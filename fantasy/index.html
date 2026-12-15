@@ -577,7 +577,7 @@ img,svg,video{max-width:100%}
 </section>
 <section id="team">
 <div class="hqbar"><div><p class="note" style="margin:0" id="hqLeagueEyebrow">LEAGUE HOME, DALLAS JAN 16</p><h2 id="hqTeamName">My Team</h2><p id="hqSub">Draft, waivers, trades, standings and your matchup in one place.</p><p><button type="button" class="miniBtn" id="hqBackLeagues">Back to My Leagues</button></p></div>
-<div class="hqstats"><div class="hqstat"><b id="hqProj">0.00</b><span>Starter proj</span></div><div class="hqstat"><b id="hqWaivers">3</b><span>Waivers left</span></div><div class="hqstat"><b id="hqFaab">$100</b><span>FAAB</span></div></div></div>
+<div class="hqstats"><div class="hqstat"><b id="hqProj">0.00</b><span>Starter proj</span></div><div class="hqstat"><b id="hqWaivers">3</b><span>Waivers left</span></div><div class="hqstat"><b id="hqFaab">$1000</b><span>FAAB / month</span></div></div></div>
 <div class="subnav" role="tablist" aria-label="My Team sections">
 <button type="button" data-hq="overview" aria-selected="true">Overview</button>
 <button type="button" data-hq="roster" aria-selected="false">Roster</button>
@@ -633,11 +633,11 @@ img,svg,video{max-width:100%}
 
 <div class="hqpanel" id="hq-waivers">
 <div class="hqcard"><h3>Waiver wire</h3>
-<p class="note">3 pickups per card, prelims and early prelims only, exactly how dynasty is built. The temporary extra slot is separate, on your Roster tab. Drop anyone, including a drafted fighter, and hunt the breakout. Claims process in priority order, FAAB breaks ties.</p>
+<p class="note">3 pickups per card, prelims and early prelims only, exactly how dynasty is built. FAAB budget is $1000 a month, so plan on 10 to 12 pickups a month at about $83 to $100 a pickup. Suggested bids below are priced off each fighter's projection. The temporary extra slot is separate, on your Roster tab. Drop anyone, including a drafted fighter, and hunt the breakout. Claims process in priority order, FAAB breaks ties.</p>
 <div class="hqgrid">
 <div class="field"><label for="hqWaiverAdd">Add</label><select id="hqWaiverAdd"></select></div>
 <div class="field"><label for="hqWaiverDrop">Drop</label><select id="hqWaiverDrop"></select></div>
-<div class="field"><label for="hqWaiverBid">FAAB bid, 0 to 100</label><input id="hqWaiverBid" type="number" min="0" max="100" value="0"></div>
+<div class="field"><label for="hqWaiverBid">FAAB bid, $0 to $1000</label><input id="hqWaiverBid" type="number" min="0" max="1000" step="5" value="0"></div>
 <div class="field"><label>Your priority</label><input value="#1, preseason" disabled></div>
 </div>
 <div class="actions"><button type="button" id="hqClaim">Submit claim</button><button type="button" id="hqProcess">Process claims now</button></div>
@@ -1776,7 +1776,7 @@ setInterval(function(){
 <details class="faq"><summary>What is my roster?</summary><p>Start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 12 and benches 8, plus one temporary extra slot every card. At the end of the week the slot goes away and you choose who to drop to keep the pickup.</p></details>
 <details class="faq"><summary>When do lineups lock?</summary><p>Salary cap locks 1 hour before prelims. Dallas locks Jan 16, 3:00 PM Edmonton. Draft leagues lock at their draft time set by the commissioner.</p></details>
 <details class="faq"><summary>Can a losing fighter score well?</summary><p>Yes. Strikes, takedowns, control and knockdowns score even in a loss. That is the whole point, performance beats just picking winners.</p></details>
-<details class="faq"><summary>How do waivers work?</summary><p>Dynasty gets 3 waiver pickups per card from prelims and early prelims. Drop anyone, pick up a free agent, FAAB bids decide contested fighters. On top of that, every card opens one temporary extra slot for one more pickup. End of the week the slot closes and the owner chooses who to drop to keep him, or lets him go.</p></details>
+<details class="faq"><summary>How do waivers work?</summary><p>Dynasty gets 3 waiver pickups per card from prelims and early prelims, with a $1000 FAAB budget every month. That is 10 to 12 pickups a month if you average $83 to $100 a bid, and the app prices a suggested bid off each fighter's projection. Drop anyone, pick up a free agent, FAAB bids decide contested fighters. On top of that, every card opens one temporary extra slot for one more pickup. End of the week the slot closes and the owner chooses who to drop to keep him, or lets him go.</p></details>
 <details class="faq"><summary>What if a fight is cancelled or a no contest?</summary><p>Cancelled fighter scores 0 and you can replace him before lock if the card changes in time. No contest keeps the fight stats, no win points.</p></details>
 <details class="faq"><summary>Is this betting?</summary><p>No. No odds, no wagers, no payouts. It is a free fantasy game scored off official fight stats.</p></details>
 <details class="faq"><summary>How do I get the app?</summary><p>iPhone: open this page in Safari, Share, Add to Home Screen. Android: open in Chrome, Install. It updates on its own when you open it.</p></details>
@@ -1881,7 +1881,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=34',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2105,7 +2105,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{
   function defaultSettings(l){
     return {draftOrderMode:'lowest-first',draftType:l.format==='snake-bid'?'auction':(l.format==='budget'?'budget':'snake'),
     pickClock:90,rosterSize:l.format==='dynasty'?12:4,starters:4,tempSlot:l.format==='dynasty',waiversPerCard:3,waiverSource:'prelim-early',
-    waiverOrder:'reverse-standings',waiverBudget:100,trades:true,tradeReview:'commissioner',tradeDeadline:'2027-03-01',
+    waiverOrder:'reverse-standings',waiverBudget:1000,trades:true,tradeReview:'commissioner',tradeDeadline:'2027-03-01',
     vetoVotes:4,salaryCap:35000,bidBudget:100,notes:'',draftOrder:[],
     scoring:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:2,round2Bonus:1,decision:5}};
   }
@@ -2114,6 +2114,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{
     var out=Object.assign({},base,remote,saved);
     out.scoring=Object.assign({},base.scoring,remote.scoring||{},saved.scoring||{});
     if(l.format==='dynasty'&&out.rosterSize===10)out.rosterSize=12;
+    if(out.waiverBudget===100)out.waiverBudget=1000;
     if(l.commissioner_notes&&!out.notes)out.notes=l.commissioner_notes;
     return out;
   }
@@ -2445,7 +2446,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{
       +field('Waiver pickups per card','cmWaivers',sel('cmWaivers',[[0,'0, no waivers'],[1,'1 per card'],[2,'2 per card'],[3,'3 per card'],[5,'5 per card'],[99,'Unlimited']],st.waiversPerCard).replace('<select','<select '+dis))
       +field('Waiver pool','cmWaiverSource',sel('cmWaiverSource',[['prelim-early','Prelims and early prelims only'],['all','Any fighter on the card'],['unowned','Any unowned fighter']],st.waiverSource).replace('<select','<select '+dis))
       +field('Waiver order','cmWaiverOrder',sel('cmWaiverOrder',[['reverse-standings','Reverse standings'],['faab','FAAB bidding'],['first-come','First come, first served']],st.waiverOrder).replace('<select','<select '+dis))
-      +field('FAAB budget, season','cmFaab',inp('cmFaab',st.waiverBudget,'number','min="0" max="1000" '+dis))
+      +field('FAAB budget, per month','cmFaab',inp('cmFaab',st.waiverBudget,'number','min="0" max="5000" step="50" '+dis))
       +'</div></div>'
       +'<div class="commsub"><h4>Trades</h4>'
       +toggle('cmTrades','Allow trades','Members can trade fighters with each other.',st.trades,!editable)
@@ -2634,7 +2635,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{
   });
   var back=document.getElementById('hqBackLeagues');if(back)back.onclick=function(){if(window.showTab)showTab('leagues');setLgView('my');};
   var os=document.getElementById('hqOpenSettings');if(os)os.onclick=function(){
-    var l=findLeague(state.activeLeagueId);if(!l)return;window.__commHostId='hq-settings';openComm(l.id,isComm(l));
+    var l=findLeague(state.activeLeagueId);
+    if(!l){var n=document.getElementById('hqSettingsNote');if(n)n.textContent='Open one of your leagues first, then settings for that league load here. Taking you to My Leagues.';if(window.showTab)showTab('leagues');setLgView('my');return;}
+    window.__commHostId='hq-settings';openComm(l.id,isComm(l));
+    var cp=document.getElementById('commPanel');if(cp)setTimeout(function(){cp.scrollIntoView({behavior:'smooth',block:'start'});},60);
   };
   document.querySelectorAll('[data-hqgo]').forEach(function(b){b.onclick=function(){var t=document.querySelector('[data-hq="'+b.dataset.hqgo+'"]');if(t)t.click();};});
   var cf=document.getElementById('lgChatForm');if(cf)cf.addEventListener('submit',function(e){
@@ -3001,8 +3005,10 @@ function $(id){return document.getElementById(id);}
 function fmt(n){return (Math.round(n*100)/100).toFixed(2);}
 function pv(f){return f&&f.proj!=null?f.proj:7.5;}
 function byName(n){return POOL.filter(function(f){return f.name===n;})[0];}
-function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',waiversUsed:0,faab:100,claims:[],trades:[{id:'seed1',dir:'in',partner:"Gordo's Gym",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
+function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',waiversUsed:0,faab:1000,faabMonth:'',claims:[],trades:[{id:'seed1',dir:'in',partner:"Gordo's Gym",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
 var S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
+/* FAAB is $1000 a month now: migrate the old untouched $100 budget, reset each new month */
+(function(){var m=new Date().toISOString().slice(0,7);if(S.faab===100&&!(S.claims||[]).length)S.faab=1000;if(S.faabMonth&&S.faabMonth!==m){S.faab=1000;S.waiversUsed=0;}S.faabMonth=m;})();
 S.settings=Object.assign(def().settings,S.settings||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function msg(t,k){var m=$('hqMsg');m.textContent=t||'';m.className='hqmsg'+(k?' '+k:'');}
@@ -3333,7 +3339,7 @@ $('hqFastDraft').onclick=function(){
   }
 };
 $('hqClaim').onclick=function(){
-  var add=$('hqWaiverAdd').value,drop=$('hqWaiverDrop').value,bid=Math.max(0,Math.min(100,+$('hqWaiverBid').value||0));
+  var add=$('hqWaiverAdd').value,drop=$('hqWaiverDrop').value,bid=Math.max(0,Math.min(1000,+$('hqWaiverBid').value||0));
   if(!add){msg('Pick a fighter to add.','err');return;}
   if(S.waiversUsed>=3){msg('All 3 waiver pickups used for this card.','err');return;}
   if(bid>S.faab){msg('FAAB bid is over your budget.','err');return;}
@@ -4054,7 +4060,7 @@ ir.innerHTML='<h3>Injured Reserve</h3><p class="note">IR is empty. No IR spots u
 rosterPanel.insertBefore(ir,benchCard.nextSibling);
 /* waiver by division */
 var waiverCard=$('hq-waivers').querySelector('.hqcard');
-var wDiv=document.createElement('div');wDiv.innerHTML='<h4>Waiver wire by weight division</h4><p class="note">Divisions, not positions. Prelim and early prelim fighters only, 3 pickups per card.</p><div class="slPills" id="slWaiverPills"></div><div id="slWaiverList"></div>';
+var wDiv=document.createElement('div');wDiv.innerHTML='<h4>Waiver wire by weight division</h4><p class="note">Divisions, not positions. Prelim and early prelim fighters only, 3 pickups per card, $1000 FAAB a month. Suggested bid is priced off projection, average pickup should land near $83 to $100.</p><div class="slPills" id="slWaiverPills"></div><div id="slWaiverList"></div>';
 var poolHead=[].slice.call(waiverCard.querySelectorAll('h4')).filter(function(h){return /Waiver pool/.test(h.textContent)})[0];
 waiverCard.insertBefore(wDiv,poolHead);poolHead.style.display='none';$('hqWaiverPool').style.display='none';
 var curTab='league',curPanel='standings',slMode='trend',slDiv='ALL',wDivSel='ALL';
@@ -4106,12 +4112,12 @@ function matchupsHTML(rows){
  }).join('')+'<p class="note">Win percentage is projection share only until fights score.</p>';
 }
 function renderLeague(){
- var rows=standingsRows(),s=teamState(),faab=s.faab==null?100:s.faab;
+ var rows=standingsRows(),s=teamState(),faab=(s.faab==null||s.faab===100)?1000:s.faab;
  $('slLeagueTitle').textContent=($('ovLeagueName').textContent||'League').trim()||'League';
  slLeague.innerHTML=reportHTML(rows)+matchupsHTML(rows)
  +'<div class="slSecHead"><h3>Standings</h3><span>Details</span></div>'
  +'<div class="slStandHead"><span>Rank</span><span>Name</span><span>Waiver</span><span>PF</span><span>PA</span></div>'
- +rows.map(function(r,i){var waiver=r.me?('$'+faab+' ('+(rows.length-i)+')'):('$100 ('+(rows.length-i)+')');
+ +rows.map(function(r,i){var waiver=r.me?('$'+faab+' ('+(rows.length-i)+')'):('$1000 ('+(rows.length-i)+')');
   return '<div class="slStandRow'+(r.me?' me':'')+'"><span class="rank">'+(i+1)+'</span><div class="slWho"><span class="av">'+esc(initials(r.team))+'</span><div style="min-width:0"><b>'+esc(r.team)+'</b><span>0-0, streak -, '+r.proj.toFixed(2)+' proj'+(r.me?', you':'')+'</span></div></div><span class="num">'+waiver+'</span><span class="num">0.00</span><span class="num">0.00</span></div>'}).join('')
  +'<p class="note">Preseason. Record, streak, PF and PA start at zero and move after Dallas. Waiver shows FAAB left and priority. Tiebreakers: total points for, head to head, best single fighter score.</p>';
  slMatch.innerHTML=reportHTML(rows)+matchupsHTML(rows);
@@ -4652,6 +4658,97 @@ if(bidBox&&window.MutationObserver){
    if(inp&&window.__ffBidAmt&&document.activeElement!==inp)inp.value=window.__ffBidAmt;
  }).observe(bidBox,{childList:true});
 }
+})();
+</script>
+
+<style id="ff-audit-css">
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+main{max-width:1080px}
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #35e065;outline-offset:2px}
+.miniBtn{min-height:44px}
+.boardwrap,.projwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ffMiniLogo{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid #2c5c36;flex:none;vertical-align:middle}
+.slHead .ffMiniLogo{margin-right:2px}
+.mdTop .ffMiniLogo{width:40px;height:40px}
+.ffScoreStrip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border:1px solid #23402a;background:linear-gradient(180deg,rgba(53,224,101,.09),rgba(255,255,255,.015));border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.86rem;color:#cfe5cf}
+.ffScoreStrip b{color:#35e065;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+.ffScoreStrip span{white-space:nowrap}
+.ffScoreStrip a{font-weight:900}
+.ffFaabPlan{border:1px solid #23402a;border-radius:14px;padding:12px 14px;margin:0 0 14px;background:rgba(255,255,255,.02);font-size:.92rem;line-height:1.55;color:#d9ecd9}
+.ffFaabPlan b{color:#35e065}
+.ffPrice{display:block;color:#35e065;font-weight:900;font-size:.85rem;margin-top:2px}
+footer .ffMiniLogo{display:block;margin:0 auto 10px;width:52px;height:52px;border-radius:14px}
+@media(max-width:680px){
+ main{padding-bottom:104px}
+ input,select,textarea{font-size:16px}
+ .ffScoreStrip{gap:5px 10px;font-size:.8rem;padding:9px 11px}
+ .hqgrid{grid-template-columns:1fr}
+}
+</style>
+<script id="ff-audit-polish">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+/* Logo in the spots that were missing it: league header, mock draft, footer. Clone the header logo so no extra image weight. */
+var logo=document.querySelector('header img.logo');
+function miniLogo(){if(!logo)return null;var im=document.createElement('img');im.className='ffMiniLogo';im.alt='Fade or Fight logo';im.src=logo.src;return im}
+function addLogo(host,before){if(!host||host.querySelector('.ffMiniLogo'))return;var im=miniLogo();if(!im)return;if(before&&before.parentNode===host)host.insertBefore(im,before);else host.insertBefore(im,host.firstChild)}
+var slHead=document.querySelector('.slHead');if(slHead)addLogo(slHead,slHead.querySelector('#slLeagueTitle'));
+var mdTop=document.querySelector('.mdTop');if(mdTop)addLogo(mdTop,mdTop.querySelector('#mdStart'));
+addLogo(document.querySelector('footer'));
+/* Scoring visible in the league, and small before drafting */
+var SCORE='<b>Scoring</b><span>Landed +0.10</span><span>Absorbed -0.05</span><span>Takedown +1</span><span>Knockdown +2.5</span><span>Knocked down -1.5</span><span>Control +0.10 / 30s</span><span>Sub attempt +0.5</span><span>Finish +10</span><span>R1 +2, R2 +1</span><span>Decision +5</span><span>Captain 1.5x</span><a href="#scoring" data-ffscore>Full breakdown</a>';
+function scoreStrip(host){if(!host||host.querySelector('.ffScoreStrip'))return;var d=document.createElement('div');d.className='ffScoreStrip';d.innerHTML=SCORE;host.insertBefore(d,host.firstChild)}
+scoreStrip($('hq-overview'));
+var draftCard=document.querySelector('#hq-draft .hqcard');if(draftCard)scoreStrip(draftCard);
+var mockSec=$('mockdraft')||document.querySelector('section[id*="mock"]');
+if(mdTop&&mdTop.parentNode&&!mdTop.parentNode.querySelector('.ffScoreStrip')){var md=document.createElement('div');md.className='ffScoreStrip';md.innerHTML=SCORE;mdTop.parentNode.insertBefore(md,mdTop.nextSibling)}
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('[data-ffscore]'):null;if(a){e.preventDefault();if(window.showTab)showTab('scoring');}});
+/* Settings gear / chip opens the actual settings, not just a panel with another button */
+document.addEventListener('click',function(e){
+ var g=e.target.closest?e.target.closest('[data-slgo="settings"]'):null;if(!g)return;
+ setTimeout(function(){var b=$('hqOpenSettings');if(b)b.click();},80);
+});
+/* Waiver pricing off projections: $1000/month, 10-12 pickups, avg $83-$100.
+   Suggested bid = projection x $7, rounded to $5, floor $10, cap $225. Debut/N/A = $25 flyer. */
+var proj={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2){var n=c[0].textContent.trim(),v=parseFloat(c[1].textContent);if(n&&!(n in proj))proj[n]=isNaN(v)?null:v}});
+function suggested(name){var v=proj[name];if(v==null)return 25;return Math.max(10,Math.min(225,Math.round(v*7/5)*5))}
+function tier(name){var v=proj[name];if(v==null)return 'debut flyer';if(v>=14)return 'elite, pay up';if(v>=11)return 'strong starter';if(v>=8)return 'solid pickup';return 'flyer, keep it cheap'}
+window.FOF_FAAB={budget:1000,suggested:suggested};
+var wCard=document.querySelector('#hq-waivers .hqcard');
+if(wCard&&!wCard.querySelector('.ffFaabPlan')){
+ var plan=document.createElement('div');plan.className='ffFaabPlan';
+ plan.innerHTML='<b>$1000 FAAB a month.</b> 3 pickups a card, about 4 cards a month, so 10 to 12 pickups if you average <b>$83 to $100</b> a bid. Suggested bids are priced off projection (proj x $7): elite 14+ pts about $100 to $120, strong 11 to 14 about $80 to $100, solid 8 to 11 about $55 to $80, flyers under 8 keep near $25 to $55. Budget resets monthly.';
+ var note=wCard.querySelector('.note');if(note&&note.nextSibling)wCard.insertBefore(plan,note.nextSibling);else wCard.appendChild(plan);
+}
+function decorate(root){
+ if(!root)return;
+ root.querySelectorAll('button[data-hqact="claimpick"]').forEach(function(b){
+  var row=b.closest('.rrow')||b.closest('.slProw');if(!row||row.querySelector('.ffPrice'))return;
+  var host=row.querySelector('.sub')||row.querySelector('.meta')||row.firstElementChild;if(!host)return;
+  var sp=document.createElement('span');sp.className='ffPrice';
+  sp.textContent='Suggested bid $'+suggested(b.dataset.name)+' · '+tier(b.dataset.name);
+  host.parentNode.insertBefore(sp,host.nextSibling);
+ });
+}
+['slWaiverList','hqWaiverPool'].forEach(function(id){
+ var el=$(id);if(!el)return;decorate(el);
+ if(window.MutationObserver)new MutationObserver(function(){decorate(el)}).observe(el,{childList:true});
+});
+/* Claim button and Add picker load the suggested bid */
+function loadBid(name){
+ var bid=$('hqWaiverBid');if(!bid||!name)return;bid.value=suggested(name);
+ var lab=document.querySelector('label[for="hqWaiverBid"]');
+ if(lab)lab.textContent='FAAB bid, $0 to $1000 (suggested $'+suggested(name)+' for '+name+')';
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('button[data-hqact="claimpick"]'):null;
+ if(b)setTimeout(function(){loadBid(b.dataset.name)},0);
+});
+var addSel=$('hqWaiverAdd');
+if(addSel)addSel.addEventListener('change',function(){loadBid(addSel.value)});
 })();
 </script>
 </body></html>
