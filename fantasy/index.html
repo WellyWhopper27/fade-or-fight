@@ -383,6 +383,7 @@ img,svg,video{max-width:100%}
 <button type="button" class="bareBtn" data-go="leagues" data-lggo="join"><b>Join a League</b><span>Public leagues and invite codes</span></button>
 <button type="button" class="bareBtn" data-go="leagues" data-lggo="create"><b>Create a League</b><span>Dynasty, redraft, budget or snake bid</span></button>
 <button type="button" class="bareBtn" data-go="account"><b>Account</b><span>Same login as the main Fade or Fight site</span></button>
+<button type="button" class="bareBtn" data-go="mockdraft"><b>Mock Draft</b><span>Practice snake, linear or auction, redraft or dynasty</span></button>
 </div>
 <p class="bareNote">Inside your league you get the full card: fight info, projections, players, leaders, draft, waivers and trades.</p>
 <span hidden id="dashLineup">0 / 4</span><span hidden id="dashTop"></span><div hidden id="trendStrip"></div>
@@ -988,6 +989,773 @@ img,svg,video{max-width:100%}
 <button type="button" class="bigbtn secondary" id="dbMore" hidden>Show more fighters</button>
 <p class="note" id="dbMethod"></p>
 </section>
+<section id="mockdraft" aria-label="Mock draft">
+<style id="ff-mockdraft-css">
+#mockdraft{--mdline:#223026;--mdpanel:#0d120d;--mdpanel2:#111711;--mdmut:#9fb0a2}
+#mockdraft *{box-sizing:border-box}
+.mdTop{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:4px 0 14px}
+.mdIconBtn{min-width:52px;min-height:52px;border-radius:16px;border:1px solid var(--mdline);background:var(--mdpanel);color:#fff;font:inherit;font-weight:900;cursor:pointer;padding:8px 14px}
+.mdStart{min-height:58px;border-radius:999px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;letter-spacing:.04em;cursor:pointer;padding:12px 20px;box-shadow:0 12px 30px rgba(46,230,107,.22);width:100%}
+.mdStart:disabled{opacity:.55;box-shadow:none;cursor:default}
+.mdInvite{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--mdline);border-radius:20px;background:linear-gradient(160deg,#132417,#0a0f0a);padding:16px;margin:0 0 14px}
+.mdInvite b{font-size:1.15rem;letter-spacing:-.01em}.mdInvite p{margin:2px 0 0;color:var(--mdmut)}
+.mdInvite button{flex:none;min-height:52px;border-radius:999px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;letter-spacing:.04em;padding:10px 26px;cursor:pointer}
+.mdStatus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;color:var(--mdmut);font-weight:750}
+.mdStatus .pill{border:1px solid var(--mdline);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.03)}
+.mdStatus .pill.live{border-color:rgba(46,230,107,.6);color:var(--green,#2ee66b)}
+.mdClock{font-variant-numeric:tabular-nums;color:#fff}
+.mdGridWrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--mdline);border-radius:20px;background:#080c08;padding:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mdGrid{display:grid;gap:8px;min-width:min-content}
+.mdClaim{min-height:48px;border-radius:999px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;letter-spacing:.05em;cursor:pointer;padding:8px 6px}
+.mdClaim.mine{background:#fff}
+.mdClaim:disabled{background:#1a261c;color:#7d8f80;cursor:default}
+.mdTeamHead{font-size:.78rem;font-weight:900;color:var(--mdmut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
+.mdTeamHead.me{color:var(--green,#2ee66b)}
+.mdCell{min-height:74px;border-radius:14px;background:#10160f;border:1px solid #1b281d;padding:8px;position:relative;overflow:hidden}
+.mdCell .pk{position:absolute;top:6px;right:9px;color:#6f8272;font-size:.75rem;font-weight:900}
+.mdCell .ar{position:absolute;bottom:5px;right:9px;color:#52655a;font-size:.8rem}
+.mdCell b{display:block;font-size:.86rem;line-height:1.25;padding-right:26px;overflow-wrap:anywhere}
+.mdCell small{display:block;color:var(--mdmut);margin-top:3px;font-size:.72rem}
+.mdCell.me{border-color:rgba(46,230,107,.65);background:#0e2413}
+.mdCell.now{outline:2px solid var(--green,#2ee66b);outline-offset:-2px}
+.mdSheet{border:1px solid var(--mdline);border-radius:22px;background:linear-gradient(180deg,var(--mdpanel2),var(--mdpanel));margin-top:14px;overflow:hidden}
+.mdTabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--mdline)}
+.mdTabs button{background:none;border:0;border-bottom:3px solid transparent;color:#8fa392;font:inherit;font-weight:950;letter-spacing:.05em;min-height:56px;cursor:pointer;padding:10px 2px}
+.mdTabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--green,#2ee66b)}
+.mdPanel{padding:16px}
+.mdSearch{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+.mdSearch input{min-height:52px;width:100%;font-size:16px;border-radius:14px;border:1px solid var(--mdline);background:#0a0f0a;color:#fff;padding:0 14px}
+.mdPills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.mdPills::-webkit-scrollbar{display:none}
+.mdPills button{flex:none;min-width:64px;min-height:56px;border-radius:999px;border:1px solid var(--mdline);background:rgba(255,255,255,.04);color:#c9d4c9;font:inherit;font-weight:900;cursor:pointer;padding:8px 16px}
+.mdPills button small{display:block;font-weight:750;color:var(--mdmut);font-size:.72rem}
+.mdPills button.on{background:#fff;color:#031207;border-color:#fff}
+.mdPills button.on small{color:#41503f}
+.mdRow{display:grid;grid-template-columns:86px 34px minmax(0,1fr) auto 64px 58px;gap:10px;align-items:center;padding:12px 2px;border-top:1px solid rgba(255,255,255,.07)}
+.mdRow:first-of-type{border-top:0}
+.mdRow.taken{opacity:.45}
+.mdDraftBtn{min-height:52px;border-radius:999px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;letter-spacing:.03em;cursor:pointer;padding:8px 10px}
+.mdDraftBtn.wait{background:#1c2a1f;color:#9fb0a2}
+.mdDraftBtn:disabled{cursor:default;opacity:.7}
+.mdRank{text-align:center;font-weight:950;color:var(--mdmut)}
+.mdWho{min-width:0}.mdWho button{background:none;border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer;padding:4px 0;text-align:left;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdWho span{display:block;color:var(--mdmut);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdQBtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--mdline);background:rgba(46,230,107,.10);color:var(--green,#2ee66b);font:inherit;font-weight:950;cursor:pointer}
+.mdQBtn.on{background:var(--green,#2ee66b);color:#031207}
+.mdNum{text-align:right}.mdNum span{display:block;color:#6f8272;font-size:.68rem;font-weight:950;letter-spacing:.06em}.mdNum b{font-size:1.02rem;font-variant-numeric:tabular-nums}
+.mdEmpty{color:var(--mdmut);padding:14px 2px}
+.mdQRow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 2px;border-top:1px solid rgba(255,255,255,.07)}
+.mdQRow:first-of-type{border-top:0}
+.mdQBtns{display:flex;gap:6px}.mdQBtns button{min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--mdline);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.mdTeamGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mdTeamCard{border:1px solid var(--mdline);border-radius:16px;padding:13px;background:rgba(255,255,255,.025)}
+.mdTeamCard.me{border-color:rgba(46,230,107,.6)}
+.mdTeamCard h4{margin:0 0 8px}.mdTeamCard ol{margin:0;padding-left:20px;color:#dbe6dc}.mdTeamCard li{padding:3px 0}
+.mdChat{display:grid;gap:8px;max-height:340px;overflow:auto;padding-right:2px}
+.mdMsg{border:1px solid var(--mdline);border-radius:16px;padding:10px 13px;background:rgba(255,255,255,.03)}
+.mdMsg b{color:var(--green,#2ee66b)}.mdMsg.me{border-color:rgba(46,230,107,.55)}
+.mdChatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.mdChatForm input{min-height:52px;font-size:16px;border-radius:14px;border:1px solid var(--mdline);background:#0a0f0a;color:#fff;padding:0 14px;width:100%}
+.mdChatForm button,.mdWideBtn{min-height:52px;border-radius:14px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;padding:10px 20px;cursor:pointer}
+.mdWideBtn{width:100%;margin-top:12px}
+.mdSettings{border:1px solid var(--mdline);border-radius:22px;background:linear-gradient(180deg,var(--mdpanel2),var(--mdpanel));padding:20px;margin:0 0 14px}
+.mdSettings h3{font-size:1.7rem;letter-spacing:-.02em;margin:0}
+.mdSetHead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mdSave{background:none;border:0;color:var(--green,#2ee66b);font:inherit;font-weight:950;letter-spacing:.06em;min-height:52px;cursor:pointer;padding:8px 4px}
+.mdLabel{color:#8fa392;font-size:.78rem;font-weight:950;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 10px}
+.mdNameInput{width:100%;min-height:56px;font-size:16px;background:transparent;border:0;border-bottom:1px solid #33453a;color:#fff;padding:8px 2px;border-radius:0}
+.mdSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mdSeg.two{grid-template-columns:1fr 1fr}
+.mdSeg button{min-height:64px;border-radius:999px;border:1px solid #2a3a2d;background:#0d140e;color:#dbe6dc;font:inherit;font-weight:950;letter-spacing:.03em;cursor:pointer;padding:10px 8px}
+.mdSeg button small{display:block;font-weight:700;color:var(--mdmut);letter-spacing:0}
+.mdSeg button.on{border-color:var(--green,#2ee66b);background:rgba(46,230,107,.16);color:#fff}
+.mdSeg button.on small{color:#b9f4c9}
+.mdToggleRow{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.mdToggleRow p{margin:0;color:var(--mdmut);max-width:560px}
+.mdSwitch{flex:none;width:68px;height:40px;border-radius:999px;border:1px solid var(--mdline);background:#1a261c;position:relative;cursor:pointer;padding:0}
+.mdSwitch i{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:left .15s}
+.mdSwitch[aria-checked=true]{background:var(--green,#2ee66b)}
+.mdSwitch[aria-checked=true] i{left:32px}
+.mdCircles{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.mdCircles::-webkit-scrollbar{display:none}
+.mdCircles button{flex:none;width:72px;height:72px;border-radius:50%;border:1px solid #2a3a2d;background:#0d140e;color:#fff;font:inherit;font-weight:950;cursor:pointer}
+.mdCircles button small{display:block;font-weight:700;color:var(--mdmut);font-size:.68rem}
+.mdCircles button.on{border-color:var(--green,#2ee66b);background:rgba(46,230,107,.18)}
+.mdRosterRow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}
+.mdRosterRow:first-of-type{border-top:0}
+.mdStep{display:flex;align-items:center;gap:0;background:#1a261c;border-radius:999px;padding:5px}
+.mdStep button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#031207;font:inherit;font-weight:950;font-size:1.15rem;cursor:pointer}
+.mdStep button:last-child{color:#0a7a34}
+.mdStep b{min-width:44px;text-align:center}
+.mdAuction{border:1px solid rgba(46,230,107,.5);border-radius:18px;padding:16px;margin:0 0 14px;background:linear-gradient(160deg,#102417,#070b08)}
+.mdAuction h3{margin:0 0 4px}.mdAuction p{color:var(--mdmut);margin:0 0 12px}
+.mdBidRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.mdBidRow input{min-height:54px;width:100%;font-size:16px;border-radius:14px;border:1px solid var(--mdline);background:#0a0f0a;color:#fff;padding:0 14px}
+.mdBidRow button{min-height:54px;border-radius:14px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;padding:10px 18px;cursor:pointer}
+.mdBidRow button.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--mdline)}
+.mdAgent{border:1px solid #245c34;border-radius:22px;padding:18px;margin-top:14px;background:linear-gradient(160deg,#102417,#070b08)}
+.mdAgent h3{margin:0;font-size:1.3rem;letter-spacing:-.01em}
+.mdAgent .sub{color:var(--mdmut);line-height:1.5}
+.mdAgentGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.mdAgentCard{border:1px solid #1e3a26;border-radius:16px;padding:13px;background:rgba(255,255,255,.03)}
+.mdAgentCard b{display:block;margin-bottom:6px}.mdAgentCard span{color:var(--mdmut);font-size:.9rem;line-height:1.55}
+.mdCompare{overflow-x:auto;margin-top:12px;border:1px solid #1e3a26;border-radius:16px}
+.mdCompare table{width:100%;border-collapse:collapse;min-width:620px}
+.mdCompare th,.mdCompare td{padding:11px 12px;text-align:right;border-top:1px solid rgba(255,255,255,.07);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mdCompare th{color:#8fa392;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;border-top:0}
+.mdCompare td:first-child,.mdCompare th:first-child{text-align:left}
+.mdUp{color:var(--green,#2ee66b);font-weight:900}.mdDown{color:#ff8f8f;font-weight:900}
+@media(max-width:680px){
+ .mdTop{grid-template-columns:auto 1fr auto;gap:8px}.mdIconBtn{min-width:48px;padding:8px 10px}
+ .mdInvite{align-items:flex-start}.mdInvite button{padding:10px 18px}
+ .mdRow{grid-template-columns:74px 28px minmax(0,1fr) 52px 54px;gap:7px}
+ .mdRow .mdNum.adp{display:none}
+ .mdPanel{padding:14px 12px}.mdSettings{padding:16px 14px}
+ .mdSeg{gap:7px}.mdSeg button{min-height:60px;padding:8px 4px;font-size:.88rem}
+ .mdBidRow{grid-template-columns:1fr 1fr}.mdBidRow input{grid-column:1/-1}
+ .mdChatForm{grid-template-columns:1fr}.mdChatForm button{width:100%}
+}
+@media(max-width:390px){.mdRow{grid-template-columns:66px 24px minmax(0,1fr) 50px}.mdRow .mdNum.adp{display:none}.mdTabs button{font-size:.82rem}}
+</style>
+<div class="mdTop">
+<button type="button" class="mdIconBtn" id="mdClose" aria-label="Close mock draft">×</button>
+<button type="button" class="mdStart" id="mdStart">START MOCK DRAFT</button>
+<button type="button" class="mdIconBtn" id="mdGear" aria-label="Draft settings">Settings</button>
+</div>
+<div class="mdInvite"><div><b>Invite friends</b><p>Mock draft together. Send the invite, claim your spot below.</p></div><button type="button" id="mdInviteBtn">INVITE</button></div>
+<div class="mdSettings" id="mdSettings" hidden>
+<div class="mdSetHead"><h3>Draft Settings</h3><button type="button" class="mdSave" id="mdSaveSettings">SAVE</button></div>
+<p class="mdLabel">Draft name</p>
+<input class="mdNameInput" id="mdName" maxlength="40" placeholder="Draft Name" aria-label="Draft name">
+<p class="mdLabel">Draft type</p>
+<div class="mdSeg" id="mdTypeSeg" role="group" aria-label="Draft type">
+<button type="button" data-mdtype="snake">SNAKE<small>Serpentine</small></button>
+<button type="button" data-mdtype="linear">LINEAR<small>Non-snaking</small></button>
+<button type="button" data-mdtype="auction">AUCTION<small>Salary Cap</small></button>
+</div>
+<div id="mdThirdRow">
+<p class="mdLabel">Third round reversal</p>
+<div class="mdToggleRow"><p>Reverses the direction of the snake draft starting from the third round.</p><button type="button" class="mdSwitch" id="mdThird" role="switch" aria-checked="false" aria-label="Third round reversal"><i></i></button></div>
+</div>
+<p class="mdLabel">Scoring, for rankings</p>
+<div class="mdSeg two" id="mdFormatSeg" role="group" aria-label="Draft format">
+<button type="button" data-mdformat="redraft">REDRAFT</button>
+<button type="button" data-mdformat="dynasty">DYNASTY</button>
+</div>
+<p class="note" id="mdFormatNote" style="color:#9fb0a2"></p>
+<p class="mdLabel">Teams</p>
+<div class="mdCircles" id="mdTeams" role="group" aria-label="Number of teams"></div>
+<p class="mdLabel">Available players to draft</p>
+<div class="mdSeg" id="mdPoolSeg" role="group" aria-label="Available players">
+<button type="button" data-mdpool="all">ALL<small>Players</small></button>
+<button type="button" data-mdpool="rookies">ROOKIES<small>Only</small></button>
+<button type="button" data-mdpool="vets">VETS<small>Only</small></button>
+</div>
+<p class="mdLabel">Time per pick</p>
+<div class="mdCircles" id="mdTime" role="group" aria-label="Time per pick"></div>
+<p class="mdLabel">CPU autopick</p>
+<div class="mdToggleRow"><p>When users run out of time, the agent drafts the top queued fighter who fits, then best available.</p><button type="button" class="mdSwitch" id="mdAutopick" role="switch" aria-checked="true" aria-label="CPU autopick"><i></i></button></div>
+<p class="mdLabel">Roster</p>
+<p class="note" id="mdRosterNote" style="color:#9fb0a2"></p>
+<div id="mdRosterRows"></div>
+</div>
+<div class="mdStatus" id="mdStatus" role="status"></div>
+<div id="mdAuctionBox"></div>
+<div class="mdGridWrap" aria-label="Draft board grid"><div class="mdGrid" id="mdGrid"></div></div>
+<div class="mdSheet">
+<div class="mdTabs" role="tablist" aria-label="Mock draft panels">
+<button type="button" data-mdtab="players" aria-selected="true">PLAYERS</button>
+<button type="button" data-mdtab="queue" aria-selected="false">QUEUE</button>
+<button type="button" data-mdtab="team" aria-selected="false">TEAM</button>
+<button type="button" data-mdtab="chat" aria-selected="false">CHAT</button>
+</div>
+<div class="mdPanel" id="mdPanel-players">
+<div class="mdSearch"><input id="mdSearch" type="search" placeholder="Search fighters" aria-label="Search mock draft fighters"></div>
+<div class="mdPills" id="mdPills" role="group" aria-label="Filter fighters"></div>
+<div id="mdPlayers"></div>
+<button type="button" class="mdWideBtn" id="mdMore" hidden>Show more fighters</button>
+</div>
+<div class="mdPanel" id="mdPanel-queue" hidden><div id="mdQueue"></div></div>
+<div class="mdPanel" id="mdPanel-team" hidden><div id="mdTeam"></div></div>
+<div class="mdPanel" id="mdPanel-chat" hidden>
+<div class="mdChat" id="mdChat"></div>
+<form class="mdChatForm" id="mdChatForm"><input id="mdChatInput" maxlength="240" placeholder="Talk trash, respectfully" aria-label="Mock draft chat message"><button type="submit">Send</button></form>
+</div>
+</div>
+<div class="mdAgent" id="mdAgent">
+<div class="mdSetHead"><h3>Data &amp; Analytics Agent</h3><span class="pill live" style="border:1px solid rgba(46,230,107,.6);color:var(--green,#2ee66b);border-radius:999px;padding:6px 12px;font-weight:900">LIVE ADP</span></div>
+<p class="sub">The agent recomputes projections and ADP in the app from the full 5 year fight history, then compares redraft value against dynasty value so you can see why the same fighter goes early in one format and late in the other.</p>
+<div id="mdAgentOut"><p class="sub">Loading fight history and running the model...</p></div>
+<button type="button" class="mdWideBtn" id="mdAgentRun">Recompute projections and ADP now</button>
+<p class="sub" id="mdAgentStamp"></p>
+</div>
+</section>
+<script id="ff-sleeper-mockdraft">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return n==null||isNaN(n)?'N/A':(Math.round(n*100)/100).toFixed(2)}
+var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons","c1scog","jescraze","jordo","Dolphcini","Welly's B Team","Fade Squad"];
+var board={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);board[c[0].textContent.trim().replace(/\s+/g,' ')]=isNaN(v)?null:v}});
+var photos={};document.querySelectorAll('img.fphoto').forEach(function(im){if(!photos[im.alt])photos[im.alt]=im.src});
+var dallas=[],seen={};
+document.querySelectorAll('[data-pick]').forEach(function(b){var n=b.dataset.name;if(seen[n])return;seen[n]=1;dallas.push({name:n,section:b.dataset.section,fight:+b.dataset.fight,salary:+b.dataset.salary,proj:(n in board)?board[n]:null,photo:photos[n]||''})});
+dallas.forEach(function(p){var o=dallas.filter(function(x){return x.fight===p.fight&&x.name!==p.name})[0];p.opp=o?o.name:''});
+var S={name:'',type:'snake',format:'redraft',teams:6,pool:'all',time:30,autopick:true,third:false,
+ roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8}};
+try{var saved=JSON.parse(localStorage.getItem('fof-fantasy-mock-settings-v1')||'null');if(saved)S=Object.assign(S,saved);}catch(e){}
+var mySpot=2,started=false,done=false,picks=[],idx=0,budgets={},clock=S.time,paused=false,filter='all',limit=40;
+var auction={nom:null,turn:0,bid:0,leader:-1};
+var chat=[{who:'FOF Agent',text:'Claim your spot, set your queue, then hit START MOCK DRAFT.'}];
+var hist=null,histLoading=false,agent=null,agentAt=null;
+function saveSettings(){try{localStorage.setItem('fof-fantasy-mock-settings-v1',JSON.stringify(S))}catch(e){}}
+function rosterConfig(){return S.format==='dynasty'?S.dynRoster:S.roster}
+function rounds(){var r=rosterConfig(),t=0;Object.keys(r).forEach(function(k){t+=r[k]});return Math.max(1,t)}
+function teamNames(){var out=[];for(var i=0;i<S.teams;i++)out.push(i===mySpot?'You':CPU[(i<mySpot?i:i-1)%CPU.length]);return out}
+function order(){
+ var base=[];for(var i=0;i<S.teams;i++)base.push(i);
+ var out=[];
+ for(var r=0;r<rounds();r++){
+  var round=base.slice();
+  if(S.type==='snake'){
+   var flip=r%2===1;
+   if(S.third&&r>=2)flip=!flip;
+   if(flip)round.reverse();
+  }
+  round.forEach(function(t){out.push({team:t,round:r+1})});
+ }
+ return out;
+}
+function takenMap(){var o={};picks.forEach(function(p){o[p.name]=p.team});return o}
+function teamPicks(t){return picks.filter(function(p){return p.team===t})}
+function queueAll(){try{var q=JSON.parse(localStorage.getItem('fof-fantasy-draft-queue-v1')||'{}');if(Array.isArray(q))return{redraft:q,dynasty:[]};return{redraft:q.redraft||[],dynasty:q.dynasty||[]}}catch(e){return{redraft:[],dynasty:[]}}}
+function setQueueAll(q){try{localStorage.setItem('fof-fantasy-draft-queue-v1',JSON.stringify(q))}catch(e){}}
+function queue(){return queueAll()[S.format]}
+function loadHist(cb){
+ if(hist){if(cb)cb();return}
+ if(window.FOF_HISTORY){buildHist();if(cb)cb();return}
+ if(histLoading)return;histLoading=true;
+ var sc=document.createElement('script');sc.src='history-data.js';
+ sc.onload=function(){histLoading=false;buildHist();renderAll();if(cb)cb()};
+ sc.onerror=function(){histLoading=false;$('mdAgentOut').innerHTML='<p class="sub">History could not load. Tap recompute to retry.</p>'};
+ document.head.appendChild(sc);
+}
+function buildHist(){
+ hist={};
+ window.FOF_HISTORY.rows.forEach(function(r){
+  var a=hist[r[1]]||(hist[r[1]]={name:r[1],n:0,total:0,w:0,l:0,bouts:[]});
+  a.n++;a.total+=r[6];if(r[3]==='W')a.w++;if(r[3]==='L')a.l++;a.bouts.push(r);
+ });
+ var end=window.FOF_HISTORY.meta.end,endT=new Date(end+'T00:00:00').getTime();
+ Object.keys(hist).forEach(function(k){
+  var a=hist[k];
+  a.bouts.sort(function(x,y){return y[0]<x[0]?-1:1});
+  a.avg=a.total/a.n;
+  a.last5=a.bouts.slice(0,5);
+  a.l5avg=a.last5.reduce(function(t,r){return t+r[6]},0)/a.last5.length;
+  var w=[.35,.25,.20,.12,.08],ws=0,wt=0;
+  a.last5.forEach(function(r,i){ws+=r[6]*w[i];wt+=w[i]});
+  a.weighted=wt?ws/wt:a.avg;
+  a.last=a.bouts[0][0];
+  a.days=Math.round((endT-new Date(a.last+'T00:00:00').getTime())/86400000);
+  a.last12=a.bouts.filter(function(r){return (endT-new Date(r[0]+'T00:00:00').getTime())<=365*86400000}).length;
+  a.perYear=a.n/5;
+ });
+ runAgent(false);
+}
+function divisionOf(name){
+ if(window.FOF_DIV&&window.FOF_DIV[name])return window.FOF_DIV[name];
+ if(window.FOF_BIO&&window.FOF_BIO[name]&&window.FOF_BIO[name].wc)return window.FOF_BIO[name].wc;
+ return '';
+}
+function photoOf(name,fallback){
+ if(fallback)return fallback;
+ if(window.FOF_FIGHTER_PHOTOS&&window.FOF_FIGHTER_PHOTOS[name])return window.FOF_FIGHTER_PHOTOS[name];
+ return photos[name]||'';
+}
+function ageOf(name){var b=window.FOF_BIO&&window.FOF_BIO[name];return b&&b.age?+b.age:null}
+function redraftPool(){
+ return dallas.map(function(p){
+  var h=hist?hist[p.name]:null;
+  var model=agent&&agent.redraft[p.name]?agent.redraft[p.name].proj:p.proj;
+  return{name:p.name,section:p.section,fight:p.fight,salary:p.salary,opp:p.opp,division:divisionOf(p.name),photo:photoOf(p.name,p.photo),
+   proj:model,boardProj:p.proj,adp:agent&&agent.redraft[p.name]?agent.redraft[p.name].adp:null,
+   avg:h?h.avg:null,n:h?h.n:0,last12:h?h.last12:0,perYear:h?h.perYear:0,days:h?h.days:null};
+ }).sort(function(a,b){return (a.adp||999)-(b.adp||999)||((b.proj==null?-999:b.proj)-(a.proj==null?-999:a.proj))});
+}
+function dynastyPool(){
+ if(!hist)return[];
+ return Object.keys(hist).map(function(k){return hist[k]})
+  .filter(function(a){return a.last>='2025-01-01'})
+  .map(function(a){
+   var ag=agent&&agent.dynasty[a.name];
+   return{name:a.name,division:divisionOf(a.name),photo:photoOf(a.name),proj:ag?ag.proj:a.l5avg,adp:ag?ag.adp:null,
+    avg:a.avg,n:a.n,w:a.w,l:a.l,total:a.total,last12:a.last12,perYear:a.perYear,days:a.days,age:ageOf(a.name)};
+  }).sort(function(a,b){return (a.adp||9999)-(b.adp||9999)});
+}
+var poolCache={key:'',list:null};
+function poolList(){
+ var key=S.format+'|'+S.pool+'|'+(agentAt?agentAt.getTime():0)+'|'+(hist?1:0);
+ if(poolCache.key===key&&poolCache.list)return poolCache.list;
+ var list=S.format==='dynasty'?dynastyPool():redraftPool();
+ if(S.pool==='rookies')list=list.filter(function(p){return p.n<=2});
+ if(S.pool==='vets')list=list.filter(function(p){return p.n>=5});
+ poolCache={key:key,list:list};
+ return list;
+}
+function byName(name){return poolList().filter(function(p){return p.name===name})[0]||redraftPool().filter(function(p){return p.name===name})[0]}
+function legal(team,p){
+ if(!p)return false;
+ var mine=teamPicks(team);
+ if(mine.length>=rounds())return false;
+ if(mine.some(function(x){return x.name===p.name}))return false;
+ if(S.format==='dynasty')return true;
+ var mineF=mine.map(function(x){return byName(x.name)}).filter(Boolean);
+ if(mineF.some(function(x){return x.fight===p.fight}))return false;
+ var counts={main:0,prelim:0,early:0};
+ mineF.forEach(function(x){counts[x.section]++});
+ var cap=S.roster[p.section]+S.roster.flex;
+ if(counts[p.section]>=cap)return false;
+ var after=Object.assign({},counts);after[p.section]++;
+ var missing=['main','prelim','early'].filter(function(k){return after[k]<S.roster[k]}).reduce(function(t,k){return t+(S.roster[k]-after[k])},0);
+ return missing<=rounds()-(mine.length+1);
+}
+function bestAvailable(team){
+ var taken=takenMap();
+ var avail=poolList().filter(function(p){return taken[p.name]==null&&legal(team,p)});
+ if(!avail.length)return null;
+ var q=queue();
+ if(team===mySpot){for(var i=0;i<q.length;i++){var f=avail.filter(function(p){return p.name===q[i]})[0];if(f)return f}}
+ /* CPU: mostly ADP, a little chaos so mocks feel different */
+ var top=avail.slice(0,Math.min(avail.length,team===mySpot?1:5));
+ var weights=[55,22,12,7,4],roll=Math.random()*100,acc=0;
+ for(var j=0;j<top.length;j++){acc+=weights[j]||2;if(roll<acc)return top[j]}
+ return top[0];
+}
+function currentTurn(){return order()[idx]||null}
+function myTurn(){return started&&!done&&S.type!=='auction'&&currentTurn()&&currentTurn().team===mySpot}
+function pushChat(who,text,me){chat.push({who:who,text:text,me:!!me});if(chat.length>60)chat=chat.slice(-60)}
+function makePick(team,p,price){
+ picks.push({team:team,name:p.name,price:price||0,round:Math.floor(picks.length/S.teams)+1});
+ if(price)budgets[team]-=price;
+ if(Math.random()<.35)pushChat(teamNames()[team],p.name+' is off the board'+(price?' for '+price:'')+'.');
+}
+function cpuRun(){
+ var guard=0;
+ while(started&&!done&&S.type!=='auction'&&guard++<300){
+  var turn=currentTurn();
+  if(!turn){finish();break}
+  if(turn.team===mySpot)break;
+  var p=bestAvailable(turn.team);
+  if(!p){finish();break}
+  makePick(turn.team,p,0);idx++;
+ }
+ if(started&&!done&&S.type!=='auction'&&idx>=order().length)finish();
+ clock=S.time;
+}
+function finish(){
+ if(done)return;done=true;
+ var mine=teamPicks(mySpot).map(function(p){return p.name});
+ pushChat('FOF Agent','Mock complete. Your team: '+mine.join(', ')+'.');
+}
+function startDraft(){
+ if(mySpot>=S.teams)mySpot=S.teams-1;
+ var need=S.teams*rounds(),have=poolList().length;
+ if(need>have){pushChat('FOF Agent','That setup needs '+need+' fighters and the pool only has '+have+'. Drop teams or roster spots in Settings, or widen the player pool.');renderAll();return}
+ picks=[];idx=0;done=false;started=true;paused=false;clock=S.time;
+ budgets={};for(var i=0;i<S.teams;i++)budgets[i]=100;
+ auction={nom:null,turn:0,bid:0,leader:-1};
+ pushChat('FOF Agent',(S.name||'Mock draft')+' is live. '+S.teams+' teams, '+rounds()+' rounds, '+S.format+', '+S.type+'.');
+ if(S.type==='auction')nextNomination();
+ else cpuRun();
+ renderAll();
+}
+function resetDraft(){started=false;done=false;picks=[];idx=0;auction={nom:null,turn:0,bid:0,leader:-1};clock=S.time;renderAll()}
+function userPick(name){
+ if(!myTurn())return;
+ var p=byName(name);
+ if(!legal(mySpot,p)){pushChat('FOF Agent',name+' does not fit your roster slots or his fight is already taken on your team.');renderAll();return}
+ makePick(mySpot,p,0);idx++;cpuRun();renderAll();
+}
+function nextNomination(){
+ var guard=0;
+ while(guard++<50){
+  if(teamPicks(auction.turn).length<rounds())break;
+  auction.turn=(auction.turn+1)%S.teams;
+ }
+ if(teamNames().every(function(_,i){return teamPicks(i).length>=rounds()})){finish();renderAll();return}
+ auction.nom=null;auction.bid=0;auction.leader=-1;clock=S.time;
+ if(auction.turn!==mySpot){
+  var p=bestAvailable(auction.turn);
+  if(p)nominate(p,auction.turn);
+ }
+}
+function nominate(p,team){
+ auction.nom=p.name;auction.bid=1;auction.leader=team;clock=S.time;
+ pushChat(teamNames()[team],'Nominates '+p.name+' for 1.');
+}
+function cpuBidCap(team,p){
+ if(teamPicks(team).length>=rounds()||!legal(team,p))return 0;
+ var base=Math.max(1,Math.round((p.proj==null?7.5:p.proj)*2.1+(Math.random()*8-4)));
+ return Math.min(base,budgets[team]-(rounds()-teamPicks(team).length-1));
+}
+function resolveAuction(userBid){
+ var p=byName(auction.nom);if(!p)return;
+ var bids=[];
+ for(var i=0;i<S.teams;i++){
+  if(i===mySpot)continue;
+  var cap=cpuBidCap(i,p);
+  if(cap>0)bids.push({team:i,amt:cap});
+ }
+ bids.sort(function(a,b){return b.amt-a.amt});
+ var top=bids[0];
+ var myCap=budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1);
+ if(userBid>0){
+  if(!legal(mySpot,p)){pushChat('FOF Agent',p.name+' does not fit your slots, bid passed.')}
+  else if(userBid>myCap){pushChat('FOF Agent','Keep at least 1 bid point per empty roster spot. Max bid is '+Math.max(0,myCap)+'.');renderAll();return}
+  else if(!top||userBid>top.amt){makePick(mySpot,p,userBid);auction.turn=(auction.turn+1)%S.teams;nextNomination();renderAll();return}
+ }
+ if(top)makePick(top.team,p,top.amt);
+ else if(auction.leader>=0&&auction.leader!==mySpot&&legal(auction.leader,p))makePick(auction.leader,p,1);
+ auction.turn=(auction.turn+1)%S.teams;
+ nextNomination();renderAll();
+}
+setInterval(function(){
+ var sec=$('mockdraft');
+ if(!sec||!sec.classList.contains('active')||!started||done||paused||!S.time)return;
+ var active=S.type==='auction'?!!auction.nom:myTurn();
+ if(!active)return;
+ clock--;
+ if(clock<=0){
+  if(!S.autopick){clock=0;renderStatus();return}
+  if(S.type==='auction')resolveAuction(0);
+  else{var p=bestAvailable(mySpot);if(p)userPick(p.name)}
+  return;
+ }
+ var el=$('mdClock');if(el)el.textContent=clock+'s';
+},1000);
+/* Analytics agent: redraft vs dynasty projections and ADP */
+function runAgent(announce){
+ if(!hist){loadHist(function(){runAgent(announce)});return}
+ var rows=window.FOF_HISTORY.rows;
+ var league=rows.reduce(function(t,r){return t+r[6]},0)/rows.length;
+ var model={};
+ if(window.FOF_ANALYTICS&&window.FOF_ANALYTICS.results){
+  try{window.FOF_ANALYTICS.results().forEach(function(r){model[r.name]=r.proj})}catch(e){}
+ }
+ var red={};
+ dallas.forEach(function(p){
+  var h=hist[p.name];
+  var proj=(p.name in model&&model[p.name]!=null)?model[p.name]:p.proj;
+  red[p.name]={proj:proj,board:p.proj,section:p.section,avg:h?h.avg:null,n:h?h.n:0,last12:h?h.last12:0};
+ });
+ var repl={};
+ ['main','prelim','early'].forEach(function(sec){
+  var known=dallas.filter(function(p){return p.section===sec&&red[p.name].proj!=null}).map(function(p){return red[p.name].proj}).sort(function(a,b){return b-a});
+  repl[sec]=known.length>=6?known[5]:(known.length?known[known.length-1]:0);
+ });
+ dallas.slice().sort(function(a,b){
+  var av=red[a.name].proj==null?-999:red[a.name].proj-repl[a.section];
+  var bv=red[b.name].proj==null?-999:red[b.name].proj-repl[b.section];
+  return bv-av;
+ }).forEach(function(p,i){red[p.name].adp=i+1;red[p.name].vor=red[p.name].proj==null?null:red[p.name].proj-repl[p.section]});
+ var dyn={};
+ Object.keys(hist).forEach(function(k){
+  var a=hist[k];
+  if(a.last<'2025-01-01')return;
+  var base=.55*a.weighted+.25*a.l5avg+.20*a.avg;
+  var shrink=Math.min(1,a.n/5);
+  base=base*shrink+league*(1-shrink);
+  var age=ageOf(k);
+  var ageAdj=age==null?0:(age<=29?.7:age<=32?.25:age<=35?-.3:-.8);
+  var actAdj=Math.min(.8,a.last12*.3)-Math.min(.8,Math.max(0,a.days-180)/365*.8);
+  dyn[k]={proj:base+ageAdj+actAdj,base:base,ageAdj:ageAdj,actAdj:actAdj,avg:a.avg,n:a.n,last12:a.last12,days:a.days,age:age};
+ });
+ Object.keys(dyn).sort(function(a,b){return dyn[b].proj-dyn[a].proj}).forEach(function(k,i){dyn[k].adp=i+1});
+ agent={redraft:red,dynasty:dyn,league:league};
+ agentAt=new Date();
+ renderAgent();
+ if(announce)pushChat('FOF Agent','Projections and ADP recomputed from '+rows.length.toLocaleString()+' fighter bouts.');
+}
+function renderAgent(){
+ var out=$('mdAgentOut');if(!out||!agent)return;
+ var compare=dallas.map(function(p){
+  var r=agent.redraft[p.name],d=agent.dynasty[p.name];
+  return{name:p.name,r:r,d:d};
+ }).filter(function(x){return x.d}).sort(function(a,b){return Math.abs((b.r.adp||99)-(b.d.adp||99))-Math.abs((a.r.adp||99)-(a.d.adp||99))}).slice(0,8);
+ var dynTop=Object.keys(agent.dynasty).sort(function(a,b){return agent.dynasty[a].adp-agent.dynasty[b].adp}).slice(0,5);
+ var redTop=dallas.slice().sort(function(a,b){return agent.redraft[a.name].adp-agent.redraft[b.name].adp}).slice(0,5);
+ out.innerHTML='<div class="mdAgentGrid">'
+ +'<div class="mdAgentCard"><b>Redraft, Dallas only</b><span>Projection is the live model number, ADP prices slot scarcity. Top of the board: '+redTop.map(function(p){return esc(p.name)+' (ADP '+agent.redraft[p.name].adp+', proj '+fmt(agent.redraft[p.name].proj)+')'}).join(', ')+'.</span></div>'
+ +'<div class="mdAgentCard"><b>Dynasty, own him for years</b><span>Value blends recency weighted form, last 5, career average, age and activity. Top of the board: '+dynTop.map(function(n){return esc(n)+' (ADP '+agent.dynasty[n].adp+', value '+fmt(agent.dynasty[n].proj)+')'}).join(', ')+'.</span></div>'
+ +'<div class="mdAgentCard"><b>Why they move</b><span>Redraft pays for one card and a scarce slot. Dynasty pays for activity, youth and repeat scoring. A quiet veteran can be a redraft steal and a dynasty pass, a busy young finisher is the reverse.</span></div>'
+ +'</div>'
+ +'<div class="mdCompare"><table><thead><tr><th>Fighter</th><th>Redraft proj</th><th>Redraft ADP</th><th>Dynasty value</th><th>Dynasty ADP</th><th>Activity</th><th>Read</th></tr></thead><tbody>'
+ +compare.map(function(x){
+   var diff=(x.d.adp||99)-(x.r.adp||99);
+   var read=diff>10?'Redraft target, dynasty fade':diff<-10?'Dynasty target, redraft wait':'Similar price both ways';
+   return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+fmt(x.r.proj)+'</td><td>'+x.r.adp+'</td><td>'+fmt(x.d.proj)+'</td><td>'+x.d.adp+'</td><td>'+x.d.last12+' last 12 mo</td><td>'+read+'</td></tr>';
+ }).join('')
+ +'</tbody></table></div>';
+ $('mdAgentStamp').textContent='Agent recomputed '+(agentAt?agentAt.toLocaleTimeString('en-CA',{timeZone:'America/Edmonton'}):'')+' Edmonton from '+window.FOF_HISTORY.rows.length.toLocaleString()+' fighter bouts, '+window.FOF_HISTORY.meta.fighters.toLocaleString()+' fighters, history through '+window.FOF_HISTORY.meta.end+'. League average fight score '+fmt(agent.league)+'. ADP updates here first, then feeds the mock board above.';
+}
+/* Rendering */
+function renderSettings(){
+ $('mdName').value=S.name||'';
+ document.querySelectorAll('[data-mdtype]').forEach(function(b){b.classList.toggle('on',b.dataset.mdtype===S.type)});
+ document.querySelectorAll('[data-mdformat]').forEach(function(b){b.classList.toggle('on',b.dataset.mdformat===S.format)});
+ document.querySelectorAll('[data-mdpool]').forEach(function(b){b.classList.toggle('on',b.dataset.mdpool===S.pool)});
+ $('mdThird').setAttribute('aria-checked',S.third?'true':'false');
+ $('mdAutopick').setAttribute('aria-checked',S.autopick?'true':'false');
+ $('mdThirdRow').style.display=S.type==='snake'?'':'none';
+ $('mdFormatNote').textContent=S.format==='dynasty'
+  ?'Dynasty rankings: active UFC pool, own 12, start 4, bench 8, 3 waivers per card plus the temporary slot. Age and activity move ADP.'
+  :'Redraft rankings: Dallas Jan 16 only, 26 fighters, start 1 main card, 1 prelim, 1 early prelim, 1 flex. Slot scarcity moves ADP.';
+ $('mdTeams').innerHTML=[4,6,8,10,12,14].map(function(n){return '<button type="button" data-mdteams="'+n+'" class="'+(S.teams===n?'on':'')+'">'+n+'</button>'}).join('');
+ $('mdTime').innerHTML=[[0,'NO','Limit'],[10,'10','Secs'],[15,'15','Secs'],[20,'20','Secs'],[30,'30','Secs'],[60,'60','Secs']].map(function(x){
+  return '<button type="button" data-mdtime="'+x[0]+'" class="'+(S.time===x[0]?'on':'')+'">'+x[1]+'<small>'+x[2]+'</small></button>';
+ }).join('');
+ var rows=S.format==='dynasty'
+  ?[['starter','Starters','Main, prelim, early, flex on card night'],['bench','Bench','Dynasty depth, own them across cards']]
+  :[['main','Main card','Dallas main card slot'],['prelim','Prelim','Dallas prelim slot'],['early','Early prelim','Dallas early prelim slot'],['flex','Flex','Any section'],['bench','Bench','Extra depth']];
+ var cfg=rosterConfig();
+ $('mdRosterNote').textContent='Rds. '+rounds()+' - '+rows.map(function(r){return cfg[r[0]]+' '+r[1]}).join(', ')+'.';
+ $('mdRosterRows').innerHTML=rows.map(function(r){
+  return '<div class="mdRosterRow"><div><b>'+r[1]+'</b><div style="color:#9fb0a2">'+r[2]+'</div></div>'
+   +'<div class="mdStep"><button type="button" data-mdstep="'+r[0]+':-1" aria-label="Fewer '+r[1]+'">−</button><b>'+cfg[r[0]]+'</b><button type="button" data-mdstep="'+r[0]+':1" aria-label="More '+r[1]+'">+</button></div></div>';
+ }).join('');
+}
+function renderStatus(){
+ var el=$('mdStatus');
+ var label=S.format==='dynasty'?'Dynasty':'Redraft';
+ var typeLabel=S.type==='auction'?'Auction':S.type==='linear'?'Linear':'Snake';
+ var state=done?'Mock complete':started?(S.type==='auction'?(auction.nom?'Bidding on '+auction.nom:'Nominating'):('Pick '+(idx+1)+' of '+order().length+(myTurn()?', you are on the clock':''))):'Claim a spot, then start';
+ el.innerHTML='<span class="pill live">'+label+' · '+typeLabel+'</span><span class="pill">'+S.teams+' teams · '+rounds()+' rounds</span>'
+  +'<span class="pill">'+esc(state)+'</span>'
+  +(started&&!done&&S.time?'<span class="pill mdClock" id="mdClock">'+clock+'s</span>':'')
+  +(started&&!done?'<span class="pill">Budget '+(budgets[mySpot]==null?100:budgets[mySpot])+'</span>':'');
+ $('mdStart').textContent=done?'RUN IT BACK':started?'RESTART MOCK DRAFT':'START MOCK DRAFT';
+}
+function renderGrid(){
+ var grid=$('mdGrid');
+ grid.style.gridTemplateColumns='repeat('+S.teams+',minmax(128px,1fr))';
+ var names=teamNames(),ord=order(),taken=takenMap();
+ var html='';
+ for(var t=0;t<S.teams;t++){
+  if(!started)html+='<button type="button" class="mdClaim'+(t===mySpot?' mine':'')+'" data-mdclaim="'+t+'">'+(t===mySpot?'YOUR SPOT':'CLAIM')+'</button>';
+  else html+='<div class="mdTeamHead'+(t===mySpot?' me':'')+'">'+esc(names[t])+'</div>';
+ }
+ for(var r=0;r<rounds();r++){
+  for(var c=0;c<S.teams;c++){
+   var pickNo=r*S.teams+c;
+   var slot=S.type==='auction'?{team:c,round:r+1}:ord[pickNo];
+   var p=picks.filter(function(x){return x.team===c})[r];
+   var now=started&&!done&&S.type!=='auction'&&idx===pickNo;
+   var arrow=S.type==='snake'?(r%2===0?'→':'←'):'↓';
+   html+='<div class="mdCell'+(c===mySpot?' me':'')+(now?' now':'')+'"><span class="pk">'+(r+1)+'.'+(slot?slot.team+1:c+1)+'</span>'
+    +(p?'<b>'+esc(p.name)+'</b><small>'+(p.price?p.price+' bid points':'Proj '+fmt((byName(p.name)||{}).proj))+'</small>':'<small>'+esc(names[c])+'</small>')
+    +'<span class="ar">'+arrow+'</span></div>';
+  }
+ }
+ grid.innerHTML=html;
+}
+function renderAuction(){
+ var box=$('mdAuctionBox');
+ if(!started||done||S.type!=='auction'){box.innerHTML='';return}
+ if(!auction.nom){
+  box.innerHTML='<div class="mdAuction"><h3>Your nomination</h3><p>Tap Nominate on any fighter below. Everyone bids, highest bid wins him, keep 1 point per empty roster spot.</p></div>';
+  return;
+ }
+ var p=byName(auction.nom);
+ box.innerHTML='<div class="mdAuction"><h3>Now bidding: '+esc(auction.nom)+'</h3>'
+  +'<p>Proj '+fmt(p?p.proj:null)+' · ADP '+(p&&p.adp?p.adp:'N/A')+' · Your budget '+budgets[mySpot]+' · Roster '+teamPicks(mySpot).length+' of '+rounds()+'</p>'
+  +'<div class="mdBidRow"><input id="mdBidAmt" type="number" min="0" max="100" value="10" aria-label="Your bid">'
+  +'<button type="button" id="mdBidGo">Place bid</button><button type="button" class="ghost" id="mdBidPass">Pass</button></div></div>';
+ $('mdBidGo').onclick=function(){resolveAuction(Math.max(0,+$('mdBidAmt').value||0))};
+ $('mdBidPass').onclick=function(){resolveAuction(0)};
+}
+function pills(){
+ if(S.format==='dynasty'){
+  var divs={};poolList().forEach(function(p){if(p.division)divs[p.division]=1});
+  return [['all','ALL']].concat(Object.keys(divs).sort().map(function(d){return[d,d.replace("Women's ","W ")]}));
+ }
+ return [['all','ALL'],['main','MAIN'],['prelim','PRELIM'],['early','EARLY'],['flex','FLEX']];
+}
+function renderPlayers(){
+ var list=poolList(),taken=takenMap(),q=($('mdSearch').value||'').toLowerCase();
+ $('mdPills').innerHTML=pills().map(function(x){
+  var count=x[0]==='all'?list.length:list.filter(function(p){return S.format==='dynasty'?p.division===x[0]:(x[0]==='flex'||p.section===x[0])}).length;
+  return '<button type="button" data-mdpill="'+esc(x[0])+'" class="'+(filter===x[0]?'on':'')+'">'+esc(x[1])+'<small>'+count+' fighters</small></button>';
+ }).join('');
+ var shown=list.filter(function(p){
+  return (!q||p.name.toLowerCase().indexOf(q)>-1)
+   &&(filter==='all'||(S.format==='dynasty'?p.division===filter:(filter==='flex'||p.section===filter)));
+ });
+ var page=shown.slice(0,limit),queued={};queue().forEach(function(n){queued[n]=1});
+ $('mdPlayers').innerHTML=page.map(function(p,i){
+  var draftedBy=taken[p.name];
+  var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
+  var fits=legal(mySpot,p);
+  var label=draftedBy?'Drafted':S.type==='auction'?'Nominate':'Draft';
+  var meta=S.format==='dynasty'
+   ?((p.division||'UFC')+' · '+p.n+' fights · '+p.last12+' last 12 mo'+(p.age?' · age '+p.age:''))
+   :(SEC[p.section]+' · Fight '+p.fight+' vs '+p.opp+(p.division?' · '+p.division:''));
+  return '<div class="mdRow'+(draftedBy!=null?' taken':'')+'">'
+   +'<button type="button" class="mdDraftBtn'+(canAct&&fits&&draftedBy==null?'':' wait')+'" data-mddraft="'+esc(p.name)+'"'+(draftedBy!=null?' disabled':'')+'>'+label+'</button>'
+   +'<span class="mdRank">'+(p.adp||i+1)+'</span>'
+   +'<div class="mdWho"><button type="button" data-mdprofile="'+esc(p.name)+'">'+esc(p.name)+'</button><span>'+esc(draftedBy!=null?('Drafted by '+teamNames()[draftedBy]+' · '+meta):meta)+'</span></div>'
+   +'<button type="button" class="mdQBtn'+(queued[p.name]?' on':'')+'" data-mdqueue="'+esc(p.name)+'" aria-label="Queue '+esc(p.name)+'">'+(queued[p.name]?'✓':'+')+'</button>'
+   +'<div class="mdNum adp"><span>ADP</span><b>'+(p.adp||'N/A')+'</b></div>'
+   +'<div class="mdNum"><span>PROJ</span><b>'+fmt(p.proj)+'</b></div></div>';
+ }).join('')||'<p class="mdEmpty">No fighters match. Clear the search or filter, or widen the player pool in settings.</p>';
+ $('mdMore').hidden=shown.length<=page.length;
+}
+function renderQueue(){
+ var q=queue(),taken=takenMap();
+ if(!q.length){$('mdQueue').innerHTML='<p class="mdEmpty">Queue is empty. Tap + on any fighter and he lines up here. If your clock runs out, autopick takes your top queued fighter who fits.</p>';return}
+ $('mdQueue').innerHTML=q.map(function(name,i){
+  var p=byName(name);
+  return '<div class="mdQRow"><span class="mdRank">'+(i+1)+'</span><div class="mdWho"><button type="button" data-mdprofile="'+esc(name)+'">'+esc(name)+'</button><span>'+(taken[name]!=null?'Drafted by '+teamNames()[taken[name]]:'Proj '+fmt(p?p.proj:null)+' · ADP '+(p&&p.adp?p.adp:'N/A'))+'</span></div>'
+   +'<div class="mdQBtns"><button type="button" data-mdqup="'+esc(name)+'" aria-label="Move up">↑</button><button type="button" data-mdqdown="'+esc(name)+'" aria-label="Move down">↓</button><button type="button" data-mdqremove="'+esc(name)+'" aria-label="Remove">×</button></div></div>';
+ }).join('')+'<button type="button" class="mdWideBtn" id="mdQueueClear">Clear queue</button>';
+ $('mdQueueClear').onclick=function(){var all=queueAll();all[S.format]=[];setQueueAll(all);renderAll()};
+}
+function renderTeam(){
+ var names=teamNames();
+ $('mdTeam').innerHTML='<div class="mdTeamGrid">'+names.map(function(name,t){
+  var mine=teamPicks(t);
+  var proj=mine.reduce(function(sum,p){var f=byName(p.name);return sum+(f&&f.proj!=null?f.proj:0)},0);
+  return '<div class="mdTeamCard'+(t===mySpot?' me':'')+'"><h4>'+esc(name)+(t===mySpot?' (you)':'')+'</h4>'
+   +'<p style="color:#9fb0a2;margin:0 0 8px">'+mine.length+' of '+rounds()+' · Proj '+fmt(proj)+(S.type==='auction'?' · Budget '+(budgets[t]==null?100:budgets[t]):'')+'</p>'
+   +(mine.length?'<ol>'+mine.map(function(p){return '<li>'+esc(p.name)+(p.price?' ('+p.price+')':'')+'</li>'}).join('')+'</ol>':'<p class="mdEmpty">No picks yet.</p>')
+   +'</div>';
+ }).join('')+'</div>';
+}
+function renderChat(){
+ $('mdChat').innerHTML=chat.map(function(m){
+  return '<div class="mdMsg'+(m.me?' me':'')+'"><b>'+esc(m.who)+'</b><div>'+esc(m.text)+'</div></div>';
+ }).join('');
+ var box=$('mdChat');box.scrollTop=box.scrollHeight;
+}
+function renderAll(){renderSettings();renderStatus();renderGrid();renderAuction();renderPlayers();renderQueue();renderTeam();renderChat()}
+function openMock(opts){
+ opts=opts||{};
+ if(opts.format)S.format=opts.format;
+ if(opts.type)S.type=opts.type==='bid'?'auction':opts.type;
+ filter='all';limit=40;saveSettings();
+ if(window.showTab)showTab('mockdraft');
+ loadHist();
+ renderAll();
+ setTimeout(function(){$('mockdraft').scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+window.__ffOpenSleeperMock=openMock;
+/* Events */
+$('mdStart').onclick=function(){loadHist();startDraft()};
+$('mdClose').onclick=function(){if(window.showTab)showTab('home')};
+$('mdGear').onclick=function(){var s=$('mdSettings');s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:'smooth',block:'start'})};
+$('mdSaveSettings').onclick=function(){
+ S.name=$('mdName').value.trim().slice(0,40);saveSettings();$('mdSettings').hidden=true;resetDraft();
+ pushChat('FOF Agent','Settings saved. Claim your spot and start when ready.');renderAll();
+};
+$('mdName').addEventListener('input',function(){S.name=this.value.trim().slice(0,40);saveSettings()});
+$('mdInviteBtn').onclick=function(){
+ var code='FOF-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ var text='Mock draft with me on FOF Fantasy. '+(S.name||'FOF Mock Draft')+', '+S.teams+' teams, '+S.format+', '+S.type+'. Code '+code+'. '+location.origin+location.pathname+'#mockdraft';
+ if(navigator.share){navigator.share({title:'FOF Fantasy Mock Draft',text:text}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){pushChat('FOF Agent','Invite copied. Paste it in the group chat. Code '+code+'.');renderChat()})}
+ else{pushChat('FOF Agent',text);renderChat()}
+};
+document.querySelectorAll('[data-mdtab]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-mdtab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+ ['players','queue','team','chat'].forEach(function(id){$('mdPanel-'+id).hidden=id!==b.dataset.mdtab});
+}});
+$('mdSearch').addEventListener('input',function(){limit=40;renderPlayers()});
+$('mdMore').onclick=function(){limit+=40;renderPlayers()};
+$('mdChatForm').onsubmit=function(e){
+ e.preventDefault();
+ var v=$('mdChatInput').value.trim();if(!v)return;
+ pushChat('You',v,true);$('mdChatInput').value='';renderChat();
+ setTimeout(function(){pushChat(CPU[Math.floor(Math.random()*CPU.length)],'Say less. My queue is loaded.');renderChat()},700);
+};
+$('mdAgentRun').onclick=function(){
+ if(window.FOF_ANALYTICS&&window.FOF_ANALYTICS.run)window.FOF_ANALYTICS.run();
+ loadHist(function(){runAgent(true);renderAll()});
+};
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-mdtype],[data-mdformat],[data-mdpool],[data-mdteams],[data-mdtime],[data-mdstep],[data-mdclaim],[data-mdpill],[data-mddraft],[data-mdqueue],[data-mdprofile],[data-mdqup],[data-mdqdown],[data-mdqremove]'):null;
+ if(t){
+  if(t.dataset.mdtype){S.type=t.dataset.mdtype;saveSettings();resetDraft();return}
+  if(t.dataset.mdformat){S.format=t.dataset.mdformat;filter='all';limit=40;saveSettings();resetDraft();loadHist();return}
+  if(t.dataset.mdpool){S.pool=t.dataset.mdpool;saveSettings();resetDraft();return}
+  if(t.dataset.mdteams){S.teams=+t.dataset.mdteams;if(mySpot>=S.teams)mySpot=S.teams-1;saveSettings();resetDraft();return}
+  if(t.dataset.mdtime!=null){S.time=+t.dataset.mdtime;clock=S.time;saveSettings();renderAll();return}
+  if(t.dataset.mdstep){
+   var parts=t.dataset.mdstep.split(':'),cfg=rosterConfig();
+   cfg[parts[0]]=Math.max(parts[0]==='bench'?0:1,Math.min(12,cfg[parts[0]]+(+parts[1])));
+   saveSettings();resetDraft();return;
+  }
+  if(t.dataset.mdclaim!=null){if(!started){mySpot=+t.dataset.mdclaim;pushChat('FOF Agent','You claimed spot '+(mySpot+1)+'.');renderAll()}return}
+  if(t.dataset.mdpill){filter=t.dataset.mdpill;limit=40;renderPlayers();return}
+  if(t.dataset.mdprofile){if(window.FOF_PROFILE)FOF_PROFILE(t.dataset.mdprofile);return}
+  if(t.dataset.mdqueue){
+   var all=queueAll(),a=all[S.format],i=a.indexOf(t.dataset.mdqueue);
+   if(i>-1)a.splice(i,1);else a.push(t.dataset.mdqueue);
+   setQueueAll(all);renderAll();return;
+  }
+  if(t.dataset.mdqup||t.dataset.mdqdown||t.dataset.mdqremove){
+   var all2=queueAll(),arr=all2[S.format],name=t.dataset.mdqup||t.dataset.mdqdown||t.dataset.mdqremove,ix=arr.indexOf(name);
+   if(ix>-1){
+    if(t.dataset.mdqremove)arr.splice(ix,1);
+    else if(t.dataset.mdqup&&ix>0){arr.splice(ix,1);arr.splice(ix-1,0,name)}
+    else if(t.dataset.mdqdown&&ix<arr.length-1){arr.splice(ix,1);arr.splice(ix+1,0,name)}
+    setQueueAll(all2);renderAll();
+   }
+   return;
+  }
+  if(t.dataset.mddraft){
+   var p=byName(t.dataset.mddraft);
+   if(!started){pushChat('FOF Agent','Claim your spot and hit START MOCK DRAFT first. Queue '+t.dataset.mddraft+' while you wait.');renderChat();return}
+   if(done)return;
+   if(S.type==='auction'){
+    if(auction.nom){pushChat('FOF Agent','Bidding is live on '+auction.nom+'. Place a bid or pass.');renderChat();return}
+    if(auction.turn!==mySpot){pushChat('FOF Agent','Wait for your nomination turn.');renderChat();return}
+    if(!legal(mySpot,p)){pushChat('FOF Agent',p.name+' does not fit your roster.');renderChat();return}
+    nominate(p,mySpot);renderAll();return;
+   }
+   if(!myTurn()){pushChat('FOF Agent','Not your pick yet. Queue '+t.dataset.mddraft+' and autopick can take him.');renderChat();return}
+   userPick(t.dataset.mddraft);return;
+  }
+ }
+ var go=e.target.closest?e.target.closest('[data-dbgo]'):null;
+ if(go&&go.dataset.dbgo.indexOf('mock-')===0){
+  e.preventDefault();e.stopPropagation();
+  openMock({type:go.dataset.dbgo==='mock-bid'?'auction':'snake',format:'redraft'});
+ }
+},true);
+$('mdThird').onclick=function(){S.third=!S.third;saveSettings();resetDraft()};
+$('mdAutopick').onclick=function(){S.autopick=!S.autopick;saveSettings();renderSettings()};
+/* Entry points: More panels and league tools get a Mock Draft button */
+function addEntry(container){
+ if(!container||container.querySelector('[data-md-entry]'))return;
+ var b=document.createElement('button');b.type='button';b.dataset.mdEntry='1';b.textContent='Mock Draft';
+ b.onclick=function(){openMock({})};
+ container.appendChild(b);
+}
+addEntry(document.querySelector('#iaMorePanel .iaGrid'));
+addEntry(document.querySelector('#moreSheet .moregrid'));
+addEntry(document.querySelector('#iaLeagueTools .iaTools'));
+if(location.hash==='#mockdraft')openMock({});
+renderAll();
+loadHist();
+/* Live agent refresh while the mock room is open */
+setInterval(function(){
+ var sec=$('mockdraft');
+ if(sec&&sec.classList.contains('active')&&hist){runAgent(false);renderPlayers();renderGrid();renderStatus()}
+},60000);
+})();
+</script>
 <section id="schedule"><button type="button" class="backlink" data-go="home">Back to Home</button><h2>Schedule, Jan to Mar 2027</h2><p class="note">Announced UFC cards as of Dec 15, 2026. Dates and bouts can move. Tap a fighter name for their profile, points by year and fight log. No card is announced yet for Mar 13 or Mar 20.</p><div class="schedTools"><input id="schedSearch" type="search" placeholder="Search a fighter next fight" aria-label="Search a fighter next fight"><div class="schedChips" role="group" aria-label="Filter by month"><button type="button" data-schedmonth="all" aria-selected="true">All</button><button type="button" data-schedmonth="2027-01" aria-selected="false">January</button><button type="button" data-schedmonth="2027-02" aria-selected="false">February</button><button type="button" data-schedmonth="2027-03" aria-selected="false">March</button></div></div><div id="schedList"></div><p class="note">Fantasy note: Dallas lineups lock Jan 16, 3:00 PM Edmonton, one hour before prelims. Later lock times get set card by card once start times are confirmed.</p></section>
 <section id="help"><h2>Help, FAQ and Playoffs</h2>
 <h3>Playoffs bracket</h3>
@@ -1113,7 +1881,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=32',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=33',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
