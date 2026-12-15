@@ -1645,7 +1645,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
       +'</div></div>'
       +'<div class="commsub"><h4>Draft</h4><p class="note">When you draft, how the order is set, and how long each pick gets.</p><div class="commgrid">'
       +field('Draft date and time, Edmonton','cmDraft',inp('cmDraft',localDraftVal(l.draft_at),'datetime-local',dis))
-      +field('Draft order','cmOrderMode',sel('cmOrderMode',[['lowest-first','Lowest points last week first'],['commissioner','Commissioner set order'],['random','Random'],['reverse-standings','Reverse standings']],st.draftOrderMode).replace('<select','<select '+dis))
+      +field('Draft order','cmOrderMode',sel('cmOrderMode',[['lowest-first','Lowest points last week first'],['commissioner','Commissioner set order'],['random','Random'],['reverse-standings','Reverse standings'],['rumble','Royal Rumble, last fighter standing picks first']],st.draftOrderMode).replace('<select','<select '+dis))
       +field('Draft type','cmDraftType',sel('cmDraftType',[['snake','Snake draft'],['auction','Snake bid auction'],['budget','Budget, salary cap']],st.draftType).replace('<select','<select '+dis))
       +field('Pick clock, seconds','cmClock',sel('cmClock',[[30,'30 seconds'],[60,'60 seconds'],[90,'90 seconds'],[120,'2 minutes'],[0,'No clock']],st.pickClock).replace('<select','<select '+dis))
       +'</div><p class="note">Use the arrows in Members below to set the draft order. Spot 1 picks first, then it snakes back.</p></div>'
@@ -3291,6 +3291,95 @@ function ordinal(n){return n===1?'st':n===2?'nd':n===3?'rd':'th'}
 function renderAll(){renderLeague();renderPlayers();renderWaivers();renderTeam()}
 renderAll();go('standings');
 setInterval(function(){if(teamSec.classList.contains('active'))renderAll()},1500);
+})();
+</script>
+
+
+<style id="ff-rumble-css">
+.rrGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rrCard{background:linear-gradient(160deg,#0d1f12,#070a08);border:1px solid #1e3a26;border-radius:20px;padding:16px}
+.rrCard h3{margin:0 0 8px}.rrRow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid #1e3a26;border-radius:14px;margin:8px 0;background:#0a120c}
+.rrRow.out{opacity:.45}.rrRow.win{border-color:#35e065;box-shadow:0 0 18px rgba(53,224,101,.25)}
+.rrFeed{list-style:none;padding:0;margin:10px 0}.rrFeed li{padding:9px 12px;border-left:3px solid #35e065;background:#0a120c;border-radius:0 12px 12px 0;margin:7px 0;animation:rrIn .35s ease}
+@keyframes rrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.rrAv{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#123d1d;border:2px solid #35e065}
+.rrPick{font-size:28px;font-weight:900;color:#35e065}
+@media(max-width:680px){.rrGrid{grid-template-columns:1fr}}
+</style>
+<script id="ff-rumble">
+(function(){
+var F=["Yair Rodriguez","Steve Garcia","Daniel Rodriguez","Roberto Soldic","Geoff Neal","Chris Curtis","Chidi Njokuani","Ignacio Bahamondes","Ryan Spann","Louie Sutherland","Kennedy Nzechukwu","Elisha Ellison","Gilbert Urbina","Robert Valentin","Alden Coria","Michael Aljarouj","Carlos Diego Ferreira","MarQuel Mederos","Magomed Zaynukov","Piero Guaylupo","John Garza","Toshiomi Kazama","Steven Asplund","Gokhan Saricam","Sam Hughes","Karolina Kowalkiewicz"];
+var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons","Team 6","Team 7","Team 8","Team 9","Team 10","Team 11"];
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var teamSec=$('team'); if(!teamSec) return;
+var subnav=teamSec.querySelector('.subnav');
+function addBtn(key,label){var b=document.createElement('button');b.type='button';b.dataset.hq=key;b.setAttribute('aria-selected','false');b.textContent=label;subnav.appendChild(b);
+ b.onclick=function(){document.querySelectorAll('[data-hq]').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-'+key)});};return b}
+addBtn('rumble','Royal Rumble'); addBtn('live','Live'); addBtn('extras','League+');
+function panel(id,html){var d=document.createElement('div');d.className='hqpanel';d.id=id;d.innerHTML=html;teamSec.appendChild(d);return d}
+function myTeam(){var e=$('hqTeamName');return (e&&e.textContent.trim())||'My Team'}
+function teams(n){return [myTeam()].concat(CPU).slice(0,n)}
+/* Rumble */
+panel('hq-rumble','<div class="hqcard"><h3>Royal Rumble draft order</h3><p class="note">Every team picks a fighter. They all enter the cage, random eliminations fly, last fighter standing wins his team the 1st pick. First man out picks last. Fully random, no favourites.</p>'
++'<div class="hqgrid"><div class="field"><label for="rrCount">Teams in the Rumble</label><select id="rrCount"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>'
++'<div class="field"><label for="rrComm">Commissioner option</label><select id="rrComm"><option value="on">Use Royal Rumble for draft order</option><option value="off">Off, use league draft order setting</option></select></div></div>'
++'<p class="note">Commissioners can also pick Royal Rumble under Commissioner settings, Draft, Draft order. Result saves on this device and copies clean for league chat.</p>'
++'<div id="rrPicks"></div><div class="actions"><button type="button" id="rrRandom">Random fighters</button><button type="button" id="rrRun" class="bigbtn">Run the Rumble</button><button type="button" id="rrCopy">Copy draft order</button></div>'
++'<div id="rrArena"></div><ul class="rrFeed" id="rrFeed"></ul><div id="rrResult"></div></div>');
+function renderPicks(){var n=+$('rrCount').value,ts=teams(n);
+ $('rrPicks').innerHTML=ts.map(function(t,i){return '<div class="rrRow"><div><b>'+esc(t)+'</b><div class="note">Entrant '+(i+1)+'</div></div><select data-rrpick="'+i+'" aria-label="Fighter for '+esc(t)+'">'+F.map(function(f,j){return '<option'+(j===i?' selected':'')+'>'+esc(f)+'</option>'}).join('')+'</select></div>'}).join('');}
+function picks(){var seen={},out=[];document.querySelectorAll('[data-rrpick]').forEach(function(sel,i){var v=sel.value;if(seen[v]){v=F.filter(function(f){return !seen[f]})[0];sel.value=v}seen[v]=1;out.push({team:teams(+$('rrCount').value)[i],fighter:v})});return out}
+var lines=["gets dumped over the top rope","eats a head kick and goes flying out","taps to a guillotine on the fence","gets suplexed clean out of the cage","slips on a banana peel of destiny","gets double-teamed and tossed","walks into a spinning elbow, gone","gets armbarred and rolled out"];
+var timer=null,lastOrder=store('fof-rumble-order')||[];
+function showResult(order){$('rrResult').innerHTML='<h4>Draft order, locked by the Rumble</h4>'+order.map(function(o,i){return '<div class="rrRow'+(i===0?' win':'')+'"><span class="rrPick">'+(i+1)+'</span><div style="flex:1"><b>'+esc(o.team)+'</b><div class="note">via '+esc(o.fighter)+(i===0?', last man standing':'')+'</div></div></div>'}).join('');}
+$('rrCount').onchange=renderPicks;
+$('rrRandom').onclick=function(){var pool=F.slice().sort(function(){return Math.random()-.5});document.querySelectorAll('[data-rrpick]').forEach(function(sel,i){sel.value=pool[i]});};
+$('rrCopy').onclick=function(){if(!lastOrder.length){alert('Run the Rumble first.');return}var txt='FOF Fantasy Royal Rumble draft order:\n'+lastOrder.map(function(o,i){return (i+1)+'. '+o.team+' ('+o.fighter+')'}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(txt);alert('Draft order copied.');};
+$('rrRun').onclick=function(){if($('rrComm').value==='off'){alert('Royal Rumble is off in commissioner option. Turn it on to run it.');return}
+ clearInterval(timer);var alive=picks().slice().sort(function(){return Math.random()-.5}),out=[];
+ $('rrFeed').innerHTML='<li>The cage door slams. '+alive.length+' fighters, one 1st pick.</li>';$('rrResult').innerHTML='';
+ function arena(){$('rrArena').innerHTML='<h4>Still in the cage: '+alive.length+'</h4>'+alive.map(function(o){return '<div class="rrRow"><b>'+esc(o.fighter)+'</b><span class="note">'+esc(o.team)+'</span></div>'}).join('')}
+ arena();
+ timer=setInterval(function(){if(alive.length<=1){clearInterval(timer);var winner=alive[0];out.push(winner);lastOrder=out.slice().reverse();store('fof-rumble-order',lastOrder);
+   $('rrFeed').innerHTML+='<li><b>'+esc(winner.fighter)+'</b> stands alone. '+esc(winner.team)+' takes the 1st pick.</li>';arena();showResult(lastOrder);return}
+  var idx=Math.floor(Math.random()*alive.length),gone=alive.splice(idx,1)[0],by=alive[Math.floor(Math.random()*alive.length)];out.push(gone);
+  $('rrFeed').innerHTML+='<li><b>'+esc(gone.fighter)+'</b> ('+esc(gone.team)+') '+lines[Math.floor(Math.random()*lines.length)]+' by '+esc(by.fighter)+'. Picks '+(alive.length+1)+'.</li>';arena();},900);};
+renderPicks(); if(lastOrder.length)showResult(lastOrder);
+/* Live + schedule + news */
+panel('hq-live','<div class="rrGrid">'
++'<div class="rrCard"><h3>Live scoring</h3><p class="note">Dallas, Jan 16, 2027. Prelims 4:00 PM, main card 7:00 PM Edmonton. Lineups lock 3:00 PM.</p><div class="rrRow"><b>Your starters</b><span>Live pts switch on fight night</span></div><div class="rrRow"><b>Captain</b><span>1.5x live</span></div><p class="note">No fake live numbers before the first fight. Scores land here as stats come in.</p></div>'
++'<div class="rrCard"><h3>Schedule</h3><div class="rrRow"><b>Draft night</b><span>Set by commissioner</span></div><div class="rrRow"><b>Lineup lock</b><span>Jan 16, 3:00 PM</span></div><div class="rrRow"><b>Dallas prelims</b><span>Jan 16, 4:00 PM</span></div><div class="rrRow"><b>Dallas main card</b><span>Jan 16, 7:00 PM</span></div><div class="rrRow"><b>Waivers</b><span>3 per card, by weight division</span></div></div>'
++'<div class="rrCard"><h3>Fighter news</h3><p class="note">Real notes only, no invented injuries.</p><div class="rrRow"><b>Piero Guaylupo</b><span>UFC debut, projection N/A</span></div><div class="rrRow"><b>Roberto Soldic</b><span>Top projection, small UFC sample</span></div><div class="rrRow"><b>Ownership</b><span>Rostered % switches on Jan 16</span></div></div>'
++'</div>');
+/* Extras */
+var block=store('fof-trade-block')||[],ann=store('fof-announcements')||[],dms=store('fof-dms')||[],avatar=store('fof-avatar')||'🥊';
+panel('hq-extras','<div class="rrGrid">'
++'<div class="rrCard"><h3>Power rankings</h3><div id="exPower"></div><p class="note">Preseason, starter projections only.</p></div>'
++'<div class="rrCard"><h3>Draft grades</h3><div class="rrRow"><b>Your draft</b><span>Grade lands after the draft</span></div><p class="note">Graded on projection vs ADP value, slot balance and captain pick. No grade before a real draft.</p></div>'
++'<div class="rrCard"><h3>Trophies</h3><div class="rrRow"><b>League champion</b><span>Locked</span></div><div class="rrRow"><b>Monthly dynasty champ</b><span>Locked</span></div><div class="rrRow"><b>Rumble winner</b><span>'+(lastOrder.length?esc(lastOrder[0].team):'Run the Rumble')+'</span></div></div>'
++'<div class="rrCard"><h3>Trade block</h3><div class="field"><label for="exBlockF">Fighter on the block</label><select id="exBlockF">'+F.map(function(f){return '<option>'+esc(f)+'</option>'}).join('')+'</select></div><div class="field"><label for="exBlockN">What you want back</label><input id="exBlockN" maxlength="80" placeholder="Main card starter"></div><button type="button" class="bigbtn" id="exBlockAdd">Post to trade block</button><div id="exBlockList"></div></div>'
++'<div class="rrCard"><h3>Commissioner announcements</h3><div class="field"><label for="exAnn">Announcement</label><input id="exAnn" maxlength="140" placeholder="Draft moved to 7 PM"></div><button type="button" class="bigbtn" id="exAnnAdd">Post announcement</button><div id="exAnnList"></div></div>'
++'<div class="rrCard"><h3>Direct messages</h3><div class="field"><label for="exDmTo">Message team</label><select id="exDmTo">'+CPU.map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></div><div class="field"><label for="exDm">Message</label><input id="exDm" maxlength="140" placeholder="Trade talk?"></div><button type="button" class="bigbtn" id="exDmAdd">Send DM</button><div id="exDmList"></div><p class="note">Device preview until league accounts sync DMs.</p></div>'
++'<div class="rrCard"><h3>Team avatar</h3><div class="rrRow"><span class="rrAv" id="exAvPrev">'+esc(avatar)+'</span><b id="exAvTeam">'+esc(myTeam())+'</b></div><div class="actions">'+['🥊','🔥','👑','💀','🦍','⚡'].map(function(a){return '<button type="button" data-av="'+a+'">'+a+'</button>'}).join('')+'</div></div>'
++'<div class="rrCard"><h3>Notifications</h3><p class="note">Draft clock, waivers, trades, lineup lock and results.</p><button type="button" class="bigbtn" id="exNotify">Open alert settings</button></div>'
++'</div>');
+function list(id,arr,fmt,empty){$(id).innerHTML=arr.length?arr.map(fmt).join(''):'<p class="note">'+empty+'</p>'}
+function renderExtras(){
+ var seeds=[["Zoommba",43.10],["Gordo's Gym",41.20],["TourTwig",39.85],["Astronautics",38.40],["JohnnyMelons",37.65]];
+ var rows=[{t:myTeam(),p:parseFloat(($('hqProj')||{}).textContent)||0}].concat(seeds.map(function(x){return{t:x[0],p:x[1]}})).sort(function(a,b){return b.p-a.p});
+ $('exPower').innerHTML=rows.map(function(r,i){return '<div class="rrRow"><b>'+(i+1)+'. '+esc(r.t)+'</b><span>'+r.p.toFixed(2)+'</span></div>'}).join('');
+ list('exBlockList',block,function(b){return '<div class="rrRow"><b>'+esc(b.f)+'</b><span>'+esc(b.n||'Open to offers')+'</span></div>'},'Nobody on the block yet.');
+ list('exAnnList',ann,function(a){return '<div class="rrRow"><b>'+esc(a)+'</b></div>'},'No announcements yet.');
+ list('exDmList',dms,function(d){return '<div class="rrRow"><b>To '+esc(d.to)+'</b><span>'+esc(d.m)+'</span></div>'},'No DMs yet.');
+}
+$('exBlockAdd').onclick=function(){block.unshift({f:$('exBlockF').value,n:$('exBlockN').value.trim()});store('fof-trade-block',block);renderExtras()};
+$('exAnnAdd').onclick=function(){var v=$('exAnn').value.trim();if(!v)return;ann.unshift(v);store('fof-announcements',ann);$('exAnn').value='';renderExtras()};
+$('exDmAdd').onclick=function(){var v=$('exDm').value.trim();if(!v)return;dms.unshift({to:$('exDmTo').value,m:v});store('fof-dms',dms);$('exDm').value='';renderExtras()};
+$('exNotify').onclick=function(){var b=document.querySelector('[data-hq="alerts"]');if(b)b.click()};
+document.querySelectorAll('[data-av]').forEach(function(b){b.onclick=function(){avatar=b.dataset.av;store('fof-avatar',avatar);$('exAvPrev').textContent=avatar}});
+renderExtras(); setInterval(renderExtras,4000);
 })();
 </script>
 
