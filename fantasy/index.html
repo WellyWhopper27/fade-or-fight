@@ -1015,7 +1015,7 @@ img,svg,video{max-width:100%}
 </section>
 </main><footer><a href="../">Fade or Fight main site</a> · <a href="https://discord.gg/GA8vmQX5f">Discord</a></footer>
 <script>
-function showTab(id){if(id==='team'){try{var __t=JSON.parse(localStorage.getItem('fof-fantasy-teams-v1')||'{}');if(!Object.keys(__t).length){id='leagues';if(window.__ffSetLgView)setTimeout(function(){__ffSetLgView('my');},0);}}catch(e){}}document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===id||(x.dataset.tab==='formats'&&['salary','snake','bid'].includes(id))));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+function showTab(id){if(id==='team'&&!window.__ffMockOpen){try{var __t=JSON.parse(localStorage.getItem('fof-fantasy-teams-v1')||'{}');if(!Object.keys(__t).length){id='leagues';if(window.__ffSetLgView)setTimeout(function(){__ffSetLgView('my');},0);}}catch(e){}}document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===id||(x.dataset.tab==='formats'&&['salary','snake','bid'].includes(id))));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showTab(b.dataset.go);if(b.dataset.lggo&&window.__ffSetLgView)__ffSetLgView(b.dataset.lggo);});
 const picks=[...document.querySelectorAll('[data-pick]')],cap=35000,MAX=4,key='fof-fantasy-dallas-lineup-v2';
@@ -1113,7 +1113,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=31',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=32',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2385,7 +2385,9 @@ function startDraft(){
   act(type==='snake'?'Snake draft started, spot '+spot+'.':'Snake Bid auction started.');
   notify('FOF Fantasy draft','Your draft room is live.','draft');
   msg('Draft live. '+(type==='snake'?'You pick at spot '+spot+', order flips every round.':'Fighters go up first fight to last fight.'),'ok');
-  render();tickClock();
+  if(type==='snake')cpuSnake();else render();
+  tickClock();
+  var _dp=document.getElementById('hq-draft');if(_dp)setTimeout(function(){_dp.scrollIntoView({behavior:'smooth',block:'start'})},60);
 }
 function finishDraft(){
   if(!D||D.done)return;D.done=true;clearInterval(clockTimer);
@@ -2430,7 +2432,7 @@ function resolveBid(userBid){
   var bids=CPU.map(function(t){return{team:t,amt:cpuBidCap(t,f)};}).filter(function(b){return b.amt>0;});
   var top=bids.sort(function(a,b){return b.amt-a.amt;})[0];
   if(userBid>0&&(!top||userBid>top.amt)){
-    if(!slotLegal(S.teamName,f)){msg(f.name+' breaks your slots, bid passed.','err');}
+    if(!slotLegal(S.teamName,f)){msg(f.name+' breaks your slots, bid passed.','err');if(top)makePick(top.team,f,top.amt);}
     else if(userBid>D.budgets[S.teamName]-(3-teamRoster(S.teamName).length)){msg('Keep at least 1 bid point per empty slot.','err');return;}
     else{makePick(S.teamName,f,userBid);act('Won '+f.name+' for '+userBid+' bid points.');}
   }else if(top){makePick(top.team,f,top.amt);}
@@ -2552,14 +2554,14 @@ $('hqPauseDraft').onclick=function(){paused=!paused;$('hqPauseDraft').textConten
 $('hqAutoDraft').onclick=function(){
   if(!D||D.done){msg('Start a draft first.','err');return;}
   if(D.type==='snake'){var f=queuedPick()||bestPick(S.teamName);if(f)userSnakePick(f.name);}
-  else{var g=bidFighter();resolveBid(g?Math.min(30,Math.max(1,Math.round(pv(g)*2))):0);}
+  else{var g=bidFighter();var cap=D.budgets[S.teamName]-(3-teamRoster(S.teamName).length);resolveBid(g&&slotLegal(S.teamName,g)?Math.max(0,Math.min(30,cap,Math.round(pv(g)*2))):0);}
 };
 $('hqFastDraft').onclick=function(){
   if(!D||D.done){msg('Start a draft first.','err');return;}
   var guard=0;
   while(D&&!D.done&&guard++<60){
     if(D.type==='snake'){var f=queuedPick()||bestPick(S.teamName);if(!f)break;userSnakePick(f.name);}
-    else{var g=bidFighter();resolveBid(g&&slotLegal(S.teamName,g)?Math.min(25,Math.max(1,Math.round(pv(g)*1.8))):0);}
+    else{var g=bidFighter();var cap=D.budgets[S.teamName]-(3-teamRoster(S.teamName).length);resolveBid(g&&slotLegal(S.teamName,g)?Math.max(0,Math.min(25,cap,Math.round(pv(g)*1.8))):0);}
   }
 };
 $('hqClaim').onclick=function(){
@@ -2997,11 +2999,11 @@ function renderStatus(st){
   el.innerHTML='<b>Mock draft live.</b> '+(st.type==='bid'
    ?'Snake Bid auction running in your Draft Room. Queue fighters here, bid in the Draft Room.'
    :('Round '+st.round+', pick '+st.pick+' of '+st.total+'. '+(st.myTurn?'<b>You are on the clock.</b> Hit Draft, or let the clock take your top queued fighter.':'Waiting on the other teams. Queue your next guys.')))
-   +'<button type="button" class="miniBtn green" data-dbgo="team">Open Draft Room</button>';
+   +'<button type="button" class="miniBtn green" data-dbgo="draft">Open Draft Room</button>';
  }else if(st.running&&st.done){
   el.innerHTML='<b>Mock draft complete.</b> Your four are saved as starters in My Team. Run it back any time from the Draft Room.<button type="button" class="miniBtn green" data-dbgo="team">Open My Team</button>';
  }else{
-  el.innerHTML='<b>Redraft board, Dallas Jan 16.</b> Start a mock in your league Draft Room and the Draft buttons go live here on your pick. No league yet? Join or create one first, your team and draft room come with it.<button type="button" class="miniBtn green" data-dbgo="leagues">My Leagues</button>';
+  el.innerHTML='<b>Redraft board, Dallas Jan 16.</b> Start a mock right here, snake or snake bid, no league needed to practice. Draft buttons go live here on your pick.<button type="button" class="miniBtn green" data-dbgo="mock-snake">Mock Snake Draft</button><button type="button" class="miniBtn green" data-dbgo="mock-bid">Mock Snake Bid</button>';
  }
 }
 function renderQueue(list){
@@ -3119,7 +3121,7 @@ document.addEventListener('click',function(e){
   return;
  }
  var go=t.closest?t.closest('[data-dbgo]'):null;
- if(go){if(window.showTab)showTab(go.dataset.dbgo);return}
+ if(go){var _g=go.dataset.dbgo;if(_g==='draft'||_g.indexOf('mock-')===0){if(window.__ffOpenMock)window.__ffOpenMock(_g==='mock-bid'?'bid':_g==='mock-snake'?'snake':null);return}if(window.showTab)showTab(_g);return}
  var dr=t.closest?t.closest('[data-dbdraft]'):null;
  if(dr){
   var name2=dr.dataset.dbdraft,st=mockState();
@@ -3840,6 +3842,48 @@ sel.addEventListener('change',render);
 $('daRun').onclick=run;
 run();
 window.FOF_ANALYTICS={run:run,results:function(){return results}};
+})();
+</script>
+
+<script id="ff-mock-draft-fix">
+(function(){
+function $(id){return document.getElementById(id)}
+function openMock(type){
+ window.__ffMockOpen=true;
+ if(window.showTab)showTab('team');
+ var b=document.querySelector('[data-hq="draft"]');if(b)b.click();
+ var panel=$('hq-draft');
+ if(panel){document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-draft')});}
+ if(type){var sel=$('hqDraftType');if(sel)sel.value=type;}
+ setTimeout(function(){
+   if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+   var st=$('hqStartDraft');if(st)st.focus({preventScroll:true});
+ },80);
+}
+window.__ffOpenMock=openMock;
+/* Every Draft Room entry point opens the actual panel and scrolls it into view */
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-slgo="draft"],[data-ia-league="draft"],[data-hqgo="draft"],[data-mock]'):null;
+ if(!t)return;
+ e.preventDefault();e.stopPropagation();
+ openMock(t.dataset.mock||null);
+},true);
+/* Mock buttons on Formats snake / bid pages */
+[['snake','snake','Start Mock Snake Draft'],['bid','bid','Start Mock Snake Bid']].forEach(function(x){
+ var sec=$(x[0]);if(!sec||sec.querySelector('[data-mock]'))return;
+ var btn=document.createElement('button');btn.type='button';btn.className='bigbtn';btn.dataset.mock=x[1];btn.textContent=x[2];
+ btn.style.margin='14px 0';
+ var h=sec.querySelector('h2');if(h&&h.nextSibling)sec.insertBefore(btn,h.nextSibling);else sec.appendChild(btn);
+});
+/* Preserve bid amount if panel re-renders, keep Place bid / Pass obvious */
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='hqBidAmt')window.__ffBidAmt=e.target.value;});
+var bidBox=$('hqBidBox');
+if(bidBox&&window.MutationObserver){
+ new MutationObserver(function(){
+   var inp=$('hqBidAmt');
+   if(inp&&window.__ffBidAmt&&document.activeElement!==inp)inp.value=window.__ffBidAmt;
+ }).observe(bidBox,{childList:true});
+}
 })();
 </script>
 </body></html>
