@@ -765,7 +765,7 @@
   #moneyGraph.expanded .money-week-label{font-size:14px}
   .money-gate[data-lock="open"] .money-chart{cursor:pointer}
   /* One chart, big: tapping a money chart opens just that chart in
-     a large modal with all 7 weeks and roomy bars, so the week
+     a large modal with all 8 weeks and roomy bars, so the week
      labels and the won and wagered figures never overlap. The
      modal chart scrolls sideways on a narrow phone screen rather
      than squeezing the labels together. */
@@ -1763,7 +1763,7 @@
       <div class="money-wrap" id="moneyGraph">
         <h3 class="money-h">Money In vs Money Won</h3>
         <p class="money-sub">Money wagered against the win and loss outcome, counted only from plays on the record with a recorded wager and payout. A hit counts its payout as won, a miss counts its wager as lost, a reduced payout counts the shortfall as lost too, and a pick still to be played counts in the wagered total now, with $0 won until it is played. The won figure is the gross payout from winning bets, so a loss in the same week never reduces it; the loss counts in the wagered total and the net instead. A week with no recorded wager shows $0.00 wagered and $0 won. Every chart is split by person — Welly's chart counts only Welly's plays and wagers, Gordo's only Gordo's. Long Shots count from the first card on the record, Oct 24, 2026, the Oct 24 Volk plays included, Play of the Day plays count $25.00 and Long Shots $10.00 unless a different wager was recorded for that play. The Play of the Day and Long Shot charts open once you sign in with a free fan account; the VIP charts open for VIP members and admins only, and this card's VIP money joins Welly's VIP chart once their picks load. The charts are grouped by person: Welly's three on top, Gordo's three underneath. Showing the last 3 weeks — tap a chart to open it bigger, or the button below for the full history.</p>
-        <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 7 weeks</button>
+        <button class="money-toggle" id="moneyToggle" type="button" aria-expanded="false">Show full history — all 8 weeks</button>
         <div class="money-person">
           <h4 class="money-person-h">Welly</h4>
           <div class="money-panels">
@@ -6342,9 +6342,9 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
    no recorded wagers still appears on their chart as $0.00 wagered
    and $0 won — every week on the record shows a wagered figure,
    even when it is $0.00. By default each chart shows only the last
-   3 weeks (newest three: UFC 335, Riyadh, Doha), so the labels fit
+   3 weeks (newest three: Nov 28, Riyadh, UFC 335), so the labels fit
    cleanly with room to spare; tapping a chart, or the button above
-   the charts, opens the full history — all 7 weeks — and the track
+   the charts, opens the full history — all 8 weeks — and the track
    record below it, and tapping again goes back to the last 3.
    Totals under each chart cover only the weeks shown.
    The charts follow the site's usual gates. The Play of the Day and
@@ -6358,11 +6358,11 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
    like the other gated sections. */
 (function(){
   /* Every week on the record, oldest first. Each chart is seeded
-     with all seven at $0, so a week with no recorded wager for
+     with all eight at $0, so a week with no recorded wager for
      that person and category still shows as $0.00 wagered / $0
      won instead of disappearing. Recorded figures then add on
      top of the seeded zeros, so nothing recorded ever changes. */
-  var MONEY_WEEKS = ['Oct 24', 'Oct 31', 'Nov 7', 'UFC 334', 'Doha', 'Riyadh', 'UFC 335'];
+  var MONEY_WEEKS = ['Oct 24', 'Oct 31', 'Nov 7', 'UFC 334', 'Doha', 'Nov 28', 'Riyadh', 'UFC 335'];
   var MONEY_DEFAULT_WEEKS = 3;
   var moneyExpanded = false;
   function seedWeeks(map, order){
@@ -6704,7 +6704,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var btn = document.getElementById('moneyToggle');
     if(btn){
       btn.setAttribute('aria-expanded', moneyExpanded ? 'true' : 'false');
-      btn.textContent = moneyExpanded ? 'Show last 3 weeks' : 'Show full history — all 7 weeks';
+      btn.textContent = moneyExpanded ? 'Show last 3 weeks' : 'Show full history — all 8 weeks';
     }
   }
   function toggleMoneyExpanded(){
@@ -6713,7 +6713,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     syncMoney();
   }
   /* One chart, big: tapping a chart opens just that chart in a
-     large modal with all 7 weeks and roomy bars, so the week
+     large modal with all 8 weeks and roomy bars, so the week
      labels and the won and wagered figures never overlap. The
      modal re-collects the chart's weeks on open, so it always
      shows the same data as the chart itself. */
