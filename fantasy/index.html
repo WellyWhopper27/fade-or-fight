@@ -1219,7 +1219,7 @@ var S={name:'',type:'snake',format:'redraft',teams:6,pool:'all',time:30,autopick
  roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8},orderMode:'claim',lotteryOrder:null};
 try{var saved=JSON.parse(localStorage.getItem('fof-fantasy-mock-settings-v1')||'null');if(saved)S=Object.assign(S,saved);}catch(e){}
 var mySpot=2,started=false,done=false,picks=[],idx=0,budgets={},clock=S.time,paused=false,filter='all',limit=40;
-var auction={nom:null,turn:0,bid:0,leader:-1};
+var auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
 var chat=[{who:'FOF Agent',text:'Claim your spot, set your queue, then hit START MOCK DRAFT.'}];
 var hist=null,histLoading=false,agent=null,agentAt=null;
 function saveSettings(){try{localStorage.setItem('fof-fantasy-mock-settings-v1',JSON.stringify(S))}catch(e){}}
@@ -1340,7 +1340,7 @@ function legal(team,p){
 }
 function bestAvailable(team){
  var taken=takenMap();
- var avail=poolList().filter(function(p){return taken[p.name]==null&&legal(team,p)});
+ var avail=poolList().filter(function(p){return taken[p.name]==null&&!(S.type==='auction'&&auction.passed&&auction.passed[p.name])&&legal(team,p)});
  if(!avail.length)return null;
  var q=queue();
  if(team===mySpot){for(var i=0;i<q.length;i++){var f=avail.filter(function(p){return p.name===q[i]})[0];if(f)return f}}
@@ -1371,8 +1371,20 @@ function cpuRun(){
  if(started&&!done&&S.type!=='auction'&&idx>=order().length)finish();
  clock=S.time;
 }
+function fillIncomplete(){
+ var taken=takenMap();
+ for(var t=0;t<S.teams;t++){
+  var guard=0;
+  while(teamPicks(t).length<rounds()&&guard++<50){
+   var avail=poolList().filter(function(p){return taken[p.name]==null&&legal(t,p)});
+   if(!avail.length)break;
+   makePick(t,avail[0],0);taken[avail[0].name]=t;
+   pushChat('FOF Agent',teamNames()[t]+' filled an empty spot with '+avail[0].name+'.');
+  }
+ }
+}
 function finish(){
- if(done)return;done=true;
+ if(done)return;fillIncomplete();done=true;
  var mine=teamPicks(mySpot).map(function(p){return p.name});
  pushChat('FOF Agent','Mock complete. Your team: '+mine.join(', ')+'.');
 }
@@ -1382,13 +1394,13 @@ function startDraft(){
  if(need>have){pushChat('FOF Agent','That setup needs '+need+' fighters and the pool only has '+have+'. Drop teams or roster spots in Settings, or widen the fighter pool.');renderAll();return}
  picks=[];idx=0;done=false;started=true;paused=false;clock=S.time;
  budgets={};for(var i=0;i<S.teams;i++)budgets[i]=100;
- auction={nom:null,turn:0,bid:0,leader:-1};
+ auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
  pushChat('FOF Agent',(S.name||'Mock draft')+' is live. '+S.teams+' teams, '+rounds()+' rounds, '+S.format+', '+S.type+'.');
  if(S.type==='auction')nextNomination();
  else cpuRun();
  renderAll();
 }
-function resetDraft(){started=false;done=false;picks=[];idx=0;auction={nom:null,turn:0,bid:0,leader:-1};clock=S.time;renderAll()}
+function resetDraft(){started=false;done=false;picks=[];idx=0;auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};clock=S.time;renderAll()}
 function userPick(name){
  if(!myTurn())return;
  var p=byName(name);
@@ -1402,10 +1414,14 @@ function nextNomination(){
   auction.turn=(auction.turn+1)%S.teams;
  }
  if(teamNames().every(function(_,i){return teamPicks(i).length>=rounds()})){finish();renderAll();return}
+ var takenNow=takenMap();
+ var anyoneLegal=poolList().some(function(p){return takenNow[p.name]==null&&!(auction.passed&&auction.passed[p.name])&&teamNames().some(function(_,i){return teamPicks(i).length<rounds()&&legal(i,p)})});
+ if(!anyoneLegal){finish();renderAll();return}
  auction.nom=null;auction.bid=0;auction.leader=-1;clock=S.time;
  if(auction.turn!==mySpot){
   var p=bestAvailable(auction.turn);
   if(p)nominate(p,auction.turn);
+  else{auction.turn=(auction.turn+1)%S.teams;nextNomination();}
  }
 }
 function nominate(p,team){
@@ -1419,6 +1435,28 @@ function cpuBidCap(team,p){
 }
 function resolveAuction(userBid){
  var p=byName(auction.nom);if(!p)return;
+ var takenNow=takenMap();
+ var remaining=poolList().filter(function(x){return takenNow[x.name]==null});
+ var mustTeam=-1,mustSlack=99;
+ for(var mt=0;mt<S.teams;mt++){
+  var empty=rounds()-teamPicks(mt).length;if(empty<=0)continue;
+  var legalLeft=remaining.filter(function(x){return legal(mt,x)}).length;
+  var slack=legalLeft-empty;
+  if(p.section){
+   var counts={main:0,prelim:0,early:0};
+   teamPicks(mt).forEach(function(pk){var pf=byName(pk.name);if(pf&&pf.section)counts[pf.section]++;});
+   if(counts[p.section]===0){
+    var secLeft=remaining.filter(function(x){return x.section===p.section&&legal(mt,x)}).length;
+    if(secLeft>0&&secLeft<=2)slack=Math.min(slack,secLeft-2);
+   }
+  }
+  if(legalLeft>0&&slack<=3&&legal(mt,p)&&slack<mustSlack){mustTeam=mt;mustSlack=slack;}
+ }
+ if(mustTeam>=0){
+  makePick(mustTeam,p,Math.min(1,Math.max(0,budgets[mustTeam])));
+  pushChat('FOF Agent','Must-win protection: '+teamNames()[mustTeam]+' gets '+p.name+' so their roster fills.');
+  auction.turn=(auction.turn+1)%S.teams;nextNomination();renderAll();return;
+ }
  var bids=[];
  for(var i=0;i<S.teams;i++){
   if(i===mySpot)continue;
@@ -1430,11 +1468,12 @@ function resolveAuction(userBid){
  var myCap=budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1);
  if(userBid>0){
   if(!legal(mySpot,p)){pushChat('FOF Agent',p.name+' does not fit your slots, bid passed.')}
-  else if(userBid>myCap){pushChat('FOF Agent','Keep at least 1 bid point per empty roster spot. Max bid is '+Math.max(0,myCap)+'.');renderAll();return}
+  else if(userBid>myCap){userBid=Math.max(0,myCap);pushChat('FOF Agent','Bid trimmed to '+userBid+' so you keep 1 point per empty roster spot.');if(userBid&&(!top||userBid>top.amt)){makePick(mySpot,p,userBid);auction.turn=(auction.turn+1)%S.teams;nextNomination();renderAll();return}}
   else if(!top||userBid>top.amt){makePick(mySpot,p,userBid);auction.turn=(auction.turn+1)%S.teams;nextNomination();renderAll();return}
  }
  if(top)makePick(top.team,p,top.amt);
  else if(auction.leader>=0&&auction.leader!==mySpot&&legal(auction.leader,p))makePick(auction.leader,p,1);
+ else{auction.passed[p.name]=1;pushChat('FOF Agent',p.name+' goes unsold and leaves the auction board.');}
  auction.turn=(auction.turn+1)%S.teams;
  nextNomination();renderAll();
 }
@@ -1643,7 +1682,7 @@ function renderAuction(){
  var p=byName(auction.nom);
  box.innerHTML='<div class="mdAuction"><h3>Now bidding: '+esc(auction.nom)+'</h3>'
   +'<p>Proj '+fmt(p?p.proj:null)+' · ADP '+(p&&p.adp?p.adp:'N/A')+' · Your budget '+budgets[mySpot]+' · Roster '+teamPicks(mySpot).length+' of '+rounds()+'</p>'
-  +'<div class="mdBidRow"><input id="mdBidAmt" type="number" min="0" max="100" value="10" aria-label="Your bid">'
+  +'<div class="mdBidRow"><input id="mdBidAmt" type="number" min="0" max="'+Math.max(0,budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1))+'" value="'+Math.max(0,Math.min(10,budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1)))+'" aria-label="Your bid">'
   +'<button type="button" id="mdBidGo">Place bid</button><button type="button" class="ghost" id="mdBidPass">Pass</button></div></div>';
  $('mdBidGo').onclick=function(){resolveAuction(Math.max(0,+$('mdBidAmt').value||0))};
  $('mdBidPass').onclick=function(){resolveAuction(0)};
@@ -1665,11 +1704,12 @@ function renderPlayers(){
   return (!q||p.name.toLowerCase().indexOf(q)>-1)
    &&(filter==='all'||(S.format==='dynasty'?p.division===filter:(filter==='flex'||p.section===filter)));
  });
+ shown.sort(function(a,b){return (taken[a.name]!=null?1:0)-(taken[b.name]!=null?1:0)});
  var page=shown.slice(0,limit),queued={};queue().forEach(function(n){queued[n]=1});
  $('mdPlayers').innerHTML=page.map(function(p,i){
   var draftedBy=taken[p.name];
   var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
-  var fits=legal(mySpot,p);
+  var fits=S.type==='auction'?(draftedBy==null&&!(auction.passed&&auction.passed[p.name])):legal(mySpot,p);
   var label=draftedBy?'Drafted':S.type==='auction'?'Nominate':'Draft';
   var meta=S.format==='dynasty'
    ?((p.division||'UFC')+' · '+p.n+' fights · '+p.last12+' last 12 mo'+(p.age?' · age '+p.age:''))
@@ -1795,7 +1835,6 @@ document.addEventListener('click',function(e){
    if(S.type==='auction'){
     if(auction.nom){pushChat('FOF Agent','Bidding is live on '+auction.nom+'. Place a bid or pass.');renderChat();return}
     if(auction.turn!==mySpot){pushChat('FOF Agent','Wait for your nomination turn.');renderChat();return}
-    if(!legal(mySpot,p)){pushChat('FOF Agent',p.name+' does not fit your roster.');renderChat();return}
     nominate(p,mySpot);renderAll();return;
    }
    if(!myTurn()){pushChat('FOF Agent','Not your pick yet. Queue '+t.dataset.mddraft+' and autopick can take him.');renderChat();return}
@@ -1941,21 +1980,21 @@ document.getElementById('bidClear').onclick=()=>{BID_SLOTS.forEach((s,i)=>{docum
 document.getElementById('bidCopy').onclick=async()=>{
   const st=bidState(),used=st.reduce((t,x)=>t+x.amt,0);
   if(st.some(x=>!x.name||x.amt<1)){renderBid('Fill every slot with a fighter and a bid of at least 1 before you copy.');return;}
-  if(used>100){renderBid();
-window.__ffLineup=function(){return selPicks().map(p=>({name:p.dataset.name,fight:+p.dataset.fight,section:p.dataset.section,salary:+p.dataset.salary}));};
-window.__ffSetLineup=function(names){chosen=new Set(names.filter(n=>picks.some(p=>p.dataset.name===n)));render();};
-window.__ffUsed=function(){return usedEl;};return;}
+  if(used>100){renderBid();return;}
   const text='My Fade or Fight Fantasy Snake Bid team, Dallas Jan 16\n'+st.map(x=>x.slot+': '+x.name+' ('+x.amt+')').join('\n')+'\nTotal '+used+' / 100';
   try{await navigator.clipboard.writeText(text);renderBid('Copied. Drop it in the Discord.');}catch(e){document.getElementById('bidMsg').textContent=text;}
 };
 try{JSON.parse(localStorage.getItem(bidKey)||'[]').forEach((x,i)=>{if(i<4){document.getElementById('bidName'+i).value=x.name||'';document.getElementById('bidAmt'+i).value=x.amt||'';}});}catch(e){}
 renderBid();
+window.__ffLineup=function(){return selPicks().map(p=>({name:p.dataset.name,fight:+p.dataset.fight,section:p.dataset.section,salary:+p.dataset.salary}));};
+window.__ffSetLineup=function(names){chosen=new Set(names.filter(n=>picks.some(p=>p.dataset.name===n)));render();};
+window.__ffUsed=function(){return usedEl;};
 let deferred;const box=document.getElementById('install');
 if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof-fantasy-install-dismissed'))box.style.display='block';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=40',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=41',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3237,8 +3276,19 @@ function startDraft(){
   tickClock();
   var _dp=document.getElementById('hq-draft');if(_dp)setTimeout(function(){_dp.scrollIntoView({behavior:'smooth',block:'start'})},60);
 }
+function fillIncompleteHQ(){
+  teams().forEach(function(team){
+    var guard=0;
+    while(teamRoster(team).length<4&&guard++<20){
+      var taken=draftedNames();
+      var avail=POOL.filter(function(f){return !taken[f.name]&&slotLegal(team,f);}).sort(function(a,b){return pv(b)-pv(a);});
+      if(!avail.length)break;
+      makePick(team,avail[0],0);act(team+' filled an empty spot with '+avail[0].name+'.');
+    }
+  });
+}
 function finishDraft(){
-  if(!D||D.done)return;D.done=true;clearInterval(clockTimer);
+  if(!D||D.done)return;fillIncompleteHQ();D.done=true;clearInterval(clockTimer);
   S.roster=teamRoster(S.teamName);S.starters=S.roster.slice(0,4);S.captain=S.starters[0]||'';
   S.cpuRosters={};CPU.forEach(function(t){S.cpuRosters[t]=teamRoster(t);});
   act('Draft complete. Roster: '+S.roster.join(', ')+'.');
@@ -3277,6 +3327,28 @@ function cpuBidCap(team,f){
 }
 function resolveBid(userBid){
   var f=bidFighter();if(!f){finishDraft();return;}
+  var remaining=POOL.slice(D.bidIdx).filter(function(x){return !draftedNames()[x.name];});
+  var mustTeam=null,mustSlack=99;
+  teams().forEach(function(team){
+    var empty=4-teamRoster(team).length;if(empty<=0)return;
+    var legalLeft=remaining.filter(function(x){return slotLegal(team,x);}).length;
+    var slack=legalLeft-empty;
+    var counts={main:0,prelim:0,early:0};
+    teamRoster(team).map(byName).filter(Boolean).forEach(function(x){counts[x.section]++;});
+    if(counts[f.section]===0){
+      var secLeft=remaining.filter(function(x){return x.section===f.section&&slotLegal(team,x);}).length;
+      if(secLeft>0&&secLeft<=2)slack=Math.min(slack,secLeft-2);
+    }
+    if(legalLeft>0&&slack<=3&&slotLegal(team,f)&&slack<mustSlack){mustTeam=team;mustSlack=slack;}
+  });
+  if(mustTeam){
+    makePick(mustTeam,f,Math.min(1,Math.max(0,D.budgets[mustTeam])));
+    if(mustTeam===S.teamName)act('Must-win protection: '+f.name+' is yours so your roster fills.');
+    D.bidIdx++;
+    if(D.bidIdx>=POOL.length||teams().every(function(t){return teamRoster(t).length>=4;}))finishDraft();
+    else{clockLeft=30;render();}
+    return;
+  }
   var bids=CPU.map(function(t){return{team:t,amt:cpuBidCap(t,f)};}).filter(function(b){return b.amt>0;});
   var top=bids.sort(function(a,b){return b.amt-a.amt;})[0];
   if(userBid>0&&(!top||userBid>top.amt)){
@@ -3316,7 +3388,7 @@ function renderDraft(){
   if(D.done)status.textContent='Draft complete. Roster saved to My Team.';
   else if(D.type==='snake'){var turn=D.order[D.idx];status.textContent='Round '+turn.round+', pick '+(D.idx+1)+' of 24. '+(turn.team===S.teamName?'You are on the clock.':turn.team+' is picking.');}
   else{var f=bidFighter();status.textContent=f?('Now bidding: '+f.name+', '+SEC[f.section]+', fight '+f.fight+'. Your budget '+D.budgets[S.teamName]+', roster '+teamRoster(S.teamName).length+' of 4.'):'Auction done.';}
-  bid.innerHTML=(D.type==='bid'&&!D.done&&bidFighter())?'<div class="hqgrid"><div class="field"><label for="hqBidAmt">Your bid on '+esc(bidFighter().name)+'</label><input id="hqBidAmt" type="number" min="0" max="100" value="10"></div><div class="actions" style="align-items:end"><button type="button" id="hqBidGo">Place bid</button><button type="button" id="hqBidPass">Pass</button></div></div>':'';
+  bid.innerHTML=(D.type==='bid'&&!D.done&&bidFighter())?'<div class="hqgrid"><div class="field"><label for="hqBidAmt">Your bid on '+esc(bidFighter().name)+'</label><input id="hqBidAmt" type="number" min="0" max="'+Math.max(0,D.budgets[S.teamName]-(3-teamRoster(S.teamName).length))+'" value="'+Math.max(0,Math.min(10,D.budgets[S.teamName]-(3-teamRoster(S.teamName).length)))+'"></div><div class="actions" style="align-items:end"><button type="button" id="hqBidGo">Place bid</button><button type="button" id="hqBidPass">Pass</button></div></div>':'';
   var bg=$('hqBidGo'),bp=$('hqBidPass');
   if(bg)bg.onclick=function(){resolveBid(Math.max(0,+$('hqBidAmt').value||0));};
   if(bp)bp.onclick=function(){resolveBid(0);};
