@@ -128,7 +128,7 @@ table{border:1px solid var(--line);border-radius:16px}td,th{padding:13px 14px}
 <div class="field"><label for="lgName">League name</label><input id="lgName" type="text" maxlength="40" required placeholder="e.g. The Boys Fight League"></div>
 <div class="field"><label for="lgFormat">Format</label><select id="lgFormat">
 <option value="redraft">Redraft, fresh team every card</option>
-<option value="dynasty">Dynasty, keep your fighters across cards</option>
+<option value="dynasty">Dynasty, own 10 fighters, start 4, monthly seasons</option>
 <option value="budget">Budget, salary cap every card</option>
 <option value="snake-bid">Snake Bid, auction, highest bid wins</option>
 </select></div>
@@ -158,9 +158,9 @@ table{border:1px solid var(--line);border-radius:16px}td,th{padding:13px 14px}
 <h3 style="margin-top:26px">My Leagues</h3>
 <div id="myLeagues"></div>
 </section>
-<section id="formats"><h2>Formats</h2><p class="note">Four ways to play FOF Fantasy. Every format builds a team of 4, one main card, one prelim, one early prelim and one flex. Tap a format to see how it works.</p>
+<section id="formats"><h2>Formats</h2><p class="note">Four ways to play FOF Fantasy. Every format starts 4 fighters on fight night, one main card, one prelim, one early prelim and one flex. Dynasty rosters are deeper, explained below. Tap a format to see how it works.</p>
 <div class="fmtgrid">
-<button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Keep your fighters across cards. Build a roster, hold your stars, and win over the season, not just one night.</span><em>Create a dynasty league</em></button>
+<button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Own 10 fighters per person and keep them across cards. Start 4 each card, one main card, one prelim, one early prelim and one flex, with the other 6 on your bench. One waiver pickup per card, and it has to come from the prelims or early prelims, so you are always hunting the next breakout. Scoring runs in monthly seasons, points add up across every card that month and the monthly table decides the winner. Fighters do not fight every week, sometimes not for months, so setting a lineup is never a guarantee. That is the game. Depth wins, active fighters are gold, and the waiver spot is how you cover a quiet month.</span><em>Create a dynasty league</em></button>
 <button type="button" class="fmt" data-go="snake"><b>Redraft</b><span>Fresh team every card. Snake draft before the fights, lowest points from the week before drafts first unless your league sets its own order.</span><em>See the upcoming draft</em></button>
 <button type="button" class="fmt" data-go="salary"><b>Budget</b><span>Salary cap. Pick 4 fighters under $35,000, everyone can own the same fighter, best lineup wins.</span><em>Build your lineup</em></button>
 <button type="button" class="fmt" data-go="bid"><b>Snake Bid</b><span>Auction style. Fighters go up first fight to last fight, highest bid wins him, 100 bid points per team.</span><em>Plan your bids</em></button>
@@ -661,7 +661,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
 <script>
 (function(){
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget','snake-bid':'Snake Bid'};
-  var BLURB={dynasty:'Keep your fighters across cards. Build a roster that lasts the season.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.',"snake-bid":'Auction style. Fighters go up first fight to last fight, highest bid wins.'};
+  var BLURB={dynasty:'Own 10 fighters, start 4 each card, 1 waiver pickup per card from the prelims or early prelims. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.',"snake-bid":'Auction style. Fighters go up first fight to last fight, highest bid wins.'};
   var OFFICIAL=[
     {id:'official-redraft',name:'FOF Official Redraft',format:'redraft',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
     {id:'official-dynasty',name:'FOF Official Dynasty',format:'dynasty',size:8,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
