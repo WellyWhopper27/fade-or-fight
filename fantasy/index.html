@@ -1881,7 +1881,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=35',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=36',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -4105,10 +4105,11 @@ function reportHTML(rows){
 }
 function matchupsHTML(rows){
  var pairs=[[0,5],[1,4],[2,3]].filter(function(p){return rows[p[0]]&&rows[p[1]]});
- return '<div class="slSecHead"><h3>Matchups</h3><span>Dallas Jan 16</span></div>'+pairs.map(function(p){
+ pairs.sort(function(x,y){var xm=(rows[x[0]].me||rows[x[1]].me)?0:1,ym=(rows[y[0]].me||rows[y[1]].me)?0:1;return xm-ym});
+ return '<div class="slSecHead"><h3>Matchups</h3><span>Dallas Jan 16</span></div>'+pairs.map(function(p,pi){
   var a=rows[p[0]],b=rows[p[1]],tot=a.proj+b.proj||1,aw=Math.round(100*a.proj/tot),bw=100-aw;
   function side(r,w,cls){return '<div class="slMuSide '+cls+'"><span class="av">'+esc(initials(r.team))+'</span> <span class="win'+(w<50?' low':'')+'">'+w+'% WIN</span><div class="pts">'+r.proj.toFixed(2)+'</div><div class="proj">projected</div><div class="slBar"><i style="width:'+w+'%"></i></div><div class="slMuName">'+esc(r.team)+'</div><div class="slMuMeta">0-0, preseason'+(r.me?', you':'')+'</div></div>'}
-  return '<div class="slMu"><div class="slMuTop">'+side(a,aw,'')+'<div class="slVs">VS</div>'+side(b,bw,'r')+'</div></div>';
+  return '<div class="slMu'+((a.me||b.me)?' me':'')+'" data-ffmu="'+pi+'" role="button" tabindex="0" aria-label="Open matchup, swipe for all"><div class="slMuTop">'+side(a,aw,'')+'<div class="slVs">VS</div>'+side(b,bw,'r')+'</div>'+((a.me||b.me)?'<p class="note" style="margin:10px 0 0;color:#2ee66b;font-weight:900">YOUR MATCHUP. Tap for starters, swipe for the rest.</p>':'<p class="note" style="margin:10px 0 0">Tap for starters, swipe for every matchup.</p>')+'</div>';
  }).join('')+'<p class="note">Win percentage is projection share only until fights score.</p>';
 }
 function renderLeague(){
@@ -4120,7 +4121,7 @@ function renderLeague(){
  +rows.map(function(r,i){var waiver=r.me?('$'+faab+' ('+(rows.length-i)+')'):('$1000 ('+(rows.length-i)+')');
   return '<div class="slStandRow'+(r.me?' me':'')+'"><span class="rank">'+(i+1)+'</span><div class="slWho"><span class="av">'+esc(initials(r.team))+'</span><div style="min-width:0"><b>'+esc(r.team)+'</b><span>0-0, streak -, '+r.proj.toFixed(2)+' proj'+(r.me?', you':'')+'</span></div></div><span class="num">'+waiver+'</span><span class="num">0.00</span><span class="num">0.00</span></div>'}).join('')
  +'<p class="note">Preseason. Record, streak, PF and PA start at zero and move after Dallas. Waiver shows FAAB left and priority. Tiebreakers: total points for, head to head, best single fighter score.</p>';
- slMatch.innerHTML=reportHTML(rows)+matchupsHTML(rows);
+ var __mh=window.FOF_MATCH_HTML?window.FOF_MATCH_HTML(rows):reportHTML(rows)+matchupsHTML(rows);if(slMatch._ffh!==__mh){slMatch._ffh=__mh;slMatch.innerHTML=__mh;if(window.FOF_MATCH_RESTORE)FOF_MATCH_RESTORE()}
 }
 function divisionsOf(list){var seen={},out=['ALL'];list.forEach(function(p){if(!seen[p.division]){seen[p.division]=1;out.push(p.division)}});return out}
 function pillsHTML(divs,cur,attr){return divs.map(function(d){return '<button type="button" '+attr+'="'+esc(d)+'" aria-selected="'+(d===cur)+'">'+esc(d==='ALL'?'ALL':d.replace("Women's ","W "))+'</button>'}).join('')}
@@ -5004,4 +5005,488 @@ if(fightersSec&&!$("ffVs")){
 }
 })();
 </script>
+<style id="ff-match-chat-trade-css">
+/* Matchup swipe, mini chat, trade centre, one-tap mock, clean readability Dec 15 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:16.5px;line-height:1.55}
+.note{color:#a9b8aa;font-size:.95rem;line-height:1.55}
+.hqcard{padding:20px}
+.hqcard h3{letter-spacing:-.02em}
+input,select,textarea{font-size:16px;min-height:48px}
+button{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--green,#2ee66b);outline-offset:2px}
+.slMu{cursor:pointer}
+.slMu.me{border-color:#2ee66b;box-shadow:0 0 0 1px rgba(46,230,107,.45),0 14px 34px rgba(0,0,0,.35)}
+.slChatBar{display:none!important}
+/* Matchup carousel */
+.ffMuHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 2px 8px}
+.ffMuHead h3{margin:0;font-size:1.3rem;letter-spacing:-.02em}
+.ffMuHead span{color:var(--green,#2ee66b);font-weight:900;font-size:.9rem}
+.ffMuTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:22px}
+.ffMuTrack::-webkit-scrollbar{display:none}
+.ffMuSlide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;border:1px solid var(--line,#232d24);border-radius:22px;padding:18px 16px;background:linear-gradient(180deg,var(--panel2,#151c16),var(--panel,#101511))}
+.ffMuSlide.me{border-color:#2ee66b;box-shadow:inset 0 0 0 1px rgba(46,230,107,.4)}
+.ffMuTag{display:inline-block;background:var(--green,#2ee66b);color:#031207;font-weight:950;font-size:.72rem;letter-spacing:.08em;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.ffMuTag.other{background:rgba(255,255,255,.07);color:#c9d4c9}
+.ffMuTop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}
+.ffMuSide{min-width:0}.ffMuSide.r{text-align:right}
+.ffMuSide .av{width:54px;height:54px;border-radius:50%;display:inline-grid;place-items:center;font-weight:950;background:#123d1d;border:2px solid #356b40;color:#fff}
+.ffMuSide.me .av{border-color:var(--green,#2ee66b)}
+.ffMuSide .pts{font-size:1.55rem;font-weight:950;line-height:1.1}
+.ffMuSide .proj{color:#9aa79b;font-weight:800;font-size:.85rem}
+.ffMuSide .win{font-weight:950;color:var(--green,#2ee66b)}.ffMuSide .win.low{color:#ff7b7b}
+.ffMuName{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.ffMuMeta{color:#9aa79b;font-size:.85rem;font-weight:700}
+.ffMuBar{height:6px;border-radius:999px;background:#223024;margin:8px 0;overflow:hidden}
+.ffMuBar i{display:block;height:100%;background:var(--green,#2ee66b);border-radius:999px}
+.ffMuVs{width:46px;height:46px;border-radius:14px;border:1px solid var(--line,#232d24);display:grid;place-items:center;font-weight:950;color:#9aa79b;background:#0a0f0a;margin-top:8px}
+.ffMuStartersHead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
+.ffMuStartersHead h4{margin:0;font-size:1.1rem}
+.ffMuStartersHead span{color:var(--green,#2ee66b);font-weight:900;font-size:.88rem}
+.ffMuRow{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #1b261b}
+.ffMuRow:last-of-type{border-bottom:0}
+.ffMuF{min-width:0}.ffMuF.r{text-align:right}
+.ffMuF b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}
+.ffMuF .meta{display:block;color:#9aa79b;font-size:.82rem;font-weight:700;line-height:1.4}
+.ffMuF .pts{font-size:1.2rem;font-weight:950}
+.ffMuF .cap{color:var(--green,#2ee66b);font-weight:950;font-size:.72rem;letter-spacing:.05em}
+.ffMuSlot{text-align:center}
+.ffMuSlot span{display:inline-block;background:#0f3d22;border:1px solid #2b5a36;color:#d9ecd9;border-radius:10px;padding:6px 4px;font-size:.68rem;font-weight:950;letter-spacing:.04em;width:100%}
+.ffMuNav{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px}
+.ffMuNav .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#fff;font-size:1.25rem;cursor:pointer}
+.ffMuDots{display:flex;gap:8px;align-items:center}
+.ffMuDots button{width:11px;height:11px;border-radius:50%;border:0;background:#3a4a3c;padding:0;cursor:pointer;min-height:11px}
+.ffMuDots button.on{background:var(--green,#2ee66b);transform:scale(1.25)}
+.ffMuHint{text-align:center;color:#8fa392;font-size:.85rem;font-weight:700;margin:2px 0 0}
+.ffMuTrade{width:100%;min-height:48px;margin-top:14px;border-radius:14px;border:1px solid #2b5a36;background:rgba(46,230,107,.08);color:#d9ecd9;font:inherit;font-weight:900;cursor:pointer}
+/* Mini chat */
+#ffMiniChatBar{position:fixed;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:75;display:none;align-items:center;gap:12px;text-align:left;border:1px solid #2b5a36;border-radius:20px;background:linear-gradient(180deg,rgba(22,36,26,.97),rgba(12,20,13,.97));color:#fff;padding:12px 16px;cursor:pointer;font:inherit;box-shadow:0 18px 44px rgba(0,0,0,.55);min-height:60px}
+#ffMiniChatBar.show{display:flex}
+#ffMiniChatBar b{font-size:1.05rem;display:block}
+#ffMiniChatBar span{display:block;color:#9aa79b;font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+#ffMiniChatBar .dm{margin-left:auto;background:#fff;color:#041006;font-weight:950;border-radius:12px;padding:9px 13px;flex:none}
+#ffMiniChatSheet{position:fixed;left:10px;right:10px;bottom:calc(162px + env(safe-area-inset-bottom));z-index:76;display:none;border:1px solid #2b5a36;border-radius:22px;background:#0c140d;color:#fff;box-shadow:0 26px 70px rgba(0,0,0,.65);padding:16px;max-height:62vh;overflow:auto}
+#ffMiniChatSheet.open{display:block}
+.ffChatHead{display:flex;align-items:center;gap:10px}
+.ffChatHead h3{margin:0;font-size:1.2rem;flex:1}
+.ffChatHead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#fff;font-size:1.1rem;cursor:pointer}
+.ffChatTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ffChatTabs button{min-height:48px;border-radius:14px;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#c9d4c9;font:inherit;font-weight:900;cursor:pointer}
+.ffChatTabs button.on{background:var(--green,#2ee66b);color:#031207;border-color:var(--green,#2ee66b)}
+#ffMiniChatSheet select{width:100%;border-radius:14px;background:#0a0f0a;color:#fff;border:1px solid var(--line,#232d24);padding:0 12px;margin:0 0 10px}
+.ffChatMsgs{display:grid;gap:8px;margin:10px 0;max-height:34vh;overflow:auto}
+.ffChatMsg{border:1px solid #1e2b1f;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);line-height:1.45;overflow-wrap:anywhere}
+.ffChatMsg b{color:var(--green,#2ee66b)}
+.ffChatMsg small{color:#8fa392;font-weight:700}
+.ffChatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.ffChatForm input{border-radius:14px;background:#0a0f0a;color:#fff;border:1px solid var(--line,#232d24);padding:0 14px;min-width:0}
+.ffChatForm button{min-height:48px;border-radius:14px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;padding:0 18px;cursor:pointer}
+#team{padding-bottom:96px}
+/* Trade centre */
+.ffTradeCentre{border:1px solid #2b5a36;border-radius:20px;padding:16px;margin:0 0 16px;background:linear-gradient(180deg,rgba(46,230,107,.07),rgba(255,255,255,.015))}
+.ffTradeCentre h4{margin:0 0 4px;font-size:1.15rem}
+.ffOffer{border:1px solid #223024;border-radius:16px;padding:14px;margin:10px 0;background:#0a120c}
+.ffOfferTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ffOfferTop b{font-size:1.02rem}
+.ffPill{background:#0f3d22;border:1px solid #2b5a36;color:#d9ecd9;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:950;letter-spacing:.04em;text-transform:uppercase}
+.ffOffer p{margin:8px 0;color:#c9d4c9;line-height:1.5}
+.ffBtnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ffBtnRow button{min-height:44px;border-radius:12px;border:1px solid #2b5a36;background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:900;padding:8px 14px;cursor:pointer}
+.ffBtnRow button.primary{background:var(--green,#2ee66b);color:#031207;border-color:var(--green,#2ee66b)}
+.ffMemberGrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.ffMember{border:1px solid #223024;border-radius:16px;padding:14px;background:#0a120c;min-width:0}
+.ffMember b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffMember .meta{color:#9aa79b;font-size:.88rem;font-weight:700;line-height:1.5}
+.ffTradeHistory{color:#9aa79b;font-size:.92rem;line-height:1.6}
+/* One-tap mock */
+.ffQuickMock{border:1px solid #2b5a36;border-radius:20px;padding:16px;margin:0 0 14px;background:linear-gradient(180deg,#122416,#0a120b)}
+.ffQuickMock h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.02em}
+.ffQuickMock p{margin:0 0 12px;color:#9aa79b;line-height:1.5}
+.ffQuickRow{display:grid;grid-template-columns:1fr;gap:8px}
+.ffQuickRow button{min-height:54px;border-radius:16px;border:0;background:var(--green,#2ee66b);color:#031207;font:inherit;font-weight:950;cursor:pointer;padding:10px 14px}
+.ffQuickRow button.alt{background:rgba(255,255,255,.06);color:#fff;border:1px solid #2b5a36}
+/* Width bug pass: iPhone, Android, Windows laptop */
+@media(max-width:680px){
+ main{padding-left:14px;padding-right:14px;padding-bottom:118px}
+ .hqcard{padding:16px}
+ .slTabs button{font-size:.84rem;letter-spacing:.03em}
+ .ffMuSlide{padding:16px 13px}
+ .ffMuRow{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:7px}
+ .ffMuSide .pts{font-size:1.3rem}
+ .ffMuSide .av{width:46px;height:46px}
+}
+@media(max-width:430px){
+ .ffMuF b{font-size:.94rem}.ffMuF .pts{font-size:1.08rem}
+ .ffMuVs{width:40px;height:40px}
+ #ffMiniChatBar span{max-width:54vw}
+}
+@media(max-width:390px){
+ .slTabs button{font-size:.78rem}
+ .ffMuRow{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr)}
+ .ffMuSlot span{font-size:.62rem}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .ffMuSlide{padding:14px 10px}
+ .ffMuSide .av{width:40px;height:40px}
+ .ffMuName{font-size:.92rem}
+}
+@media(min-width:700px){
+ .ffMemberGrid{grid-template-columns:1fr 1fr}
+ .ffQuickRow{grid-template-columns:repeat(3,1fr)}
+ #ffMiniChatBar{left:auto;right:18px;width:380px;bottom:18px}
+ #ffMiniChatSheet{left:auto;right:18px;width:400px;bottom:92px}
+ .ffMuSlide{padding:22px}
+}
+@media(min-width:1024px){
+ main{max-width:1020px}
+ .ffMemberGrid{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<script id="ff-match-chat-trade">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
+var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons"];
+var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+var SLOT=[['main','MAIN'],['prelim','PRELIM'],['early','EARLY'],['flex','FLEX']];
+var proj={},photos={};
+document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2){var n=c[0].textContent.trim(),v=parseFloat(c[1].textContent);if(n&&!(n in proj))proj[n]=isNaN(v)?null:v}});
+document.querySelectorAll('img.fphoto').forEach(function(im){if(!photos[im.alt])photos[im.alt]=im.src});
+var POOL=[],seen={};
+document.querySelectorAll('[data-pick]').forEach(function(b){var n=b.dataset.name;if(seen[n])return;seen[n]=1;POOL.push({name:n,section:b.dataset.section,fight:+b.dataset.fight,salary:+b.dataset.salary,proj:(n in proj)?proj[n]:null})});
+function byName(n){return POOL.filter(function(f){return f.name===n})[0]}
+function pv(f){return f&&f.proj!=null?f.proj:7.5}
+function state(){try{return JSON.parse(localStorage.getItem('fof-fantasy-team-v1')||'{}')}catch(e){return{}}}
+function initials(n){return String(n||'?').split(/\s+/).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()}
+/* ---------- Matchup swipe carousel, your matchup first ---------- */
+var muIndex=0,muCache={sig:'',html:''};
+function slotOrder(names){
+ var used={},out=[null,null,null,null],counts={main:0,prelim:0,early:0};
+ names.forEach(function(n){var f=byName(n);if(!f||used[n])return;used[n]=1;
+  var i=f.section==='main'?0:f.section==='prelim'?1:2;
+  if(!out[i])out[i]=n;else if(!out[3])out[3]=n;
+  counts[f.section]++;});
+ return out;
+}
+function fillProjected(current,used){
+ var names=current.slice(),fights={},counts={main:0,prelim:0,early:0};
+ names.forEach(function(n){var f=byName(n);if(f){fights[f.fight]=1;counts[f.section]++}});
+ var sorted=POOL.slice().sort(function(a,b){return pv(b)-pv(a)});
+ for(var i=0;i<sorted.length&&names.length<4;i++){
+  var f=sorted[i];
+  if(used[f.name]||names.indexOf(f.name)>-1||fights[f.fight]||counts[f.section]>=2)continue;
+  var after={main:counts.main,prelim:counts.prelim,early:counts.early};after[f.section]++;
+  var missing=['main','prelim','early'].filter(function(k){return after[k]===0}).length;
+  if(missing>4-(names.length+1))continue;
+  names.push(f.name);used[f.name]=1;fights[f.fight]=1;counts[f.section]++;
+ }
+ return names;
+}
+function buildPairs(rows){
+ var s=state(),mine=(s.starters||[]).slice(0,4);
+ var pairs=[[0,5],[1,4],[2,3]].filter(function(p){return rows[p[0]]&&rows[p[1]]});
+ pairs.sort(function(x,y){
+  var xm=(rows[x[0]].me||rows[x[1]].me)?0:1,ym=(rows[y[0]].me||rows[y[1]].me)?0:1;
+  return xm-ym;
+ });
+ var used={};mine.forEach(function(n){used[n]=1});
+ Object.keys(s.cpuRosters||{}).forEach(function(t){(s.cpuRosters[t]||[]).forEach(function(n){used[n]=1})});
+ return pairs.map(function(p){
+  return p.map(function(ri){
+   var r=rows[ri],names,projected=false;
+   if(r.me){names=mine.slice()}
+   else{
+    names=((s.cpuRosters||{})[r.team]||[]).slice(0,4);
+    if(names.length<4){projected=true;names=fillProjected(names,used)}
+   }
+   var ordered=slotOrder(names);
+   var total=ordered.reduce(function(t,n){var f=byName(n);if(!f)return t;return t+pv(f)*((r.me&&s.captain===n)?1.5:1)},0);
+   return{team:r.team,me:!!r.me,starters:ordered,total:total,projected:projected,captain:r.me?s.captain:''};
+  });
+ });
+}
+function fighterCell(name,side,slotIdx){
+ var f=byName(name);
+ if(!f)return '<div class="ffMuF'+(side==='r'?' r':'')+'"><b>Empty slot</b><span class="meta">Set a starter on TEAM</span><span class="pts">0.00</span></div>';
+ var cap=side.captain===name;
+ var val=pv(f)*(cap?1.5:1);
+ return '<div class="ffMuF'+(side==='r'?' r':'')+'"><b>'+esc(name)+'</b>'
+  +'<span class="meta">'+SEC[f.section]+' · Fight '+f.fight+(f.proj==null?' · Proj N/A, debut':'')+'</span>'
+  +(cap?'<span class="cap">CAPTAIN 1.5x</span><br>':'')
+  +'<span class="pts">'+fmt(val)+'</span></div>';
+}
+function slideHTML(pair,idx){
+ var a=pair[0],b=pair[1],tot=a.total+b.total||1;
+ var aw=Math.round(100*a.total/tot),bw=100-aw,mine=a.me||b.me;
+ function side(r,w,cls){
+  return '<div class="ffMuSide '+cls+(r.me?' me':'')+'"><span class="av">'+esc(initials(r.team))+'</span> '
+   +'<span class="win'+(w<50?' low':'')+'">'+w+'% WIN</span>'
+   +'<div class="pts">'+fmt(r.total)+'</div><div class="proj">projected</div>'
+   +'<div class="ffMuBar"><i style="width:'+w+'%"></i></div>'
+   +'<div class="ffMuName">'+esc(r.team)+'</div>'
+   +'<div class="ffMuMeta">0-0, preseason'+(r.me?', you':'')+'</div></div>';
+ }
+ var rows=SLOT.map(function(sl,i){
+  return '<div class="ffMuRow">'+fighterCell(a.starters[i],a,i)
+   +'<div class="ffMuSlot"><span>'+sl[1]+'</span></div>'
+   +fighterCell(b.starters[i],b,i).replace('ffMuF','ffMuF r')+'</div>';
+ }).join('');
+ var opp=a.me?b:(b.me?a:null);
+ return '<article class="ffMuSlide'+(mine?' me':'')+'" aria-label="Matchup '+(idx+1)+'">'
+  +'<span class="ffMuTag'+(mine?'':' other')+'">'+(mine?'YOUR MATCHUP':'LEAGUE MATCHUP')+'</span>'
+  +'<div class="ffMuTop">'+side(a,aw,'')+'<div class="ffMuVs">VS</div>'+side(b,bw,'r')+'</div>'
+  +'<div class="ffMuStartersHead"><h4>Starters</h4><span>Dallas Jan 16</span></div>'+rows
+  +'<p class="note" style="margin:12px 0 0">Fight by fight on projections. Captain counts 1.5x.'
+  +((a.projected||b.projected)?' Projected lineups show until the draft sets real rosters.':'')
+  +' Win percentage is projection share until fights score.</p>'
+  +(opp&&!opp.me?'<button type="button" class="ffMuTrade" data-fftradeopp="'+esc(opp.team)+'">Trade with '+esc(opp.team)+'</button>':'')
+  +'</article>';
+}
+window.FOF_MATCH_HTML=function(rows){
+ var pairs=buildPairs(rows);
+ var sig=JSON.stringify(pairs)+'|'+(state().captain||'');
+ if(sig===muCache.sig)return muCache.html;
+ if(muIndex>=pairs.length)muIndex=0;
+ var html='<div class="ffMuHead"><h3>Matchups</h3><span>Swipe for every matchup</span></div>'
+  +'<div class="ffMuTrack" id="ffMuTrack">'+pairs.map(slideHTML).join('')+'</div>'
+  +'<div class="ffMuNav"><button type="button" class="arrow" data-ffmuprev aria-label="Previous matchup">&#8249;</button>'
+  +'<div class="ffMuDots" id="ffMuDots">'+pairs.map(function(_,i){return '<button type="button" data-ffmudot="'+i+'" aria-label="Matchup '+(i+1)+'"></button>'}).join('')+'</div>'
+  +'<button type="button" class="arrow" data-ffmunext aria-label="Next matchup">&#8250;</button></div>'
+  +'<p class="ffMuHint">Your matchup is first. Swipe, tap a dot, or use the arrows.</p>';
+ muCache={sig:sig,html:html,pairs:pairs};
+ return html;
+};
+function paintDots(){
+ document.querySelectorAll('[data-ffmudot]').forEach(function(d,i){d.classList.toggle('on',i===muIndex)});
+}
+window.FOF_MATCH_RESTORE=function(){
+ var track=$('ffMuTrack');if(!track)return;
+ track.scrollLeft=muIndex*track.clientWidth;paintDots();
+ if(!track.dataset.ffBound){
+  track.dataset.ffBound='1';
+  var tick=false;
+  track.addEventListener('scroll',function(){
+   if(tick)return;tick=true;
+   requestAnimationFrame(function(){tick=false;
+    var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+    if(i!==muIndex){muIndex=i;paintDots()}
+   });
+  },{passive:true});
+ }
+};
+function goMatchup(i){
+ if(typeof i==='number')muIndex=i;
+ var b=document.querySelector('[data-sltab="match"]');if(b)b.click();
+ setTimeout(function(){window.FOF_MATCH_RESTORE();
+  var t=$('ffMuTrack');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+ },90);
+}
+/* ---------- Mini chat: full league or DM a member ---------- */
+var chatMode='league',chatMember=CPU[0],chatOpen=false,chatSig='';
+var bar=document.createElement('button');bar.type='button';bar.id='ffMiniChatBar';
+bar.setAttribute('aria-label','Open league chat');
+bar.innerHTML='<span style="min-width:0"><b>Chat</b><span id="ffMiniChatPreview">League chat and DMs</span></span><span class="dm">DM</span>';
+document.body.appendChild(bar);
+var sheet=document.createElement('div');sheet.id='ffMiniChatSheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','League chat');
+sheet.innerHTML='<div class="ffChatHead"><h3>Chat</h3><button type="button" id="ffChatClose" aria-label="Close chat">×</button></div>'
+ +'<div class="ffChatTabs"><button type="button" data-ffchatmode="league">Full league</button><button type="button" data-ffchatmode="dm">Direct messages</button></div>'
+ +'<div id="ffChatMemberWrap" hidden><label class="note" for="ffChatMember">Message a league member</label><select id="ffChatMember"></select></div>'
+ +'<div class="ffChatMsgs" id="ffChatMsgs"></div>'
+ +'<form class="ffChatForm" id="ffChatForm"><input id="ffChatInput" maxlength="240" placeholder="Talk trash, respectfully" aria-label="Chat message"><button type="submit">Send</button></form>'
+ +'<p class="note" style="margin:10px 0 0">Chat saves on this device until league account sync lands.</p>';
+document.body.appendChild(sheet);
+function members(){
+ var out=CPU.slice(),s=state();
+ document.querySelectorAll('#ovMembers .who b').forEach(function(b){
+  var n=b.textContent.trim();
+  if(n&&out.indexOf(n)<0&&n!==s.teamName&&n!==window.__ffUsername)out.push(n);
+ });
+ return out;
+}
+function leagueKey(){
+ var id='';try{id=localStorage.getItem('fof-fantasy-active-league')||''}catch(e){}
+ return id?'fof-fantasy-chat-'+id:'fof-fantasy-chat-v1';
+}
+function leagueMsgs(){try{return JSON.parse(localStorage.getItem(leagueKey())||'[]')}catch(e){return[]}}
+function dmMsgs(){try{return JSON.parse(localStorage.getItem('fof-dms')||'[]')}catch(e){return[]}}
+function renderChat(){
+ var teamSec=$('team'),show=!!(teamSec&&teamSec.classList.contains('active'));
+ bar.classList.toggle('show',show);
+ if(!show){sheet.classList.remove('open');chatOpen=false;return}
+ var msgs=leagueMsgs(),last=msgs[msgs.length-1];
+ var preview=last?(last.who+': '+last.text):'Full league chat, or DM a member';
+ var pvEl=$('ffMiniChatPreview');if(pvEl&&pvEl.textContent!==preview)pvEl.textContent=preview;
+ if(!chatOpen)return;
+ var mem=members();
+ if(mem.indexOf(chatMember)<0)chatMember=mem[0];
+ var sel=$('ffChatMember'),memSig=mem.join('|');
+ if(sel.dataset.sig!==memSig){sel.dataset.sig=memSig;sel.innerHTML=mem.map(function(m){return '<option>'+esc(m)+'</option>'}).join('');sel.value=chatMember}
+ document.querySelectorAll('[data-ffchatmode]').forEach(function(b){b.classList.toggle('on',b.dataset.ffchatmode===chatMode)});
+ $('ffChatMemberWrap').hidden=chatMode!=='dm';
+ var list=chatMode==='league'?msgs:dmMsgs().filter(function(d){return d.to===chatMember}).slice().reverse();
+ var sig=chatMode+'|'+chatMember+'|'+JSON.stringify(list);
+ if(sig===chatSig)return;chatSig=sig;
+ $('ffChatMsgs').innerHTML=list.length?list.map(function(m){
+  if(chatMode==='dm')return '<div class="ffChatMsg"><b>You to '+esc(m.to)+'</b><br>'+esc(m.m)+'</div>';
+  return '<div class="ffChatMsg"><b>'+esc(m.who)+'</b> <small>'+esc(m.when||'')+'</small><br>'+esc(m.text)+'</div>';
+ }).join(''):'<p class="note">'+(chatMode==='dm'?'No DMs with '+esc(chatMember)+' yet. Start the trade talk.':'No messages yet. Start the league chat.')+'</p>';
+ var box=$('ffChatMsgs');box.scrollTop=box.scrollHeight;
+}
+function openChat(mode,member){
+ if(mode)chatMode=mode;
+ if(member)chatMember=member;
+ chatOpen=true;sheet.classList.add('open');chatSig='';renderChat();
+ var inp=$('ffChatInput');if(inp)setTimeout(function(){inp.focus({preventScroll:true})},60);
+}
+window.FOF_OPEN_CHAT=openChat;
+bar.addEventListener('click',function(e){
+ var dm=e.target.closest?e.target.closest('.dm'):null;
+ openChat(dm?'dm':'league');
+});
+$('ffChatClose').onclick=function(){chatOpen=false;sheet.classList.remove('open')};
+document.querySelectorAll('[data-ffchatmode]').forEach(function(b){b.onclick=function(){chatMode=b.dataset.ffchatmode;chatSig='';renderChat()}});
+$('ffChatMember').addEventListener('change',function(){chatMember=this.value;chatSig='';renderChat()});
+$('ffChatForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var inp=$('ffChatInput'),txt=inp.value.trim();if(!txt)return;
+ if(chatMode==='dm'){
+  var dms=dmMsgs();dms.unshift({to:chatMember,m:txt,at:new Date().toISOString()});
+  try{localStorage.setItem('fof-dms',JSON.stringify(dms.slice(0,80)))}catch(err){}
+ }else{
+  var msgs=leagueMsgs();
+  msgs.push({who:window.__ffUsername||'You',text:txt,when:new Date().toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})});
+  try{localStorage.setItem(leagueKey(),JSON.stringify(msgs.slice(-80)))}catch(err){}
+  var lg=$('lgChatBox');
+  if(lg)lg.innerHTML=msgs.map(function(m){return '<div class="chatmsg"><b>'+esc(m.who)+'</b> <span class="note">'+esc(m.when||'')+'</span><br>'+esc(m.text)+'</div>'}).join('');
+ }
+ inp.value='';chatSig='';renderChat();
+});
+setInterval(renderChat,1200);renderChat();
+/* ---------- Trade centre: open offers, member directory ---------- */
+var tradeSig='';
+function presetTrade(partner,note){
+ var sel=$('hqTradePartner');
+ if(sel){
+  var has=[].slice.call(sel.options).some(function(o){return o.value===partner||o.textContent===partner});
+  if(!has){var o=document.createElement('option');o.textContent=partner;sel.appendChild(o)}
+  sel.value=partner;
+ }
+ if(note&&$('hqTradeNote'))$('hqTradeNote').value=note;
+ var give=$('hqTradeGive');
+ if(give)setTimeout(function(){give.scrollIntoView({behavior:'smooth',block:'center'});give.focus({preventScroll:true})},70);
+}
+function goTrades(partner,note){
+ var b=document.querySelector('[data-slgo="trades"]')||document.querySelector('[data-hq="trades"]');
+ if(b)b.click();
+ setTimeout(function(){if(partner)presetTrade(partner,note);renderTradeCentre(true)},90);
+}
+function renderTradeCentre(force){
+ var card=document.querySelector('#hq-trades .hqcard');if(!card)return;
+ var host=$('ffTradeCentre');
+ if(!host){
+  host=document.createElement('div');host.className='ffTradeCentre';host.id='ffTradeCentre';
+  var note=card.querySelector('.note');
+  if(note&&note.nextSibling)card.insertBefore(host,note.nextSibling);else card.appendChild(host);
+ }
+ var s=state(),trades=s.trades||[];
+ var sig=JSON.stringify(trades)+'|'+JSON.stringify(s.cpuRosters||{})+'|'+(s.starters||[]).join(',');
+ if(!force&&sig===tradeSig)return;tradeSig=sig;
+ var open=trades.filter(function(t){return t.status==='open'||t.status==='pending'});
+ var history=trades.filter(function(t){return ['accepted','declined','cancelled'].indexOf(t.status)>-1});
+ var offers=open.length?open.map(function(t){
+  var head=t.dir==='in'?'From '+t.partner:'To '+t.partner;
+  var body=(t.give||t.get)?('Give '+(t.give||'nothing')+' · Get '+(t.get||'nothing')):(t.note||'Open to offers');
+  return '<div class="ffOffer"><div class="ffOfferTop"><b>'+esc(head)+'</b><span class="ffPill">'+esc(t.status)+'</span>'
+   +'<span class="ffPill">'+(t.dir==='in'?'Incoming':'Outgoing')+'</span></div><p>'+esc(body)
+   +(t.note&&(t.give||t.get)?'<br>'+esc(t.note):'')+'</p>'
+   +'<div class="ffBtnRow"><button type="button" class="primary" data-ffcounter="'+esc(t.partner)+'">Counter offer</button>'
+   +'<button type="button" data-ffdm="'+esc(t.partner)+'">Message</button></div></div>';
+ }).join(''):'<p class="note">No open offers right now. Pick a member below and send the first one.</p>';
+ var used={};(s.starters||[]).forEach(function(n){used[n]=1});
+ Object.keys(s.cpuRosters||{}).forEach(function(t){(s.cpuRosters[t]||[]).forEach(function(n){used[n]=1})});
+ var directory=members().map(function(team){
+  var names=((s.cpuRosters||{})[team]||[]).slice(0,4),projected=false;
+  if(names.length<4){projected=true;names=fillProjected(names,used)}
+  var total=names.reduce(function(t,n){return t+pv(byName(n))},0);
+  return '<div class="ffMember"><b>'+esc(team)+'</b>'
+   +'<span class="meta">'+fmt(total)+' projected · '+(projected?'projected starters until draft':'drafted starters')+'<br>'+esc(names.join(', ')||'No starters yet')+'</span>'
+   +'<div class="ffBtnRow"><button type="button" class="primary" data-ffoffer="'+esc(team)+'">Send offer</button>'
+   +'<button type="button" data-ffdm="'+esc(team)+'">DM</button></div></div>';
+ }).join('');
+ host.innerHTML='<h4>Open offers, whole league can see them</h4>'
+  +'<p class="note" style="margin:0">Every open and pending offer sits here in the open. Counter it, message the member, or send a fresh offer below. Offers save on this device until league account sync lands.</p>'
+  +offers
+  +'<h4 style="margin-top:18px">Trade with a league member</h4><div class="ffMemberGrid">'+directory+'</div>'
+  +(history.length?'<h4 style="margin-top:18px">Trade history</h4><div class="ffTradeHistory">'
+   +history.map(function(t){return esc(t.partner)+': '+esc(t.give||'nothing')+' for '+esc(t.get||'nothing')+', '+esc(t.status)}).join('<br>')+'</div>':'');
+}
+setInterval(function(){renderTradeCentre(false)},1500);renderTradeCentre(true);
+/* ---------- One-tap mock draft ---------- */
+function startQuick(opts){
+ if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock(opts||{});
+ var tries=0;
+ (function go(){
+  tries++;
+  var dynasty=opts&&opts.format==='dynasty';
+  if(dynasty&&!window.FOF_HISTORY&&tries<80){setTimeout(go,100);return}
+  var b=$('mdStart');if(b)b.click();
+ })();
+}
+window.FOF_QUICK_MOCK=startQuick;
+var mockSec=$('mockdraft');
+if(mockSec&&!$('ffQuickMock')){
+ var q=document.createElement('div');q.className='ffQuickMock';q.id='ffQuickMock';
+ q.innerHTML='<h3>One tap and you are drafting</h3><p>No setup needed. Pick a format, CPU teams fill the room, settings stay one tap away if you want them.</p>'
+  +'<div class="ffQuickRow"><button type="button" data-ffquick="snake-redraft">Snake redraft</button>'
+  +'<button type="button" class="alt" data-ffquick="snake-dynasty">Dynasty</button>'
+  +'<button type="button" class="alt" data-ffquick="auction-redraft">Auction</button></div>';
+ var top=mockSec.querySelector('.mdTop');
+ if(top)mockSec.insertBefore(q,top);else mockSec.insertBefore(q,mockSec.firstChild);
+}
+var homeMock=document.querySelector('#home [data-go="mockdraft"]');
+if(homeMock){
+ var hb=homeMock.querySelector('b'),hs=homeMock.querySelector('span');
+ if(hb)hb.textContent='Mock Draft, one tap';
+ if(hs)hs.textContent='Tap and you are drafting. Snake, dynasty or auction inside';
+}
+/* Global clicks for the new pieces */
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-ffmudot],[data-ffmuprev],[data-ffmunext],[data-fftradeopp],[data-ffoffer],[data-ffcounter],[data-ffdm],[data-ffquick],[data-ffmu]'):null;
+ if(t){
+  if(t.dataset.ffmudot!=null){muIndex=+t.dataset.ffmudot;window.FOF_MATCH_RESTORE();return}
+  if(t.hasAttribute('data-ffmuprev')){muIndex=Math.max(0,muIndex-1);window.FOF_MATCH_RESTORE();return}
+  if(t.hasAttribute('data-ffmunext')){var track=$('ffMuTrack');var max=track?track.children.length-1:0;muIndex=Math.min(max,muIndex+1);window.FOF_MATCH_RESTORE();return}
+  if(t.dataset.fftradeopp){goTrades(t.dataset.fftradeopp);return}
+  if(t.dataset.ffoffer){presetTrade(t.dataset.ffoffer);return}
+  if(t.dataset.ffcounter){presetTrade(t.dataset.ffcounter,'Counter offer: ');return}
+  if(t.dataset.ffdm){openChat('dm',t.dataset.ffdm);return}
+  if(t.dataset.ffquick){
+   var parts=t.dataset.ffquick.split('-');
+   startQuick({type:parts[0],format:parts[1]});return;
+  }
+  if(t.dataset.ffmu!=null){goMatchup(+t.dataset.ffmu);return}
+ }
+},false);
+document.addEventListener('click',function(e){
+ var home=e.target.closest?e.target.closest('#home [data-go="mockdraft"]'):null;
+ if(home){e.preventDefault();e.stopPropagation();startQuick({type:'snake',format:'redraft'});return}
+ var db=e.target.closest?e.target.closest('[data-dbgo="mock-snake"],[data-dbgo="mock-bid"]'):null;
+ if(db){e.preventDefault();e.stopPropagation();startQuick({type:db.dataset.dbgo==='mock-bid'?'auction':'snake',format:'redraft'});return}
+ var fm=e.target.closest?e.target.closest('[data-mock]'):null;
+ if(fm){setTimeout(function(){var b=$('hqStartDraft');if(b)b.click()},220)}
+},true);
+document.addEventListener('keydown',function(e){
+ var mu=e.target.closest?e.target.closest('[data-ffmu]'):null;
+ if(mu&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goMatchup(+mu.dataset.ffmu)}
+});
+})();
+</script>
+
 </body></html>
