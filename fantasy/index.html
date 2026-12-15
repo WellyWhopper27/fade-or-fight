@@ -1137,6 +1137,18 @@ img,svg,video{max-width:100%}
 <p class="mdLabel">Third round reversal</p>
 <div class="mdToggleRow"><p>Reverses the direction of the snake draft starting from the third round.</p><button type="button" class="mdSwitch" id="mdThird" role="switch" aria-checked="false" aria-label="Third round reversal"><i></i></button></div>
 </div>
+<p class="mdLabel">Draft order</p>
+<div class="mdSeg" id="mdOrderSeg" role="group" aria-label="Draft order">
+<button type="button" data-mdorder="claim">CLAIM<small>Pick your spot</small></button>
+<button type="button" data-mdorder="loser-weekly">LOSER LOTTERY<small>Lowest score weekly</small></button>
+<button type="button" data-mdorder="loser-dynasty">LOSER LOTTERY<small>Dynasty start</small></button>
+</div>
+<div class="lotteryBox" id="mdLottery" hidden>
+<div class="lotteryHead"><div><b>Loser Lottery</b><span id="mdLotterySub">Lowest scoring teams get the most balls.</span></div><button type="button" id="mdLotteryRun">RUN DRAW</button></div>
+<div class="lotteryDrum" id="mdLotteryDrum" aria-live="polite"></div>
+<div class="lotteryOdds" id="mdLotteryOdds"></div>
+<div class="lotteryResult" id="mdLotteryResult"></div>
+</div>
 <p class="mdLabel">Scoring, for rankings</p>
 <div class="mdSeg two" id="mdFormatSeg" role="group" aria-label="Draft format">
 <button type="button" data-mdformat="redraft">REDRAFT</button>
@@ -1204,7 +1216,7 @@ var dallas=[],seen={};
 document.querySelectorAll('[data-pick]').forEach(function(b){var n=b.dataset.name;if(seen[n])return;seen[n]=1;dallas.push({name:n,section:b.dataset.section,fight:+b.dataset.fight,salary:+b.dataset.salary,proj:(n in board)?board[n]:null,photo:photos[n]||''})});
 dallas.forEach(function(p){var o=dallas.filter(function(x){return x.fight===p.fight&&x.name!==p.name})[0];p.opp=o?o.name:''});
 var S={name:'',type:'snake',format:'redraft',teams:6,pool:'all',time:30,autopick:true,third:false,
- roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8}};
+ roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8},orderMode:'claim',lotteryOrder:null};
 try{var saved=JSON.parse(localStorage.getItem('fof-fantasy-mock-settings-v1')||'null');if(saved)S=Object.assign(S,saved);}catch(e){}
 var mySpot=2,started=false,done=false,picks=[],idx=0,budgets={},clock=S.time,paused=false,filter='all',limit=40;
 var auction={nom:null,turn:0,bid:0,leader:-1};
@@ -1214,8 +1226,12 @@ function saveSettings(){try{localStorage.setItem('fof-fantasy-mock-settings-v1',
 function rosterConfig(){return S.format==='dynasty'?S.dynRoster:S.roster}
 function rounds(){var r=rosterConfig(),t=0;Object.keys(r).forEach(function(k){t+=r[k]});return Math.max(1,t)}
 function teamNames(){var out=[];for(var i=0;i<S.teams;i++)out.push(i===mySpot?'You':CPU[(i<mySpot?i:i-1)%CPU.length]);return out}
+function baseOrder(){
+ if(S.orderMode&&S.orderMode.indexOf('loser-')===0&&Array.isArray(S.lotteryOrder)&&S.lotteryOrder.length===S.teams)return S.lotteryOrder.slice();
+ var base=[];for(var i=0;i<S.teams;i++)base.push(i);return base;
+}
 function order(){
- var base=[];for(var i=0;i<S.teams;i++)base.push(i);
+ var base=baseOrder();
  var out=[];
  for(var r=0;r<rounds();r++){
   var round=base.slice();
@@ -1507,6 +1523,8 @@ function renderSettings(){
  document.querySelectorAll('[data-mdtype]').forEach(function(b){b.classList.toggle('on',b.dataset.mdtype===S.type)});
  document.querySelectorAll('[data-mdformat]').forEach(function(b){b.classList.toggle('on',b.dataset.mdformat===S.format)});
  document.querySelectorAll('[data-mdpool]').forEach(function(b){b.classList.toggle('on',b.dataset.mdpool===S.pool)});
+ document.querySelectorAll('[data-mdorder]').forEach(function(b){b.classList.toggle('on',b.dataset.mdorder===S.orderMode)});
+ renderLottery();
  $('mdThird').setAttribute('aria-checked',S.third?'true':'false');
  $('mdAutopick').setAttribute('aria-checked',S.autopick?'true':'false');
  $('mdThirdRow').style.display=S.type==='snake'?'':'none';
@@ -1527,6 +1545,59 @@ function renderSettings(){
    +'<div class="mdStep"><button type="button" data-mdstep="'+r[0]+':-1" aria-label="Fewer '+r[1]+'">−</button><b>'+cfg[r[0]]+'</b><button type="button" data-mdstep="'+r[0]+':1" aria-label="More '+r[1]+'">+</button></div></div>';
  }).join('');
 }
+function lotteryScores(){
+ /* Mock standings: deterministic last-card scores so odds are readable before the draw.
+    In a real league these come from last week's scores, or last season for dynasty start. */
+ var base=[31.4,38.2,44.7,49.1,54.6,59.3,63.8,68.2,72.5,77.1,81.4,86.9,91.2,96.5];
+ return teamNames().map(function(name,i){return{team:i,name:name,score:base[(i*5+2)%base.length]+(i===mySpot?3.7:0)}})
+  .sort(function(a,b){return a.score-b.score});
+}
+function lotteryOdds(){
+ var rows=lotteryScores(),n=rows.length,total=0;
+ rows.forEach(function(r,i){r.balls=(n-i)*(n-i);total+=r.balls});
+ rows.forEach(function(r){r.odds=r.balls/total*100});
+ return rows;
+}
+var lotteryTimer=null;
+function renderLottery(){
+ var box=$('mdLottery');if(!box)return;
+ var on=S.orderMode&&S.orderMode.indexOf('loser-')===0;
+ box.hidden=!on;if(!on)return;
+ $('mdLotterySub').textContent=S.orderMode==='loser-dynasty'
+  ?'Dynasty start: lowest scoring teams from last season get the most balls and the best odds at pick 1.'
+  :'Every week: lowest scoring team from last week gets the most balls and the best odds at pick 1.';
+ var rows=lotteryOdds();
+ $('mdLotteryOdds').innerHTML=rows.map(function(r){
+  return '<div class="lotteryRow'+(r.team===mySpot?' me':'')+'"><span>'+esc(r.name)+'</span><small>'+r.score.toFixed(1)+' pts</small><b>'+r.balls+' balls · '+r.odds.toFixed(1)+'%</b></div>';
+ }).join('');
+ var drum=$('mdLotteryDrum');
+ if(!drum.children.length){
+  drum.innerHTML=rows.map(function(r,i){return '<i class="lotteryBall" style="--d:'+(i*0.13)+'s;--x:'+((i*37)%70-35)+'px">'+esc(r.name.slice(0,2).toUpperCase())+'</i>'}).join('');
+ }
+ if(Array.isArray(S.lotteryOrder)&&S.lotteryOrder.length===S.teams&&!lotteryTimer){
+  var names=teamNames();
+  $('mdLotteryResult').innerHTML='<b>Draft order locked</b>'+S.lotteryOrder.map(function(t,i){return '<div class="lotteryRow'+(t===mySpot?' me':'')+'"><span>Pick '+(i+1)+'</span><b>'+esc(names[t])+'</b></div>'}).join('');
+ }
+}
+function runLottery(){
+ var rows=lotteryOdds(),remaining=rows.slice(),drawn=[],names=teamNames();
+ clearInterval(lotteryTimer);
+ $('mdLotteryResult').innerHTML='<b>Drawing balls...</b>';
+ $('mdLotteryDrum').innerHTML=rows.map(function(r,i){return '<i class="lotteryBall spin" style="--d:'+(i*0.09)+'s;--x:'+((i*41)%80-40)+'px">'+esc(r.name.slice(0,2).toUpperCase())+'</i>'}).join('');
+ lotteryTimer=setInterval(function(){
+  if(!remaining.length){
+   clearInterval(lotteryTimer);lotteryTimer=null;
+   S.lotteryOrder=drawn;saveSettings();
+   pushChat('FOF Agent','Loser Lottery done. Pick 1: '+names[drawn[0]]+'. Your pick: '+(drawn.indexOf(mySpot)+1)+'.');
+   resetDraft();return;
+  }
+  var total=remaining.reduce(function(t,r){return t+r.balls},0),roll=Math.random()*total,pick=remaining[0];
+  for(var i=0;i<remaining.length;i++){roll-=remaining[i].balls;if(roll<=0){pick=remaining[i];break}}
+  remaining.splice(remaining.indexOf(pick),1);drawn.push(pick.team);
+  $('mdLotteryResult').innerHTML='<b>Draft order</b>'+drawn.map(function(t,i){return '<div class="lotteryRow reveal'+(t===mySpot?' me':'')+'"><span>Pick '+(i+1)+'</span><b>'+esc(names[t])+'</b></div>'}).join('')
+   +(remaining.length?'<p class="note">Drawing pick '+(drawn.length+1)+'...</p>':'');
+ },620);
+}
 function renderStatus(){
  var el=$('mdStatus');
  var label=S.format==='dynasty'?'Dynasty':'Redraft';
@@ -1543,13 +1614,14 @@ function renderGrid(){
  grid.style.gridTemplateColumns='repeat('+S.teams+',minmax(128px,1fr))';
  var names=teamNames(),ord=order(),taken=takenMap();
  var html='';
- for(var t=0;t<S.teams;t++){
-  if(!started)html+='<button type="button" class="mdClaim'+(t===mySpot?' mine':'')+'" data-mdclaim="'+t+'">'+(t===mySpot?'YOUR SPOT':'CLAIM')+'</button>';
-  else html+='<div class="mdTeamHead'+(t===mySpot?' me':'')+'">'+esc(names[t])+'</div>';
+ var cols=baseOrder();
+ for(var ci=0;ci<S.teams;ci++){var t=cols[ci];
+  if(!started)html+='<button type="button" class="mdClaim'+(t===mySpot?' mine':'')+'" data-mdclaim="'+t+'">'+(t===mySpot?'YOUR SPOT · PICK '+(ci+1):'CLAIM · PICK '+(ci+1))+'</button>';
+  else html+='<div class="mdTeamHead'+(t===mySpot?' me':'')+'">'+esc(names[t])+'<small>Pick '+(ci+1)+'</small></div>';
  }
  for(var r=0;r<rounds();r++){
-  for(var c=0;c<S.teams;c++){
-   var pickNo=r*S.teams+c;
+  for(var cc=0;cc<S.teams;cc++){var c=cols[cc];
+   var pickNo=r*S.teams+cc;
    var slot=S.type==='auction'?{team:c,round:r+1}:ord[pickNo];
    var p=picks.filter(function(x){return x.team===c})[r];
    var now=started&&!done&&S.type!=='auction'&&idx===pickNo;
@@ -1679,16 +1751,18 @@ $('mdChatForm').onsubmit=function(e){
  pushChat('You',v,true);$('mdChatInput').value='';renderChat();
  setTimeout(function(){pushChat(CPU[Math.floor(Math.random()*CPU.length)],'Say less. My queue is loaded.');renderChat()},700);
 };
+$('mdLotteryRun').onclick=function(){runLottery()};
 $('mdAgentRun').onclick=function(){
  if(window.FOF_ANALYTICS&&window.FOF_ANALYTICS.run)window.FOF_ANALYTICS.run();
  loadHist(function(){runAgent(true);renderAll()});
 };
 document.addEventListener('click',function(e){
- var t=e.target.closest?e.target.closest('[data-mdtype],[data-mdformat],[data-mdpool],[data-mdteams],[data-mdtime],[data-mdstep],[data-mdclaim],[data-mdpill],[data-mddraft],[data-mdqueue],[data-mdprofile],[data-mdqup],[data-mdqdown],[data-mdqremove]'):null;
+ var t=e.target.closest?e.target.closest('[data-mdtype],[data-mdformat],[data-mdpool],[data-mdorder],[data-mdteams],[data-mdtime],[data-mdstep],[data-mdclaim],[data-mdpill],[data-mddraft],[data-mdqueue],[data-mdprofile],[data-mdqup],[data-mdqdown],[data-mdqremove]'):null;
  if(t){
   if(t.dataset.mdtype){S.type=t.dataset.mdtype;saveSettings();resetDraft();return}
   if(t.dataset.mdformat){S.format=t.dataset.mdformat;filter='all';limit=40;saveSettings();resetDraft();loadHist();return}
   if(t.dataset.mdpool){S.pool=t.dataset.mdpool;saveSettings();resetDraft();return}
+  if(t.dataset.mdorder){S.orderMode=t.dataset.mdorder;if(S.orderMode==='claim')S.lotteryOrder=null;saveSettings();resetDraft();return}
   if(t.dataset.mdteams){S.teams=+t.dataset.mdteams;if(mySpot>=S.teams)mySpot=S.teams-1;saveSettings();resetDraft();return}
   if(t.dataset.mdtime!=null){S.time=+t.dataset.mdtime;clock=S.time;saveSettings();renderAll();return}
   if(t.dataset.mdstep){
@@ -1881,7 +1955,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=38',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=39',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2431,10 +2505,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=38',{
       +'</div></div>'
       +'<div class="commsub"><h4>Draft</h4><p class="note">When you draft, how the order is set, and how long each pick gets.</p><div class="commgrid">'
       +field('Draft date and time, Edmonton','cmDraft',inp('cmDraft',localDraftVal(l.draft_at),'datetime-local',dis))
-      +field('Draft order','cmOrderMode',sel('cmOrderMode',[['lowest-first','Lowest points last week first'],['commissioner','Commissioner set order'],['random','Random'],['reverse-standings','Reverse standings'],['rumble','Royal Rumble, last fighter standing picks first']],st.draftOrderMode).replace('<select','<select '+dis))
+      +field('Draft order','cmOrderMode',sel('cmOrderMode',[['lowest-first','Lowest points last week first'],['commissioner','Commissioner set order'],['random','Random'],['reverse-standings','Reverse standings'],['loser-weekly','Loser Lottery, lowest scoring teams get the most balls every week'],['loser-dynasty','Loser Lottery, lowest scoring teams get the most balls to start dynasty'],['rumble','Royal Rumble, last fighter standing picks first']],st.draftOrderMode).replace('<select','<select '+dis))
       +field('Draft type','cmDraftType',sel('cmDraftType',[['snake','Snake draft'],['auction','Snake bid auction'],['budget','Budget, salary cap']],st.draftType).replace('<select','<select '+dis))
       +field('Pick clock, seconds','cmClock',sel('cmClock',[[30,'30 seconds'],[60,'60 seconds'],[90,'90 seconds'],[120,'2 minutes'],[0,'No clock']],st.pickClock).replace('<select','<select '+dis))
-      +'</div><p class="note">Use the arrows in Members below to set the draft order. Spot 1 picks first, then it snakes back.</p></div>'
+      +'</div><p class="note">Loser Lottery: every week in redraft, or to start a dynasty season, the lowest scoring teams get the most lottery balls and the best odds at pick 1. Run the animated draw in Draft Settings. Spot 1 picks first, then it snakes back.</p></div>'
       +'<div class="commsub"><h4>Roster</h4><p class="note">Dynasty owns 12, starts 4, benches 8, plus one temporary extra slot every card. Other formats roster 4. Bench is roster minus starters.</p><div class="commgrid">'
       +field('Roster size, fighters','cmRoster',inp('cmRoster',st.rosterSize,'number','min="4" max="20" '+dis))
       +field('Starters each card','cmStarters',inp('cmStarters',st.starters,'number','min="1" max="8" '+dis))
@@ -6231,4 +6305,55 @@ hud();
 })();
 </script>
 
+
+<style id="ff-future">
+:root{--bg:#040706;--panel:rgba(16,24,19,.82);--panel2:rgba(22,34,25,.72);--line:rgba(120,255,170,.16);--green:#2dff7a;--green2:#00d9a5;--mut:#9fb3a4;--txt:#f4fff6}
+html{scroll-behavior:smooth}body{background:
+ radial-gradient(900px 520px at 15% -10%,rgba(0,217,165,.20),transparent 60%),
+ radial-gradient(800px 500px at 90% 0,rgba(45,255,122,.14),transparent 55%),
+ linear-gradient(180deg,#07100a,#040706 420px);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.01em}
+header{max-width:1080px;margin:auto;padding:22px 18px 4px;text-align:left;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .logo{width:64px;height:64px;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+header h1{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.045em;line-height:.95}
+.lede{margin:6px 0;color:var(--mut);max-width:620px}
+main{max-width:1080px;padding:12px 18px 110px}
+nav{top:10px;border:1px solid var(--line);border-radius:999px;padding:6px;background:rgba(5,10,7,.82);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+nav button{border:0;background:transparent;border-radius:999px;color:#cfe8d4;font-weight:800}
+nav button[aria-selected=true]{background:linear-gradient(135deg,var(--green),var(--green2));color:#021208;box-shadow:0 8px 28px rgba(45,255,122,.28)}
+section>h2{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.05em;line-height:.98;margin:22px 0 10px}
+section>p{color:var(--mut);line-height:1.65;max-width:760px}
+.hero,.card,.authcard,.leaguecard,.fmt,.mode,.hubCard,.mdSettings,.mdSheet,.mdAgent,.lotteryBox{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px)}
+.hero{padding:34px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:220px;background:radial-gradient(closest-side,rgba(45,255,122,.28),transparent);pointer-events:none}
+.bareActions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.bareBtn{text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,rgba(28,44,32,.9),rgba(10,17,12,.9));color:var(--txt);border-radius:24px;padding:22px;min-height:112px;cursor:pointer;font:inherit;transition:transform .18s,border-color .18s}
+.bareBtn:hover{transform:translateY(-2px);border-color:rgba(45,255,122,.55)}
+.bareBtn b{display:block;font-size:1.28rem;letter-spacing:-.03em;margin-bottom:6px}.bareBtn span{color:var(--mut);line-height:1.45}
+.bareBtn.primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#021208}.bareBtn.primary span{color:#06351a}
+.bigbtn,.mdStart{border:0;background:linear-gradient(135deg,var(--green),var(--green2));color:#021208;border-radius:999px;box-shadow:0 14px 36px rgba(45,255,122,.24)}
+input,select,textarea{background:rgba(4,10,6,.78)!important;border:1px solid var(--line)!important;border-radius:16px!important;color:var(--txt)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(45,255,122,.65);outline-offset:2px}
+.lgsubnav,.mdTabs,.leadctl{gap:8px}.lgsubnav button,.mdTabs button{border-radius:999px;border:1px solid var(--line);background:rgba(10,18,12,.85);color:#dff5e3;font-weight:900;min-height:48px}
+.lgsubnav button[aria-selected=true],.mdTabs button[aria-selected=true]{background:linear-gradient(135deg,var(--green),var(--green2));color:#021208}
+table{border-collapse:separate;border-spacing:0 8px;border:0}th{color:var(--mut);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}td{background:rgba(14,22,16,.82);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+td:first-child{border-left:1px solid var(--line);border-radius:16px 0 0 16px}td:last-child{border-right:1px solid var(--line);border-radius:0 16px 16px 0}
+.mdGridWrap{border:1px solid var(--line);border-radius:24px;background:rgba(5,10,7,.72);padding:10px}
+.mdCell,.mdTeamHead{border-radius:16px;border:1px solid var(--line);background:rgba(16,26,19,.88)}
+.mdCell.now{outline:2px solid var(--green);box-shadow:0 0 0 4px rgba(45,255,122,.14)}
+.mdSeg button{border-radius:999px;border:1px solid var(--line);background:rgba(10,18,12,.9);color:var(--txt)}
+.mdSeg button.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#021208;border-color:transparent}
+.lotteryBox{padding:20px;margin:14px 0}.lotteryHead{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.lotteryHead b{font-size:1.25rem}.lotteryHead span{display:block;color:var(--mut);margin-top:4px;line-height:1.45}
+#mdLotteryRun{min-height:50px;border:0;border-radius:999px;padding:0 22px;background:linear-gradient(135deg,var(--green),var(--green2));color:#021208;font-weight:950;cursor:pointer}
+.lotteryDrum{min-height:132px;margin:16px 0;border:1px dashed rgba(45,255,122,.4);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px;background:radial-gradient(circle at 50% 0,rgba(45,255,122,.18),rgba(4,10,6,.4) 65%)}
+.lotteryBall{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:950;color:#021208;background:radial-gradient(circle at 32% 28%,#fff,#8dffb2 34%,#00c96b 72%);box-shadow:0 14px 28px rgba(0,0,0,.35),inset -8px -10px 18px rgba(0,80,35,.35);animation:lotBounce 1.15s ease-in-out infinite alternate;animation-delay:var(--d)}
+.lotteryBall.spin{animation:lotSpin .55s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes lotBounce{from{transform:translate(var(--x),10px) rotate(-8deg)}to{transform:translate(calc(var(--x)*-.6),-16px) rotate(10deg)}}
+@keyframes lotSpin{from{transform:translate(var(--x),14px) rotate(-24deg) scale(.94)}to{transform:translate(calc(var(--x)*-.8),-20px) rotate(28deg) scale(1.05)}}
+.lotteryRow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--line);border-radius:16px;margin:8px 0;background:rgba(8,15,10,.72)}
+.lotteryRow small{color:var(--mut)}.lotteryRow.me{border-color:rgba(45,255,122,.65);background:rgba(45,255,122,.1)}
+.lotteryRow.reveal{animation:lotReveal .45s ease both}@keyframes lotReveal{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+nav#bnav{height:72px!important;max-height:72px!important;top:auto!important;border-radius:26px;background:rgba(5,11,7,.9);backdrop-filter:blur(20px)}
+@media(max-width:680px){header{padding:16px 14px 2px}header .logo{width:52px;height:52px}main{padding:8px 12px 112px}.bareActions{grid-template-columns:1fr}.bareBtn{min-height:92px;padding:19px}.hero{padding:24px 20px}nav{border-radius:24px}.lotteryBall{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.lotteryBall{animation:none}html{scroll-behavior:auto}}
+</style>
 </body></html>
