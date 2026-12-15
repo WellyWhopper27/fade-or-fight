@@ -372,36 +372,20 @@ img,svg,video{max-width:100%}
 <div id="install"><strong>Get the FOF Fantasy app</strong><p id="installText">iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open in Chrome and tap Install, or use the three dots then Add to Home screen.</p><button id="installBtn">Install FOF Fantasy</button> <button id="installDismiss">Not now</button></div>
 <main><nav role="tablist" aria-label="FOF Fantasy sections"><button data-tab="home" aria-selected="true">Home</button><button data-tab="leagues" aria-selected="false">Leagues</button><button data-tab="team" aria-selected="false" id="navTeam" hidden>My Team</button><button data-tab="formats" aria-selected="false">Formats</button><button data-tab="projections" aria-selected="false">Projections</button><button data-tab="scoring" aria-selected="false">Scoring</button><button data-tab="leaders" aria-selected="false">Leaders</button><button data-tab="players" aria-selected="false">Players</button><button data-tab="draftboard" aria-selected="false">Draft Board</button><button data-tab="help" aria-selected="false">Help</button><button data-tab="account" aria-selected="false">Account</button></nav>
 <section id="home" class="active">
-<div class="hero"><p class="note">DALLAS, JAN 16, 2027</p><h2>Welcome to Fade or Fight Fantasy</h2>
-<p>UFC fantasy built on fighter performance, not just who wins. Strikes, takedowns, control, knockdowns and finishes all score. Build your four every card and beat your league.</p>
-<p><strong>What is Fade or Fight Fantasy?</strong> A weekly UFC fantasy game where your fighters score for what they actually do in the cage. Volume, defence, takedowns, control time, submission attempts, knockdowns and finishes all count, so a war on the prelims can outscore a quiet main event. Play salary cap against everyone, or run a league with a snake draft or snake bid auction that redrafts fresh every card.</p>
-<p>As far as we know, nobody else is running a live fantasy format like this for the UFC. We built the scoring, tested it on real cards, and we are putting it in fans' hands first. This is the first live fantasy style format of its kind that we know of, built by fight fans, for fight fans.</p>
-<p><strong>Next card:</strong> Rodriguez vs Garcia, Dallas. Lineups lock Jan 16, 3:00 PM Edmonton.</p></div>
-
-<div class="dash" aria-label="Fantasy dashboard">
-<div class="dashcard"><span>Next lock, Dallas</span><b id="dashCountdown">Jan 16</b><span>3:00 PM Edmonton</span></div>
-<div class="dashcard"><span>Salary lineup</span><b id="dashLineup">0 / 4</b><span>fighters picked</span></div>
-<div class="dashcard"><span>My leagues</span><b id="dashLeagues">0</b><span>in your account</span></div>
-<div class="dashcard"><span>Top projection</span><b id="dashTop">Soldic 16.96</b><span>small sample, 1 fight</span></div>
+<div class="bareHero">
+<p class="eyebrow">FOF FANTASY &middot; DALLAS, JAN 16, 2027</p>
+<h2>Build your four.<br>Beat your league.</h2>
+<p class="bareSub">UFC fantasy scored on what fighters actually do in the cage.</p>
+<div class="lockCard"><div><span>Next lock</span><b id="dashCountdown">Jan 16</b></div><div><span>Rodriguez vs Garcia</span><b>3:00 PM Edmonton</b></div><div><span>My leagues</span><b id="dashLeagues">0</b></div></div>
 </div>
-<div class="ffdepth" id="homeTrend"><div class="ffhead"><h3>Trending fighters</h3><button type="button" class="fflink" data-go="players">See all players</button></div><p class="note">Best projection value on the Dallas card right now. Ownership rates switch on when lineups lock Jan 16.</p><div class="ffstrip" id="trendStrip"></div></div>
-<div class="slots"><div class="slot"><b>1</b>Main card</div><div class="slot"><b>1</b>Prelim</div><div class="slot"><b>1</b>Early prelim</div><div class="slot"><b>1</b>Flex, anywhere</div></div>
-<div class="modegrid">
-<button type="button" class="mode" data-go="account"><b>Create your account</b><span>Free, one account for pick 'ems and fantasy. Save your lineup to your name.</span></button>
-<button type="button" class="mode" data-go="leagues" data-lggo="teams"><b>My Teams</b><span>Every team you own across your leagues, record, projection and draft in one place. Tap a team to open it.</span></button>
-<button type="button" class="mode" data-go="leagues" data-lggo="my"><b>My Leagues</b><span>Your leagues and teams. Open a league to get to your roster, draft and matchup.</span></button>
-<button type="button" class="mode" data-go="leagues" data-lggo="join"><b>Join a League</b><span>Public leagues anyone can join, locked private leagues, and invite codes.</span></button>
-<button type="button" class="mode" data-go="leagues" data-lggo="create"><b>Create a Fight League</b><span>Start a dynasty, redraft, budget or snake bid league with your friends.</span></button>
-<button type="button" class="mode" data-go="team" id="homeTeamCard" hidden><b>My Team and Draft Room</b><span>Roster, live mock snake and snake bid drafts, waivers, trades, standings, matchup and alerts.</span></button>
-<button type="button" class="mode" data-go="formats"><b>Formats</b><span>Dynasty, redraft, budget and snake bid. Every way to play, explained in one place.</span></button>
-<button type="button" class="mode" data-go="players"><b>Players</b><span>Search Dallas fighters, photos, projections, salaries and value.</span></button><button type="button" class="mode" data-go="draftboard"><b>Draft Board</b><span>Redraft and dynasty rankings with projections, ADP, pts/fight, last 5 and your queue.</span></button><button type="button" class="mode" data-go="schedule"><b>Schedule</b><span>Every announced UFC card Jan to Mar 2027, Dallas to Nagoya, with each fighter next fight where known.</span></button><button type="button" class="mode" data-go="help"><b>Help and Playoffs</b><span>How playoffs work, plus answers to the questions every new manager asks.</span></button><button type="button" class="mode" data-go="scoring"><b>Scoring Breakdown</b><span>Every point explained, with a real worked example from UFC 335.</span></button>
+<div class="bareActions">
+<button type="button" class="bareBtn primary" data-go="leagues" data-lggo="my"><b>My Leagues</b><span>Open your league, team and matchup</span></button>
+<button type="button" class="bareBtn" data-go="leagues" data-lggo="join"><b>Join a League</b><span>Public leagues and invite codes</span></button>
+<button type="button" class="bareBtn" data-go="leagues" data-lggo="create"><b>Create a League</b><span>Dynasty, redraft, budget or snake bid</span></button>
+<button type="button" class="bareBtn" data-go="account"><b>Account</b><span>Same login as the main Fade or Fight site</span></button>
 </div>
-<div class="steps">
-<div class="step"><b>1. Build your four</b><p>One main card, one prelim, one early prelim, one flex. No stacking the main card.</p></div>
-<div class="step"><b>2. Lock before the card</b><p>Salary cap lineups lock Jan 16, 3:00 PM Edmonton. Draft and bid leagues set their time before the fights.</p></div>
-<div class="step"><b>3. Score the performance</b><p>Points come from official fight stats after the card. A loss can still score, a finish scores big.</p></div>
-</div>
-<p class="note">Add this page to your Home Screen and it opens as its own Fantasy app, separate from the main Fade or Fight site. iPhone: Safari, Share, Add to Home Screen. Android: Chrome, Install.</p>
+<p class="bareNote">Inside your league you get the full card: fight info, projections, players, leaders, draft, waivers and trades.</p>
+<span hidden id="dashLineup">0 / 4</span><span hidden id="dashTop"></span><div hidden id="trendStrip"></div>
 </section>
 <section id="account"><h2>Your FOF Fantasy Account</h2>
 <p>One account for all of Fade or Fight. If you already made a fan account on the main site, sign in with the same email and password here. New here? Create your free account and your username is your name on fantasy leaderboards.</p>
@@ -609,6 +593,7 @@ img,svg,video{max-width:100%}
 
 <div class="hqpanel active" id="hq-overview">
 <div class="hqcard"><h3 id="ovLeagueName">League</h3><p class="note" id="ovLeagueMeta">Standings, matchup and draft details for your league.</p><div id="ovMembers"></div></div>
+<div class="hqcard fightInfo" id="leagueFightInfo"><div class="fiHead"><div><p class="eyebrow">FIGHT INFORMATION</p><h3>Dallas, Jan 16, 2027</h3><p class="note">American Airlines Center. Lineups lock 3:00 PM Edmonton, prelims 4:00 PM, main card 7:00 PM. Projections are last-5 fantasy averages.</p></div></div><h4 class="fiLabel">MAIN CARD &middot; 7:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Yair Rodriguez</b><span>vs</span><b>Steve Garcia</b><small>Featherweight, main event</small></div><div class="fiProj"><span data-fi-proj="Yair Rodriguez">Proj --</span><span data-fi-proj="Steve Garcia">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Daniel Rodriguez</b><span>vs</span><b>Roberto Soldic</b><small>Welterweight, co-main</small></div><div class="fiProj"><span data-fi-proj="Daniel Rodriguez">Proj --</span><span data-fi-proj="Roberto Soldic">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Geoff Neal</b><span>vs</span><b>Chris Curtis</b><small>Welterweight</small></div><div class="fiProj"><span data-fi-proj="Geoff Neal">Proj --</span><span data-fi-proj="Chris Curtis">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Chidi Njokuani</b><span>vs</span><b>Ignacio Bahamondes</b><small>Welterweight</small></div><div class="fiProj"><span data-fi-proj="Chidi Njokuani">Proj --</span><span data-fi-proj="Ignacio Bahamondes">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Ryan Spann</b><span>vs</span><b>Louie Sutherland</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Ryan Spann">Proj --</span><span data-fi-proj="Louie Sutherland">Proj --</span></div></div><h4 class="fiLabel">PRELIMS &middot; 4:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Kennedy Nzechukwu</b><span>vs</span><b>Elisha Ellison</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Kennedy Nzechukwu">Proj --</span><span data-fi-proj="Elisha Ellison">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Gilbert Urbina</b><span>vs</span><b>Robert Valentin</b><small>Middleweight</small></div><div class="fiProj"><span data-fi-proj="Gilbert Urbina">Proj --</span><span data-fi-proj="Robert Valentin">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Alden Coria</b><span>vs</span><b>Michael Aljarouj</b><small>Flyweight</small></div><div class="fiProj"><span data-fi-proj="Alden Coria">Proj --</span><span data-fi-proj="Michael Aljarouj">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Carlos Diego Ferreira</b><span>vs</span><b>MarQuel Mederos</b><small>Lightweight</small></div><div class="fiProj"><span data-fi-proj="Carlos Diego Ferreira">Proj --</span><span data-fi-proj="MarQuel Mederos">Proj --</span></div></div><h4 class="fiLabel">EARLY PRELIMS &middot; 4:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Magomed Zaynukov</b><span>vs</span><b>Piero Guaylupo</b><small>Lightweight</small></div><div class="fiProj"><span data-fi-proj="Magomed Zaynukov">Proj --</span><span data-fi-proj="Piero Guaylupo">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>John Garza</b><span>vs</span><b>Toshiomi Kazama</b><small>Bantamweight</small></div><div class="fiProj"><span data-fi-proj="John Garza">Proj --</span><span data-fi-proj="Toshiomi Kazama">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Steven Asplund</b><span>vs</span><b>Gokhan Saricam</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Steven Asplund">Proj --</span><span data-fi-proj="Gokhan Saricam">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Sam Hughes</b><span>vs</span><b>Karolina Kowalkiewicz</b><small>Women's strawweight</small></div><div class="fiProj"><span data-fi-proj="Sam Hughes">Proj --</span><span data-fi-proj="Karolina Kowalkiewicz">Proj --</span></div></div><div class="fiLinks"><button type="button" class="miniBtn green" data-go="projections">Full projections and last 5</button><button type="button" class="miniBtn" data-go="players">Player stats</button><button type="button" class="miniBtn" data-go="schedule">Schedule</button></div></div>
 <div class="hqgrid"><div class="hqcard"><h3>Standings</h3><p class="note">Preseason. Everyone starts 0-0, projections break the tie until Dallas scores.</p><div id="ovStandings"></div><p><button type="button" class="miniBtn green" data-hqgo="standings">Full standings</button></p></div>
 <div class="hqcard"><h3>Matchup</h3><p class="note">Your starters against the other side, slot by slot on projections.</p><p><button type="button" class="miniBtn green" data-hqgo="matchup">Open matchup</button> <button type="button" class="miniBtn" data-hqgo="draft">Draft room</button></p></div></div>
 </div>
@@ -1128,7 +1113,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=28',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v28'))return;sessionStorage.setItem('fof-fantasy-v28','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=29',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v28'))return;sessionStorage.setItem('fof-fantasy-v28','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3636,4 +3621,31 @@ addNext();
 })();
 </script>
 <script src="fighter-data.js" defer></script>
-<script>(function(){var o={},t=document.querySelector('#projections .projwrap table');if(!t)return;t.querySelectorAll('tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2)o[c[0].textContent.trim()]=c[1].textContent.trim()});document.querySelectorAll('#projections details.proj summary').forEach(function(sm){var n=sm.querySelector('span'),b=sm.querySelector('b');if(n&&b&&o[n.textContent.trim()])b.textContent='Proj '+o[n.textContent.trim()]})})();</script></body></html>
+<script>(function(){var o={},t=document.querySelector('#projections .projwrap table');if(!t)return;t.querySelectorAll('tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2)o[c[0].textContent.trim()]=c[1].textContent.trim()});document.querySelectorAll('#projections details.proj summary').forEach(function(sm){var n=sm.querySelector('span'),b=sm.querySelector('b');if(n&&b&&o[n.textContent.trim()])b.textContent='Proj '+o[n.textContent.trim()]})})();</script><style id="ff-pro-layout">
+:root{--bg:#060806;--panel:#0d120d;--panel2:#111711;--line:#223026;--green:#2ee66b;--text:#f4f7f4;--muted:#9fb0a2}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;line-height:1.5}main{max-width:1040px;margin:0 auto;padding:20px 18px 110px}
+header{max-width:1040px;margin:0 auto;padding:22px 18px 8px}header h1{letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.03em;line-height:1.08;margin:.2em 0 .45em}h3{letter-spacing:-.015em}
+.eyebrow{color:var(--green);font-size:.72rem;font-weight:900;letter-spacing:.16em;margin:0 0 10px}
+.bareHero{padding:34px 0 22px;max-width:720px}.bareHero h2{font-size:clamp(2.4rem,7vw,4rem);margin:0}
+.bareSub{color:var(--muted);font-size:1.08rem;margin:14px 0 24px}
+.lockCard{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lockCard div{background:var(--panel);padding:16px}.lockCard span{display:block;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.lockCard b{display:block;margin-top:5px;font-size:1.05rem}
+.bareActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:820px}
+.bareBtn{text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:96px;cursor:pointer;font:inherit}
+.bareBtn b{display:block;font-size:1.12rem;margin-bottom:5px}.bareBtn span{color:var(--muted);font-size:.92rem}
+.bareBtn.primary{background:var(--green);color:#041006;border-color:var(--green)}.bareBtn.primary span{color:#173d22}
+.bareBtn:active{transform:scale(.99)}.bareNote{color:var(--muted);max-width:680px;margin:20px 2px}
+.hqcard,.authcard,.mode,.dashcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.hqcard{padding:20px;margin:14px 0}.note{color:var(--muted)}
+.fiHead h3{margin:0;font-size:1.45rem}.fiLabel{color:var(--green);font-size:.72rem;letter-spacing:.14em;margin:22px 0 8px}
+.fiRow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:13px 2px;border-top:1px solid var(--line)}
+.fiNames b{font-size:1rem}.fiNames span{color:var(--muted);margin:0 7px;font-size:.85rem}.fiNames small{display:block;color:var(--muted);margin-top:2px}
+.fiProj{text-align:right;display:grid;gap:3px}.fiProj span{background:#0a1f10;color:var(--green);border:1px solid #1d4a2a;border-radius:999px;padding:3px 9px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.fiLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+input,select,textarea{font-size:16px;border-radius:12px}
+@media(max-width:680px){main{padding:14px 14px 104px}.bareHero{padding:20px 0 16px}.lockCard{grid-template-columns:1fr}.lockCard div{padding:13px 16px}.bareActions{grid-template-columns:1fr}.bareBtn{min-height:78px;padding:17px}.fiRow{grid-template-columns:1fr}.fiProj{grid-template-columns:1fr 1fr;text-align:center}.hqcard{padding:16px}}
+</style>
+<script id="ff-fight-info-proj">(function(){function fill(){var map={};document.querySelectorAll('#projections table tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var name=c[0].textContent.trim().replace(/\s+/g,' ');map[name]=c[1].textContent.trim()}});document.querySelectorAll('[data-fi-proj]').forEach(function(el){var v=map[el.getAttribute('data-fi-proj')];if(v)el.textContent='Proj '+v})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill()})();</script>
+</body></html>
