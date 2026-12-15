@@ -1881,7 +1881,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=36',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -5486,6 +5486,437 @@ document.addEventListener('keydown',function(e){
  var mu=e.target.closest?e.target.closest('[data-ffmu]'):null;
  if(mu&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goMatchup(+mu.dataset.ffmu)}
 });
+})();
+</script>
+
+<style id="ff-hub-css">
+/* League Hub: grouped deep tools, clean futuristic green/black */
+#hub{--hubline:rgba(46,230,107,.22);--hubcard:linear-gradient(160deg,rgba(46,230,107,.07),rgba(255,255,255,.02) 55%,rgba(0,0,0,.25))}
+#hub .hubHero{border:1px solid var(--hubline);border-radius:24px;padding:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(46,230,107,.16),transparent 55%),#070b08;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#hub .hubHero h2{margin:2px 0 6px;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-.03em;line-height:1.02}
+#hub .hubHero p{color:#a9b8aa;margin:0;line-height:1.5;max-width:62ch}
+.hubGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.hubCard{border:1px solid var(--hubline);border-radius:20px;padding:16px;background:var(--hubcard);min-width:0}
+.hubCard.wide{grid-column:1/-1}
+.hubCard h3{margin:0 0 4px;font-size:1.12rem;letter-spacing:-.02em}
+.hubCard .sub{color:#9fb0a0;line-height:1.5;margin:0 0 10px}
+.hubTag{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hubline);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7dffab}
+.hubDot{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.7);animation:hubPulse 1.8s infinite}
+@keyframes hubPulse{70%{box-shadow:0 0 0 8px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+@media(prefers-reduced-motion:reduce){.hubDot{animation:none}}
+.hubBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.hubBtns button,.hubBtns a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--hubline);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:850;cursor:pointer;text-decoration:none}
+.hubBtns button.on,.hubBtns .primary{background:#2ee66b;color:#04140a;border-color:#2ee66b}
+.hubRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.hubRow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hubRow span{color:#9fb0a0;font-size:.88rem;line-height:1.4}
+.hubNum{text-align:right;font-weight:950;color:#7dffab;font-size:1.05rem}
+.hubNum span{display:block;color:#9fb0a0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.hubMini{min-height:40px;border-radius:999px;border:1px solid var(--hubline);background:transparent;color:#7dffab;font:inherit;font-weight:850;padding:6px 12px;cursor:pointer}
+.hubSearch{width:100%;min-height:48px;font-size:16px;border-radius:14px;background:#0a0f0a;color:#fff;border:1px solid var(--hubline);padding:0 12px;margin:8px 0}
+.hubCheck{display:grid;gap:8px;margin:10px 0}
+.hubCheck label{display:flex;gap:10px;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 12px;cursor:pointer}
+.hubCheck input{width:20px;height:20px;accent-color:#2ee66b;flex:none}
+.hubBar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
+.hubBar i{display:block;height:100%;background:linear-gradient(90deg,#159947,#2ee66b);border-radius:99px;transition:width .4s}
+.hubAvatars{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.hubAvatars button{width:52px;height:52px;border-radius:16px;border:1px solid var(--hubline);color:#04140a;font:inherit;font-weight:950;cursor:pointer}
+.hubAvatars button.on{outline:3px solid #fff;outline-offset:2px}
+#ffAgentPill{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:inherit}
+#ffAgentPill .hubDot{flex:none}
+@media(max-width:680px){.hubGrid{grid-template-columns:1fr}.hubCard{padding:14px}}
+</style>
+<script id="ff-hub">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function fmt(n){return n==null||isNaN(n)?'N/A':(+n).toFixed(2)}
+function go(id){if(window.showTab)showTab(id)}
+/* Dallas board, one source of truth */
+var board={},fighters=[],seen={};
+document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);board[c[0].textContent.trim().replace(/\s+/g,' ')]=isNaN(v)?null:v}});
+document.querySelectorAll('[data-pick]').forEach(function(b){var n=b.dataset.name;if(seen[n])return;seen[n]=1;fighters.push({name:n,fight:+b.dataset.fight,section:b.dataset.section,salary:+b.dataset.salary,proj:board[n]==null?null:board[n]})});
+fighters.forEach(function(f){var o=fighters.filter(function(x){return x.fight===f.fight&&x.name!==f.name})[0];f.opp=o?o.name:''});
+var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+/* History, lazy */
+var hist=null,histLoading=false;
+function loadHist(cb){
+ if(hist){cb&&cb();return}
+ if(window.FOF_HISTORY){hist=window.FOF_HISTORY;cb&&cb();return}
+ if(histLoading){setTimeout(function(){loadHist(cb)},400);return}
+ histLoading=true;var sc=document.createElement('script');sc.src='history-data.js';
+ sc.onload=function(){hist=window.FOF_HISTORY||null;histLoading=false;cb&&cb()};
+ sc.onerror=function(){histLoading=false;cb&&cb()};
+ document.head.appendChild(sc);
+}
+function fighterHist(name){
+ if(!hist)return null;
+ var rows=hist.rows.filter(function(r){return r[1]===name}).sort(function(a,b){return a[0]<b[0]?1:-1});
+ if(!rows.length)return{fights:0,last5:[],avg:null,last:null,last12:0};
+ var last5=rows.slice(0,5).map(function(r){return r[6]});
+ var avg=last5.reduce(function(a,b){return a+b},0)/last5.length;
+ var w=[5,4,3,2,1],ws=0,wt=0;last5.forEach(function(s,i){ws+=s*w[i];wt+=w[i]});
+ var cutoff='2025-12-13';
+ return{fights:rows.length,last5:last5,avg:avg,weighted:ws/wt,last:rows[0][0],
+  last12:rows.filter(function(r){return r[0]>=cutoff}).length,
+  total:rows.reduce(function(a,r){return a+r[6]},0)};
+}
+function modelProj(f){
+ var fh=fighterHist(f.name);
+ if(!fh||!fh.fights||f.proj==null)return f.proj;
+ var career=fh.total/fh.fights;
+ var raw=.55*fh.weighted+.25*fh.avg+.20*career;
+ var shrink=Math.min(1,fh.fights/5);
+ return Math.round((f.proj*(1-.5*shrink)+raw*.5*shrink)*100)/100;
+}
+/* Build hub section */
+var main=document.querySelector('main');if(!main||$('hub'))return;
+var sec=document.createElement('section');sec.id='hub';
+sec.innerHTML=
+'<div class="hubHero"><span class="hubTag"><span class="hubDot"></span> League Hub</span>'
++'<h2>Everything deep, grouped clean.</h2>'
++'<p>The home page stays bare. Inside here: the live data agent, free agency for both formats, playoffs and honours, commissioner and team tools, onboarding, sharing, sync, live scoring, news and alerts.</p>'
++'<div class="hubBtns"><button type="button" class="primary" data-hubgo="leagues">My Leagues</button><button type="button" data-hubgo="players">Fighters</button><button type="button" data-hubgo="draftboard">Draft Board</button><button type="button" data-hubgo="mockdraft">Mock Draft</button><button type="button" data-hubgo="schedule">Schedule</button><button type="button" data-hubgo="help">Help</button></div></div>'
++'<div class="hubGrid">'
+/* Agent */
++'<div class="hubCard wide" id="hubAgent"><span class="hubTag"><span class="hubDot"></span> Data Agent, always on</span>'
++'<h3>Live projections, recomputed in the open</h3>'
++'<p class="sub" id="hubAgentStamp">Agent starting. It recomputes Dallas projections from the 5 year fight history every 60 seconds while the app is open, and a daily agent run checks for material changes.</p>'
++'<div id="hubAgentOut"><p class="sub">Loading model.</p></div>'
++'<div class="hubBtns"><button type="button" class="primary" id="hubAgentRun">Recompute now</button><button type="button" data-hubgo="projections">Projection board</button><button type="button" data-hubgo="players">Fighter vs fighter</button></div>'
++'<p class="sub">Model: 55% recency weighted last 5, 25% last 5 average, 20% career average, small samples shrunk toward the board. Locked scoring only. Debuts stay N/A, never zero.</p></div>'
+/* Free agency */
++'<div class="hubCard wide"><h3>Free Agency</h3><p class="sub" id="hubFaNote">Redraft: pick up a fighter for this card. Dynasty: pick up for the year, activity and fight plans matter as much as points.</p>'
++'<div class="hubBtns" role="group" aria-label="Free agency format"><button type="button" id="hubFaRedraft" class="on">Redraft, this card</button><button type="button" id="hubFaDynasty">Dynasty, all year</button></div>'
++'<input class="hubSearch" id="hubFaSearch" type="search" placeholder="Search free agents" aria-label="Search free agents">'
++'<div id="hubFaList"><p class="sub">Loading free agents.</p></div>'
++'<p class="sub">Waivers run on a $1000 monthly budget, 3 pickups per card, about 10 to 12 pickups a month. Suggested bids price off projections. Claim opens your league waiver wire.</p></div>'
+/* Playoffs */
++'<div class="hubCard"><h3>Playoffs</h3><p class="sub"><b>Dynasty:</b> playoffs run the last 3 months of the season. <b>Redraft:</b> playoffs run 1 month. Top teams seed by total points, tiebreaker most weekly wins, then highest single card. Each round is one UFC card, starting four head to head.</p>'
++'<div class="hubRow"><div><b>Quarterfinals</b><span>1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6</span></div><div class="hubNum">R1<span>one card</span></div></div>'
++'<div class="hubRow"><div><b>Semifinals</b><span>Winners meet</span></div><div class="hubNum">R2<span>one card</span></div></div>'
++'<div class="hubRow"><div><b>Final</b><span>Last card, starting four, captain 1.5x</span></div><div class="hubNum">Title<span>champion</span></div></div>'
++'<p class="sub">Smaller leagues run 4 team playoffs. Commissioner sets playoff teams and rounds in league settings.</p></div>'
+/* Honours */
++'<div class="hubCard"><h3>Trophies, power, draft grades</h3><div id="hubHonours"><p class="sub">Loading honours.</p></div>'
++'<div class="hubBtns"><button type="button" data-hubgo="team">My Team</button><button type="button" data-hubgo="leaders">Leaders</button></div></div>'
+/* Commissioner + avatar + schedule */
++'<div class="hubCard"><h3>Commissioner and team</h3><p class="sub">League settings, draft order, waivers, trades, scoring and members live in your league. Pick a team avatar colour here, it saves on this device.</p>'
++'<div class="hubAvatars" id="hubAvatars" aria-label="Team avatar colour"></div>'
++'<div class="hubBtns"><button type="button" id="hubCommBtn">Commissioner settings</button><button type="button" data-hubgo="schedule">Schedule Jan to Mar</button><button type="button" data-hubgo="formats">Formats</button></div>'
++'<p class="sub" id="hubCommNote"></p></div>'
+/* Onboarding */
++'<div class="hubCard"><h3>Start here</h3><p class="sub">New to FOF Fantasy? Run this list once and you are set for Dallas.</p>'
++'<div class="hubBar"><i id="hubOnboardBar" style="width:0%"></i></div><div class="hubCheck" id="hubOnboard"></div>'
++'<div class="hubBtns"><button type="button" data-hubgo="help">Help and FAQ</button><button type="button" data-hubgo="scoring">Scoring</button></div></div>'
+/* Search tools */
++'<div class="hubCard"><h3>Search, watchlist, compare, queue</h3>'
++'<input class="hubSearch" id="hubSearch" type="search" placeholder="Search any fighter" aria-label="Search any fighter">'
++'<div id="hubTools"><p class="sub">Loading your lists.</p></div>'
++'<div class="hubBtns"><button type="button" id="hubSearchGo">Search fighters</button><button type="button" data-hubgo="players">Compare</button><button type="button" data-hubgo="draftboard">Draft queue</button></div></div>'
+/* Share */
++'<div class="hubCard"><h3>Share and install</h3><p class="sub">Invite friends, copy the link for Discord, follow the page, or put FOF Fantasy on your home screen. It updates on its own when you open it.</p>'
++'<div class="hubBtns"><button type="button" class="primary" id="hubShare">Share invite</button><button type="button" id="hubCopy">Copy invite</button>'
++'<a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Discord</a>'
++'<a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram @fade.or.fight</a>'
++'<button type="button" id="hubInstall">Install app</button></div>'
++'<p class="sub" id="hubShareNote">iPhone: Safari, Share, Add to Home Screen. Android: Chrome, Install.</p></div>'
+/* Sync */
++'<div class="hubCard"><h3>League sync</h3><p class="sub" id="hubSyncNote">Rosters, trades and settings sync to your account where the backend allows it. Chat stays on this device until a chat table is added, we will not fake it.</p>'
++'<div id="hubSyncOut"><p class="sub">Checking account and active league.</p></div>'
++'<div class="hubBtns"><button type="button" class="primary" id="hubSyncNow">Sync now</button><button type="button" data-hubgo="account">Account</button></div></div>'
+/* Live scoring + ownership */
++'<div class="hubCard"><h3>Live scoring and ownership</h3>'
++'<p class="sub">Dallas, Jan 16, 2027. Lineups lock 3:00 PM Edmonton, prelims 4:00 PM, main card 7:00 PM. Live points switch on when the first fight starts, captain scores 1.5x. No fake live numbers before then.</p>'
++'<div class="hubRow"><div><b>Ownership %</b><span>Rostered and started rates across leagues</span></div><div class="hubNum">Jan 16<span>at lock</span></div></div>'
++'<div class="hubRow"><div><b>Live matchup</b><span>Starter vs starter, swipe every matchup</span></div><div class="hubNum">MATCH<span>in league</span></div></div>'
++'<div class="hubBtns"><button type="button" data-hubgo="team">Open matchup</button><button type="button" data-hubgo="schedule">Card schedule</button></div></div>'
+/* News */
++'<div class="hubCard"><h3>Fighter news and injuries</h3><div id="hubNews"></div>'
++'<p class="sub">Only confirmed notes go here. No invented injuries, ever. Card changes land here and in Fight News on the main site.</p></div>'
+/* Alerts */
++'<div class="hubCard wide"><h3>Push alerts</h3><p class="sub">Choose what pings you. Settings save on this device and to your account when signed in. Browser alerts need your permission on this device.</p>'
++'<div class="hubCheck" id="hubAlerts"></div>'
++'<div class="hubBtns"><button type="button" id="hubNotifyPerm">Allow browser alerts</button><button type="button" id="hubNotifyTest">Send test alert</button></div>'
++'<p class="sub" id="hubNotifyNote"></p></div>'
++'</div>';
+main.appendChild(sec);
+/* Entry points: home, More, league tools */
+function addEntry(container,label,cls){
+ if(!container||container.querySelector('[data-hub-entry]'))return;
+ var b=document.createElement('button');b.type='button';b.dataset.hubEntry='1';b.textContent=label;
+ if(cls)b.className=cls;
+ b.onclick=function(){go('hub')};
+ container.appendChild(b);
+}
+addEntry(document.querySelector('.bareActions'),'League Hub','bareBtn');
+var bare=document.querySelector('.bareActions [data-hub-entry]');
+if(bare)bare.innerHTML='<b>League Hub</b><span>Data agent, free agency, playoffs, sync and alerts</span>';
+addEntry(document.querySelector('#moreSheet .moregrid'),'League Hub');
+addEntry(document.querySelector('#iaMorePanel .iaGrid'),'League Hub');
+addEntry(document.querySelector('#iaLeagueTools .iaTools'),'League Hub');
+sec.querySelectorAll('[data-hubgo]').forEach(function(b){b.onclick=function(){go(b.dataset.hubgo)}});
+/* Agent pill in header, always visible */
+var pill=document.createElement('button');pill.type='button';pill.id='ffAgentPill';pill.className='acctpill';
+pill.innerHTML='<span class="hubDot"></span><span id="ffAgentPillText">Agent live</span>';
+pill.title='Data agent is running. Tap for live projections.';
+pill.onclick=function(){go('hub');setTimeout(function(){var a=$('hubAgent');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},80)};
+var acctPill=$('acctPill');
+if(acctPill&&acctPill.parentNode)acctPill.parentNode.insertBefore(pill,acctPill);
+var lastRun=null,nextIn=60;
+function runAgent(){
+ loadHist(function(){
+  var scored=fighters.filter(function(f){return f.proj!=null}).map(function(f){
+   var m=modelProj(f);return{name:f.name,board:f.proj,model:m,delta:m==null?null:Math.round((m-f.proj)*100)/100,opp:f.opp,section:f.section};
+  }).sort(function(a,b){return b.model-a.model});
+  lastRun=new Date();nextIn=60;
+  var top=scored[0];
+  var pt=$('ffAgentPillText');
+  if(pt)pt.textContent='Agent live'+(top?' · top '+top.name.split(' ').slice(-1)[0]+' '+fmt(top.model):'');
+  var stamp=$('hubAgentStamp');
+  if(stamp)stamp.textContent='Last recomputed '+lastRun.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+' from '+(hist?hist.meta.fights.toLocaleString()+' tracked UFC fights':'the projection board')+'. Next refresh in 60 seconds while the app is open.';
+  var out=$('hubAgentOut');if(!out)return;
+  var movers=scored.filter(function(s){return s.delta!=null&&Math.abs(s.delta)>=0.3}).sort(function(a,b){return Math.abs(b.delta)-Math.abs(a.delta)}).slice(0,3);
+  out.innerHTML=scored.slice(0,5).map(function(s,i){
+   return '<div class="hubRow"><div><b>'+(i+1)+'. '+esc(s.name)+'</b><span>vs '+esc(s.opp)+' · '+esc(SEC[s.section]||s.section)+' · board '+fmt(s.board)+'</span></div><div class="hubNum">'+fmt(s.model)+'<span>model proj</span></div></div>';
+  }).join('')
+  +(movers.length?'<p class="sub" style="margin-top:10px">Biggest model moves vs board: '+movers.map(function(s){return esc(s.name)+' '+(s.delta>0?'+':'')+fmt(s.delta)}).join(' · ')+'</p>':'');
+  try{window.dispatchEvent(new CustomEvent('ff-agent-updated',{detail:{at:lastRun.toISOString(),top:top}}))}catch(e){}
+ });
+}
+$('hubAgentRun').onclick=runAgent;
+setInterval(function(){
+ if(document.hidden)return;
+ nextIn--;if(nextIn<=0)runAgent();
+},1000);
+/* Free agency */
+var faMode='redraft';
+function ownedNames(){
+ var o={},t=ls('fof-fantasy-team-v1',{});
+ (t.roster||[]).forEach(function(n){o[n]=1});
+ if(t.tempSlot)o[t.tempSlot]=1;
+ Object.keys(t.cpuRosters||{}).forEach(function(k){(t.cpuRosters[k]||[]).forEach(function(n){o[n]=1})});
+ return o;
+}
+function watchlist(){return ls('fof-fantasy-watchlist-v1',[])}
+function toggleWatch(name){
+ var w=watchlist(),i=w.indexOf(name);
+ if(i>=0)w.splice(i,1);else w.push(name);
+ save('fof-fantasy-watchlist-v1',w);renderFA();renderTools();
+}
+function queueAdd(name,format){
+ var q=ls('fof-fantasy-draft-queue-v1',{});
+ if(!q[format])q[format]=[];
+ if(q[format].indexOf(name)<0)q[format].push(name);
+ save('fof-fantasy-draft-queue-v1',q);renderTools();
+}
+function suggestedBid(proj){
+ if(proj==null)return 25;
+ return Math.max(5,Math.round(proj*7/5)*5);
+}
+function renderFA(){
+ var list=$('hubFaList');if(!list)return;
+ var q=($('hubFaSearch').value||'').toLowerCase();
+ var w=watchlist();
+ if(faMode==='redraft'){
+  var owned=ownedNames();
+  var rows=fighters.filter(function(f){return !q||f.name.toLowerCase().indexOf(q)>-1})
+   .sort(function(a,b){return (b.proj==null?-99:b.proj)-(a.proj==null?-99:a.proj)}).slice(0,14);
+  list.innerHTML=rows.map(function(f){
+   var isOwned=!!owned[f.name];
+   return '<div class="hubRow"><div><b>'+esc(f.name)+'</b><span>'+esc(SEC[f.section]||f.section)+' · vs '+esc(f.opp)+' · salary $'+f.salary.toLocaleString()+(isOwned?' · rostered in your league preview':' · free agent')+' · suggested bid $'+suggestedBid(f.proj)+'</span></div>'
+   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum">'+fmt(f.proj)+'<span>proj</span></div>'
+   +'<button type="button" class="hubMini" data-hubwatch="'+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'Watching':'Watch')+'</button>'
+   +(isOwned?'':'<button type="button" class="hubMini" data-hubclaim="'+esc(f.name)+'">Claim</button>')+'</div></div>';
+  }).join('')||'<p class="sub">No fighters match that search.</p>';
+ }else{
+  if(!hist){list.innerHTML='<p class="sub">Loading 5 year history for dynasty free agency.</p>';loadHist(renderFA);return}
+  var by={};
+  hist.rows.forEach(function(r){
+   if(!by[r[1]])by[r[1]]={name:r[1],rows:[]};
+   by[r[1]].rows.push(r);
+  });
+  var rows2=Object.keys(by).map(function(n){
+   var rs=by[n].rows.sort(function(a,b){return a[0]<b[0]?1:-1});
+   var last5=rs.slice(0,5),avg=last5.reduce(function(a,r){return a+r[6]},0)/last5.length;
+   var last12=rs.filter(function(r){return r[0]>='2025-12-13'}).length;
+   var recent=rs.filter(function(r){return r[0]>='2025-01-01'}).length;
+   return{name:n,avg:avg,fights:rs.length,last:rs[0][0],last12:last12,recent:recent,
+    value:Math.round((avg+last12*1.2+recent*.4)*100)/100};
+  }).filter(function(f){return f.last>='2025-01-01'&&(!q||f.name.toLowerCase().indexOf(q)>-1)})
+   .sort(function(a,b){return b.value-a.value}).slice(0,14);
+  list.innerHTML=rows2.map(function(f){
+   var act=f.last12>=2?'Very active':(f.last12===1?'Active':'Quiet lately');
+   return '<div class="hubRow"><div><b>'+esc(f.name)+'</b><span>'+act+' · '+f.last12+' fights last 12 months · '+f.fights+' tracked · last bout '+esc(f.last)+' · last 5 avg '+fmt(f.avg)+' pts</span></div>'
+   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum">'+fmt(f.value)+'<span>dynasty value</span></div>'
+   +'<button type="button" class="hubMini" data-hubwatch="'+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'Watching':'Watch')+'</button>'
+   +'<button type="button" class="hubMini" data-hubqueue="'+esc(f.name)+'">Queue</button></div></div>';
+  }).join('')||'<p class="sub">No active fighters match that search.</p>';
+ }
+ list.querySelectorAll('[data-hubwatch]').forEach(function(b){b.onclick=function(){toggleWatch(b.dataset.hubwatch)}});
+ list.querySelectorAll('[data-hubqueue]').forEach(function(b){b.onclick=function(){queueAdd(b.dataset.hubqueue,'dynasty');b.textContent='Queued'}});
+ list.querySelectorAll('[data-hubclaim]').forEach(function(b){b.onclick=function(){go('team')}});
+}
+$('hubFaRedraft').onclick=function(){faMode='redraft';this.classList.add('on');$('hubFaDynasty').classList.remove('on');renderFA()};
+$('hubFaDynasty').onclick=function(){faMode='dynasty';this.classList.add('on');$('hubFaRedraft').classList.remove('on');renderFA()};
+$('hubFaSearch').addEventListener('input',renderFA);
+/* Honours */
+function renderHonours(){
+ var t=ls('fof-fantasy-team-v1',{}),out=$('hubHonours');if(!out)return;
+ var starters=t.starters||t.roster||[];
+ var proj=window.__ffStarterProj;
+ var rumble=ls('fof-rumble-order',null);
+ out.innerHTML=
+ '<div class="hubRow"><div><b>Power ranking</b><span>'+(proj?'Your starters project '+fmt(proj)+' with captain 1.5x. Full table in your league.':'Set your starting four and your power score shows here. No fake rankings.')+'</span></div><div class="hubNum">'+(proj?fmt(proj):'Set 4')+'<span>starter proj</span></div></div>'
+ +'<div class="hubRow"><div><b>Draft grade</b><span>'+(starters.length?'Grade lands after your real league draft, scored against projections and ADP.':'Run a mock or finish your league draft to get graded.')+'</span></div><div class="hubNum">'+(starters.length?'Pending':'No draft')+'<span>grade</span></div></div>'
+ +'<div class="hubRow"><div><b>Trophies</b><span>League champion, dynasty monthly champion, Royal Rumble winner'+(rumble?', Rumble order saved on this device':'')+'.</span></div><div class="hubNum">3<span>on offer</span></div></div>';
+}
+/* Avatar */
+var AV=[['#2ee66b','FF'],['#ffffff','FF'],['#ffd34d','FF'],['#7dd7ff','FF'],['#ff8fb2','FF'],['#c4b5fd','FF']];
+function renderAvatars(){
+ var cur=ls('fof-avatar',''),box=$('hubAvatars');if(!box)return;
+ box.innerHTML=AV.map(function(a,i){
+  return '<button type="button" data-hubav="'+i+'" class="'+(cur===String(i)?'on':'')+'" style="background:'+a[0]+'" aria-label="Avatar colour '+(i+1)+'">'+a[1]+'</button>';
+ }).join('');
+ box.querySelectorAll('[data-hubav]').forEach(function(b){b.onclick=function(){save('fof-avatar',b.dataset.hubav);renderAvatars()}});
+}
+$('hubCommBtn').onclick=function(){
+ if(window.__ffOpenComm){window.__ffOpenComm();return}
+ go('leagues');
+ var n=$('hubCommNote');if(n)n.textContent='Open your league, then the gear opens commissioner settings.';
+};
+/* Onboarding */
+var ONBOARD=[['account','Create your account, same login as the main site'],['league','Join or create a league and name your team'],['mock','Run one mock draft'],['lineup','Set your starting four, pick a captain'],['waivers','Check waivers and your $1000 monthly budget'],['invite','Invite friends with your league code']];
+function renderOnboard(){
+ var done=ls('fof-hub-onboard',{}),box=$('hubOnboard');if(!box)return;
+ box.innerHTML=ONBOARD.map(function(o){
+  return '<label><input type="checkbox" data-hubon="'+o[0]+'"'+(done[o[0]]?' checked':'')+'><span>'+esc(o[1])+'</span></label>';
+ }).join('');
+ var n=ONBOARD.filter(function(o){return done[o[0]]}).length;
+ $('hubOnboardBar').style.width=Math.round(n/ONBOARD.length*100)+'%';
+ box.querySelectorAll('[data-hubon]').forEach(function(c){c.onchange=function(){done[c.dataset.hubon]=c.checked;save('fof-hub-onboard',done);renderOnboard()}});
+}
+/* Tools */
+function renderTools(){
+ var out=$('hubTools');if(!out)return;
+ var w=watchlist(),q=ls('fof-fantasy-draft-queue-v1',{});
+ var qn=(q.redraft||[]).length+(q.dynasty||[]).length;
+ var chat=ls('fof-fantasy-chat-v1',[]);
+ out.innerHTML=
+ '<div class="hubRow"><div><b>Watchlist</b><span>'+(w.length?esc(w.slice(0,4).join(', '))+(w.length>4?' and more':''):'Star fighters in Fighters or free agency.')+'</span></div><div class="hubNum">'+w.length+'<span>watching</span></div></div>'
+ +'<div class="hubRow"><div><b>Draft queue</b><span>Redraft and dynasty queues feed mock autopick.</span></div><div class="hubNum">'+qn+'<span>queued</span></div></div>'
+ +'<div class="hubRow"><div><b>Compare</b><span>Fighter vs fighter projections for all 13 Dallas fights.</span></div><div class="hubNum">13<span>fights</span></div></div>'
+ +'<div class="hubRow"><div><b>Activity</b><span>'+(chat.length?chat.length+' league chat messages on this device. Roster moves log in your league.':'Drafts, claims, trades and roster moves log in your league.')+'</span></div><div class="hubNum">'+chat.length+'<span>messages</span></div></div>';
+}
+$('hubSearchGo').onclick=function(){
+ var q=$('hubSearch').value.trim();go('players');
+ setTimeout(function(){
+  var inp=document.querySelector('#players input[type="search"],#players input');
+  if(inp&&q){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}))}
+ },120);
+};
+/* Share */
+function inviteText(){
+ var leagues=ls('fof-fantasy-leagues-v1',[]),code='';
+ var active=localStorage.getItem('fof-fantasy-active-league');
+ (Array.isArray(leagues)?leagues:[]).forEach(function(l){if(String(l.id)===String(active)&&l.invite_code)code=l.invite_code});
+ return 'Play FOF Fantasy with me. UFC fantasy scored on what fighters actually do in the cage. Dallas card Jan 16, 2027.'+(code?' League invite code '+code+'.':'')+' '+location.origin+location.pathname;
+}
+$('hubShare').onclick=function(){
+ var text=inviteText();
+ if(navigator.share){navigator.share({title:'FOF Fantasy',text:text}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$('hubShareNote').textContent='Invite copied. Paste it in Discord or the group chat.'})}
+};
+$('hubCopy').onclick=function(){
+ if(navigator.clipboard)navigator.clipboard.writeText(inviteText()).then(function(){$('hubShareNote').textContent='Invite copied. Paste it in Discord or the group chat.'});
+};
+$('hubInstall').onclick=function(){
+ var b=$('installBtn');
+ if(b){b.click();return}
+ $('hubShareNote').textContent='iPhone: Safari, Share, Add to Home Screen. Android: Chrome, Install.';
+};
+/* Sync */
+function activeLeague(){
+ var id=localStorage.getItem('fof-fantasy-active-league');
+ var leagues=ls('fof-fantasy-leagues-v1',[]);
+ var found=null;
+ (Array.isArray(leagues)?leagues:[]).forEach(function(l){if(String(l.id)===String(id))found=l});
+ return found;
+}
+function renderSync(msg){
+ var out=$('hubSyncOut');if(!out)return;
+ var user=window.__ffUser,league=activeLeague();
+ var snaps=ls('fof-hub-roster-snaps',{});
+ out.innerHTML=
+ '<div class="hubRow"><div><b>Account</b><span>'+(user?'Signed in as '+esc(window.__ffUsername||'Fan')+'. Rosters and trades can sync.':'Signed out. Sign in to sync rosters and trades to your account.')+'</span></div><div class="hubNum">'+(user?'On':'Off')+'<span>sync</span></div></div>'
+ +'<div class="hubRow"><div><b>Active league</b><span>'+(league?esc(league.name||'League')+' · per league roster snapshot '+(snaps[league.id]?'saved':'not saved yet')+'.':'Open a league first, then sync saves that league roster separately.')+'</span></div><div class="hubNum">'+(league?'Ready':'None')+'<span>league</span></div></div>'
+ +'<div class="hubRow"><div><b>Chat</b><span>League chat and DMs save on this device. Account chat needs a chat table in the backend.</span></div><div class="hubNum">Device<span>for now</span></div></div>'
+ +(msg?'<p class="sub" style="margin-top:10px">'+esc(msg)+'</p>':'');
+}
+function syncNow(){
+ var user=window.__ffUser,client=window.__ffClient,league=activeLeague();
+ var team=ls('fof-fantasy-team-v1',{});
+ if(league){
+  var snaps=ls('fof-hub-roster-snaps',{});
+  snaps[league.id]={roster:team.roster||[],starters:team.starters||[],captain:team.captain||'',teamName:team.teamName||'',at:new Date().toISOString()};
+  save('fof-hub-roster-snaps',snaps);
+ }
+ if(!user||!client){renderSync('Saved on this device. Sign in and sync again to push it to your account.');return}
+ if(!league||String(league.id).indexOf('local-')===0||String(league.id).indexOf('official-')===0){
+  renderSync('Saved on this device. Official and local leagues sync once you are in an account league.');return;
+ }
+ client.from('fantasy_rosters').upsert({
+  league_id:league.id,user_id:user.id,team_name:team.teamName||'My Team',
+  roster:team.roster||[],starters:team.starters||[],captain:team.captain||'',
+  waivers_used:team.waiversUsed||0,faab:team.faab==null?1000:team.faab,
+  updated_at:new Date().toISOString()
+ },{onConflict:'league_id,user_id'}).then(function(res){
+  renderSync(res&&res.error?'Account sync could not finish. Device copy is safe.':'Roster synced to your account for this league.');
+ });
+ /* Trades: mirror local trade block as pending offers where possible */
+ var block=ls('fof-trade-block',[]);
+ if(Array.isArray(block)&&block.length){
+  client.from('fantasy_transactions').insert({league_id:league.id,user_id:user.id,kind:'trade',detail:{tradeBlock:block,at:new Date().toISOString()}}).then(function(){});
+ }
+}
+$('hubSyncNow').onclick=syncNow;
+/* News, confirmed only */
+$('hubNews').innerHTML=
+ '<div class="hubRow"><div><b>Piero Guaylupo, UFC debut</b><span>Dallas vs Magomed Zaynukov. No UFC stat line yet, projection stays N/A.</span></div><div class="hubNum">Debut<span>Dallas</span></div></div>'
+ +'<div class="hubRow"><div><b>Roberto Soldic, small sample</b><span>Top model projection, one UFC fight tracked. Price the risk.</span></div><div class="hubNum">Watch<span>sample</span></div></div>'
+ +'<div class="hubRow"><div><b>Injuries</b><span>No confirmed Dallas injury notes in the app data right now.</span></div><div class="hubNum">Clear<span>confirmed</span></div></div>';
+/* Alerts */
+var ALERTS=[['draft','Draft starting and your pick'],['waivers','Waiver claims processed'],['trades','Trade offers and results'],['lock','Lineup lock reminder'],['results','Card results and standings'],['news','Fighter news and card changes']];
+function renderAlerts(){
+ var prefs=ls('fof-hub-alerts',{draft:true,lock:true,results:true}),box=$('hubAlerts');if(!box)return;
+ box.innerHTML=ALERTS.map(function(a){
+  return '<label><input type="checkbox" data-hubalert="'+a[0]+'"'+(prefs[a[0]]?' checked':'')+'><span>'+esc(a[1])+'</span></label>';
+ }).join('');
+ box.querySelectorAll('[data-hubalert]').forEach(function(c){c.onchange=function(){
+  prefs[c.dataset.hubalert]=c.checked;save('fof-hub-alerts',prefs);
+  var user=window.__ffUser,client=window.__ffClient;
+  if(user&&client)client.from('fantasy_user_settings').upsert({user_id:user.id,notifications:prefs,updated_at:new Date().toISOString()},{onConflict:'user_id'}).then(function(){});
+ }});
+}
+$('hubNotifyPerm').onclick=function(){
+ if(!('Notification' in window)){$('hubNotifyNote').textContent='This browser does not support alerts. Add the app to your home screen and try again.';return}
+ Notification.requestPermission().then(function(p){
+  $('hubNotifyNote').textContent=p==='granted'?'Browser alerts allowed on this device.':'Alerts not allowed yet. You can change it in browser settings.';
+ });
+};
+$('hubNotifyTest').onclick=function(){
+ if(!('Notification' in window)||Notification.permission!=='granted'){$('hubNotifyNote').textContent='Allow browser alerts first, then send the test.';return}
+ new Notification('FOF Fantasy',{body:'Test alert. Dallas lineups lock Jan 16, 3:00 PM Edmonton.'});
+ $('hubNotifyNote').textContent='Test alert sent.';
+};
+/* Boot */
+renderFA();renderHonours();renderAvatars();renderOnboard();renderTools();renderSync();renderAlerts();
+runAgent();
+setInterval(function(){renderHonours();renderTools();renderSync()},8000);
+if(location.hash==='#hub')go('hub');
 })();
 </script>
 
