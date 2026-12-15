@@ -1128,7 +1128,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v27'))return;sessionStorage.setItem('fof-fantasy-v27','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2623,8 +2623,8 @@ footer{color:var(--mut);padding:10px 20px 36px}
  .hero{padding:24px 20px;border-radius:24px}
  .dash{grid-template-columns:1fr 1fr}
  footer{padding-bottom:118px}
- #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:72px;max-height:72px;align-items:center;z-index:60;background:rgba(13,18,13,.92);backdrop-filter:blur(18px);border:1px solid #2a382b;border-radius:24px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
- #bnav button{border:0;background:transparent;color:#93a194;border-radius:17px;height:56px;min-height:56px;max-height:56px;font:inherit;font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+ nav#bnav{display:grid!important;grid-template-columns:repeat(5,1fr)!important;position:fixed!important;top:auto!important;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))!important;height:72px!important;max-height:72px!important;min-height:0!important;align-items:center;z-index:60;background:rgba(13,18,13,.92);backdrop-filter:blur(18px);border:1px solid #2a382b;border-radius:24px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden}
+ nav#bnav button{border:0;background:transparent;color:#93a194;border-radius:17px;height:56px!important;min-height:56px!important;max-height:56px!important;font:inherit;font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0}
  #bnav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
  #bnav button.on{background:var(--green);color:#031207}
  #moreSheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
