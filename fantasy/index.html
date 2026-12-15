@@ -1881,7 +1881,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=38',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -5917,6 +5917,317 @@ renderFA();renderHonours();renderAvatars();renderOnboard();renderTools();renderS
 runAgent();
 setInterval(function(){renderHonours();renderTools();renderSync()},8000);
 if(location.hash==='#hub')go('hub');
+})();
+</script>
+
+<style id="ff-rumble-sim-css">
+.rrModes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rrModes button{flex:1 1 140px;min-height:48px;border-radius:14px;border:1px solid #245c33;background:linear-gradient(160deg,#0e2413,#070a08);color:#eaffef;padding:8px 10px;text-align:left;cursor:pointer}
+.rrModes button b{display:block;font-size:14px;color:#35e065;letter-spacing:.02em}
+.rrModes button span{display:block;font-size:12px;color:#b9d8c0;margin-top:2px}
+.rrModes button:active{transform:scale(.98)}
+.rrStageWrap{margin:14px 0}
+.rrStage{position:relative;width:100%;aspect-ratio:1/.86;max-height:520px;margin:0 auto;overflow:hidden;border-radius:22px;border:1px solid #245c33;background:radial-gradient(ellipse at 50% 42%,#173d20 0%,#0b1c10 55%,#050807 100%);box-shadow:inset 0 0 60px rgba(0,0,0,.7),0 10px 30px rgba(0,0,0,.45)}
+.rrOct{position:absolute;inset:4.5% 3%;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);background:radial-gradient(ellipse at 50% 45%,rgba(53,224,101,.16),rgba(10,24,14,.25) 60%,rgba(0,0,0,.35)),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px);border:2px solid rgba(53,224,101,.5)}
+.rrOctLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:rgba(234,255,239,.16);font-weight:900;letter-spacing:.18em;font-size:clamp(18px,5vw,34px);pointer-events:none;line-height:1.15}
+.rrHud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:6;pointer-events:none}
+.rrHud span{background:rgba(4,10,6,.78);border:1px solid #245c33;color:#c9f5d4;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.rrBanner{position:absolute;left:50%;top:16%;transform:translate(-50%,-8px) scale(.96);z-index:7;max-width:92%;text-align:center;background:rgba(4,14,7,.88);border:1px solid #35e065;color:#eaffef;border-radius:16px;padding:10px 16px;font-weight:900;letter-spacing:.04em;font-size:clamp(15px,4.4vw,24px);opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;box-shadow:0 0 26px rgba(53,224,101,.35)}
+.rrBanner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.rrBanner small{display:block;font-size:12px;color:#9fe8b2;font-weight:700;letter-spacing:.08em;margin-top:3px}
+.rrTok{position:absolute;width:78px;margin-left:-39px;margin-top:-34px;z-index:4;text-align:center;transition:left .85s ease,top .85s ease,opacity .5s ease;will-change:left,top}
+.rrTokIn{width:52px;height:52px;margin:0 auto;border-radius:50%;border:3px solid #35e065;background:#123d1d;color:#eaffef;display:grid;place-items:center;font-weight:900;font-size:16px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.55);animation:rrBob 1.6s ease-in-out infinite alternate}
+.rrTokIn img{width:100%;height:100%;object-fit:cover;display:block}
+.rrTok.mine .rrTokIn{border-color:#fff;box-shadow:0 0 0 3px rgba(53,224,101,.55),0 6px 16px rgba(0,0,0,.55)}
+.rrTokName{margin-top:3px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;line-height:1.1}
+.rrTokTeam{font-size:10px;color:#b9d8c0;text-shadow:0 1px 4px #000;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrStam{height:4px;background:rgba(255,255,255,.18);border-radius:99px;margin:3px 12px 0;overflow:hidden}
+.rrStam i{display:block;height:100%;background:#35e065;border-radius:99px;transition:width .6s ease}
+.rrTok.enter{animation:rrEnter .55s ease}
+.rrTok.lunge .rrTokIn{animation:rrLunge .38s ease}
+.rrTok.out{z-index:5}
+.rrTok.out .rrTokIn{animation:rrEject 1s ease forwards;border-color:#ff5a5a}
+.rrTok.winner{z-index:8}
+.rrTok.winner .rrTokIn{animation:rrWin 1s ease-in-out infinite alternate;border-color:#ffe066;box-shadow:0 0 34px rgba(255,224,102,.75)}
+@keyframes rrBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes rrEnter{from{transform:scale(.4);opacity:0}60%{transform:scale(1.18)}to{transform:scale(1);opacity:1}}
+@keyframes rrLunge{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-7deg)}100%{transform:scale(1)}}
+@keyframes rrEject{0%{transform:rotate(0) scale(1)}100%{transform:rotate(560deg) scale(.45)}}
+@keyframes rrWin{from{transform:scale(1.25)}to{transform:scale(1.42)}}
+.rrSpark{position:absolute;width:7px;height:7px;border-radius:2px;background:#35e065;z-index:9;pointer-events:none;animation:rrSpark 1.15s ease-out forwards}
+@keyframes rrSpark{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(320deg);opacity:0}}
+.rrFlash{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),transparent 60%);opacity:0;z-index:3;pointer-events:none;transition:opacity .12s ease}
+.rrFlash.on{opacity:1}
+.rrSimCtl{display:none;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rrSimCtl.on{display:flex}
+.rrSimCtl button{min-height:44px;border-radius:12px;border:1px solid #245c33;background:#0a160d;color:#eaffef;padding:8px 14px;font-weight:800;cursor:pointer}
+.rrSimCtl button[aria-pressed="true"]{background:#14532d;border-color:#35e065}
+@media(max-width:680px){.rrTok{width:64px;margin-left:-32px;margin-top:-30px}.rrTokIn{width:44px;height:44px}.rrTokName{font-size:10px}.rrModes button{flex:1 1 46%}}
+@media(prefers-reduced-motion:reduce){.rrTokIn{animation:none}.rrTok{transition:left .2s ease,top .2s ease}}
+</style>
+<script id="ff-rumble-sim">
+(function(){
+function $(id){return document.getElementById(id)}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* Modes strip, captain salary snake formats visible */
+function modesStrip(id){
+ var d=document.createElement('div');d.className='rrModes';d.id=id;d.setAttribute('aria-label','Game modes');
+ d.innerHTML=
+  '<button type="button" data-rrmode="team"><b>Captain 1.5x</b><span>Name your captain in your league team, his points count one and a half times</span></button>'
+ +'<button type="button" data-rrmode="salary"><b>Salary Cap</b><span>Budget format, build your four under $35,000</span></button>'
+ +'<button type="button" data-rrmode="snake"><b>Snake Draft</b><span>Redraft every card, lowest points drafts first</span></button>'
+ +'<button type="button" data-rrmode="bid"><b>Snake Bid</b><span>Auction, 100 bid points, first fight to last</span></button>'
+ +'<button type="button" data-rrmode="formats"><b>Formats</b><span>Dynasty, Redraft, Budget and Snake Bid explained</span></button>'
+ +'<button type="button" data-rrmode="rumble"><b>Royal Rumble</b><span>Watch the animated sim, winner takes the 1st pick</span></button>';
+ d.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-rrmode]'):null;if(!b)return;
+  var m=b.dataset.rrmode;
+  if(m==='rumble'){if(window.showTab)showTab('team');setTimeout(function(){var rb=document.querySelector('[data-hq="rumble"]');if(rb)rb.click();var p=$('hq-rumble');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},90);return}
+  if(window.showTab)showTab(m);
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+ return d;
+}
+var home=$('home');
+if(home&&!$('rrModesHome')){var act=home.querySelector('.bareActions');if(act)home.insertBefore(modesStrip('rrModesHome'),act);else home.appendChild(modesStrip('rrModesHome'))}
+var panel=$('hq-rumble');
+if(!panel)return;
+if(!$('rrModesLeague'))panel.insertBefore(modesStrip('rrModesLeague'),panel.firstChild);
+/* Arena stage */
+var oldArena=$('rrArena');if(oldArena)oldArena.style.display='none';
+var wrap=document.createElement('div');wrap.className='rrStageWrap';
+wrap.innerHTML='<div class="rrStage" id="rrStage" aria-live="polite"><div class="rrOct"></div><div class="rrOctLogo">FOF<br>RUMBLE</div><div class="rrFlash" id="rrFlash"></div>'
+ +'<div class="rrHud"><span id="rrHudAlive">Ready</span><span id="rrHudNext">Pick fighters, run it</span></div>'
+ +'<div class="rrBanner" id="rrBanner"></div><div id="rrToks"></div></div>'
+ +'<div class="rrSimCtl" id="rrSimCtl"><button type="button" id="rrPause">Pause</button>'
+ +'<button type="button" data-rrspeed="1" aria-pressed="true">1x</button><button type="button" data-rrspeed="2" aria-pressed="false">2x</button><button type="button" data-rrspeed="4" aria-pressed="false">4x</button>'
+ +'<button type="button" id="rrSkip">Skip to finish</button></div>'
+ +'<p class="note">Watch it live in the cage. Fighters enter one by one, eliminations fly, last fighter standing wins his team the 1st pick. First man out picks last.</p>';
+var feed=$('rrFeed');
+if(feed&&feed.parentNode)feed.parentNode.insertBefore(wrap,feed);else panel.appendChild(wrap);
+/*TL*/
+function rrTimeline(n,rand){
+ rand=rand||Math.random;
+ var entry=[],i;for(i=0;i<n;i++)entry.push(i);
+ for(i=entry.length-1;i>0;i--){var j=Math.floor(rand()*(i+1)),t=entry[i];entry[i]=entry[j];entry[j]=t}
+ var events=[],alive=[],next=0,out=[];
+ function enter(){var idx=entry[next++];alive.push(idx);events.push({type:'enter',i:idx,num:next})}
+ function elim(){
+  var vi=Math.floor(rand()*alive.length),victim=alive.splice(vi,1)[0];
+  var attacker=alive[Math.floor(rand()*alive.length)];
+  out.push(victim);
+  events.push({type:'elim',victim:victim,attacker:attacker,pick:n-out.length+1,left:alive.length});
+ }
+ enter();if(n>1)enter();
+ while(next<n||alive.length>1){
+  if(next<n&&(alive.length<=2||rand()<0.55))enter();
+  else if(alive.length>1)elim();
+  else enter();
+ }
+ return {events:events,winner:alive[0],out:out};
+}
+/*/TL*/
+window.__ffRumbleTimeline=rrTimeline;
+var LINES=["gets dumped over the top rope","eats a head kick and goes flying out","gets suplexed clean out of the cage","gets double teamed and tossed","walks into a spinning elbow, gone","gets armbarred and rolled out","hangs on the fence, then gets pried off","gets launched like a lawn dart"];
+var sim={running:false,paused:false,speed:1,timer:null,wander:null,events:[],step:0,entrants:[],toks:{},alive:{},out:[],winner:null};
+function feedLine(html){var f=$('rrFeed');if(!f)return;var li=document.createElement('li');li.innerHTML=html;f.insertBefore(li,f.firstChild);while(f.children.length>30)f.removeChild(f.lastChild)}
+function banner(main,sub,hold){
+ var b=$('rrBanner');if(!b)return;
+ b.innerHTML=esc(main)+(sub?'<small>'+esc(sub)+'</small>':'');
+ b.classList.add('show');
+ clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('show')},hold||1500);
+}
+function flash(){var f=$('rrFlash');if(!f)return;f.classList.add('on');setTimeout(function(){f.classList.remove('on')},140)}
+function hud(){
+ var aliveN=Object.keys(sim.alive).length;
+ var entered=sim.entrants.filter(function(e){return sim.toks[e.i]}).length;
+ $('rrHudAlive').textContent=sim.running?('In the cage: '+aliveN):'Ready';
+ $('rrHudNext').textContent=sim.running?('Entered '+entered+' of '+sim.entrants.length):'Pick fighters, run it';
+}
+function spot(){
+ for(var k=0;k<24;k++){
+  var x=14+Math.random()*72,y=16+Math.random()*68;
+  var cx=Math.abs(x-50)/50,cy=Math.abs(y-50)/50;
+  if(cx+cy<1.18)return{x:x,y:y};
+ }
+ return{x:50,y:50};
+}
+function initials(name){return name.split(/\s+/).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()}
+function makeTok(e){
+ var photos=window.FOF_FIGHTER_PHOTOS||{};
+ var d=document.createElement('div');
+ d.className='rrTok enter'+(e.mine?' mine':'');
+ d.style.left='-8%';d.style.top='50%';d.style.opacity='0';
+ var img=photos[e.fighter]?'<img alt="" src="'+photos[e.fighter]+'">':esc(initials(e.fighter));
+ d.innerHTML='<div class="rrTokIn">'+img+'</div><div class="rrTokName">'+esc(e.fighter.split(' ').slice(-1)[0])+'</div><div class="rrTokTeam">'+esc(e.team)+'</div><div class="rrStam"><i style="width:100%"></i></div>';
+ $('rrToks').appendChild(d);
+ sim.toks[e.i]=d;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  var s=spot();d.style.left=s.x+'%';d.style.top=s.y+'%';d.style.opacity='1';
+ })});
+ return d;
+}
+function moveTok(i,x,y,ms){
+ var d=sim.toks[i];if(!d)return;
+ if(ms)d.style.transitionDuration=(ms/1000)+'s';
+ d.style.left=x+'%';d.style.top=y+'%';
+}
+function wander(){
+ Object.keys(sim.alive).forEach(function(i){
+  if(Math.random()<0.75){var s=spot();moveTok(i,s.x,s.y,900)}
+ });
+}
+function sparks(x,y){
+ var stage=$('rrStage');if(!stage)return;
+ for(var i=0;i<26;i++){
+  var s=document.createElement('div');s.className='rrSpark';
+  s.style.left=x+'%';s.style.top=y+'%';
+  s.style.setProperty('--dx',(Math.random()*260-130)+'px');
+  s.style.setProperty('--dy',(Math.random()*220-150)+'px');
+  if(i%3===0)s.style.background='#ffe066';
+  stage.appendChild(s);
+  (function(el){setTimeout(function(){el.remove()},1250)})(s);
+ }
+}
+function entrantsFromPicks(){
+ var sels=document.querySelectorAll('[data-rrpick]'),seen={},out=[];
+ sels.forEach(function(sel,i){
+  var row=sel.closest('.rrRow'),team=row?row.querySelector('b').textContent.trim():('Team '+(i+1));
+  var v=sel.value;
+  if(seen[v]){var opts=Array.prototype.map.call(sel.options,function(o){return o.value});v=opts.filter(function(f){return !seen[f]})[0]||v;sel.value=v}
+  seen[v]=1;
+  out.push({i:i,team:team,fighter:v,mine:i===0});
+ });
+ return out;
+}
+function showOrder(order){
+ var r=$('rrResult');if(!r)return;
+ r.innerHTML='<h4>Draft order, locked by the Rumble</h4>'+order.map(function(o,i){
+  return '<div class="rrRow'+(i===0?' win':'')+'"><span class="rrPick">'+(i+1)+'</span><div style="flex:1"><b>'+esc(o.team)+'</b><div class="note">via '+esc(o.fighter)+(i===0?', last man standing':'')+'</div></div></div>';
+ }).join('');
+}
+function finish(instant){
+ clearInterval(sim.wander);sim.running=false;sim.paused=false;
+ $('rrSimCtl').classList.remove('on');
+ var w=sim.entrants[sim.winner];
+ Object.keys(sim.toks).forEach(function(i){
+  if(+i!==sim.winner&&sim.toks[i].parentNode)sim.toks[i].remove();
+ });
+ var tok=sim.toks[sim.winner];
+ if(tok){tok.classList.add('winner');moveTok(sim.winner,50,46,instant?10:700)}
+ if(!instant){sparks(50,42);setTimeout(function(){sparks(38,55)},350);setTimeout(function(){sparks(62,55)},650)}
+ banner(w.fighter+' wins the Rumble',w.team+' takes the 1st pick',3200);
+ feedLine('<b>'+esc(w.fighter)+'</b> stands alone. '+esc(w.team)+' takes the 1st pick.');
+ var order=[w].concat(sim.out.slice().reverse().map(function(i){return sim.entrants[i]}))
+  .map(function(e){return{team:e.team,fighter:e.fighter}});
+ try{localStorage.setItem('fof-rumble-order',JSON.stringify(order))}catch(e){}
+ sim.lastOrder=order;
+ showOrder(order);hud();
+ $('rrHudAlive').textContent='Winner: '+w.team;
+ $('rrHudNext').textContent='Draft order locked';
+ var run=$('rrRun');if(run)run.textContent='Run it again';
+}
+function doEvent(ev,instant){
+ if(ev.type==='enter'){
+  var e=sim.entrants[ev.i];
+  sim.alive[ev.i]=1;
+  if(instant){var d=makeTok(e);d.style.left='50%';d.style.top='50%';d.style.opacity='1'}
+  else{
+   makeTok(e);flash();
+   banner('Entrant #'+ev.num+': '+e.fighter,e.team,1300);
+   feedLine('Entrant #'+ev.num+', <b>'+esc(e.fighter)+'</b> for '+esc(e.team)+' storms the cage.');
+  }
+ }else{
+  var v=sim.entrants[ev.victim],a=sim.entrants[ev.attacker];
+  delete sim.alive[ev.victim];
+  sim.out.push(ev.victim);
+  var vtok=sim.toks[ev.victim],atok=sim.toks[ev.attacker];
+  if(instant){if(vtok)vtok.remove()}
+  else{
+   if(atok&&vtok){
+    atok.classList.remove('lunge');void atok.offsetWidth;atok.classList.add('lunge');
+    moveTok(ev.attacker,parseFloat(vtok.style.left)||50,parseFloat(vtok.style.top)||50,360);
+   }
+   setTimeout(function(){
+    flash();
+    if(vtok){
+     var x=parseFloat(vtok.style.left)||50,y=parseFloat(vtok.style.top)||50;
+     var dx=x-50,dy=y-50,m=Math.max(Math.abs(dx),Math.abs(dy),1);
+     vtok.classList.add('out');
+     moveTok(ev.victim,x+dx/m*62,y+dy/m*62,950);
+     vtok.style.opacity='0';
+     setTimeout(function(){if(vtok.parentNode)vtok.remove()},1050);
+    }
+    if(atok){var bar=atok.querySelector('.rrStam i');if(bar)bar.style.width=Math.max(25,(parseFloat(bar.style.width)||100)-18)+'%'}
+   },380/sim.speed);
+   var finalTwo=ev.left===1;
+   banner(v.fighter+' is out',v.team+' picks #'+ev.pick+(finalTwo?', final two next':''),1500);
+   feedLine('<b>'+esc(v.fighter)+'</b> ('+esc(v.team)+') '+LINES[Math.floor(Math.random()*LINES.length)]+' by '+esc(a.fighter)+'. Picks #'+ev.pick+'. '+ev.left+' left in the cage.');
+   if(ev.left===2)setTimeout(function(){banner('Final two','Winner takes the 1st pick',1600);feedLine('<b>Final two.</b> One fighter walks out with the 1st pick.')},900/sim.speed);
+  }
+ }
+ hud();
+}
+function schedule(){
+ if(!sim.running||sim.paused)return;
+ if(sim.step>=sim.events.length){sim.timer=setTimeout(function(){finish(false)},1100/sim.speed);return}
+ var ev=sim.events[sim.step];
+ var delay=ev.type==='enter'?1500:2300;
+ if(ev.type==='elim'&&ev.left===1)delay=3000;
+ sim.timer=setTimeout(function(){
+  if(!sim.running||sim.paused)return;
+  doEvent(ev,false);sim.step++;schedule();
+ },delay/sim.speed);
+}
+function start(){
+ var comm=$('rrComm');
+ if(comm&&comm.value==='off'){alert('Royal Rumble is off in commissioner option. Turn it on to run it.');return}
+ clearTimeout(sim.timer);clearInterval(sim.wander);
+ sim.entrants=entrantsFromPicks();
+ if(sim.entrants.length<2){alert('Pick at least two teams for the Rumble.');return}
+ var tl=rrTimeline(sim.entrants.length);
+ sim.events=tl.events;sim.winner=tl.winner;sim.step=0;sim.out=[];sim.alive={};sim.toks={};
+ sim.running=true;sim.paused=false;
+ $('rrToks').innerHTML='';$('rrFeed').innerHTML='';$('rrResult').innerHTML='';
+ $('rrSimCtl').classList.add('on');
+ $('rrPause').textContent='Pause';
+ banner('The Rumble begins',sim.entrants.length+' fighters, one 1st pick',1600);
+ feedLine('The cage door slams. '+sim.entrants.length+' teams, one 1st pick, fully random.');
+ hud();
+ sim.wander=setInterval(function(){if(sim.running&&!sim.paused)wander()},1150);
+ var stage=$('rrStage');if(stage)stage.scrollIntoView({behavior:'smooth',block:'center'});
+ schedule();
+}
+/* Replace old run and copy handlers */
+function rebind(id,fn){var b=$(id);if(!b)return;var c=b.cloneNode(true);b.parentNode.replaceChild(c,b);c.onclick=fn;return c}
+rebind('rrRun',start);
+rebind('rrCopy',function(){
+ var order=sim.lastOrder;
+ if(!order){try{order=JSON.parse(localStorage.getItem('fof-rumble-order')||'null')}catch(e){}}
+ if(!order||!order.length){alert('Run the Rumble first.');return}
+ var txt='FOF Fantasy Royal Rumble draft order:\n'+order.map(function(o,i){return (i+1)+'. '+o.team+' ('+o.fighter+')'}).join('\n');
+ if(navigator.clipboard)navigator.clipboard.writeText(txt);
+ alert('Draft order copied.');
+});
+var runBtn=$('rrRun');if(runBtn)runBtn.textContent='Run the Rumble, watch it live';
+$('rrPause').onclick=function(){
+ sim.paused=!sim.paused;
+ this.textContent=sim.paused?'Resume':'Pause';
+ if(sim.paused)clearTimeout(sim.timer);else schedule();
+};
+document.querySelectorAll('[data-rrspeed]').forEach(function(b){
+ b.onclick=function(){
+  sim.speed=+b.dataset.rrspeed;
+  document.querySelectorAll('[data-rrspeed]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ };
+});
+$('rrSkip').onclick=function(){
+ if(!sim.running)return;
+ clearTimeout(sim.timer);
+ while(sim.step<sim.events.length){doEvent(sim.events[sim.step],true);sim.step++}
+ finish(true);
+};
+hud();
 })();
 </script>
 
