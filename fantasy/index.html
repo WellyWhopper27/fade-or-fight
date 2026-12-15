@@ -1128,7 +1128,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v27'))return;sessionStorage.setItem('fof-fantasy-v27','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=28',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v28'))return;sessionStorage.setItem('fof-fantasy-v28','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -1140,13 +1140,28 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{
   var msg=document.getElementById('acctMsg'),pill=document.getElementById('acctPill'),pillBtn=document.getElementById('acctPillBtn');
   function setMsg(t,k){msg.textContent=t||'';msg.className='authmsg'+(k?' '+k:'');}
   function usernameOf(u){if(!u)return'Fan';var m=u.user_metadata||{};return m.username||m.user_name||(u.email?u.email.split('@')[0]:'Fan');}
-  function validateUsername(v){var u=String(v||'').trim();if(!u)return{ok:false,error:'Enter a username first.'};if(u.indexOf('@')!==-1)return{ok:false,error:'Use a username, not an email address.'};if(u.length<3||u.length>24)return{ok:false,error:'Username must be 3 to 24 characters.'};if(!/^[A-Za-z0-9_.]+$/.test(u))return{ok:false,error:'Username can only use letters, numbers, underscore and dot.'};var low=u.toLowerCase();if(low==='welly'||low==='gordo')return{ok:false,error:'That username is taken. Pick another one.'};return{ok:true,username:u};}
+  function validateUsername(v,own){var u=String(v||'').trim();if(!u)return{ok:false,error:'Enter a username first.'};if(u.indexOf('@')!==-1)return{ok:false,error:'Use a username, not an email address.'};if(u.length<3||u.length>24)return{ok:false,error:'Username must be 3 to 24 characters.'};if(!/^[A-Za-z0-9_.]+$/.test(u))return{ok:false,error:'Username can only use letters, numbers, underscore and dot.'};var low=u.toLowerCase();var ownLow=String(own||'').trim().toLowerCase();if((low==='welly'||low==='gordo')&&low!==ownLow)return{ok:false,error:'That username is taken. Pick another one.'};return{ok:true,username:u};}
+  function applyUsername(name){
+    if(!name)return;
+    window.__ffUsername=name;
+    var a=document.getElementById('acctUsername');if(a)a.textContent=name;
+    pill.innerHTML='Signed in as <b></b>';pill.querySelector('b').textContent=name;
+    var inp=document.getElementById('ffNewUsername');if(inp&&document.activeElement!==inp)inp.value=name;
+    try{window.dispatchEvent(new CustomEvent('ff-auth'));}catch(e){}
+  }
   function ensureProfile(user,hint){
     if(!client||!user)return;
     var username=hint||usernameOf(user),email=user.email||null;
     client.from('profiles').select('id,username,email').eq('id',user.id).maybeSingle().then(function(res){
       if(res.error)return;
-      if(res.data){if(res.data.username!==username||res.data.email!==email)client.from('profiles').update({username:username,email:email}).eq('id',user.id).then(function(){});return;}
+      if(res.data&&res.data.username){
+        var siteName=res.data.username;
+        applyUsername(siteName);
+        if(res.data.email!==email)client.from('profiles').update({email:email}).eq('id',user.id).then(function(){});
+        if(usernameOf(user)!==siteName)client.auth.updateUser({data:{username:siteName}}).then(function(r){if(r.data&&r.data.user)currentUser=r.data.user;applyUsername(siteName);});
+        return;
+      }
+      if(res.data){client.from('profiles').update({username:username,email:email}).eq('id',user.id).then(function(){});applyUsername(username);return;}
       client.from('profiles').insert({id:user.id,email:email,username:username}).then(function(){});
     });
   }
@@ -1161,6 +1176,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{
       document.getElementById('acctEmail').textContent=user.email||'';
       pill.innerHTML='Signed in as <b></b>';pill.querySelector('b').textContent=name;
       pillBtn.textContent='My account';
+      var inp=document.getElementById('ffNewUsername');if(inp)inp.value=name;
+      if(/taken/i.test(msg.textContent||''))setMsg('');
       ensureProfile(user);
       loadEntry();
     }else{
@@ -1223,7 +1240,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{
   };
   document.getElementById('ffUsernameForm').addEventListener('submit',function(e){
     e.preventDefault();if(!client||!currentUser)return;
-    var checked=validateUsername(document.getElementById('ffNewUsername').value);
+    var ownName=window.__ffUsername||usernameOf(currentUser);var checked=validateUsername(document.getElementById('ffNewUsername').value,ownName);var wasSame=checked.ok&&checked.username.toLowerCase()===String(ownName).toLowerCase();
     if(!checked.ok){setMsg(checked.error,'err');return;}
     var btn=document.getElementById('ffUsernameBtn');btn.disabled=true;setMsg('Saving username...');
     client.from('profiles').upsert({id:currentUser.id,email:currentUser.email||null,username:checked.username},{onConflict:'id'}).then(function(res){
@@ -1231,7 +1248,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27',{
       client.auth.updateUser({data:{username:checked.username}}).then(function(r){
         btn.disabled=false;
         if(r.data&&r.data.user)currentUser=r.data.user;
-        render(currentUser);setMsg('Username changed to '+checked.username+'.','ok');
+        render(currentUser);setMsg(wasSame?'That is already your username, '+checked.username+'. You are signed in with your website account.':'Username changed to '+checked.username+'.','ok');
       });
     });
   });
