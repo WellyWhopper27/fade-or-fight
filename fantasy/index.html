@@ -1955,7 +1955,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=39',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=40',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -6356,4 +6356,193 @@ nav#bnav{height:72px!important;max-height:72px!important;top:auto!important;bord
 @media(max-width:680px){header{padding:16px 14px 2px}header .logo{width:52px;height:52px}main{padding:8px 12px 112px}.bareActions{grid-template-columns:1fr}.bareBtn{min-height:92px;padding:19px}.hero{padding:24px 20px}nav{border-radius:24px}.lotteryBall{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.lotteryBall{animation:none}html{scroll-behavior:auto}}
 </style>
+<style id="ff20-css">
+/* Daniel 20 list: iPhone first, clean, less scroll, hide clutter */
+:root{--ff20line:rgba(120,255,170,.16);--ff20card:linear-gradient(160deg,rgba(24,44,30,.92),rgba(7,13,9,.96));--ff20mut:#a9b8aa}
+html{scroll-behavior:smooth}body{background:radial-gradient(900px 520px at 50% -120px,rgba(46,230,107,.20),transparent 62%),#050805}
+main{max-width:860px;padding-bottom:118px}section.active{animation:ff20in .22s ease both}@keyframes ff20in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hqcard,.card,.panel,.authcard{border-color:var(--ff20line)!important;background:var(--ff20card)!important;border-radius:24px!important;box-shadow:0 18px 44px rgba(0,0,0,.34)}
+#team .subnav,#team .slChips{display:none!important}
+#team .hqbar{position:sticky;top:0;z-index:30;background:rgba(5,10,6,.88);backdrop-filter:blur(18px);border:1px solid var(--ff20line);border-radius:24px;padding:14px;margin-bottom:10px}
+#team .hqbar h2{margin:2px 0;font-size:clamp(1.55rem,7vw,2.3rem);letter-spacing:-.035em}
+#hqBackLeagues{display:none!important}.hqstats{gap:8px}.hqstat{border-radius:18px!important;padding:10px 8px!important}
+.slTabs{top:8px!important;border:1px solid var(--ff20line);border-radius:999px;padding:5px!important;background:rgba(5,11,7,.92)!important}
+.slTabs button{min-height:48px;border-radius:999px;border-bottom:0!important}.slTabs button[aria-selected=true]{background:#2ee66b;color:#031207!important;text-shadow:none}
+.ff20Dock{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
+.ff20Dock button{min-height:52px;border-radius:17px;border:1px solid var(--ff20line);background:rgba(255,255,255,.045);color:#eaffef;font:inherit;font-weight:900;font-size:.82rem;cursor:pointer;padding:7px 3px}
+.ff20Dock button.on{background:#2ee66b;color:#031207}.ff20Dock button span{display:block;font-size:1.05rem;line-height:1}
+.ff20Back{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1px solid var(--ff20line);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:900;cursor:pointer;margin:2px 0 12px}
+.ff20Hero{border:1px solid rgba(46,230,107,.38);background:radial-gradient(520px 220px at 15% 0,rgba(46,230,107,.24),transparent 62%),var(--ff20card);border-radius:26px;padding:18px;margin:12px 0}
+.ff20Hero h3{margin:3px 0 6px;font-size:1.55rem;letter-spacing:-.03em}.ff20Hero p{color:var(--ff20mut);line-height:1.5;margin:0}
+.ff20Grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.ff20Stat{border:1px solid var(--ff20line);border-radius:18px;padding:12px;background:rgba(0,0,0,.24)}
+.ff20Stat b{display:block;color:#2ee66b;font-size:1.25rem}.ff20Stat span{color:var(--ff20mut);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.ff20Actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.ff20Actions button{min-height:52px;border-radius:999px;border:1px solid var(--ff20line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:950;cursor:pointer}
+.ff20Actions button.primary{background:#2ee66b;color:#031207;border-color:#2ee66b}
+.ff20Setup{display:none}.ff20Setup.open{display:block}.ff20SetupGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.ff20SetupItem{border:1px solid var(--ff20line);border-radius:18px;padding:13px;background:rgba(0,0,0,.22)}.ff20SetupItem b{display:block}.ff20SetupItem span{color:var(--ff20mut);font-size:.9rem;line-height:1.45}
+.ff20Gear{width:48px;height:48px;border-radius:50%;border:1px solid var(--ff20line);background:rgba(255,255,255,.05);color:#fff;font-size:1.15rem;cursor:pointer;flex:none}
+.ff20LeagueTop{display:flex;align-items:center;gap:10px}.ff20LeagueTop>div{flex:1;min-width:0}
+#ffMiniChatBar,.slChatBar{display:none!important}
+body.ff20-matchup #ffMiniChatBar.show{display:flex!important;position:sticky!important;left:auto;right:auto;bottom:92px;margin:12px 0 4px}
+body.ff20-matchup .slChatBar{display:flex!important;position:sticky!important;bottom:92px;z-index:40;margin-top:12px}
+.ff20SheetWrap{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);padding:10px}
+.ff20SheetWrap.open{display:flex}.ff20Sheet{width:min(640px,100%);max-height:88vh;overflow:auto;border:1px solid rgba(46,230,107,.42);border-radius:28px;background:linear-gradient(165deg,#14261a,#070d09 68%);padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.65);animation:ff20up .24s ease both}
+@keyframes ff20up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.ff20SheetHead{display:flex;gap:12px;align-items:flex-start}.ff20SheetHead h3{margin:2px 0;font-size:1.8rem;letter-spacing:-.035em}.ff20SheetHead p{color:var(--ff20mut);margin:0;line-height:1.45}
+.ff20Close{margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--ff20line);background:rgba(255,255,255,.05);color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+.ff20Vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:16px 0}.ff20VsBox{border:1px solid var(--ff20line);border-radius:20px;padding:14px;text-align:center;background:rgba(0,0,0,.24)}
+.ff20VsBox b{display:block;color:#2ee66b;font-size:1.55rem}.ff20VsBox span{color:var(--ff20mut);font-size:.82rem;font-weight:800}
+.ff20Track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ff20Track div{border:1px solid var(--ff20line);border-radius:16px;padding:11px 6px;text-align:center;background:rgba(255,255,255,.035)}
+.ff20Track b{display:block;color:#2ee66b}.ff20Track span{color:var(--ff20mut);font-size:.72rem;font-weight:850;text-transform:uppercase}
+.ff20Last5{display:grid;gap:8px;margin-top:14px}.ff20Last5 div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:9px;color:#dbe6dc}.ff20Last5 b{color:#2ee66b}
+.ff20Edge{display:inline-flex;margin-top:8px;border:1px solid rgba(46,230,107,.35);background:rgba(46,230,107,.09);color:#b9f4c9;border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:900}
+#hq-trades .hqgrid{grid-template-columns:1fr 1fr}.ffTradeCentre,.ff20TradeClean{border-radius:22px!important}
+.ff20Collapse{border:1px solid var(--ff20line);border-radius:20px;padding:4px 14px;margin:12px 0;background:rgba(0,0,0,.2)}.ff20Collapse summary{min-height:52px;display:flex;align-items:center;font-weight:950;cursor:pointer;color:#2ee66b}
+.ff20WaiverHero{border-color:rgba(46,230,107,.45)!important}
+.ff20Hide{display:none!important}
+.dbrow,.slProw,.rrow{border-radius:18px}
+@media(max-width:680px){main{padding:8px 10px 112px}.ff20Grid{grid-template-columns:repeat(3,1fr)}.ff20SetupGrid{grid-template-columns:1fr}.ff20Track{grid-template-columns:repeat(2,1fr)}
+#team .hqbar{display:block}.hqstats{grid-template-columns:repeat(3,1fr)!important}.ff20Dock{grid-template-columns:repeat(5,1fr)}.ff20Dock button{font-size:.72rem}
+#hq-trades .hqgrid{grid-template-columns:1fr}.ff20Sheet{padding:17px;border-radius:26px 26px 20px 20px}}
+@media(min-width:900px){main{max-width:980px}.ff20SetupGrid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){section.active,.ff20Sheet{animation:none}html{scroll-behavior:auto}}
+</style>
+<div class="ff20SheetWrap" id="ff20FighterWrap" aria-hidden="true"><div class="ff20Sheet" role="dialog" aria-modal="true" aria-labelledby="ff20FighterName">
+<div class="ff20SheetHead"><div><p class="eyebrow">FIGHTER POPUP</p><h3 id="ff20FighterName">Fighter</h3><p id="ff20FighterSub">Track record and Dallas projection.</p></div><button type="button" class="ff20Close" id="ff20FighterClose" aria-label="Close fighter popup">×</button></div>
+<div class="ff20Vs"><div class="ff20VsBox"><span>PROJECTED</span><b id="ff20FighterProj">--</b><span id="ff20FighterEdge">Dallas Jan 16</span></div><div><b>VS</b></div><div class="ff20VsBox"><span id="ff20OppName">Opponent</span><b id="ff20OppProj">--</b><span>Opponent projection</span></div></div>
+<div class="ff20Track" id="ff20Track"><div><b>--</b><span>5yr points</span></div><div><b>--</b><span>Pts / fight</span></div><div><b>--</b><span>Last 5 avg</span></div><div><b>--</b><span>Fights</span></div></div>
+<div class="ff20Last5" id="ff20Last5"><div><span>Loading track record...</span><b></b></div></div>
+<div class="ff20Actions"><button type="button" class="primary" id="ff20FullProfile">Full track record</button><button type="button" id="ff20Compare">Fighter vs fighter</button></div>
+</div></div>
+<script id="ff20-list">
+(function(){"use strict";
+function $(id){return document.getElementById(id)} function q(s,r){return (r||document).querySelector(s)} function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+var PAIRS=[['Yair Rodriguez','Steve Garcia'],['Daniel Rodriguez','Roberto Soldic'],['Geoff Neal','Chris Curtis'],['Chidi Njokuani','Ignacio Bahamondes'],['Ryan Spann','Louie Sutherland'],['Kennedy Nzechukwu','Elisha Ellison'],['Gilbert Urbina','Robert Valentin'],['Alden Coria','Michael Aljarouj'],['Carlos Diego Ferreira','MarQuel Mederos'],['Magomed Zaynukov','Piero Guaylupo'],['John Garza','Toshiomi Kazama'],['Steven Asplund','Gokhan Saricam'],['Sam Hughes','Karolina Kowalkiewicz']];
+var OPP={},NAMES=[];PAIRS.forEach(function(p){OPP[p[0]]=p[1];OPP[p[1]]=p[0];NAMES.push(p[0],p[1])});
+function projMap(){var o={};qa('#projections .proj summary').forEach(function(s){var n=s.querySelector('span'),b=s.querySelector('b');if(!n||!b)return;var m=b.textContent.match(/-?\d+(?:\.\d+)?/);o[n.textContent.trim()]=m?parseFloat(m[0]):null});return o}
+var PROJ=projMap();
+function activeLeague(){var id=localStorage.getItem('fof-fantasy-active-league')||'';var g=ls('fof-fantasy-leagues-v1',{});var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f)return f;
+ if(/^official-/.test(id))return{id:id,name:'FOF Official '+id.replace('official-',''),format:id.replace('official-','')};
+ var meta=($('ovLeagueMeta')||{}).textContent||'';var fmt=/dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':/snake.?bid/i.test(meta)?'snake-bid':/redraft/i.test(meta)?'redraft':'redraft';
+ return{id:id,name:($('ovLeagueName')||{}).textContent||'Your league',format:fmt}}
+function format(){var l=activeLeague();return String(l.format||'redraft').toLowerCase()}
+function isBudget(){return format()==='budget'||($('salary')&&$('salary').classList.contains('active'))}
+function panel(){var p=q('#team .hqpanel.active');return p?p.id.replace('hq-',''):''}
+function goPanel(name){if(window.showTab)showTab('team');setTimeout(function(){var b=q('[data-sltab="'+(name==='matchup'?'match':name==='roster'?'team':name==='players'?'players':name==='standings'?'league':'')+'"]');
+ if(b){b.click()}else{var h=q('[data-hq="'+name+'"]');if(h)h.click()}window.scrollTo({top:0,behavior:'smooth'});sync()},60)}
+function goTab(id){if(window.showTab)showTab(id);window.scrollTo({top:0,behavior:'smooth'});setTimeout(sync,60)}
+/* 1 salary only budget */
+function scrubSalary(root){if(isBudget())return;var scope=root||document.body;if(!scope)return;
+ var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return NodeFilter.FILTER_REJECT;
+  if(p.closest&&p.closest('#salary,#formats,.ff20Setup'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var t=n.nodeValue;var nt=t.replace(/\s*[·•|]\s*\$\d{1,2},\d{3}\b/g,'').replace(/\$\d{1,2},\d{3}\b/g,'').replace(/salary value/gi,'projection').replace(/sort by projection, salary or value/gi,'sort by projection').replace(/cheap prelim sleepers can beat expensive stars/gi,'prelim sleepers can beat the stars');
+  if(nt!==t)n.nodeValue=nt});
+ qa('#pSort option[value="salary"],#pSort option[value="value"]').forEach(function(o){o.hidden=true;o.disabled=true});
+ var ps=$('pSort');if(ps&&(ps.value==='salary'||ps.value==='value'))ps.value='proj';
+}
+/* 3 setup page, small gear */
+function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=document.createElement('div');d.id='ff20Setup';d.className='ff20Hero ff20Setup';
+ d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
+ var tabs=q('.slTabs',team);team.insertBefore(d,tabs||team.children[1]||null);
+ $('ff20EditSettings').onclick=function(){var b=$('hqOpenSettings');if(b)b.click();setTimeout(function(){var p=$('hq-settings');if(p)p.scrollIntoView({behavior:'smooth'})},100)};
+ $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};
+ d.querySelector('[data-ff20-back]').onclick=function(){closeSetup();goPanel('standings')};
+}
+function renderSetup(){ensureSetup();var l=activeLeague(),f=format();$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
+ var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
+ dynasty:['Dynasty','Own 12, start 4, bench 8, temporary slot every card.','Waivers: activity and fight plans matter, 3 pickups a card, $1000 FAAB a month.'],
+ budget:['Budget','Build 4 under the $35,000 salary cap. Salary shows only in this model.','Waivers: salary cap swaps only, stay under $35,000.'],
+ 'snake-bid':['Snake Bid','Auction first fight to last fight, 100 bid points.','Waivers: leftover bid points and unsold fighters, no salary cap.']}[f]||[];
+ $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Draft order','Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring','Locked FOF scoring. Captain 1.5x. Small scoring strip stays in league and draft.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+}
+function openSetup(){renderSetup();var d=$('ff20Setup');if(d){d.classList.add('open');d.scrollIntoView({behavior:'smooth',block:'start'})}}
+function closeSetup(){var d=$('ff20Setup');if(d)d.classList.remove('open')}
+/* 8/13/19 league dock, waivers easy, redirects */
+function ensureDock(){var team=$('team');if(!team||$('ff20Dock'))return;var d=document.createElement('div');d.id='ff20Dock';d.className='ff20Dock';d.setAttribute('aria-label','League shortcuts');
+ d.innerHTML=[['matchup','◉','Matchup'],['roster','▦','Team'],['players','♟','Fighters'],['waivers','＋','Waivers'],['trades','⇄','Trades']].map(function(x){return '<button type="button" data-ff20-panel="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');
+ var tabs=q('.slTabs',team);if(tabs&&tabs.nextSibling)team.insertBefore(d,tabs.nextSibling);else team.appendChild(d);
+ d.addEventListener('click',function(e){var b=e.target.closest('[data-ff20-panel]');if(b)goPanel(b.dataset.ff20Panel)});
+ var head=q('.slHead',team);if(head&&!$('ff20Gear')){var g=document.createElement('button');g.type='button';g.id='ff20Gear';g.className='ff20Gear';g.setAttribute('aria-label','League setup and settings');g.textContent='⚙';g.onclick=openSetup;head.appendChild(g)}
+ var waiverBtn=q('[data-slgo="waivers"]',team);if(waiverBtn){waiverBtn.textContent='＋';waiverBtn.title='Waiver wire';waiverBtn.setAttribute('aria-label','Waiver wire, upcoming card')}
+}
+function ensureBacks(){qa('main section').forEach(function(sec){if(sec.id==='home'||sec.querySelector(':scope > .ff20Back'))return;var b=document.createElement('button');b.type='button';b.className='ff20Back';b.textContent='‹ Back';b.onclick=function(){if(sec.id==='team')goTab('leagues');else goTab('home')};sec.insertBefore(b,sec.firstChild)})}
+/* 2 draft board separate summary */
+function ensureDraftBoard(){var sec=$('draftboard');if(!sec||$('ff20DraftHero'))return;var d=document.createElement('div');d.id='ff20DraftHero';d.className='ff20Hero';
+ var top=NAMES.filter(function(n){return PROJ[n]!=null}).sort(function(a,b){return PROJ[b]-PROJ[a]}).slice(0,4);var total=top.reduce(function(a,n){return a+PROJ[n]},0);
+ d.innerHTML='<p class="eyebrow">SEPARATE DRAFT BOARD</p><h3>ADP and projected matchup points</h3><p>ADP is the projected average drafted place. Matchup points are the Dallas projection, with the head to head edge against his opponent. Tap any fighter for a popup track record, no long scroll.</p><div class="ff20Grid"><div class="ff20Stat"><b>'+total.toFixed(2)+'</b><span>Top 4 proj</span></div><div class="ff20Stat"><b>26</b><span>Dallas fighters</span></div><div class="ff20Stat"><b>ADP</b><span>Avg draft place</span></div></div><div class="ff20Actions"><button type="button" class="primary" data-ff20-go="mockdraft">Mock draft</button><button type="button" data-ff20-panel="draft">League draft room</button></div>';
+ var seg=q('.dbseg',sec);sec.insertBefore(d,seg||sec.children[2]||null);
+ d.addEventListener('click',function(e){var g=e.target.closest('[data-ff20-go]');if(g)goTab(g.dataset.ff20Go);var p=e.target.closest('[data-ff20-panel]');if(p)goPanel(p.dataset.ff20Panel)});
+}
+function decorateDraftRows(){qa('#dbRows > *').forEach(function(row){if(row.dataset.ff20)return;var text=row.textContent||'';var name=NAMES.filter(function(n){return text.indexOf(n)>-1})[0];if(!name)return;row.dataset.ff20='1';
+ var opp=OPP[name],edge=(PROJ[name]!=null&&PROJ[opp]!=null)?PROJ[name]-PROJ[opp]:null;var host=q('.dbwho,.mdWho',row)||row;var s=document.createElement('span');s.className='ff20Edge';
+ s.textContent='Matchup proj '+(PROJ[name]==null?'N/A':PROJ[name].toFixed(2))+' vs '+opp+' '+(PROJ[opp]==null?'N/A':PROJ[opp].toFixed(2))+(edge==null?'':' · '+(edge>=0?'+':'')+edge.toFixed(2)+' edge');host.appendChild(s)})}
+/* 9 waiver format */
+function waiverFormat(){var card=q('#hq-waivers .hqcard');if(!card)return;var f=format();var hero=$('ff20WaiverHero');
+ if(!hero){hero=document.createElement('div');hero.id='ff20WaiverHero';hero.className='ff20Hero ff20WaiverHero';card.insertBefore(hero,card.children[1]||null)}
+ var copy={redraft:['Redraft waiver wire, Dallas Jan 16','This week only. Prelim and early prelim fighters, 3 pickups, $1000 FAAB a month. Suggested bids are priced off projection.'],
+ dynasty:['Dynasty waiver wire, build for the year','Own 12, start 4, bench 8. Pickups are about activity, fight plans and who actually fights, plus the temporary slot. 3 pickups a card, $1000 FAAB a month.'],
+ budget:['Budget waiver wire, salary cap swaps','Budget model only. Swap fighters only if the new four stays under $35,000. Salary is shown here because this is the budget model.'],
+ 'snake-bid':['Snake Bid waiver wire','Unsold and leftover fighters after the auction. Bid points carry the model, no salary cap and no FAAB salary prices.']}[f]||[];
+ var html='<p class="eyebrow">WAIVERS, UPCOMING CARD</p><h3>'+esc(copy[0]||'Waiver wire')+'</h3><p>'+esc(copy[1]||'')+'</p><div class="ff20Actions"><button type="button" class="primary" data-ff20-claim>Make a claim</button><button type="button" data-ff20-panel="players">View fighters</button></div>';
+ if(hero._h!==html){hero.innerHTML=html;hero._h=html;hero.querySelector('[data-ff20-claim]').onclick=function(){var s=$('hqWaiverAdd');if(s){s.focus();s.scrollIntoView({behavior:'smooth',block:'center'})}};
+  hero.querySelector('[data-ff20-panel]').onclick=function(){goPanel('players')}}
+ qa('#hq-roster .hqcard').forEach(function(c){if(/Temporary slot/i.test(c.textContent))c.classList.toggle('ff20Hide',f!=='dynasty')});
+ var imp=$('hqImport');if(imp)imp.classList.toggle('ff20Hide',f!=='budget');
+}
+/* 15 trade clean */
+function tradeClean(){var card=q('#hq-trades .hqcard');if(!card||card.dataset.ff20)return;card.dataset.ff20='1';
+ var grid=q('.hqgrid',card),btn=$('hqPropose');if(grid&&btn){var det=document.createElement('details');det.className='ff20Collapse';det.innerHTML='<summary>New trade offer</summary>';grid.parentNode.insertBefore(det,grid);det.appendChild(grid);var wrap=btn.closest('.actions')||btn;det.appendChild(wrap)}
+ var note=q('.note',card);if(note)note.textContent='Open offers first. Tap a member, send an offer, counter or message from the same clean list.';
+}
+/* 4/6/7 matchup */
+function matchupClean(){var p=$('hq-matchup');if(!p)return;var old=$('hqMatchup'),bar=q('.projbar',p),prob=$('hqWinProb');
+ if(q('#slMatchHome .ffMuTrack,#slMatchHome .slMu',p)){[old,bar,prob].forEach(function(x){if(x)x.classList.add('ff20Hide')})}
+ if(!$('ff20MatchHero')){var d=document.createElement('div');d.id='ff20MatchHero';d.className='ff20Hero';d.innerHTML='<p class="eyebrow">WEEKLY MATCHUP</p><h3>Head to head projections</h3><p>Your matchup is first. Swipe sideways or tap the dots to rotate through every league mate matchup, starter by starter.</p>';var card=q('.hqcard',p);if(card)card.insertBefore(d,card.children[1]||null)}
+ var st=ls('fof-fantasy-team-v1',{});var done=st.starters&&st.starters.length>=4;var key='ff20-matchup-seen-'+(localStorage.getItem('fof-fantasy-active-league')||'league');
+ if(done&&!sessionStorage.getItem(key)&&/Draft complete|Your four are set/i.test(document.body.textContent)){sessionStorage.setItem(key,'1');setTimeout(function(){goPanel('matchup')},350)}
+}
+/* 5/20 fighter popup */
+var histLoading=false;
+function loadHist(cb){if(window.FOF_HISTORY&&window.FOF_HISTORY.rows)return cb();if(histLoading){var t=setInterval(function(){if(window.FOF_HISTORY&&window.FOF_HISTORY.rows){clearInterval(t);cb()}},120);return}
+ histLoading=true;var s=document.createElement('script');s.src='history-data.js';s.onload=function(){histLoading=false;cb()};s.onerror=function(){histLoading=false;cb()};document.head.appendChild(s)}
+function openFighter(name){if(!name)return;var wrap=$('ff20FighterWrap');$('ff20FighterName').textContent=name;var opp=OPP[name]||'Opponent TBA';
+ $('ff20FighterSub').textContent=(opp==='Opponent TBA'?'Track record and projection.':'Dallas Jan 16 vs '+opp+'. Tap full track record for every fight.');
+ $('ff20FighterProj').textContent=PROJ[name]==null?'N/A':PROJ[name].toFixed(2);$('ff20OppName').textContent=opp;$('ff20OppProj').textContent=PROJ[opp]==null?'N/A':PROJ[opp].toFixed(2);
+ var edge=(PROJ[name]!=null&&PROJ[opp]!=null)?PROJ[name]-PROJ[opp]:null;$('ff20FighterEdge').textContent=edge==null?'Projection edge TBA':(edge>=0?'+':'')+edge.toFixed(2)+' head to head edge';
+ $('ff20Track').innerHTML='<div><b>--</b><span>5yr points</span></div><div><b>--</b><span>Pts / fight</span></div><div><b>--</b><span>Last 5 avg</span></div><div><b>--</b><span>Fights</span></div>';
+ $('ff20Last5').innerHTML='<div><span>Loading track record...</span><b></b></div>';wrap.classList.add('open');wrap.setAttribute('aria-hidden','false');
+ $('ff20FullProfile').onclick=function(){closeFighter();if(window.FOF_PROFILE)FOF_PROFILE(name)};
+ $('ff20Compare').onclick=function(){closeFighter();goTab('players');setTimeout(function(){var a=$('cmpA'),b=$('cmpB');if(a&&b&&OPP[name]){a.value=name;b.value=OPP[name];a.dispatchEvent(new Event('change',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}))}},120)};
+ loadHist(function(){if($('ff20FighterName').textContent!==name)return;var rows=(window.FOF_HISTORY&&window.FOF_HISTORY.rows||[]).filter(function(r){return r[1]===name}).sort(function(a,b){return b[0]<a[0]?-1:1});
+  if(!rows.length){$('ff20Last5').innerHTML='<div><span>No UFC track record in the 5 year data yet. Projection stays N/A, never zero.</span><b></b></div>';return}
+  var total=rows.reduce(function(a,r){return a+(+r[6]||0)},0),last=rows.slice(0,5),l5=last.reduce(function(a,r){return a+(+r[6]||0)},0)/last.length;
+  $('ff20Track').innerHTML=[[total.toFixed(2),'5yr points'],[(total/rows.length).toFixed(2),'Pts / fight'],[l5.toFixed(2),'Last 5 avg'],[rows.length,'Fights']].map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+  $('ff20Last5').innerHTML=last.map(function(r){return '<div><span>'+esc(r[0])+' vs '+esc(r[2])+' · '+esc(r[3]||'')+' R'+esc(r[5]||'')+'</span><b>'+(+r[6]).toFixed(2)+'</b></div>'}).join('')});
+}
+function closeFighter(){var w=$('ff20FighterWrap');w.classList.remove('open');w.setAttribute('aria-hidden','true')}
+$('ff20FighterClose').onclick=closeFighter;$('ff20FighterWrap').addEventListener('click',function(e){if(e.target===this)closeFighter()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFighter()});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-fighter],[data-slprofile],[data-hqact="profile"],.mdWho button,#hqStarters .rrow b,#hqBench .rrow b,#dbRows .dbwho button,#dbRows [data-dbfighter]'):null;if(!t)return;
+ var name=t.dataset.fighter||t.dataset.slprofile||t.dataset.name||t.dataset.dbfighter||t.textContent.trim();name=NAMES.filter(function(n){return name===n||name.indexOf(n)>-1})[0]||name;
+ if(name&&name.length>2){e.preventDefault();e.stopPropagation();openFighter(name)}},true);
+/* 3 redirect after create: invite open goes setup first */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#wizOpenBtn')){setTimeout(function(){goTab('team');openSetup()},180)}},true);
+/* 14 chat only matchup, 17 hide useless */
+function sync(){ensureDock();ensureBacks();ensureDraftBoard();decorateDraftRows();waiverFormat();tradeClean();matchupClean();scrubSalary();
+ var matchPanel=$('hq-matchup');if(matchPanel){['ffMiniChatBar','ffMiniChatSheet'].forEach(function(id){var el=$(id);if(el&&el.parentNode!==matchPanel)matchPanel.appendChild(el)});qa('.slChatBar').forEach(function(el){if(el.parentNode!==matchPanel)matchPanel.appendChild(el)})}
+ var inTeam=$('team')&&$('team').classList.contains('active');var isMatch=inTeam&&panel()==='matchup';document.body.classList.toggle('ff20-matchup',!!isMatch);
+ qa('#ff20Dock button').forEach(function(b){b.classList.toggle('on',b.dataset.ff20Panel===panel())});
+ qa('.leagueTools,.iaTools').forEach(function(x){x.classList.add('ff20Hide')});
+ var tools=qa('#team .hqcard').filter(function(c){return /^League tools/i.test((q('h3',c)||{}).textContent||'')});tools.forEach(function(c){c.classList.add('ff20Hide')});
+}
+var timer=null;function queueSync(){clearTimeout(timer);timer=setTimeout(sync,90)}
+new MutationObserver(queueSync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('click',function(){setTimeout(sync,80)},true);
+window.FOF_20={sync:sync,openFighter:openFighter,openSetup:openSetup,format:format,proj:PROJ};
+sync();setTimeout(sync,400);setTimeout(sync,1200);
+})();
+</script>
 </body></html>
