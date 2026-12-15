@@ -84,8 +84,8 @@
   .snap-chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3a2a;background:var(--black-2)}
   .snap-chip strong{color:var(--green-bright)}
 
-  .dallas-hero-banner{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center 38%;border:2px solid var(--green-bright);border-radius:14px;margin:14px 0 18px;background:#050a06}
-@media (max-width:680px){.dallas-hero-banner{max-height:210px;border-radius:10px}}
+  .dallas-hero-banner{display:block;width:min(100%,960px);height:auto;aspect-ratio:1200/630;object-fit:contain;border:2px solid var(--green-bright);border-radius:14px;margin:14px auto 22px;background:#050a06}
+@media (max-width:680px){.dallas-hero-banner{width:100%;border-radius:10px;margin:12px auto 18px}}
   /* Hero headline rotation — cycles what the site offers, back to the tally */
   .hero-rot{cursor:pointer}
   .hero-rot h1,.hero-rot p{transition:opacity .3s ease}
@@ -3882,7 +3882,6 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var rot = document.getElementById('heroRot'), head = document.getElementById('heroHead'), sub = document.getElementById('heroSub');
     if(!rot || !head || !sub) return;
     var slides = [
-      { head:'Dallas is set.<br><em>Rodriguez vs Garcia.</em>', sub:'The Jan 16, 2027 Dallas launch card is set. Yair Rodriguez vs Steve Garcia opens the new year, 13 fights on the card.', go:'news' },
       { head:'New rules.<br><em>Winner worth 3.</em>', sub:'New scoring from Dallas: winner 3, method 1, round 1. Exact pick 5, exact underdog 6 with bonuses.', go:'how' },
       { head:'Bonus points<br><em>are live.</em>', sub:'Plus 0.5 for an underdog win, decided by the betting odds at pick lock, and plus 0.5 for a clean sweep on one fight.', go:'how' },
       { head:'Weekly, monthly<br><em>and yearly winners.</em>', sub:'The point system tracks weekly, monthly and yearly winners. Every card counts toward the month and the year.', go:'board' },
@@ -3891,7 +3890,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
       { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' }
     ];
-    var i = 7, timer = null;
+    var i = 6, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function show(n){
       i = n;
