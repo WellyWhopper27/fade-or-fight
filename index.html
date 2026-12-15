@@ -1290,6 +1290,7 @@
       </div>
     </div>
     <nav class="top-links" aria-label="Community links">
+      <a href="fantasy/">FOF Fantasy Sign Up</a>
       <a href="#pickems" class="submit-cta" data-goto-sheet>Submit Picks</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
@@ -4020,7 +4021,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
       { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' },
       { head:'Get the app.<br><em>Home screen ready.</em>', sub:'iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open in Chrome, tap Install or the three dots, then Add to Home screen.', go:'app' },
-      { head:'Fantasy is here.<br><em>Build your four.</em>', sub:'1 main card, 1 prelim, 1 early prelim, 1 flex. Salary cap lineups and weekly snake draft leagues.', go:'fantasy' }
+      { head:'Fantasy is here.<br><em>Build your four.</em>', sub:'1 main card, 1 prelim, 1 early prelim, 1 flex. Salary cap lineups and weekly snake draft leagues.', go:'fantasy' },
+      { head:'FOF Fantasy league<br><em>coming in the new year.</em>', sub:'As far as we know, the first ever dynasty, redraft and budget style UFC fantasy formats for you to try. Tap to open FOF Fantasy and sign up.', go:'fantasyapp' }
     ];
     var i = 6, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4042,6 +4044,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(go === 'app'){ var ib=document.getElementById('install-app'); if(ib){ ib.hidden=false; ib.scrollIntoView({behavior:'smooth', block:'nearest'}); } return; }
       if(go === 'news'){ activate('news', true); return; }
       if(go === 'fantasy'){ activate('fantasy', true); return; }
+      if(go === 'fantasyapp'){ window.location.href = 'fantasy/'; return; }
       if(go === 'board'){ activate('pickems', true); var bp=document.getElementById('panel-pickems'); if(bp){ var bb=bp.querySelector('.sub-btn[data-sub="community"]'); if(bb) bb.click(); } return; }
       if(go === 'submit'){
         activate('pickems', true);
