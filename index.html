@@ -3904,7 +3904,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Pick \'ems last call<br><em>Saturday 3 PM.</em>', sub:'Sheets lock 1 hour before the prelims. Dallas sheets are due Saturday, Jan 16, 3:00 PM Edmonton.', go:'submit' },
       { head:'Tied scores?<br><em>Most winners wins.</em>', sub:'Tiebreaker: tied scores split on most winners predicted correct. A void fight counts for nobody.', go:'how' },
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
-      { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' }
+      { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' },
+      { head:'Get the app.<br><em>Home screen ready.</em>', sub:'iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open in Chrome, tap Install or the three dots, then Add to Home screen.', go:'app' }
     ];
     var i = 6, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3923,6 +3924,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     function stop(){ if(timer){ clearInterval(timer); timer = null; } }
     function goSlide(go){
       if(window.getSelection && String(window.getSelection())) return;
+      if(go === 'app'){ var ib=document.getElementById('install-app'); if(ib){ ib.hidden=false; ib.scrollIntoView({behavior:'smooth', block:'nearest'}); } return; }
       if(go === 'news'){ activate('news', true); return; }
       if(go === 'board'){ activate('pickems', true); var bp=document.getElementById('panel-pickems'); if(bp){ var bb=bp.querySelector('.sub-btn[data-sub="community"]'); if(bb) bb.click(); } return; }
       if(go === 'submit'){
