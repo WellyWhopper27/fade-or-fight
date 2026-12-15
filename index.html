@@ -1276,6 +1276,17 @@
   .fantasy-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
   .fantasy-card h4{margin:0 0 6px;color:var(--green)}
   @media (max-width:760px){.fantasy-grid,.fantasy-cards{grid-template-columns:1fr}.fantasy-summary{grid-template-columns:repeat(3,1fr);gap:6px}.fantasy-stat{padding:10px 4px}.fantasy-stat .fs-value{font-size:1.15rem}}
+
+  /* Mobile top bar Dec 15: all four community links in one row, signed in or out */
+  @media (max-width:680px){
+    .top-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
+    .top-links a{flex:none;min-width:0;min-height:44px;padding:6px 3px;font-size:11px;line-height:1.15;white-space:normal;text-align:center}
+    .top-links a.fantasy-signup{color:var(--green-bright);border-color:rgba(46,224,111,.55)}
+    .top-links #topSignUp{grid-column:1/-1}
+    .top-links .top-account{grid-column:1/-1;flex:none;min-width:0;justify-content:center}
+    .top-links:has(#topControl:not([hidden])) .top-account{grid-column:1/4}
+    .top-links a#topControl{grid-column:4;min-height:44px;font-size:11px;padding:6px 3px}
+  }
 </style>
 </head>
 <body>
@@ -1290,7 +1301,7 @@
       </div>
     </div>
     <nav class="top-links" aria-label="Community links">
-      <a href="fantasy/">FOF Fantasy Sign Up</a>
+      <a href="fantasy/" class="fantasy-signup">FOF Fantasy Sign Up</a>
       <a href="#pickems" class="submit-cta" data-goto-sheet>Submit Picks</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
