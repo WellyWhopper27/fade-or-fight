@@ -440,7 +440,7 @@ td,th{overflow-wrap:anywhere}
 <input type="hidden" id="lgFormat" value="redraft">
 <div class="fmtcards" role="group" aria-label="League format">
 <button type="button" class="fmtcard" data-wformat="redraft" aria-pressed="true"><span class="tick">&#10003;</span><b>Redraft</b><span>Fresh snake draft before every card. Lowest points last week drafts first.</span><em>Best first league</em></button>
-<button type="button" class="fmtcard" data-wformat="dynasty" aria-pressed="false"><span class="tick">&#10003;</span><b>Dynasty</b><span>Own 10 fighters, start 4 each card, 3 waiver pickups per card. Monthly seasons.</span><em>Keep your fighters</em></button>
+<button type="button" class="fmtcard" data-wformat="dynasty" aria-pressed="false"><span class="tick">&#10003;</span><b>Dynasty</b><span>Own 12 fighters, start 4, bench 8, 3 waiver pickups per card, plus a temporary extra slot every card. Monthly seasons.</span><em>Keep your fighters</em></button>
 <button type="button" class="fmtcard" data-wformat="budget" aria-pressed="false"><span class="tick">&#10003;</span><b>Budget</b><span>Salary cap lineup every card. Pick 4 fighters under $35,000, best lineup wins.</span><em>No draft needed</em></button>
 <button type="button" class="fmtcard" data-wformat="snake-bid" aria-pressed="false"><span class="tick">&#10003;</span><b>Snake Bid</b><span>Auction style. Fighters go up first fight to last fight, highest bid wins.</span><em>100 bid points</em></button>
 </div>
@@ -508,7 +508,7 @@ td,th{overflow-wrap:anywhere}
 </section>
 <section id="formats"><h2>Formats</h2><p class="note">Four ways to play FOF Fantasy. Every format starts 4 fighters on fight night, one main card, one prelim, one early prelim and one flex. Dynasty rosters are deeper, explained below. Tap a format to see how it works.</p>
 <div class="fmtgrid">
-<button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Own 10 fighters per person and keep them across cards. Start 4 each card, one main card, one prelim, one early prelim and one flex, with the other 6 on your bench. Three waiver pickups per card, and they have to come from the prelims or early prelims, so you are always hunting the next breakout. Scoring runs in monthly seasons, points add up across every card that month and the monthly table decides the winner. Fighters do not fight every week, sometimes not for months, so setting a lineup is never a guarantee. That is the game. Depth wins, active fighters are gold, and the three waiver spots are how you cover a quiet month.</span><em>Create a dynasty league</em></button>
+<button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Own 12 fighters per person and keep them across cards. Start 4 each card, one main card, one prelim, one early prelim and one flex, with the other 8 on your bench. Three waiver pickups per card, and they have to come from the prelims or early prelims, so you are always hunting the next breakout. Every card you also get one temporary extra slot to pick up one more guy. The slot goes away at the end of the week, so to keep him you choose who to drop. Your call, nobody gets dropped for you. Scoring runs in monthly seasons, points add up across every card that month and the monthly table decides the winner. Fighters do not fight every week, sometimes not for months, so setting a lineup is never a guarantee. That is the game. Depth wins, active fighters are gold, and the three waiver spots are how you cover a quiet month.</span><em>Create a dynasty league</em></button>
 <button type="button" class="fmt" data-go="snake"><b>Redraft</b><span>Fresh team every card. Snake draft before the fights, lowest points from the week before drafts first unless your league sets its own order.</span><em>See the upcoming draft</em></button>
 <button type="button" class="fmt" data-go="salary"><b>Budget</b><span>Salary cap. Pick 4 fighters under $35,000, everyone can own the same fighter, best lineup wins.</span><em>Build your lineup</em></button>
 <button type="button" class="fmt" data-go="bid"><b>Snake Bid</b><span>Auction style. Fighters go up first fight to last fight, highest bid wins him, 100 bid points per team.</span><em>Plan your bids</em></button>
@@ -583,7 +583,8 @@ td,th{overflow-wrap:anywhere}
 
 <div class="hqpanel" id="hq-roster">
 <div class="hqcard"><h3>Starters</h3><p class="note">1 main card, 1 prelim, 1 early prelim, 1 flex. Captain scores 1.5x. Tap a bench fighter to start him, tap a starter to bench him.</p><div id="hqStarters"></div></div>
-<div class="hqcard"><h3>Bench</h3><p class="note">Dynasty rosters carry 10. Everyone else starts 4 and churns the waiver wire.</p><div id="hqBench"></div></div>
+<div class="hqcard"><h3>Bench</h3><p class="note">Dynasty rosters carry 12, start 4, bench 8. Everyone else starts 4 and churns the waiver wire.</p><div id="hqBench"></div></div>
+<div class="hqcard"><h3>Temporary slot</h3><p class="note">Dynasty bonus slot, open every card. Pick up one extra guy from the prelims or early prelims and start him if he fits. At the end of the week the slot goes away. To keep him, you choose who to drop. Nobody gets dropped for you.</p><div id="hqTemp"></div></div>
 <div class="hqgrid">
 <div class="hqcard"><h3>Team settings</h3>
 <div class="field"><label for="hqNameInput">Team name</label><input id="hqNameInput" maxlength="32" placeholder="My Team"></div>
@@ -614,7 +615,7 @@ td,th{overflow-wrap:anywhere}
 
 <div class="hqpanel" id="hq-waivers">
 <div class="hqcard"><h3>Waiver wire</h3>
-<p class="note">3 pickups per card, prelims and early prelims only, exactly how dynasty is built. Drop anyone, including a drafted fighter, and hunt the breakout. Claims process in priority order, FAAB breaks ties.</p>
+<p class="note">3 pickups per card, prelims and early prelims only, exactly how dynasty is built. The temporary extra slot is separate, on your Roster tab. Drop anyone, including a drafted fighter, and hunt the breakout. Claims process in priority order, FAAB breaks ties.</p>
 <div class="hqgrid">
 <div class="field"><label for="hqWaiverAdd">Add</label><select id="hqWaiverAdd"></select></div>
 <div class="field"><label for="hqWaiverDrop">Drop</label><select id="hqWaiverDrop"></select></div>
@@ -952,7 +953,7 @@ td,th{overflow-wrap:anywhere}
 <p>Redraft and dynasty rankings like the fantasy apps you already know. Tap any fighter for his full breakdown: points by year, average per fight, fights and points accumulated across his UFC run, fight log and depth chart.</p>
 <div class="dbseg" role="tablist" aria-label="Draft board format">
 <button type="button" data-dbmode="redraft" aria-selected="true">Redraft<span>Dallas Jan 16, 26 fighters, start 4</span></button>
-<button type="button" data-dbmode="dynasty" aria-selected="false">Dynasty<span>Active UFC pool, own 10, start 4</span></button>
+<button type="button" data-dbmode="dynasty" aria-selected="false">Dynasty<span>Active UFC pool, own 12, start 4, bench 8</span></button>
 </div>
 <div class="dbstatus" id="dbStatus" role="status"></div>
 <div class="dbqueue" id="dbQueueBox"></div>
@@ -986,10 +987,10 @@ td,th{overflow-wrap:anywhere}
 <p class="note">League accounts are live. Chat and activity in this preview save on this device. Activity from drafts, waivers and trades shows in My Team, Alerts.</p>
 <h3>FAQ</h3>
 <details class="faq"><summary>How do I start?</summary><p>Create your free account, same login as the main Fade or Fight site. Join a public league or create a Fight League and send friends the invite code.</p></details>
-<details class="faq"><summary>What is my roster?</summary><p>Start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 10 and benches 6.</p></details>
+<details class="faq"><summary>What is my roster?</summary><p>Start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 12 and benches 8, plus one temporary extra slot every card. At the end of the week the slot goes away and you choose who to drop to keep the pickup.</p></details>
 <details class="faq"><summary>When do lineups lock?</summary><p>Salary cap locks 1 hour before prelims. Dallas locks Jan 16, 3:00 PM Edmonton. Draft leagues lock at their draft time set by the commissioner.</p></details>
 <details class="faq"><summary>Can a losing fighter score well?</summary><p>Yes. Strikes, takedowns, control and knockdowns score even in a loss. That is the whole point, performance beats just picking winners.</p></details>
-<details class="faq"><summary>How do waivers work?</summary><p>Dynasty gets 3 waiver pickups per card from prelims and early prelims. Drop anyone, pick up a free agent, FAAB bids decide contested fighters.</p></details>
+<details class="faq"><summary>How do waivers work?</summary><p>Dynasty gets 3 waiver pickups per card from prelims and early prelims. Drop anyone, pick up a free agent, FAAB bids decide contested fighters. On top of that, every card opens one temporary extra slot for one more pickup. End of the week the slot closes and the owner chooses who to drop to keep him, or lets him go.</p></details>
 <details class="faq"><summary>What if a fight is cancelled or a no contest?</summary><p>Cancelled fighter scores 0 and you can replace him before lock if the card changes in time. No contest keeps the fight stats, no win points.</p></details>
 <details class="faq"><summary>Is this betting?</summary><p>No. No odds, no wagers, no payouts. It is a free fantasy game scored off official fight stats.</p></details>
 <details class="faq"><summary>How do I get the app?</summary><p>iPhone: open this page in Safari, Share, Add to Home Screen. Android: open in Chrome, Install. It updates on its own when you open it.</p></details>
@@ -1213,7 +1214,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
 <script>
 (function(){
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget','snake-bid':'Snake Bid'};
-  var BLURB={dynasty:'Own 10 fighters, start 4 each card, 3 waiver pickups per card from the prelims or early prelims. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.',"snake-bid":'Auction style. Fighters go up first fight to last fight, highest bid wins.'};
+  var BLURB={dynasty:'Own 12 fighters, start 4, bench 8, 3 waiver pickups per card from the prelims or early prelims, plus a temporary extra slot every card. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.',"snake-bid":'Auction style. Fighters go up first fight to last fight, highest bid wins.'};
   var OFFICIAL=[
     {id:'official-redraft',name:'FOF Official Redraft',format:'redraft',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
     {id:'official-dynasty',name:'FOF Official Dynasty',format:'dynasty',size:8,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
@@ -1300,7 +1301,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
   function saveCommLocal(v){try{localStorage.setItem(CLS,JSON.stringify(v));}catch(e){}}
   function defaultSettings(l){
     return {draftOrderMode:'lowest-first',draftType:l.format==='snake-bid'?'auction':(l.format==='budget'?'budget':'snake'),
-    pickClock:90,rosterSize:l.format==='dynasty'?10:4,starters:4,waiversPerCard:3,waiverSource:'prelim-early',
+    pickClock:90,rosterSize:l.format==='dynasty'?12:4,starters:4,tempSlot:l.format==='dynasty',waiversPerCard:3,waiverSource:'prelim-early',
     waiverOrder:'reverse-standings',waiverBudget:100,trades:true,tradeReview:'commissioner',tradeDeadline:'2027-03-01',
     vetoVotes:4,salaryCap:35000,bidBudget:100,notes:'',draftOrder:[],
     scoring:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:2,round2Bonus:1,decision:5}};
@@ -1309,6 +1310,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     var base=defaultSettings(l),saved=(commLocal()[l.id]||{}),remote=l.settings||{};
     var out=Object.assign({},base,remote,saved);
     out.scoring=Object.assign({},base.scoring,remote.scoring||{},saved.scoring||{});
+    if(l.format==='dynasty'&&out.rosterSize===10)out.rosterSize=12;
     if(l.commissioner_notes&&!out.notes)out.notes=l.commissioner_notes;
     return out;
   }
@@ -1340,7 +1342,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
       :'<button class="bigbtn" type="button" data-join="'+esc(l.id)+'">Join league</button>');
     var code=(mine&&l.invite_code)?'<p class="meta">Invite code: <strong style="color:#35e065">'+esc(l.invite_code)+'</strong> <button type="button" data-copycode="'+esc(l.invite_code)+'" style="background:none;border:1px solid #35e065;color:#35e065;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">Copy code</button></p>':'';
     var st=settingsFor(l);
-    var summary='<div class="settingSummary"><span class="badge grey">Roster '+esc(st.rosterSize)+'</span><span class="badge grey">Start '+esc(st.starters)+'</span><span class="badge grey">'+esc(st.waiversPerCard)+' waivers / card</span><span class="badge grey">Trades '+(st.trades?'on':'off')+'</span></div>';
+    var summary='<div class="settingSummary"><span class="badge grey">Roster '+esc(st.rosterSize)+'</span><span class="badge grey">Start '+esc(st.starters)+'</span><span class="badge grey">'+esc(st.waiversPerCard)+' waivers / card</span>'+(st.tempSlot?'<span class="badge grey">+ Temp slot</span>':'')+'<span class="badge grey">Trades '+(st.trades?'on':'off')+'</span></div>';
     var notes=st.notes?'<p class="meta"><strong style="color:#35e065">Commissioner notes:</strong> '+esc(st.notes)+'</p>':'';
     var commBtn=(mine&&isComm(l))?'<button class="bigbtn" type="button" data-comm="'+esc(l.id)+'" style="margin-bottom:10px">Commissioner settings</button>'
       :(mine?'<button class="bigbtn secondary" type="button" data-commview="'+esc(l.id)+'" style="margin-bottom:10px">League settings</button>':'');
@@ -1593,11 +1595,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
       +field('Draft type','cmDraftType',sel('cmDraftType',[['snake','Snake draft'],['auction','Snake bid auction'],['budget','Budget, salary cap']],st.draftType).replace('<select','<select '+dis))
       +field('Pick clock, seconds','cmClock',sel('cmClock',[[30,'30 seconds'],[60,'60 seconds'],[90,'90 seconds'],[120,'2 minutes'],[0,'No clock']],st.pickClock).replace('<select','<select '+dis))
       +'</div><p class="note">Use the arrows in Members below to set the draft order. Spot 1 picks first, then it snakes back.</p></div>'
-      +'<div class="commsub"><h4>Roster</h4><p class="note">Dynasty owns 10 and starts 4. Other formats roster 4. Bench is roster minus starters.</p><div class="commgrid">'
-      +field('Roster size, fighters','cmRoster',inp('cmRoster',st.rosterSize,'number','min="4" max="15" '+dis))
+      +'<div class="commsub"><h4>Roster</h4><p class="note">Dynasty owns 12, starts 4, benches 8, plus one temporary extra slot every card. Other formats roster 4. Bench is roster minus starters.</p><div class="commgrid">'
+      +field('Roster size, fighters','cmRoster',inp('cmRoster',st.rosterSize,'number','min="4" max="20" '+dis))
       +field('Starters each card','cmStarters',inp('cmStarters',st.starters,'number','min="1" max="8" '+dis))
       +field('Salary cap, budget leagues','cmCap',inp('cmCap',st.salaryCap,'number','min="1000" step="500" '+dis))
       +field('Bid budget, snake bid','cmBid',inp('cmBid',st.bidBudget,'number','min="10" max="1000" '+dis))
+      +field('Temporary extra slot each card','cmTempSlot',sel('cmTempSlot',[['on','On, one extra pickup, owner chooses the drop at week end'],['off','Off']],st.tempSlot?'on':'off').replace('<select','<select '+dis))
       +'</div></div>'
       +'<div class="commsub"><h4>Waivers</h4><p class="note">Free agent pickups between cards. Dynasty default is 3 per card from prelims or early prelims, drop anyone to make room.</p><div class="commgrid">'
       +field('Waiver pickups per card','cmWaivers',sel('cmWaivers',[[0,'0, no waivers'],[1,'1 per card'],[2,'2 per card'],[3,'3 per card'],[5,'5 per card'],[99,'Unlimited']],st.waiversPerCard).replace('<select','<select '+dis))
@@ -1634,7 +1637,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3');
     return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:parseInt(g('cmSize').value,10),
       visibility:g('cmVis').value,draft_at:new Date(g('cmDraft').value+':00-06:00').toISOString(),
       settings:{draftOrderMode:g('cmOrderMode').value,draftType:g('cmDraftType').value,pickClock:parseInt(g('cmClock').value,10),
-      rosterSize:Math.max(4,Math.min(15,parseInt(g('cmRoster').value,10)||4)),
+      rosterSize:Math.max(4,Math.min(20,parseInt(g('cmRoster').value,10)||4)),tempSlot:g('cmTempSlot').value==='on',
       starters:Math.max(1,Math.min(8,parseInt(g('cmStarters').value,10)||4)),
       salaryCap:parseInt(g('cmCap').value,10)||35000,bidBudget:parseInt(g('cmBid').value,10)||100,
       waiversPerCard:parseInt(g('cmWaivers').value,10),waiverSource:g('cmWaiverSource').value,
@@ -2070,7 +2073,7 @@ function $(id){return document.getElementById(id);}
 function fmt(n){return (Math.round(n*100)/100).toFixed(2);}
 function pv(f){return f&&f.proj!=null?f.proj:7.5;}
 function byName(n){return POOL.filter(function(f){return f.name===n;})[0];}
-function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',waiversUsed:0,faab:100,claims:[],trades:[{id:'seed1',dir:'in',partner:"Gordo's Gym",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
+function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',waiversUsed:0,faab:100,claims:[],trades:[{id:'seed1',dir:'in',partner:"Gordo's Gym",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
 var S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
 S.settings=Object.assign(def().settings,S.settings||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -2080,7 +2083,7 @@ function notify(title,body,key){
   if(key&&!S.settings[key])return;
   try{if(window.Notification&&Notification.permission==='granted')new Notification(title,{body:body});}catch(e){}
 }
-function ownedNames(){var o={};S.roster.forEach(function(n){o[n]=1;});Object.keys(S.cpuRosters||{}).forEach(function(t){(S.cpuRosters[t]||[]).forEach(function(n){o[n]=1;});});return o;}
+function ownedNames(){var o={};S.roster.forEach(function(n){o[n]=1;});if(S.tempSlot)o[S.tempSlot]=1;Object.keys(S.cpuRosters||{}).forEach(function(t){(S.cpuRosters[t]||[]).forEach(function(n){o[n]=1;});});return o;}
 function slotOf(name){
   var st=S.starters.map(byName).filter(Boolean),f=byName(name);if(!f||S.starters.indexOf(name)<0)return'Bench';
   var same=st.filter(function(x){return x.section===f.section;});
@@ -2089,7 +2092,7 @@ function slotOf(name){
 }
 function starterProj(){return S.starters.map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f)*(S.captain===f.name?1.5:1);},0);}
 function fixStarters(){
-  S.starters=S.starters.filter(function(n){return S.roster.indexOf(n)>=0;}).slice(0,4);
+  S.starters=S.starters.filter(function(n){return S.roster.indexOf(n)>=0||n===S.tempSlot;}).slice(0,4);
   if(S.captain&&S.starters.indexOf(S.captain)<0)S.captain=S.starters[0]||'';
 }
 function fighterRow(name,starter){
@@ -2109,7 +2112,22 @@ function render(){
   $('hqFaab').textContent='$'+S.faab;
   $('hqStarters').innerHTML=S.starters.length?S.starters.map(function(n){return fighterRow(n,true);}).join(''):'<p class="note">No starters yet. Import your salary lineup, add free agents, or run the draft room.</p>';
   var bench=S.roster.filter(function(n){return S.starters.indexOf(n)<0;});
-  $('hqBench').innerHTML=bench.length?bench.map(function(n){return fighterRow(n,false);}).join(''):'<p class="note">Bench is empty.</p>';
+  $('hqBench').innerHTML=bench.length?bench.map(function(n){return fighterRow(n,false);}).join(''):'<p class="note">Bench is empty. Dynasty bench holds 8.</p>';
+  var tempFree=POOL.filter(function(f){return !ownedNames()[f.name]&&f.section!=='main';}).sort(function(a,b){return pv(b)-pv(a);});
+  if(S.tempSlot&&byName(S.tempSlot)){
+    var tf=byName(S.tempSlot),tStart=S.starters.indexOf(S.tempSlot)>=0;
+    $('hqTemp').innerHTML='<div class="rrow"><div><span class="slotTag cap">TEMP SLOT</span><b>'+esc(tf.name)+'</b><span class="sub">'+SEC[tf.section]+' · Fight '+tf.fight+' · Proj '+(tf.proj==null?'N/A, UFC debut':fmt(tf.proj))+' · Slot closes at end of the week</span></div><div class="rbtns">'
+    +(tStart?'<button type="button" class="miniBtn" data-hqact="bench" data-name="'+esc(tf.name)+'">Bench</button>':'<button type="button" class="miniBtn green" data-hqact="start" data-name="'+esc(tf.name)+'">Start</button>')
+    +'<button type="button" class="miniBtn danger" data-hqact="temprelease">Release</button></div></div>'
+    +'<div class="hqgrid"><div class="field"><label for="hqTempDrop">Keep him after the card? You choose who to drop</label><select id="hqTempDrop">'+options(S.roster.map(byName).filter(Boolean),S.roster.length<12?'Nobody, roster has room':'Pick who to drop')+'</select></div>'
+    +'<div class="field"><label>&nbsp;</label><button type="button" class="bigbtn" data-hqact="tempkeep">Keep '+esc(tf.name)+'</button></div></div>'
+    +'<p class="note">Roster is '+S.roster.length+' of 12. Keeping him '+(S.roster.length<12?'needs no drop right now.':'means dropping the fighter you pick above.')+' Releasing him sends him back to waivers, no drop needed.</p>';
+  }else{
+    S.tempSlot='';
+    $('hqTemp').innerHTML='<div class="hqgrid"><div class="field"><label for="hqTempAdd">Pick up one extra guy, prelims and early prelims</label><select id="hqTempAdd">'+options(tempFree)+'</select></div>'
+    +'<div class="field"><label>&nbsp;</label><button type="button" class="bigbtn" data-hqact="tempadd">Use temp slot</button></div></div>'
+    +'<p class="note">Empty right now. He does not count against your 12 until you decide to keep him at the end of the week.</p>';
+  }
   var owned=ownedNames();
   var free=POOL.filter(function(f){return !owned[f.name];}).sort(function(a,b){return pv(b)-pv(a);});
   $('hqFreeAgent').innerHTML=options(free);
@@ -2325,7 +2343,10 @@ document.addEventListener('click',function(e){
   else if(actn==='drop'){
     S.roster=S.roster.filter(function(n){return n!==name;});S.starters=S.starters.filter(function(n){return n!==name;});
     act('Dropped '+name+'.');msg(name+' dropped to waivers.','ok');
-  }else if(actn==='claimpick'){$('hqWaiverAdd').value=name;msg(name+' loaded into your claim. Pick a drop and submit.','ok');return;}
+  }else if(actn==='tempadd'){var tv=$('hqTempAdd')?$('hqTempAdd').value:'';if(!tv){msg('Pick a fighter for the temp slot.','err');return;}S.tempSlot=tv;act('Temp slot pickup: '+tv+'. Slot closes at end of the week.');msg(tv+' is in your temporary slot.','ok');}
+  else if(actn==='temprelease'){var rn=S.tempSlot;S.tempSlot='';S.starters=S.starters.filter(function(n){return n!==rn;});if(S.captain===rn)S.captain=S.starters[0]||'';act('Released temp slot fighter '+rn+'.');msg(rn+' released back to waivers.','ok');}
+  else if(actn==='tempkeep'){var kn=S.tempSlot,drop=$('hqTempDrop')?$('hqTempDrop').value:'';if(!kn)return;if(S.roster.length>=12&&!drop){msg('Roster is full at 12. Choose who to drop to keep '+kn+'.','err');return;}if(drop){S.roster=S.roster.filter(function(n){return n!==drop;});S.starters=S.starters.map(function(n){return n===drop?kn:n;});if(S.captain===drop)S.captain=kn;}if(S.roster.indexOf(kn)<0)S.roster.push(kn);S.tempSlot='';act('Kept temp slot fighter '+kn+(drop?', dropped '+drop:'')+'.');msg(kn+' is yours for good'+(drop?', '+drop+' dropped.':'.'),'ok');}
+  else if(actn==='claimpick'){$('hqWaiverAdd').value=name;msg(name+' loaded into your claim. Pick a drop and submit.','ok');return;}
   else if(actn==='cancelclaim'){S.claims.splice(+b.dataset.i,1);msg('Claim cancelled.','ok');}
   else if(actn==='draftpick'){userSnakePick(name);return;}
   else if(actn==='profile'){if(window.FOF_PROFILE)FOF_PROFILE(name);return;}
@@ -2358,10 +2379,10 @@ $('hqImport').onclick=function(){
   S.roster=names.slice();S.starters=names.slice(0,4);S.captain=S.starters[0]||'';
   act('Imported salary lineup: '+names.join(', ')+'.');msg('Salary lineup imported as your roster.','ok');render();
 };
-$('hqClear').onclick=function(){if(confirm('Clear your whole roster?')){S.roster=[];S.starters=[];S.captain='';act('Roster cleared.');render();}};
+$('hqClear').onclick=function(){if(confirm('Clear your whole roster?')){S.roster=[];S.starters=[];S.captain='';S.tempSlot='';act('Roster cleared.');render();}};
 $('hqAddFree').onclick=function(){
   var name=$('hqFreeAgent').value;if(!name)return;
-  if(S.roster.length>=10){msg('Roster is full at 10. Drop someone first.','err');return;}
+  if(S.roster.length>=12){msg('Roster is full at 12. Drop someone first, or use the temp slot.','err');return;}
   S.roster.push(name);if(S.starters.length<4)S.starters.push(name);
   act('Added free agent '+name+'.');msg(name+' added.','ok');render();
 };
@@ -2385,7 +2406,7 @@ $('hqClaim').onclick=function(){
   if(!add){msg('Pick a fighter to add.','err');return;}
   if(S.waiversUsed>=3){msg('All 3 waiver pickups used for this card.','err');return;}
   if(bid>S.faab){msg('FAAB bid is over your budget.','err');return;}
-  if(!drop&&S.roster.length>=10){msg('Roster is full. Pick someone to drop.','err');return;}
+  if(!drop&&S.roster.length>=12){msg('Roster is full. Pick someone to drop.','err');return;}
   S.claims.push({add:add,drop:drop,bid:bid,status:'pending'});
   act('Waiver claim submitted: add '+add+(drop?', drop '+drop:'')+', FAAB $'+bid+'.');
   msg('Claim in. Process claims to run the wire.','ok');render();
@@ -2396,7 +2417,7 @@ $('hqProcess').onclick=function(){
   S.claims.slice().sort(function(a,b){return b.bid-a.bid;}).forEach(function(c){
     if(S.waiversUsed>=3||c.bid>S.faab||S.roster.indexOf(c.add)>=0)return;
     if(c.drop){S.roster=S.roster.filter(function(n){return n!==c.drop;});S.starters=S.starters.map(function(n){return n===c.drop?c.add:n;});if(S.captain===c.drop)S.captain=c.add;}
-    if(S.roster.length>=10)return;
+    if(S.roster.length>=12)return;
     S.roster.push(c.add);if(S.starters.length<4&&S.starters.indexOf(c.add)<0)S.starters.push(c.add);
     S.waiversUsed++;S.faab-=c.bid;done.push(c.add);
     act('Waiver pickup: '+c.add+(c.drop?' for '+c.drop:'')+', FAAB $'+c.bid+'.');
@@ -2806,7 +2827,7 @@ function fillDivisions(list){
 function renderStatus(st){
  var el=$('dbStatus');
  if(mode==='dynasty'){
-  el.innerHTML='<b>Dynasty board.</b> Active UFC pool, fighters who have fought in 2025 or 2026. Own 10, start 4 each card, 3 waiver pickups per card. Queue your guys here, tap a name for his year by year breakdown.';
+  el.innerHTML='<b>Dynasty board.</b> Active UFC pool, fighters who have fought in 2025 or 2026. Own 12, start 4, bench 8, 3 waiver pickups per card, plus a temporary extra slot every card. Queue your guys here, tap a name for his year by year breakdown.';
   return;
  }
  if(st.running&&!st.done){
