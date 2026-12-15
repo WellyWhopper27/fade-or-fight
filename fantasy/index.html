@@ -3383,4 +3383,171 @@ renderExtras(); setInterval(renderExtras,4000);
 })();
 </script>
 
+
+<style id="ff-ia-css">
+/* IA Dec 15: main page simple, deep tools inside league, global search in More */
+main>nav{grid-template-columns:repeat(7,1fr)}
+.iaHidden{display:none!important}
+#iaMorePanel{display:none;position:fixed;top:76px;right:max(16px,calc(50% - 474px));z-index:80;width:min(380px,calc(100vw - 32px));background:#111711;border:1px solid #2a382b;border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#iaMorePanel.open{display:block}
+#iaMorePanel h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.02em}
+#iaMorePanel p,.iaNote{color:#9aa79b;margin:0 0 12px;line-height:1.45}
+.iaSearch{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 12px}
+.iaSearch input{min-height:48px;font-size:16px;border-radius:14px;background:#0a0f0a;color:#fff;border:1px solid var(--line,#232d24);padding:0 12px;width:100%}
+.iaSearch button,.iaTools button{min-height:48px;border-radius:14px;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:850;padding:8px 14px;cursor:pointer}
+.iaSearch button{background:var(--green,#2ee66b);color:#031207;border-color:var(--green,#2ee66b)}
+.iaGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iaGrid button{min-height:52px;border-radius:14px;border:1px solid var(--line,#232d24);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.iaLeagueTools{border:1px solid #2b5a36;border-radius:20px;padding:14px;margin:12px 0;background:linear-gradient(180deg,#122416,#0a120b)}
+.iaLeagueTools h3{margin:0;font-size:1.1rem;letter-spacing:-.02em}
+.iaTools{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.iaTools button{flex:none;border-radius:999px;min-height:44px}
+#iaBackLeague{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:65;min-height:48px;border-radius:999px;border:1px solid var(--green,#2ee66b);background:#0d1a0f;color:#fff;font:inherit;font-weight:900;padding:10px 18px;box-shadow:0 16px 40px rgba(0,0,0,.55);cursor:pointer}
+#iaBackLeague.open{display:block}
+@media(max-width:680px){#iaMorePanel{display:none!important}.iaGrid{grid-template-columns:1fr 1fr}}
+</style>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function go(id){if(window.showTab)showTab(id)}
+function goMyTeams(){go('leagues');if(window.__ffSetLgView)__ffSetLgView('teams')}
+var back=$('iaBackLeague');
+if(!back){back=document.createElement('button');back.id='iaBackLeague';back.type='button';back.textContent='Back to league';document.body.appendChild(back)}
+back.onclick=function(){back.classList.remove('open');go('team')};
+function goDeep(id,fromLeague){go(id);back.classList.toggle('open',!!fromLeague)}
+function globalSearch(q){
+  q=(q||'').trim();goDeep('players',false);
+  var inp=$('pSearch');if(inp){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));}
+}
+/* Top nav: Home Leagues My Teams Formats Help Account More. Deep tabs stay in DOM for league and More links. */
+var nav=document.querySelector('main>nav');
+if(nav){
+  ['team','projections','scoring','leaders','players','draftboard'].forEach(function(id){
+    var b=nav.querySelector('[data-tab="'+id+'"]');if(b)b.classList.add('iaHidden');
+  });
+  var leaguesBtn=nav.querySelector('[data-tab="leagues"]');
+  var myBtn=document.createElement('button');myBtn.type='button';myBtn.id='navMyTeams';myBtn.textContent='My Teams';myBtn.setAttribute('aria-selected','false');
+  myBtn.onclick=goMyTeams;
+  if(leaguesBtn&&leaguesBtn.nextSibling)nav.insertBefore(myBtn,leaguesBtn.nextSibling);else nav.appendChild(myBtn);
+  var moreBtn=document.createElement('button');moreBtn.type='button';moreBtn.id='navMore';moreBtn.textContent='More';moreBtn.setAttribute('aria-selected','false');
+  nav.appendChild(moreBtn);
+  var panel=document.createElement('div');panel.id='iaMorePanel';
+  panel.innerHTML='<h3>More</h3><p>Search every fighter, or jump to the deep stuff. Inside a league, these live on your league clickables.</p>'
+    +'<form class="iaSearch" id="iaGlobalSearchForm"><input id="iaGlobalSearch" type="search" placeholder="Search fighters" aria-label="Search fighters"><button type="submit">Search</button></form>'
+    +'<div class="iaGrid">'
+    +'<button type="button" data-ia-deep="players">Players</button>'
+    +'<button type="button" data-ia-deep="leaders">Leaders</button>'
+    +'<button type="button" data-ia-deep="draftboard">Draft Board</button>'
+    +'<button type="button" data-ia-deep="projections">Projections</button>'
+    +'<button type="button" data-ia-deep="scoring">Scoring</button>'
+    +'<button type="button" data-ia-deep="formats">Formats</button>'
+    +'</div>';
+  document.body.appendChild(panel);
+  moreBtn.onclick=function(e){e.stopPropagation();panel.classList.toggle('open')};
+  document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target))panel.classList.remove('open')});
+  panel.querySelectorAll('[data-ia-deep]').forEach(function(b){b.onclick=function(){panel.classList.remove('open');goDeep(b.dataset.iaDeep,false)}});
+  $('iaGlobalSearchForm').onsubmit=function(e){e.preventDefault();panel.classList.remove('open');globalSearch($('iaGlobalSearch').value)};
+}
+/* Home cards: simple main page, deep tools explained as inside your league. */
+document.querySelectorAll('#home .modegrid .mode').forEach(function(c){
+  if(['players','draftboard','scoring','team'].indexOf(c.dataset.go)>-1)c.classList.add('iaHidden');
+});
+var grid=document.querySelector('#home .modegrid');
+if(grid&&!$('homeLeagueTools')){
+  var card=document.createElement('button');card.type='button';card.className='mode';card.id='homeLeagueTools';
+  card.innerHTML='<b>Inside your league</b><span>Players, leaders, draft board, waivers, trades and your matchup live inside your league. Open My Teams and tap your league.</span>';
+  card.onclick=goMyTeams;grid.appendChild(card);
+}
+/* Bottom nav: Home Leagues My Teams Formats More. Clone to drop old Players and Leaders handlers. */
+var oldBnav=$('bnav');
+if(oldBnav){
+  var bnav=oldBnav.cloneNode(true);oldBnav.parentNode.replaceChild(bnav,oldBnav);
+  var btns=bnav.querySelectorAll('button');
+  var conf=[['home','Home'],['leagues','Leagues'],['myteams','My Teams'],['formats','Formats'],[null,'More']];
+  btns.forEach(function(b,i){
+    var label=b.querySelector('span');if(label)label.textContent=conf[i][1];
+    else b.childNodes[b.childNodes.length-1].textContent=conf[i][1];
+    if(conf[i][0]){b.dataset.bnav=conf[i][0];b.removeAttribute('id')}
+    else{b.removeAttribute('data-bnav');b.id='bnavMore'}
+    b.onclick=function(){
+      if(conf[i][0]==='myteams')goMyTeams();
+      else if(conf[i][0])go(conf[i][0]);
+      else{var sheet=$('moreSheet');if(sheet)sheet.classList.toggle('open')}
+    };
+  });
+}
+/* More sheet: global search plus deep links. */
+var sheet=$('moreSheet');
+if(sheet){
+  var card2=sheet.querySelector('.morecard');
+  if(card2){
+    card2.innerHTML='<h3>More</h3><p class="iaNote">Search every fighter here. In a league, players and leaders are searchable on the league clickables too.</p>'
+      +'<form class="iaSearch" id="iaSheetSearchForm"><input id="iaSheetSearch" type="search" placeholder="Search fighters" aria-label="Search fighters"><button type="submit">Search</button></form>'
+      +'<div class="moregrid">'
+      +'<button type="button" data-ia-deep="players">Players</button>'
+      +'<button type="button" data-ia-deep="leaders">Leaders</button>'
+      +'<button type="button" data-ia-deep="draftboard">Draft Board</button>'
+      +'<button type="button" data-ia-deep="projections">Projections</button>'
+      +'<button type="button" data-ia-deep="scoring">Scoring</button>'
+      +'<button type="button" data-ia-deep="help">Help</button>'
+      +'<button type="button" data-ia-deep="account">Account</button>'
+      +'<button type="button" data-ia-deep="formats">Formats</button>'
+      +'</div>';
+    card2.querySelectorAll('[data-ia-deep]').forEach(function(b){b.onclick=function(){sheet.classList.remove('open');goDeep(b.dataset.iaDeep,false)}});
+    $('iaSheetSearchForm').onsubmit=function(e){e.preventDefault();sheet.classList.remove('open');globalSearch($('iaSheetSearch').value)};
+  }
+  sheet.onclick=function(e){if(e.target===sheet)sheet.classList.remove('open')};
+}
+/* League interior: searchable players and leaders, draft, waivers and trades on league clickables. */
+var team=$('team');
+if(team&&!$('iaLeagueTools')){
+  var tools=document.createElement('div');tools.className='iaLeagueTools';tools.id='iaLeagueTools';
+  tools.innerHTML='<h3>League tools</h3><p class="iaNote">Search fighters in this league, check leaders, draft, waivers and trades without leaving your league home.</p>'
+    +'<form class="iaSearch" id="iaLeagueSearchForm"><input id="iaLeagueSearch" type="search" placeholder="Search fighters in this league" aria-label="Search fighters in this league"><button type="submit">Search</button></form>'
+    +'<div class="iaTools">'
+    +'<button type="button" data-ia-league="players">Players</button>'
+    +'<button type="button" data-ia-league="leaders">Leaders</button>'
+    +'<button type="button" data-ia-league="draftboard">Draft Board</button>'
+    +'<button type="button" data-ia-league="draft">Draft Room</button>'
+    +'<button type="button" data-ia-league="waivers">Waivers</button>'
+    +'<button type="button" data-ia-league="trades">Trades</button>'
+    +'<button type="button" data-ia-league="projections">Projections</button>'
+    +'<button type="button" data-ia-league="scoring">Scoring</button>'
+    +'</div>';
+  var chips=team.querySelector('.slChips');
+  if(chips&&chips.nextSibling)team.insertBefore(tools,chips.nextSibling);
+  else if(chips)team.appendChild(tools);
+  else team.insertBefore(tools,team.firstChild);
+  function leaguePlayers(q){
+    var tab=team.querySelector('[data-sltab="players"]');if(tab)tab.click();
+    var inp=$('slSearch');
+    if(inp){inp.value=q||'';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(function(){inp.focus()},60)}
+  }
+  $('iaLeagueSearchForm').onsubmit=function(e){e.preventDefault();leaguePlayers($('iaLeagueSearch').value.trim())};
+  tools.querySelectorAll('[data-ia-league]').forEach(function(b){
+    b.onclick=function(){
+      var k=b.dataset.iaLeague;
+      if(k==='players'){leaguePlayers($('iaLeagueSearch').value.trim());return}
+      if(k==='draft'||k==='waivers'||k==='trades'){
+        var chip=team.querySelector('[data-slgo="'+k+'"]')||team.querySelector('[data-hq="'+k+'"]');
+        if(chip){chip.click();return}
+      }
+      goDeep(k,true);
+    };
+  });
+}
+/* Keep My Teams and More highlight honest. */
+function syncIa(){
+  var act=document.querySelector('main section.active'),id=act?act.id:'home';
+  var teamsView=$('lgview-teams'),onTeams=id==='leagues'&&teamsView&&teamsView.classList.contains('active');
+  var my=$('navMyTeams');if(my)my.setAttribute('aria-selected',onTeams?'true':'false');
+  var more=$('navMore');if(more)more.setAttribute('aria-selected',['players','leaders','draftboard','projections','scoring','team'].indexOf(id)>-1?'true':'false');
+  if(id==='team')back.classList.remove('open');
+}
+new MutationObserver(syncIa).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['class']});
+syncIa();
+})();
+</script>
+
 </body></html>
