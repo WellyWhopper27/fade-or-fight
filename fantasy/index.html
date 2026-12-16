@@ -1227,7 +1227,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 
 <div id="commPanel" class="authcard commwrap" hidden></div>
 </section>
-<section id="formats"><h2>Formats</h2><p class="note">Three ways to play FOF Fantasy. Same scoring in all three, captain counts 1.5x. Tap a format title to expand how it works.</p>
+<section id="formats"><h2>Formats</h2><p class="note">Three ways to play FOF Fantasy. Same base scoring in all three, captain counts 1.5x. Redraft and dynasty also pay an underdog win bonus, budget does not. Tap a format title to expand how it works.</p>
 <div class="fmtgrid">
 <article class="fmtItem" data-format="dynasty">
 <button type="button" class="fmtHead" aria-expanded="false" aria-controls="fmtDynastyBody"><span class="fmtTitle"><b>Dynasty</b><small>Own 12 fighters, start 4, bench 8. Keep your team across cards.</small></span><span class="fmtHow">How it works</span><span class="fmtChev" aria-hidden="true">&#8250;</span></button>
@@ -1239,6 +1239,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <li><b>Every card:</b> only your 4 starters score, so check who is actually fighting. Fighters do not fight every week, sometimes not for months, so a quiet month can leave you short. Depth wins, active fighters are gold.</li>
 <li><b>Waivers:</b> claims go in Monday to Friday and process every Thursday, 3 spots a week. When fight week starts those 3 spots open as free temp spots, roster 12+3 up to 15, no drop needed for a fighter fighting this week. After the card you must drop back to 12, your choice who, so a hidden gem can stay if you drop someone else. Bid FAAB from your $1000 monthly budget. Stash pickups to keep in general still need a drop to make room on your 12. Plan on about 10 to 12 pickups a month if you bid around $83 to $100.</li>
 <li><b>Trades:</b> swap fighters with league mates any time through the trade centre.</li>
+<li><b>Underdog bonus:</b> if your starter wins as the betting underdog, he earns +2 extra points. Underdog is decided by the betting odds at lineup lock. Future cards only, starting Dallas Jan 16, 2027. Past fight history is not recalculated.</li>
 <li><b>Winning:</b> scoring runs in monthly seasons. Points add up across every card that month and the monthly table decides the winner, with playoffs over the last 3 months of the season.</li>
 </ul>
 <button type="button" class="bigbtn" data-go="leagues">Create a dynasty league</button>
@@ -1255,6 +1256,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <li><b>Draft order:</b> lowest points from the week before drafts first, unless your league sets its own order. Commissioners can also run the Royal Rumble sim or the Loser Lottery for order.</li>
 <li><b>Matchup:</b> your 4 starters score head to head against your opponent, slot by slot. Win the card, climb the table.</li>
 <li><b>Waivers:</b> 3 pickups per card from the prelim and early prelim fighters still available, bid from your $1000 monthly FAAB. Suggested bids are priced off projection.</li>
+<li><b>Underdog bonus:</b> if your starter wins as the betting underdog, he earns +2 extra points. Underdog is decided by the betting odds at lineup lock. Future cards only, starting Dallas Jan 16, 2027. Past fight history is not recalculated.</li>
 <li><b>Winning:</b> weekly wins and total points seed the playoffs, which run over 1 month. One bad card never kills your season, the next draft is a fresh start.</li>
 </ul>
 <button type="button" class="bigbtn" data-go="snake">See the upcoming draft</button>
@@ -1269,6 +1271,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <li><b>Unlimited teams:</b> everyone can own the same fighters, so the league never fills up. Public budget leagues take unlimited people.</li>
 <li><b>Captain:</b> name one of your 4 as captain, his points count 1.5x. Picking the right captain is where cards are won.</li>
 <li><b>Lock:</b> lineups lock 1 hour before prelims. Dallas locks Jan 16 at 3:00 PM Edmonton. Change your four every card, nothing carries over.</li>
+<li><b>No underdog bonus:</b> budget scoring is unchanged. Cheap fighters already pay off through salary value, so there is no extra +2 for an underdog win here.</li>
 <li><b>Winning:</b> highest fantasy points wins the card. 1st to 25th collect season points with differentiating value: 1st 100, 2nd 90, 3rd 80, 4th 72, 5th 65, 6th 58, 7th 52, 8th 47, 9th 42, 10th 38, 11th 34, 12th 31, 13th 28, 14th 25, 15th 22, 16th 20, 17th 18, 18th 16, 19th 14, 20th 12, 21st 10, 22nd 8, 23rd 6, 24th 4, 25th 2. Outside the top 25 banks 0, ties split the tied spots.</li>
 </ul>
 <button type="button" class="bigbtn" data-go="salary">Build your lineup</button>
@@ -1638,7 +1641,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <p class="note">Stats are UFCStats style lines cross checked from public stat sources on Dec 15, 2026. Projections will move as salaries and bout order settle fight week. Fantasy points are for the game, not a betting line.</p></section>
 <section id="scoring"><h2>Scoring Breakdown</h2><p>Locked scoring, tested on UFC 335, Riyadh and Doha. Defence matters, grappling pays, finishes pay most. Points come from official fight stats after the card.</p>
 <h3>Striking</h3><table><tbody>
-<tr><td>Significant strike landed</td><td>+0.10 each</td></tr><tr><td>Significant strike absorbed</td><td>-0.05 each</td></tr></tbody></table><h3>Grappling and control</h3><table><tbody><tr><td>Takedown</td><td>+1 each</td></tr><tr><td>Knockdown</td><td>+2.5 each</td></tr><tr><td>Knocked down</td><td>-1.5 each</td></tr><tr><td>Control time</td><td>+0.10 per 30 seconds</td></tr><tr><td>Submission attempt</td><td>+0.5 each</td></tr></tbody></table><h3>Win points</h3><table><tbody><tr><td>Finish win</td><td>+10</td></tr><tr><td>Round 1 finish bonus</td><td>+5</td></tr><tr><td>Round 2 finish bonus</td><td>+3</td></tr><tr><td>Decision win</td><td>+5</td></tr><tr><td>Loss or no contest</td><td>0 win points, stats still count</td></tr></tbody></table>
+<tr><td>Significant strike landed</td><td>+0.10 each</td></tr><tr><td>Significant strike absorbed</td><td>-0.05 each</td></tr></tbody></table><h3>Grappling and control</h3><table><tbody><tr><td>Takedown</td><td>+1 each</td></tr><tr><td>Knockdown</td><td>+2.5 each</td></tr><tr><td>Knocked down</td><td>-1.5 each</td></tr><tr><td>Control time</td><td>+0.10 per 30 seconds</td></tr><tr><td>Submission attempt</td><td>+0.5 each</td></tr></tbody></table><h3>Win points</h3><table><tbody><tr><td>Finish win</td><td>+10</td></tr><tr><td>Round 1 finish bonus</td><td>+5</td></tr><tr><td>Round 2 finish bonus</td><td>+3</td></tr><tr><td>Decision win</td><td>+5</td></tr><tr><td>Underdog win bonus, redraft and dynasty only</td><td>+2</td></tr><tr><td>Loss or no contest</td><td>0 win points, stats still count</td></tr></tbody></table>
 <h3>Worked example, Yannis at UFC 335</h3>
 <table><tbody>
 <tr><td>103 significant strikes landed</td><td>+10.30</td></tr>
@@ -1649,6 +1652,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <tr><td>Decision win</td><td>+5</td></tr>
 <tr><td><strong>Total</strong></td><td><strong>17.23</strong></td></tr>
 </tbody></table>
+<p><b>Underdog bonus:</b> in redraft and dynasty, a starter who wins as the betting underdog earns +2 extra points on top of his fight score. Underdog is decided by the betting odds at lineup lock, 1 hour before prelims, so a late line move after lock does not change it. It stacks with finish, round and decision points, and a captain still counts 1.5x. Budget leagues do not get this bonus, cheap salaries are already the reward there. Future cards only, starting Dallas on Jan 16, 2027. The 5 year history, leaders and projections are not recalculated, so past scores stay exactly as they were.</p>
 <p>Good to know: absorbed strikes cost points, so clean defence matters. A fighter who loses can still score from his stats, and a fighter who gets finished early can go negative. No contest pays no win points, stats landed before the stoppage still count.</p>
 </section>
 <section id="leaders"><h2>Leaders, Last 5 Years</h2>
@@ -2843,7 +2847,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v79'))return;sessionStorage.setItem('fof-fantasy-v79','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=80',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v80'))return;sessionStorage.setItem('fof-fantasy-v80','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3092,7 +3096,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{
     pickClock:90,rosterSize:l.format==='dynasty'?12:4,starters:4,tempSlot:false,waiversPerCard:3,waiverSource:l.format==='dynasty'?'any':'prelim-early',waiverWindow:l.format==='dynasty'?'mon-fri':'card',
     waiverOrder:'reverse-standings',waiverBudget:1000,waiverProcessDay:'thursday',trades:true,tradeReview:'commissioner',tradeDeadline:'2027-03-01',
     vetoVotes:4,salaryCap:35000,bidBudget:100,notes:'',draftOrder:[],
-    scoring:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:5,round2Bonus:3,decision:5}};
+    scoring:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:5,round2Bonus:3,decision:5,underdogWin:l.format==='budget'?0:2}};
   }
   function settingsFor(l){
     var base=defaultSettings(l),saved=(commLocal()[l.id]||{}),remote=l.settings||{};
@@ -3102,6 +3106,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{
     if(l.format==='dynasty'&&out.starters===5)out.starters=4;
     if(l.format==='dynasty'&&!out.waiverWindow)out.waiverWindow='mon-fri';
     if(!out.waiverProcessDay)out.waiverProcessDay='thursday';
+    if(l.format==='budget')out.scoring.underdogWin=0;
     if(out.waiverBudget===100)out.waiverBudget=1000;
     if(l.commissioner_notes&&!out.notes)out.notes=l.commissioner_notes;
     return out;
@@ -3400,7 +3405,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{
     var cp=document.getElementById('commPanel'),host=document.getElementById(window.__commHostId||'leagues');
     if(cp&&host&&cp.parentNode!==host)host.appendChild(cp);
     var st=settingsFor(l),ms=membersFor(l),dis=editable?'':'disabled';
-    var scoreLabels={landed:'Sig strike landed',absorbed:'Sig strike absorbed',takedown:'Takedown',knockdown:'Knockdown',knockedDown:'Knocked down',control30:'Control, per 30 sec',subAttempt:'Sub attempt',finish:'Finish win',round1Bonus:'Round 1 bonus',round2Bonus:'Round 2 bonus',decision:'Decision win'};
+    var scoreLabels={landed:'Sig strike landed',absorbed:'Sig strike absorbed',takedown:'Takedown',knockdown:'Knockdown',knockedDown:'Knocked down',control30:'Control, per 30 sec',subAttempt:'Sub attempt',finish:'Finish win',round1Bonus:'Round 1 bonus',round2Bonus:'Round 2 bonus',decision:'Decision win',underdogWin:'Underdog win, redraft/dynasty'};
     var memberHtml=ms.map(function(m,i){
       var initials=(m.username||'?').slice(0,2).toUpperCase();
       var role=m.role==='commissioner'?'Commissioner':(m.role==='co-commissioner'?'Co-commissioner':'Member');
@@ -3452,7 +3457,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{
       +field('Votes needed to veto','cmVeto',inp('cmVeto',st.vetoVotes,'number','min="1" max="12" '+dis))
       +field('Trade deadline','cmDeadline',inp('cmDeadline',st.tradeDeadline,'date',dis))
       +'</div></div>'
-      +'<div class="commsub"><h4>Scoring</h4><p class="note">FOF standard scoring. Commissioners can tweak values for their league, the official game stays locked.</p><div class="scoreGrid">'
+      +'<div class="commsub"><h4>Scoring</h4><p class="note">FOF standard scoring. Underdog win pays +2 in redraft and dynasty only, decided by betting odds at lineup lock, future cards only. Budget stays 0. Commissioners can tweak values for their league, the official game stays locked.</p><div class="scoreGrid">'
       +Object.keys(scoreLabels).map(function(k){return field(scoreLabels[k],'cmScore_'+k,inp('cmScore_'+k,st.scoring[k],'number','step="0.05" '+dis));}).join('')
       +'</div>'+(editable?'<button type="button" class="miniBtn" id="cmScoreReset">Reset to FOF standard</button>':'')+'</div>'
       +'<div class="commsub"><h4>Members</h4><p class="note">'+(l.size?ms.length+' of '+esc(l.size)+' spots filled. Draft order runs top to bottom.':'Unlimited teams. Everyone can own the same fighters.')+'</p>'+memberHtml+'</div>'
@@ -3469,8 +3474,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=79',{
   }
   function collectComm(l){
     var g=function(id){return document.getElementById(id);};
-    var scoring={};['landed','absorbed','takedown','knockdown','knockedDown','control30','subAttempt','finish','round1Bonus','round2Bonus','decision']
-      .forEach(function(k){scoring[k]=parseFloat(g('cmScore_'+k).value)||0;});
+    var scoring={};['landed','absorbed','takedown','knockdown','knockedDown','control30','subAttempt','finish','round1Bonus','round2Bonus','decision','underdogWin']
+      .forEach(function(k){scoring[k]=parseFloat(g('cmScore_'+k).value)||0;});if(g('cmFormat').value==='budget')scoring.underdogWin=0;
     return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:g('cmSize').value?Math.min(g('cmFormat').value==='dynasty'?10:(g('cmFormat').value==='redraft'?6:10),parseInt(g('cmSize').value,10)):null,
       visibility:g('cmVis').value,draft_at:new Date(g('cmDraft').value+':00-06:00').toISOString(),
       settings:{draftOrderMode:g('cmOrderMode').value,draftType:g('cmDraftType').value,pickClock:parseInt(g('cmClock').value,10),
@@ -5528,7 +5533,7 @@ $('rrRun').onclick=function(){if($('rrComm').value==='off'){alert('Royal Rumble 
 renderPicks(); if(lastOrder.length)showResult(lastOrder);
 /* Live + schedule + news */
 panel('hq-live','<div class="rrGrid">'
-+'<div class="rrCard"><h3>Live scoring</h3><p class="note">Dallas, Jan 16, 2027. Prelims 4:00 PM, main card 7:00 PM Edmonton. Lineups lock 3:00 PM.</p><div class="rrRow"><b>Your starters</b><span>Live pts switch on fight night</span></div><div class="rrRow"><b>Captain</b><span>1.5x live</span></div><p class="note">No fake live numbers before the first fight. Scores land here as stats come in.</p></div>'
++'<div class="rrCard"><h3>Live scoring</h3><p class="note">Dallas, Jan 16, 2027. Prelims 4:00 PM, main card 7:00 PM Edmonton. Lineups lock 3:00 PM.</p><div class="rrRow"><b>Your starters</b><span>Live pts switch on fight night</span></div><div class="rrRow"><b>Captain</b><span>1.5x live</span></div><div class="rrRow"><b>Underdog win</b><span>+2 redraft/dynasty, odds at lock</span></div><p class="note">No fake live numbers before the first fight. Scores land here as stats come in.</p></div>'
 +'<div class="rrCard"><h3>Schedule</h3><div class="rrRow"><b>Draft night</b><span>Set by commissioner</span></div><div class="rrRow"><b>Lineup lock</b><span>Jan 16, 3:00 PM</span></div><div class="rrRow"><b>Dallas prelims</b><span>Jan 16, 4:00 PM</span></div><div class="rrRow"><b>Dallas main card</b><span>Jan 16, 7:00 PM</span></div><div class="rrRow"><b>Waivers</b><span>3 per card, by weight division</span></div></div>'
 +'<div class="rrCard"><h3>Fighter news</h3><p class="note">Real notes only, no invented injuries.</p><div class="rrRow"><b>Piero Guaylupo</b><span>UFC debut, projection N/A</span></div><div class="rrRow"><b>Roberto Soldic</b><span>Top projection, small UFC sample</span></div><div class="rrRow"><b>Ownership</b><span>Rostered % switches on Jan 16</span></div></div>'
 +'</div>');
@@ -5852,7 +5857,7 @@ var slHead=document.querySelector('.slHead');if(slHead)addLogo(slHead,slHead.que
 var mdTop=document.querySelector('.mdTop');
 addLogo(document.querySelector('footer'));
 /* Scoring visible in the league, and small before drafting */
-var SCORE='<b>Scoring</b><span>Landed +0.10</span><span>Absorbed -0.05</span><span>Takedown +1</span><span>Knockdown +2.5</span><span>Knocked down -1.5</span><span>Control +0.10 / 30s</span><span>Sub attempt +0.5</span><span>Finish +10</span><span>R1 +5, R2 +3</span><span>Decision +5</span><span>Captain 1.5x</span><a href="#scoring" data-ffscore>Full breakdown</a>';
+var SCORE='<b>Scoring</b><span>Landed +0.10</span><span>Absorbed -0.05</span><span>Takedown +1</span><span>Knockdown +2.5</span><span>Knocked down -1.5</span><span>Control +0.10 / 30s</span><span>Sub attempt +0.5</span><span>Finish +10</span><span>R1 +5, R2 +3</span><span>Decision +5</span><span>Underdog win +2, redraft/dynasty</span><span>Captain 1.5x</span><a href="#scoring" data-ffscore>Full breakdown</a>';
 function scoreStrip(host){if(!host||host.querySelector('.ffScoreStrip'))return;var d=document.createElement('div');d.className='ffScoreStrip';d.innerHTML=SCORE;host.insertBefore(d,host.firstChild)}
 scoreStrip($('hq-overview'));
 var draftCard=document.querySelector('#hq-draft .hqcard');if(draftCard)scoreStrip(draftCard);
@@ -7177,7 +7182,7 @@ function renderSetup(){ensureSetup();var l=activeLeague(),f=format();var sb=$('f
  var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
  dynasty:['Dynasty','Own 12, start 4, bench 8.','Waivers Monday to Friday, 3 spots a week. Fight week temp spots take the roster to 15 with no drop needed, drop back to 12 after the card, your choice who. Bid $1000 FAAB a month.'],
  budget:['Budget','Build 4 under the $35,000 salary cap. No matchup, most fantasy points tops the leaderboard.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
- $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring','Locked FOF scoring. Captain 1.5x. Small scoring strip stays in league and draft.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+ $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring',f==='budget'?'Locked FOF scoring. Captain 1.5x. No underdog bonus in budget, cheap salaries are the reward.':'Locked FOF scoring. Captain 1.5x. Underdog win +2, decided by betting odds at lineup lock.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
 }
 function openSetup(){renderSetup();var d=$('ff20Setup');if(d){d.classList.add('open');d.scrollIntoView({behavior:'smooth',block:'start'})}}
 function closeSetup(){var d=$('ff20Setup');if(d)d.classList.remove('open')}
