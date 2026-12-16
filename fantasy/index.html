@@ -11,8 +11,8 @@
 
 
 
-<style id="ff-clean-v45">
-/* FOF Fantasy clean v45: ONE stylesheet. Sleeper-clean, iPhone first, green/black.
+<style id="ff-clean-v46">
+/* FOF Fantasy clean v46: ONE stylesheet. Sleeper-clean, iPhone first, green/black.
    All 26 stacked style blocks deleted Dec 15. Data and scripts untouched. */
 :root{--bg:#070b08;--panel:#10160f;--panel2:#151e15;--line:#223026;--green:#2ee66b;--green2:#123d1d;--text:#f2f5f0;--muted:#93a496;--gold:#ffc94d;--red:#ff5a5a;--radius:16px}
 *{box-sizing:border-box}
@@ -69,9 +69,10 @@ summary{cursor:pointer;font-weight:800;padding:10px 2px;min-height:44px}
 [class*="card"],[class*="Card"]{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
 [class*="card"] [class*="card"],[class*="Card"] [class*="Card"]{background:var(--panel2)}
 [class*="grid"],[class*="Grid"]{display:grid;gap:10px}
-.fmtgrid,.authgrid,.moregrid,.iaGrid,.teamgrid,.leaguegrid,.statgrid,.yeargrid,.actGrid,.daGrid,.ffGames,.ffMemberGrid,.bracket,.scoreGrid{grid-template-columns:1fr 1fr}
-.hqstats,.dash,.ff20Grid{grid-template-columns:repeat(3,1fr)}
-.hubGrid{grid-template-columns:1fr}
+.fmtgrid,.moregrid,.iaGrid,.statgrid,.yeargrid,.actGrid,.daGrid,.ffGames,.ffMemberGrid,.bracket,.scoreGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.authgrid,.teamgrid,.leaguegrid{grid-template-columns:minmax(0,1fr)}
+.hqstats,.dash,.ff20Grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hubGrid{grid-template-columns:minmax(0,1fr)}
 [class*="row"],[class*="Row"]{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 [class*="row"]:last-child,[class*="Row"]:last-child{border-bottom:0}
 [class*="row"]>* ,[class*="Row"]>*{min-width:0}
@@ -83,7 +84,10 @@ summary{cursor:pointer;font-weight:800;padding:10px 2px;min-height:44px}
 .pts span{color:var(--muted);font-size:12px}
 .chip,.pill,.ptag,.ffTag,.hubTag,.fptag,.slotTag,.schedTag,.slReportTag,.lockbadge,.badge2{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
 .chips,.ptags,.schedChips,.hubBtns,.actions,.ffBtnRow,.rowBtns,.orderBtns,.dbqbtns,.mdQBtns,.commActions,.ff20Actions,.wiznav,.ffcardBtns,.sharegrid,.inviteshare{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.badge,.avatar,.av,.ini,.dinit,.dbinit,.fpinit,.rrAv{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--green2);color:#c9f5d4;display:grid;place-items:center;font-weight:900;overflow:hidden}
+.avatar,.av,.ini,.dinit,.dbinit,.fpinit,.rrAv{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--green2);color:#c9f5d4;display:grid;place-items:center;font-weight:900;overflow:hidden}
+.badge{display:inline-flex;align-items:center;width:auto;height:auto;flex:0 1 auto;border:1px solid #2b5a36;background:var(--green2);color:#c9f5d4;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge.grey{background:var(--panel2);border-color:var(--line);color:var(--muted)}
+.ffLg .badge,.ffMockRow .badge{width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:17px;font-weight:900;flex:0 0 auto}
 .badge img,.avatar img,.av img{width:100%;height:100%;object-fit:cover}
 .fphoto,.fpphoto,.dphoto{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#000;flex:0 0 auto}
 .empty{color:var(--muted);text-align:center;padding:22px 12px;border:1px dashed var(--line);border-radius:var(--radius);margin:12px 0}
@@ -94,7 +98,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .projwrap,.leadwrap,.boardwrap,.mdGridWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:4px 10px;margin:10px 0}
 .num,.rank,.srank,.drank,.dbrank,.mdRank{color:var(--muted);font-weight:900;text-align:center;flex:0 0 auto;min-width:26px}
 /* Bottom nav + More sheet */
-#bnav{position:fixed;left:0;right:0;bottom:0;z-index:80;height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,15,11,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:80;height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(10,15,11,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 #bnav button{background:none;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:800;color:var(--muted);min-height:56px;padding:6px 2px}
 #bnav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #bnav button[aria-current="page"]{color:var(--green)}
@@ -133,7 +137,19 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .lgsubnav button[aria-selected="true"],.slTabs button[aria-selected="true"],.mdTabs button[aria-selected="true"],.fptabs button[aria-selected="true"],.ffChatTabs button.on,.ffChatTabs button[aria-selected="true"]{background:var(--green);color:#031207}
 .lgview,.hqpanel,.mdPanel,.wstep{display:none}
 .lgview.active,.hqpanel.active,.mdPanel.active,.wstep.active{display:block}
-.leaguecard,.teamcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.leaguecard,.teamcard{display:block;width:100%;text-align:left;overflow:hidden}
+.leaguecard .badge,.teamcard .badge,.commhead .badge{margin:0 6px 8px 0}
+.leaguecard h3{margin:2px 0 6px;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.leaguecard .meta,.teamcard .meta{overflow-wrap:anywhere}
+.leaguecard .lockbadge{margin-left:8px;vertical-align:middle}
+.settingSummary{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.settingSummary .badge{margin:0}
+.teamcard .teamname{display:block;margin:4px 0 2px;overflow-wrap:anywhere}
+.teamcard .meta{display:block}
+.teamstats{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.teamstat b{display:block;color:var(--text);font-size:15px}
+.teamstat span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.openline{display:block;margin-top:12px;color:var(--green);font-weight:900}
 .teamname{font-size:17px;font-weight:900}
 .teamstats,.teamstat{color:var(--muted);font-size:13px}
 .wiz{padding:4px 0}
@@ -190,7 +206,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ffMuSlot{color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;flex:0 0 52px}
 /* Fighters */
 .pcontrols,.databar,.schedTools,.dbcontrols,.hubSearch{display:grid;gap:10px;margin:12px 0}
-.pgrid{grid-template-columns:1fr 1fr}
+.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pcard{padding:0;overflow:hidden;margin:0}
 .pcard img{width:100%;height:150px;object-fit:cover;object-position:top;background:#000;display:block}
 .pbody{padding:12px}
@@ -210,11 +226,11 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .fpbio,.fpgym{color:var(--muted);font-size:14px}
 .fpproj{text-align:right}
 .fpproj b{display:block;font-size:24px;color:var(--green)}
-.fpranks,.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.fpranks,.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .statcard{text-align:center;margin:0}
 .statcard b{display:block;font-size:19px;color:var(--green)}
 .statcard span{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
-.ffVsGrid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.ffVsGrid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
 .ffVsBox{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 8px}
 .ffVsBox b{display:block;font-size:22px;color:var(--green)}
 .ffVsMid{font-weight:900;color:var(--muted)}
@@ -356,12 +372,12 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ff20Sheet{width:100%;max-width:600px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .ff20SheetHead{justify-content:space-between;border:0}
 .ff20Close{width:42px;height:42px;border-radius:50%;padding:0}
-.ff20Vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.ff20Vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
 .ff20Stat{text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
 .ff20Stat b{display:block;font-size:19px;color:var(--green)}
 .ff20Stat span{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
 .ff20Last5{display:flex;gap:6px;flex-wrap:wrap}
-.ff20SetupGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff20SetupGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .ff20SetupItem{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
 .ff20Back{font-size:13px;min-height:40px}
 /* Depth, activity, misc injected */
@@ -378,14 +394,43 @@ footer{max-width:600px;margin:0 auto;padding:10px 14px 20px;color:var(--muted);f
 footer img{width:34px;height:34px;border-radius:9px;vertical-align:middle}
 @media(min-width:681px){
   main{max-width:760px}
-  .hubGrid{grid-template-columns:1fr 1fr}
-  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .hubGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .authgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #bnav{left:50%;right:auto;transform:translateX(-50%);width:560px;border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0}
 }
 @media(max-width:400px){
-  .fmtgrid,.authgrid,.moregrid,.iaGrid,.teamgrid,.leaguegrid,.statgrid,.yeargrid,.actGrid,.daGrid,.ffGames,.ffMemberGrid{grid-template-columns:1fr 1fr}
+  .fmtgrid,.moregrid,.iaGrid,.statgrid,.yeargrid,.actGrid,.daGrid,.ffGames,.ffMemberGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   h2{font-size:24px}
   .mdNum.adp{display:none}
+}
+/* v46 overflow audit: every screen, iPhone widths */
+.eyebrow{display:block;border:0;padding:0}
+.arrow{display:inline;border:0;padding:0}
+header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.acctbar{min-width:0;flex:1 1 auto;justify-content:flex-end}
+main,section,[class*="card"],[class*="Card"]{min-width:0;max-width:100%}
+p,h2,h3,.meta,.note,.sub{overflow-wrap:anywhere}
+td,th{overflow-wrap:anywhere}
+.chatmsg,.ffChatMsg{overflow-wrap:anywhere;min-width:0}
+.bigcode{overflow-wrap:anywhere}
+.hubRow,.ffOfferTop,.bouttop,.mdInvite,.ffScoreStrip,.ffMuTop,.ffMuNav,.mdSetHead,.ffChatHead,.ff20SheetHead{flex-wrap:wrap}
+.mdTop{gap:8px}
+.mdTop .mdNameInput{min-width:0}
+.mdStart{padding:10px 12px}
+.mdRow button,.dbrow button{padding:8px 10px}
+.dbname,.sname,.dname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffVsBox,.ff20Stat{min-width:0;overflow-wrap:anywhere}
+.pnums{flex-wrap:wrap}
+.slProw .who,.slProw .name{min-width:0}
+.ffMuRow .ffMuName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iaSearch input,.histsearch input,.chatrow input,.ffChatForm input,.mdChatForm input{min-width:0}
+@media(max-width:430px){
+  .dbavg,.dblast5{display:none}
+  .slProw{grid-template-columns:24px 44px minmax(0,1fr) auto;column-gap:8px}
+  .ffMuSlot{flex-basis:44px}
+  .hqstat{padding:10px 4px}
+  .hqstat b{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1944,7 +1989,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=45',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v45'))return;sessionStorage.setItem('fof-fantasy-v45','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=46',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v45'))return;sessionStorage.setItem('fof-fantasy-v45','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -5917,7 +5962,7 @@ function leagueRows(){
    var t=teams[l.id];
    return '<button type="button" class="ffLg" data-ffhome="league"><span class="badge">'+esc((l.name||'F').slice(0,1).toUpperCase())+'</span>'
     +'<span class="who"><b>'+esc(l.name||'Fight League')+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
-    +'<span class="pts"><b>'+(starters?starters+' / 4':'—')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
+    +'<span class="pts"><b>'+(starters?starters+' / 4':'-')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
   }).join('');
  }
  return [['FOF Official Redraft','Redraft · public'],['FOF Official Dynasty','Dynasty · public'],['FOF Official Budget','Budget · public']].map(function(x){
