@@ -898,6 +898,26 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 .ffMockTeam ol{margin:6px 0 0;padding-left:22px;color:var(--text);font-size:14px;line-height:1.55}
 .ffMockTeam .meta{color:var(--muted);font-size:12px;font-weight:800}
 
+/* v67 budget leaderboard: no matchup, real members only, top 25 earn season points */
+.bbHead,.bbRow{display:grid;grid-template-columns:30px minmax(0,1fr) 64px 64px 64px;column-gap:8px;align-items:center}
+.bbHead{padding:10px 0 6px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.bbHead span:nth-child(n+3),.bbRow .num{text-align:right}
+.bbRow{padding:11px 0;border-bottom:1px solid var(--line)}
+.bbRow.me .slWho b{color:var(--green)}
+.bbRow .rank{text-align:center;font-weight:900;color:var(--muted)}
+.bbRow.top .rank{color:var(--gold)}
+.bbRow .num{font-size:14px;font-weight:800;white-space:nowrap}
+.bbRow .num small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.bbRow .earn{color:var(--green)}
+.bbRow .slWho{display:flex;align-items:center;gap:8px;min-width:0}
+.bbRow .slWho .av{width:36px;height:36px;font-size:13px;flex:0 0 auto}
+.bbRow .slWho b{display:block;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbRow .slWho span{display:block;color:var(--muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.bbScale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.bbScale div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center}
+.bbScale b{display:block;font-size:14px;color:var(--green)}
+.bbScale span{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.06em}
+@media(max-width:430px){.bbHead,.bbRow{grid-template-columns:24px minmax(0,1fr) 54px 54px 54px;column-gap:6px}.bbRow .num{font-size:13px}}
 /* v66 budget league: no Rumble, one gear, one dock, standings/matchup spacing */
 .slHead{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:2px 0 8px}
 .slHead .ffMiniLogo{width:36px;height:36px}
@@ -1054,7 +1074,7 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 <div class="fmtcards" role="group" aria-label="League format">
 <button type="button" class="fmtcard on" data-wformat="redraft" aria-pressed="true"><span class="tick">&#10003;</span><b>Redraft</b><span>Fresh snake draft before every card. Lowest points last week drafts first.</span><em>Best first league</em></button>
 <button type="button" class="fmtcard" data-wformat="dynasty" aria-pressed="false"><span class="tick">&#10003;</span><b>Dynasty</b><span>Own 12 fighters, start 4, bench 8. Waivers open Monday to Friday, 3 spots a week to drop and pick up with your $1000 FAAB. Monthly seasons.</span><em>Keep your fighters</em></button>
-<button type="button" class="fmtcard" data-wformat="budget" aria-pressed="false"><span class="tick">&#10003;</span><b>Budget</b><span>Salary cap lineup every card. Pick 4 fighters under $35,000, best lineup wins.</span><em>No draft needed</em></button>
+<button type="button" class="fmtcard" data-wformat="budget" aria-pressed="false"><span class="tick">&#10003;</span><b>Budget</b><span>Salary cap lineup every card. Pick 4 under $35,000, no head to head. Most fantasy points tops the leaderboard, 1st to 25th collect season points.</span><em>No draft, unlimited teams</em></button>
 </div>
 <div class="wiznav single"><button class="bigbtn" type="button" data-wnext="2">Continue</button></div>
 </div>
@@ -1122,7 +1142,7 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 <div class="fmtgrid">
 <button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Own 12 fighters per person and keep them across cards. Start 4 each card, bench 8. Waivers open Monday to Friday with 3 spots a week. Bid FAAB from your $1000 monthly budget on a fighter fighting this week, or stash a fighter to keep in general. Drop someone to make room on your 12. Scoring runs in monthly seasons, points add up across every card that month and the monthly table decides the winner. Fighters do not fight every week, sometimes not for months, so setting a lineup is never a guarantee. That is the game. Depth wins, active fighters are gold, and the three Monday to Friday waiver spots are how you cover a quiet month and maximize points.</span><em>Create a dynasty league</em></button>
 <button type="button" class="fmt" data-go="snake"><b>Redraft</b><span>Fresh team every card. Snake draft before the fights, lowest points from the week before drafts first unless your league sets its own order.</span><em>See the upcoming draft</em></button>
-<button type="button" class="fmt" data-go="salary"><b>Budget</b><span>Salary cap. Pick 4 fighters under $35,000, everyone can own the same fighter, best lineup wins.</span><em>Build your lineup</em></button>
+<button type="button" class="fmt" data-go="salary"><b>Budget</b><span>Salary cap, no matchup. Pick 4 under $35,000, everyone can own the same fighter. Highest fantasy points wins the card, 1st to 25th collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2.</span><em>Build your lineup</em></button>
 </div></section>
 <section id="salary"><button type="button" class="backlink" data-go="formats">Back to Formats</button><h2>Salary Cap, Dallas Jan 16</h2><p>Pick <strong>4 fighters</strong> under a <strong>$35,000 cap</strong>: <strong>1 main card, 1 prelim, 1 early prelim, and 1 flex</strong> from anywhere. One per fight. Locks Jan 16, 3:00 PM Edmonton. Opening salaries can move fight week.</p><p>Dallas note: the card is listed as main card plus prelims, with no separate early prelim start time. For fantasy, fights 1 to 5 are main card, fights 6 to 9 are prelims, and fights 10 to 13 are early prelims. If the bout order moves fight week, the slots move with it.</p>
 <div class="summary"><div class="stat">Picks<b id="count">0 / 4</b></div><div class="stat">Salary used<b id="used">$0</b></div><div class="stat">Cap left<b id="left">$35,000</b></div></div>
@@ -1158,8 +1178,8 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 <div class="hqpanel active" id="hq-overview">
 <div class="hqcard"><h3 id="ovLeagueName">League</h3><p class="note" id="ovLeagueMeta">Standings, matchup and draft details for your league.</p><div id="ovMembers"></div></div>
 <div class="hqcard fightInfo" id="leagueFightInfo"><div class="fiHead"><div><p class="eyebrow">FIGHT INFORMATION</p><h3>Dallas, Jan 16, 2027</h3><p class="note">American Airlines Center. Lineups lock 3:00 PM Edmonton, prelims 4:00 PM, main card 7:00 PM. Projections are last-5 fantasy averages.</p></div></div><h4 class="fiLabel">MAIN CARD &middot; 7:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Yair Rodriguez</b><span>vs</span><b>Steve Garcia</b><small>Featherweight, main event</small></div><div class="fiProj"><span data-fi-proj="Yair Rodriguez">Proj --</span><span data-fi-proj="Steve Garcia">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Daniel Rodriguez</b><span>vs</span><b>Roberto Soldic</b><small>Welterweight, co-main</small></div><div class="fiProj"><span data-fi-proj="Daniel Rodriguez">Proj --</span><span data-fi-proj="Roberto Soldic">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Geoff Neal</b><span>vs</span><b>Chris Curtis</b><small>Welterweight</small></div><div class="fiProj"><span data-fi-proj="Geoff Neal">Proj --</span><span data-fi-proj="Chris Curtis">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Chidi Njokuani</b><span>vs</span><b>Ignacio Bahamondes</b><small>Welterweight</small></div><div class="fiProj"><span data-fi-proj="Chidi Njokuani">Proj --</span><span data-fi-proj="Ignacio Bahamondes">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Ryan Spann</b><span>vs</span><b>Louie Sutherland</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Ryan Spann">Proj --</span><span data-fi-proj="Louie Sutherland">Proj --</span></div></div><h4 class="fiLabel">PRELIMS &middot; 4:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Kennedy Nzechukwu</b><span>vs</span><b>Elisha Ellison</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Kennedy Nzechukwu">Proj --</span><span data-fi-proj="Elisha Ellison">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Gilbert Urbina</b><span>vs</span><b>Robert Valentin</b><small>Middleweight</small></div><div class="fiProj"><span data-fi-proj="Gilbert Urbina">Proj --</span><span data-fi-proj="Robert Valentin">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Alden Coria</b><span>vs</span><b>Michael Aljarouj</b><small>Flyweight</small></div><div class="fiProj"><span data-fi-proj="Alden Coria">Proj --</span><span data-fi-proj="Michael Aljarouj">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Carlos Diego Ferreira</b><span>vs</span><b>MarQuel Mederos</b><small>Lightweight</small></div><div class="fiProj"><span data-fi-proj="Carlos Diego Ferreira">Proj --</span><span data-fi-proj="MarQuel Mederos">Proj --</span></div></div><h4 class="fiLabel">EARLY PRELIMS &middot; 4:00 PM EDMONTON</h4><div class="fiRow"><div class="fiNames"><b>Magomed Zaynukov</b><span>vs</span><b>Piero Guaylupo</b><small>Lightweight</small></div><div class="fiProj"><span data-fi-proj="Magomed Zaynukov">Proj --</span><span data-fi-proj="Piero Guaylupo">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>John Garza</b><span>vs</span><b>Toshiomi Kazama</b><small>Bantamweight</small></div><div class="fiProj"><span data-fi-proj="John Garza">Proj --</span><span data-fi-proj="Toshiomi Kazama">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Steven Asplund</b><span>vs</span><b>Gokhan Saricam</b><small>Heavyweight</small></div><div class="fiProj"><span data-fi-proj="Steven Asplund">Proj --</span><span data-fi-proj="Gokhan Saricam">Proj --</span></div></div><div class="fiRow"><div class="fiNames"><b>Sam Hughes</b><span>vs</span><b>Karolina Kowalkiewicz</b><small>Women's strawweight</small></div><div class="fiProj"><span data-fi-proj="Sam Hughes">Proj --</span><span data-fi-proj="Karolina Kowalkiewicz">Proj --</span></div></div><div class="fiLinks"><button type="button" class="miniBtn green" data-go="projections">Full projections and last 5</button><button type="button" class="miniBtn" data-go="players">Fighter stats</button><button type="button" class="miniBtn" data-go="schedule">Schedule</button></div></div>
-<div class="hqgrid"><div class="hqcard"><h3>Standings</h3><p class="note">Preseason. Everyone starts 0-0, projections break the tie until Dallas scores.</p><div id="ovStandings"></div><p><button type="button" class="miniBtn green" data-hqgo="standings">Full standings</button></p></div>
-<div class="hqcard"><h3>Matchup</h3><p class="note">Your starters against the other side, slot by slot on projections.</p><p><button type="button" class="miniBtn green" data-hqgo="matchup">Open matchup</button> <button type="button" class="miniBtn" data-hqgo="draft">Draft room</button></p></div></div>
+<div class="hqgrid"><div class="hqcard"><h3 id="ovStandTitle">Standings</h3><p class="note" id="ovStandNote">Preseason. Everyone starts 0-0, projections break the tie until Dallas scores.</p><div id="ovStandings"></div><p><button type="button" class="miniBtn green" id="ovStandBtn" data-hqgo="standings">Full standings</button></p></div>
+<div class="hqcard"><h3 id="ovMatchTitle">Matchup</h3><p class="note" id="ovMatchNote">Your starters against the other side, slot by slot on projections.</p><p><button type="button" class="miniBtn green" id="ovMatchBtn" data-hqgo="matchup">Open matchup</button> <button type="button" class="miniBtn" data-hqgo="draft">Draft room</button></p></div></div>
 </div>
 
 <div class="hqpanel" id="hq-roster">
@@ -1222,12 +1242,12 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 </div></div>
 
 <div class="hqpanel" id="hq-standings">
-<div class="hqcard"><h3>Standings</h3><p class="note">Preseason table for the Dallas league. Points for and against start at zero, projected points update from your starters and the draft. Weekly table, monthly table for dynasty.</p>
-<div class="boardwrap"><table><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>Proj</th><th>Streak</th></tr></thead><tbody id="hqStandings"></tbody></table></div>
-<p class="note">Tiebreakers: total points for, then head to head, then best single fighter score.</p></div></div>
+<div class="hqcard"><h3 id="hqStandTitle">Standings</h3><p class="note" id="hqStandNote">Preseason table for the Dallas league. Points for and against start at zero, projected points update from your starters and the draft. Weekly table, monthly table for dynasty.</p>
+<div class="boardwrap"><table><thead id="hqStandHead"><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>Proj</th><th>Streak</th></tr></thead><tbody id="hqStandings"></tbody></table></div>
+<p class="note" id="hqStandFoot">Tiebreakers: total points for, then head to head, then best single fighter score.</p></div></div>
 
 <div class="hqpanel" id="hq-matchup">
-<div class="hqcard"><h3>Matchup, Dallas Jan 16</h3><p class="note" id="hqMatchSub">Your starters against Gordo's Gym, slot by slot on projections. Captain counts 1.5x.</p>
+<div class="hqcard"><h3 id="hqMatchTitle">Matchup, Dallas Jan 16</h3><p class="note" id="hqMatchSub">Your starters against Gordo's Gym, slot by slot on projections. Captain counts 1.5x.</p>
 <div id="hqMatchup"></div>
 <div class="projbar"><i id="hqWinBar" style="width:50%"></i></div>
 <p class="note" id="hqWinProb" style="text-align:center">Win probability 50%</p>
@@ -2596,7 +2616,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v66'))return;sessionStorage.setItem('fof-fantasy-v66','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=67',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v67'))return;sessionStorage.setItem('fof-fantasy-v67','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2732,7 +2752,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66',{
 <script>
 (function(){
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
-  var BLURB={dynasty:'Own 12 fighters, start 4, bench 8. Waivers Monday to Friday, 3 spots a week, $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.'};
+  var BLURB={dynasty:'Own 12 fighters, start 4, bench 8. Waivers Monday to Friday, 3 spots a week, $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card, no head to head. Most fantasy points tops the leaderboard. 1st to 25th collect season points, 1st gets 100 down to 25th gets 2. Unlimited teams, same fighters can be owned by everyone.'};
   var OFFICIAL=[
     {id:'official-budget',name:'FOF Budget League',format:'budget',size:null,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
   ];
@@ -2784,8 +2804,34 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66',{
     var ov=document.getElementById('ovLeagueName');if(ov)ov.textContent=l.name;
     var meta=document.getElementById('ovLeagueMeta');if(meta)meta.textContent=(FORMATS[l.format]||l.format)+' · '+l.visibility+' · Draft '+fmtDate(l.draft_at)+' · Commissioner '+(l.owner_username||'Fan')+(l.invite_code?' · Invite code '+l.invite_code:'');
     var ms=membersFor(l);
-    var mem=document.getElementById('ovMembers');if(mem)mem.innerHTML=ms.map(function(m,i){return '<div class="memberRow"><span class="avatar">'+esc((m.username||'?').slice(0,2).toUpperCase())+'</span><div class="who"><b>'+esc(m.username)+'</b><span>Draft spot '+(i+1)+' · '+esc(m.role||'member')+'</span></div></div>';}).join('');
-    var st=document.getElementById('ovStandings');if(st)st.innerHTML=ms.map(function(m,i){return '<div class="memberRow"><span class="avatar">'+(i+1)+'</span><div class="who"><b>'+esc(m.username)+'</b><span>0-0 · 0.00 PF</span></div></div>';}).join('')||'<p class="note">No teams yet.</p>';
+    var isB=l.format==='budget';
+    var realMs=isB?ms.filter(function(m){return m.username&&m.username!=='Fade or Fight'&&m.username!=='Commissioner';}):ms;
+    var mem=document.getElementById('ovMembers');if(mem)mem.innerHTML=realMs.map(function(m,i){return '<div class="memberRow"><span class="avatar">'+esc((m.username||'?').slice(0,2).toUpperCase())+'</span><div class="who"><b>'+esc(m.username)+'</b><span>'+(isB?'Budget leaderboard · real member':'Draft spot '+(i+1)+' · '+esc(m.role||'member'))+'</span></div></div>';}).join('')||'<p class="note">No real members yet. Invite friends and they show here, nobody fake.</p>';
+    var st=document.getElementById('ovStandings');
+    var stT=document.getElementById('ovStandTitle'),stN=document.getElementById('ovStandNote'),stB=document.getElementById('ovStandBtn');
+    var mT=document.getElementById('ovMatchTitle'),mN=document.getElementById('ovMatchNote'),mB=document.getElementById('ovMatchBtn');
+    if(isB){
+      if(stT)stT.textContent='Budget leaderboard';
+      if(stN)stN.textContent='No head to head. Most fantasy points on the card wins. 1st to 25th collect season points, 1st 100 down to 25th 2. Real members only.';
+      if(stB)stB.textContent='Season leaderboard';
+      if(mT)mT.textContent='This card, Dallas Jan 16';
+      if(mN)mN.textContent='Your four score against the whole league, not one opponent. Top 25 on the card bank season points.';
+      if(mB)mB.textContent='Open leaderboard';
+      var season={};try{season=(JSON.parse(localStorage.getItem('fof-budget-season-v1')||'{}')[l.id])||{};}catch(e){}
+      var myName=team?team.teamName:'';
+      var brows=realMs.map(function(m){return{name:m.username,season:+season[m.username]||0,me:!!(window.__ffUsername&&m.username===window.__ffUsername)};});
+      if(myName&&!brows.some(function(r){return r.me;}))brows.push({name:myName,season:+season[myName]||0,me:true});
+      brows.sort(function(a,b){return b.season-a.season;});
+      if(st)st.innerHTML=brows.map(function(r,i){return '<div class="memberRow"><span class="avatar">'+(i+1)+'</span><div class="who"><b>'+esc(r.name)+(r.me?' (you)':'')+'</b><span>'+r.season+' season pts · preseason, Dallas scores first</span></div></div>';}).join('')||'<p class="note">No real members yet.</p>';
+    }else{
+      if(stT)stT.textContent='Standings';
+      if(stN)stN.textContent='Preseason. Everyone starts 0-0, projections break the tie until Dallas scores.';
+      if(stB)stB.textContent='Full standings';
+      if(mT)mT.textContent='Matchup';
+      if(mN)mN.textContent='Your starters against the other side, slot by slot on projections.';
+      if(mB)mB.textContent='Open matchup';
+      if(st)st.innerHTML=ms.map(function(m,i){return '<div class="memberRow"><span class="avatar">'+(i+1)+'</span><div class="who"><b>'+esc(m.username)+'</b><span>0-0 · 0.00 PF</span></div></div>';}).join('')||'<p class="note">No teams yet.</p>';
+    }
     var sn=document.getElementById('hqSettingsNote');if(sn)sn.textContent=isComm(l)?'You are the commissioner. Format, draft, roster, waivers, trades, scoring, members and invite code all live here.':'League settings set by your commissioner: format, draft, roster, waivers, trades and scoring.';
     renderLeagueChat(l);
   }
@@ -2860,7 +2906,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66',{
       :'<button class="bigbtn" type="button" data-join="'+esc(l.id)+'">Join league</button>');
     var code=(mine&&l.invite_code)?'<p class="meta">Invite code: <strong style="color:#35e065">'+esc(l.invite_code)+'</strong> <button type="button" data-copycode="'+esc(l.invite_code)+'" style="background:none;border:1px solid #35e065;color:#35e065;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">Copy code</button></p>':'';
     var st=settingsFor(l);
-    var summary='<div class="settingSummary"><span class="badge grey">Roster '+esc(st.rosterSize)+'</span><span class="badge grey">Start '+esc(st.starters)+'</span><span class="badge grey">'+esc(st.waiversPerCard)+' waiver spots / week</span>'+(l.format==='dynasty'?'<span class="badge grey">Waivers Mon-Fri</span><span class="badge grey">$1000 FAAB</span>':'')+'<span class="badge grey">Trades '+(st.trades?'on':'off')+'</span></div>';
+    var summary=l.format==='budget'?'<div class="settingSummary"><span class="badge grey">Start 4 under $35,000</span><span class="badge grey">No matchup, leaderboard</span><span class="badge grey">1st-25th earn season pts</span><span class="badge grey">Unlimited teams</span></div>':'<div class="settingSummary"><span class="badge grey">Roster '+esc(st.rosterSize)+'</span><span class="badge grey">Start '+esc(st.starters)+'</span><span class="badge grey">'+esc(st.waiversPerCard)+' waiver spots / week</span>'+(l.format==='dynasty'?'<span class="badge grey">Waivers Mon-Fri</span><span class="badge grey">$1000 FAAB</span>':'')+'<span class="badge grey">Trades '+(st.trades?'on':'off')+'</span></div>';
     var notes=st.notes?'<p class="meta"><strong style="color:#35e065">Commissioner notes:</strong> '+esc(st.notes)+'</p>':'';
     var commBtn=(mine&&isComm(l))?'<button class="bigbtn" type="button" data-comm="'+esc(l.id)+'" style="margin-bottom:10px">Commissioner settings</button>'
       :(mine?'<button class="bigbtn secondary" type="button" data-commview="'+esc(l.id)+'" style="margin-bottom:10px">League settings</button>':'');
@@ -2894,7 +2940,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66',{
         +'<span class="teamname">'+esc(e.team.teamName)+'</span>'
         +'<span class="meta">'+esc(l.name)+(sizeTxt?' · '+esc(sizeTxt):'')+'</span>'
         +'<span class="teamstats">'
-        +'<span class="teamstat"><b>0-0</b><span>Record</span></span>'
+        +(l.format==='budget'?'<span class="teamstat"><b>0</b><span>Season pts</span></span>':'<span class="teamstat"><b>0-0</b><span>Record</span></span>')
         +'<span class="teamstat"><b>'+esc(projTxt)+'</b><span>Starter proj</span></span>'
         +'<span class="teamstat"><b>'+esc(l.draft_at?'Draft set':'Draft')+'</b><span>'+esc(draftTxt)+'</span></span>'
         +'</span>'
@@ -3790,11 +3836,11 @@ function render(){
   $('hqWaiverDrop').innerHTML=rosterOptions('No drop, roster has room');
   $('hqWaiverPool').innerHTML=pool.length?pool.map(function(f){return '<div class="rrow"><div><b>'+esc(f.name)+'</b><span class="sub">'+SEC[f.section]+' · Fight '+f.fight+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj))+(isDynasty()?' · Fighting this week':'')+'</span></div><button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(f.name)+'">Claim</button></div>';}).join('')+(isDynasty()?'<p class="note">Stash pickups to keep in general are in the Add picker above, under Stash. Bid FAAB, drop someone to make room.</p>':''):'<p class="note">Waiver pool is empty. Every available fighter is owned.</p>';
   $('hqClaims').innerHTML=S.claims.length?S.claims.map(function(c,i){return '<div class="rrow"><div><b>Add '+esc(c.add)+'</b><span class="sub">Drop '+(c.drop?esc(c.drop):'nobody')+' · FAAB $'+c.bid+' · '+esc(c.status)+'</span></div><button type="button" class="miniBtn danger" data-hqact="cancelclaim" data-i="'+i+'">Cancel</button></div>';}).join(''):'<p class="note">No pending claims.</p>';
-  $('hqTradePartner').innerHTML=CPU.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
+  $('hqTradePartner').innerHTML=hqFormat()==='budget'?'<option value="">No trades in Budget, everyone can own the same fighters</option>':CPU.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
   $('hqTradeGive').innerHTML=rosterOptions();
   var getPool=free.concat(Object.keys(S.cpuRosters||{}).reduce(function(a,t){return a.concat((S.cpuRosters[t]||[]).map(byName).filter(Boolean));},[]));
   $('hqTradeGet').innerHTML=options(getPool);
-  $('hqTrades').innerHTML=S.trades.length?S.trades.map(function(t,i){
+  $('hqTrades').innerHTML=hqFormat()==='budget'?'<p class="note">No trades in Budget. Overlapping ownership means nobody needs to trade, build the best four under $35,000 and climb the leaderboard.</p>':S.trades.length?S.trades.map(function(t,i){
     var head=t.dir==='in'?'From '+t.partner:'To '+t.partner;
     var body=t.give||t.get?('Give '+(t.give||'nothing')+' · Get '+(t.get||'nothing')):t.note;
     var btns='';
@@ -3805,6 +3851,19 @@ function render(){
   renderStandings();renderMatchup();renderAlerts();renderDraft();
   save();
 }
+window.FOF_BUDGET_POINTS=[100,90,80,72,65,58,52,47,42,38,34,31,28,25,22,20,18,16,14,12,10,8,6,4,2];
+function budgetSeason(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'official-budget';return (JSON.parse(localStorage.getItem('fof-budget-season-v1')||'{}')[id])||{};}catch(e){return{};}}
+function realMembers(){
+  var out=[],seen={},fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
+  document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]){seen[n]=1;out.push(n);}});
+  return out;
+}
+function budgetRows(){
+  var season=budgetSeason(),rows=[{team:S.teamName,proj:starterProj(),me:true,season:+season[S.teamName]||0}];
+  realMembers().forEach(function(n){if(n!==S.teamName&&n!==window.__ffUsername)rows.push({team:n,proj:0,me:false,season:+season[n]||0});});
+  rows.sort(function(a,b){return b.proj-a.proj||b.season-a.season;});
+  return rows;
+}
 function cpuProj(team){
   var r=(S.cpuRosters||{})[team]||[];
   if(r.length)return r.slice(0,maxStarters()).map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f);},0);
@@ -3812,11 +3871,41 @@ function cpuProj(team){
   return seed[team]||38;
 }
 function renderStandings(){
+  var head=$('hqStandHead'),title=$('hqStandTitle'),note=$('hqStandNote'),foot=$('hqStandFoot');
+  if(hqFormat()==='budget'){
+    var brows=budgetRows().slice().sort(function(a,b){return b.season-a.season||b.proj-a.proj;});
+    if(title)title.textContent='Season leaderboard';
+    if(note)note.textContent='Budget has no head to head. Every card, most fantasy points tops the board and 1st to 25th collect season points. Real members only, unlimited teams, same fighters can be owned by everyone.';
+    if(head)head.innerHTML='<tr><th>#</th><th>Team</th><th>Season pts</th><th>Card proj</th><th>Earns if it holds</th></tr>';
+    if(foot)foot.textContent='Season points per card: 1st 100, 2nd 90, 3rd 80, 4th 72, 5th 65, then 58, 52, 47, 42, 38, 34, 31, 28, 25, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 25th 2. Preseason season points are 0 until Dallas scores.';
+    var cardRank={};budgetRows().forEach(function(r,i){cardRank[r.team]=i;});
+    $('hqStandings').innerHTML=brows.map(function(r,i){var earn=window.FOF_BUDGET_POINTS[cardRank[r.team]]||0;return '<tr'+(r.me?' style="background:#123d1d"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(r.team)+'</b>'+(r.me?' <span class="slotTag">YOU</span>':'')+'</td><td>'+r.season+'</td><td>'+(r.proj?fmt(r.proj):'--')+'</td><td>'+(earn?'+'+earn:'0')+'</td></tr>';}).join('');
+    return;
+  }
+  if(title)title.textContent='Standings';
+  if(note)note.textContent='Preseason table for the Dallas league. Points for and against start at zero, projected points update from your starters and the draft. Weekly table, monthly table for dynasty.';
+  if(head)head.innerHTML='<tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>Proj</th><th>Streak</th></tr>';
+  if(foot)foot.textContent='Tiebreakers: total points for, then head to head, then best single fighter score.';
   var rows=[{team:S.teamName,proj:starterProj(),me:true}].concat(CPU.map(function(t){return{team:t,proj:cpuProj(t)};}));
   rows.sort(function(a,b){return b.proj-a.proj;});
   $('hqStandings').innerHTML=rows.map(function(r,i){return '<tr'+(r.me?' style="background:#123d1d"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(r.team)+'</b>'+(r.me?' <span class="slotTag">YOU</span>':'')+'</td><td>0</td><td>0</td><td>0.00</td><td>0.00</td><td>'+fmt(r.proj)+'</td><td>-</td></tr>';}).join('');
 }
 function renderMatchup(){
+  var mTitle=$('hqMatchTitle'),mSub=$('hqMatchSub');
+  if(hqFormat()==='budget'){
+    if(mTitle)mTitle.textContent='Leaderboard, Dallas Jan 16';
+    if(mSub)mSub.textContent='No matchup in Budget. Your four score against the whole league. Most fantasy points tops the board, 1st to 25th collect season points. Captain counts 1.5x. Real members only.';
+    var brows=budgetRows();
+    var __bm=$('hqMatchup');if(__bm)__bm.innerHTML='<div class="bbHead"><span>#</span><span>Team</span><span>Card proj</span><span>Earns</span><span>Season</span></div>'
+      +brows.map(function(r,i){var earn=window.FOF_BUDGET_POINTS[i]||0;return '<div class="bbRow'+(r.me?' me':'')+(i<3?' top':'')+'"><span class="rank">'+(i+1)+'</span><div class="slWho"><span class="av">'+esc(r.team.slice(0,2).toUpperCase())+'</span><div style="min-width:0"><b>'+esc(r.team)+(r.me?' (you)':'')+'</b><span>'+(i<25?'In the season points':'Outside top 25, no season points')+'</span></div></div><span class="num">'+(r.proj?fmt(r.proj):'--')+'<small>proj</small></span><span class="num earn">'+(earn?'+'+earn:'0')+'<small>season</small></span><span class="num">'+r.season+'<small>pts</small></span></div>';}).join('')
+      +'<p class="note">Preseason board on starter projections. Earns shows season points if this order holds after Dallas scores. Only real league members are listed.</p>';
+    var __bw=$('hqWinBar');if(__bw&&__bw.parentNode)__bw.parentNode.style.display='none';
+    var __bp=$('hqWinProb');if(__bp)__bp.textContent='Season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2.';
+    return;
+  }
+  if(mTitle)mTitle.textContent='Matchup, Dallas Jan 16';
+  if(mSub)mSub.textContent="Your starters against Gordo's Gym, slot by slot on projections. Captain counts 1.5x.";
+  var __bw2=$('hqWinBar');if(__bw2&&__bw2.parentNode)__bw2.parentNode.style.display='';
   var maxS=maxStarters();
   var opp=((S.cpuRosters||{})["Gordo's Gym"]||[]).slice(0,maxS);
   if(opp.length<maxS)opp=["Steve Garcia","MarQuel Mederos","Sam Hughes","Ignacio Bahamondes","Ryan Spann"].slice(0,maxS);
@@ -3833,6 +3922,7 @@ function renderMatchup(){
   var __wb=$('hqWinBar');if(__wb)__wb.style.width=prob+'%';
   var __wp=$('hqWinProb');if(__wp)__wp.textContent='Win probability '+prob+'% on projections. Fights still have to happen.';
 }
+document.addEventListener('ff-format-sync',function(){try{renderStandings();renderMatchup();}catch(e){}});
 var TOGGLES=[['draft','Draft alerts','Clock, your pick, draft starting'],['waiver','Waiver results','Claims processed, pickups and drops'],['trade','Trade offers','New offers and answers'],['lock','Lineup lock','One hour before lineups lock'],['results','Results','Scores and standings after the card']];
 function renderAlerts(){
   $('hqToggles').innerHTML=TOGGLES.map(function(t){
@@ -4904,7 +4994,45 @@ document.addEventListener('click',function(e){
 });
 $('slBack').onclick=function(){var b=$('hqBackLeagues');if(b)b.click()};
 $('slSearch').addEventListener('input',function(){if(slMode!=='search')slMode='search';renderPlayers()});
+var BB_POINTS=[100,90,80,72,65,58,52,47,42,38,34,31,28,25,22,20,18,16,14,12,10,8,6,4,2];
+function bbSeason(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'official-budget';return (JSON.parse(localStorage.getItem('fof-budget-season-v1')||'{}')[id])||{};}catch(e){return{};}}
+function bbRows(){
+ var season=bbSeason(),s=teamState(),my=(($('hqTeamName')||{}).textContent||s.teamName||'My Team').trim();
+ var rows=[{team:my,proj:parseFloat(($('hqProj')||{}).textContent)||0,me:true,season:+season[my]||0}],seen={};
+ seen[my]=1;if(window.__ffUsername)seen[window.__ffUsername]=1;
+ var fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
+ document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]){seen[n]=1;rows.push({team:n,proj:0,me:false,season:+season[n]||0});}});
+ rows.sort(function(a,b){return b.proj-a.proj||b.season-a.season;});
+ return rows;
+}
+function bbRowHTML(r,i,seasonMode){
+ var earn=BB_POINTS[r.cardRank==null?i:r.cardRank]||0;
+ return '<div class="bbRow'+(r.me?' me':'')+(i<3?' top':'')+'"><span class="rank">'+(i+1)+'</span>'
+ +'<div class="slWho"><span class="av">'+esc(initials(r.team))+'</span><div style="min-width:0"><b>'+esc(r.team)+(r.me?' (you)':'')+'</b><span>'+(seasonMode?'Season points banked across cards':((r.cardRank==null?i:r.cardRank)<25?'In the season points':'Outside top 25'))+'</span></div></div>'
+ +'<span class="num">'+(r.proj?r.proj.toFixed(2):'--')+'<small>card proj</small></span>'
+ +'<span class="num earn">'+(earn?'+'+earn:'0')+'<small>earns</small></span>'
+ +'<span class="num">'+r.season+'<small>season pts</small></span></div>';
+}
+function bbBoardHTML(){
+ var rows=bbRows();rows.forEach(function(r,i){r.cardRank=i;});
+ return '<div class="slSecHead"><h3>Leaderboard</h3><span>Dallas Jan 16</span></div>'
+ +'<p class="note">No head to head in Budget. Most fantasy points on the card tops the board. 1st to 25th collect season points. Real members only, unlimited teams, everyone can own the same fighters.</p>'
+ +'<div class="bbHead"><span>#</span><span>Team</span><span>Card proj</span><span>Earns</span><span>Season</span></div>'
+ +rows.map(function(r,i){return bbRowHTML(r,i,false)}).join('')
+ +'<p class="note">Preseason board on starter projections. Earns is the season points you bank if this order holds after Dallas scores.</p>';
+}
+function bbSeasonHTML(){
+ var rows=bbRows();rows.forEach(function(r,i){r.cardRank=i;});
+ var seasonRows=rows.slice().sort(function(a,b){return b.season-a.season||b.proj-a.proj;});
+ return '<div class="slSecHead"><h3>Season leaderboard</h3><span>Budget</span></div>'
+ +'<p class="note">Season points collect every card. Finish 1st to 25th on a card and you bank points, bigger at the top. Most season points wins the season. No matchups, no fake teams.</p>'
+ +'<div class="bbScale">'+BB_POINTS.map(function(v,i){return '<div><b>'+v+'</b><span>'+(i+1)+(i===0?'ST':i===1?'ND':i===2?'RD':'TH')+'</span></div>'}).join('')+'</div>'
+ +'<div class="bbHead"><span>#</span><span>Team</span><span>Card proj</span><span>Earns</span><span>Season</span></div>'
+ +seasonRows.map(function(r,i){return bbRowHTML(r,i,true)}).join('')
+ +'<p class="note">Preseason: season points are 0 for everyone until Dallas scores Jan 16. Ties on a card split the season points for the tied spots.</p>';
+}
 function standingsRows(){
+ if(slFormat()==='budget')return bbRows();
  var rows=[];document.querySelectorAll('#hqStandings tr').forEach(function(tr){var c=tr.querySelectorAll('td');if(c.length>=7)rows.push({team:c[1].textContent.replace('YOU','').trim(),proj:parseFloat(c[6].textContent)||0,me:/YOU/.test(c[1].textContent)})});
  if(!rows.length)rows=[{team:(($('hqTeamName')||{}).textContent||'My Team'),proj:parseFloat($('hqProj').textContent)||0,me:true}];
  return rows;
@@ -4927,6 +5055,12 @@ function matchupsHTML(rows){
 function renderLeague(){
  var rows=standingsRows(),s=teamState(),faab=(s.faab==null||s.faab===100)?1000:s.faab;
  $('slLeagueTitle').textContent=($('ovLeagueName').textContent||'League').trim()||'League';
+ var matchTab=document.querySelector('[data-sltab="match"]');if(matchTab)matchTab.textContent=slFormat()==='budget'?'BOARD':'MATCH';
+ if(slFormat()==='budget'){
+  slLeague.innerHTML=bbSeasonHTML();
+  var __bh=bbBoardHTML();if(slMatch._ffh!==__bh){slMatch._ffh=__bh;slMatch.innerHTML=__bh;}
+  return;
+ }
  slLeague.innerHTML=reportHTML(rows)+matchupsHTML(rows)
  +'<div class="slSecHead"><h3>Standings</h3><span>Details</span></div>'
  +'<div class="slStandHead"><span>Rank</span><span>Name</span><span>Waiver</span><span>PF</span><span>PA</span></div>'
@@ -4959,7 +5093,7 @@ function renderPlayers(){
    return prow(p,i,extra||undefined)}).join('')
   :'<p class="note">No fighters here. Try another division or search.</p>';
 }
-function slFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':'redraft';}
+function slFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
 function renderWaivers(){
  var own=owned();
  var pool=P.filter(function(p){return !own[p.name]&&(slFormat()==='dynasty'||p.section!=='main')}).sort(function(a,b){return (b.proj==null?-999:b.proj)-(a.proj==null?-999:a.proj)});
@@ -4972,6 +5106,11 @@ function renderWaivers(){
 }
 function renderTeam(){
  var rows=standingsRows(),me=rows.filter(function(r){return r.me})[0]||rows[0],rank=rows.indexOf(me)+1;
+ if(slFormat()==='budget'){
+  teamCard.innerHTML='<div class="top"><span class="av">'+esc(initials(me.team))+'</span><div style="min-width:0"><h3>'+esc(me.team)+'</h3><p>'+rank+ordinal(rank)+' on the Dallas board · '+(me.season||0)+' season pts</p><p style="color:var(--green,#2ee66b)">'+me.proj.toFixed(2)+' projected · earns +'+(BB_POINTS[rank-1]||0)+' season pts if it holds</p></div></div>'
+  +'<div class="slTeamLinks"><button type="button" data-slgo="matchup">leaderboard</button><button type="button" data-slgo="standings">season</button><button type="button" data-slgo="players">fighters</button></div>';
+  return;
+ }
  var __wp2=$('hqWinProb');var prob=((__wp2?__wp2.textContent:'').match(/(\d+)%/)||[])[1]||'50';
  teamCard.innerHTML='<div class="top"><span class="av">'+esc(initials(me.team))+'</span><div style="min-width:0"><h3>'+esc(me.team)+'</h3><p>0-0, '+rank+ordinal(rank)+' - PF -, PA -</p><p style="color:var(--green,#2ee66b)">'+prob+'% WIN <span style="color:#9aa79b">on projections, '+me.proj.toFixed(2)+' projected</span></p></div></div>'
  +'<div class="slBar"><i style="width:'+prob+'%"></i></div>'
@@ -5053,8 +5192,16 @@ panel('hq-extras','<div class="rrGrid">'
 +'<div class="rrCard"><h3>Notifications</h3><p class="note">Draft clock, waivers, trades, lineup lock and results.</p><button type="button" class="bigbtn" id="exNotify">Open alert settings</button></div>'
 +'</div>');
 function list(id,arr,fmt,empty){$(id).innerHTML=arr.length?arr.map(fmt).join(''):'<p class="note">'+empty+'</p>'}
+function exBudget(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(id==='official-budget')return true;var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f)return f.format==='budget';}catch(e){}return /budget/i.test(($('ovLeagueMeta')||{}).textContent||'');}
+function exRealMembers(){
+ var out=[],seen={},fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
+ document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]&&n!==myTeam()&&n!==window.__ffUsername){seen[n]=1;out.push(n);}});
+ return out;
+}
 function renderExtras(){
- var seeds=[["Zoommba",43.10],["Gordo's Gym",41.20],["TourTwig",39.85],["Astronautics",38.40],["JohnnyMelons",37.65]];
+ var dmSel=$('exDmTo');
+ if(dmSel){var dmOpts=exBudget()?exRealMembers():CPU;var dmHtml=dmOpts.length?dmOpts.map(function(t){return '<option>'+esc(t)+'</option>'}).join(''):'<option value="">No real members yet</option>';if(dmSel.innerHTML!==dmHtml)dmSel.innerHTML=dmHtml;}
+ var seeds=exBudget()?exRealMembers().map(function(n){return[n,0];}):[["Zoommba",43.10],["Gordo's Gym",41.20],["TourTwig",39.85],["Astronautics",38.40],["JohnnyMelons",37.65]];
  var rows=[{t:myTeam(),p:parseFloat(($('hqProj')||{}).textContent)||0}].concat(seeds.map(function(x){return{t:x[0],p:x[1]}})).sort(function(a,b){return b.p-a.p});
  $('exPower').innerHTML=rows.map(function(r,i){return '<div class="rrRow"><b>'+(i+1)+'. '+esc(r.t)+'</b><span>'+r.p.toFixed(2)+'</span></div>'}).join('');
  list('exBlockList',block,function(b){return '<div class="rrRow"><b>'+esc(b.f)+'</b><span>'+esc(b.n||'Open to offers')+'</span></div>'},'Nobody on the block yet.');
@@ -5066,7 +5213,7 @@ $('exAnnAdd').onclick=function(){var v=$('exAnn').value.trim();if(!v)return;ann.
 $('exDmAdd').onclick=function(){var v=$('exDm').value.trim();if(!v)return;dms.unshift({to:$('exDmTo').value,m:v});store('fof-dms',dms);$('exDm').value='';renderExtras()};
 $('exNotify').onclick=function(){var b=document.querySelector('[data-hq="alerts"]');if(b)b.click()};
 document.querySelectorAll('[data-av]').forEach(function(b){b.onclick=function(){avatar=b.dataset.av;store('fof-avatar',avatar);$('exAvPrev').textContent=avatar}});
-renderExtras(); setInterval(renderExtras,4000);
+renderExtras(); setInterval(renderExtras,4000);document.addEventListener('ff-format-sync',renderExtras);
 })();
 </script>
 
@@ -5635,7 +5782,7 @@ function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
 var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons"];
 var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
 var SLOT=[['main','MAIN'],['prelim','PRELIM'],['early','EARLY'],['flex','FLEX']];
-function muFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':'redraft';}
+function muFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
 function muTarget(){return 4;}
 var proj={},photos={};
 document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2){var n=c[0].textContent.trim(),v=parseFloat(c[1].textContent);if(n&&!(n in proj))proj[n]=isNaN(v)?null:v}});
@@ -5732,6 +5879,7 @@ function slideHTML(pair,idx){
   +'</article>';
 }
 window.FOF_MATCH_HTML=function(rows){
+ if(muFormat()==='budget')return '';
  var pairs=buildPairs(rows);
  var sig=JSON.stringify(pairs)+'|'+(state().captain||'');
  if(sig===muCache.sig)return muCache.html;
@@ -5785,7 +5933,7 @@ sheet.innerHTML='<div class="ffChatHead"><h3>Chat</h3><button type="button" id="
  +'<p class="note" style="margin:10px 0 0">Chat saves on this device until league account sync lands.</p>';
 document.body.appendChild(sheet);
 function members(){
- var out=CPU.slice(),s=state();
+ var out=muFormat()==='budget'?[]:CPU.slice(),s=state();
  document.querySelectorAll('#ovMembers .who b').forEach(function(b){
   var n=b.textContent.trim();
   if(n&&out.indexOf(n)<0&&n!==s.teamName&&n!==window.__ffUsername)out.push(n);
@@ -6662,14 +6810,14 @@ function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=
  d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary ff20Hide" id="ff20SetupBudget">Build my salary lineup</button><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
  var tabs=q('.slTabs',team);team.insertBefore(d,tabs||team.children[1]||null);
  $('ff20EditSettings').onclick=function(){var b=$('hqOpenSettings');if(b)b.click();setTimeout(function(){var p=$('hq-settings');if(p)p.scrollIntoView({behavior:'smooth'})},100)};
- $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};var sb=$('ff20SetupBudget');if(sb)sb.onclick=function(){closeSetup();goTab('salary')};
+ $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};var __sd=$('ff20SetupDone');if(__sd)__sd.textContent=format()==='budget'?'Done, go to leaderboard':'Done, go to matchup';var sb=$('ff20SetupBudget');if(sb)sb.onclick=function(){closeSetup();goTab('salary')};
  d.querySelector('[data-ff20-back]').onclick=function(){closeSetup();goPanel('standings')};
 }
 function renderSetup(){ensureSetup();var l=activeLeague(),f=format();var sb=$('ff20SetupBudget');if(sb)sb.classList.toggle('ff20Hide',f!=='budget');$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
  var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
  dynasty:['Dynasty','Own 12, start 4, bench 8.','Waivers Monday to Friday, 3 spots a week. Bid $1000 FAAB a month on a fighter fighting this week or stash one to keep in general, drop someone to make room.'],
- budget:['Budget','Build 4 under the $35,000 salary cap. Salary shows only in this model.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
- $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Draft order',f==='budget'?'No draft in Budget. Unlimited teams, everyone can own the same fighters.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring','Locked FOF scoring. Captain 1.5x. Small scoring strip stays in league and draft.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+ budget:['Budget','Build 4 under the $35,000 salary cap. No matchup, most fantasy points tops the leaderboard.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
+ $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring','Locked FOF scoring. Captain 1.5x. Small scoring strip stays in league and draft.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
 }
 function openSetup(){renderSetup();var d=$('ff20Setup');if(d){d.classList.add('open');d.scrollIntoView({behavior:'smooth',block:'start'})}}
 function closeSetup(){var d=$('ff20Setup');if(d)d.classList.remove('open')}
@@ -6705,6 +6853,10 @@ function waiverFormat(){var card=q('#hq-waivers .hqcard');if(!card)return;var f=
  qa('#hq-roster .hqcard').forEach(function(c){if(/Waiver spots, Monday to Friday/i.test(c.textContent))c.classList.toggle('ff20Hide',f!=='dynasty')});
  var imp=$('hqImport');if(imp)imp.classList.toggle('ff20Hide',f!=='budget');
  qa('#ff20Dock [data-ff20-panel="draft"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget')});
+ qa('#ff20Dock [data-ff20-panel="trades"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget')});
+ qa('#ff20Dock [data-ff20-panel="matchup"]').forEach(function(b){b.innerHTML=f==='budget'?'<span>◉</span>Leaderboard':'<span>◉</span>Matchup'});
+ var __mt=q('[data-sltab="match"]');if(__mt)__mt.textContent=f==='budget'?'BOARD':'MATCH';
+ if(f==='budget'&&panel()==='trades')goPanel('standings');
   qa('[data-hq="rumble"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget')});
   var rp=$('hq-rumble');if(rp)rp.classList.toggle('ff20Hide',f==='budget');
   qa('#hq-extras .rrRow').forEach(function(r){if(/Rumble winner/i.test(r.textContent))r.classList.toggle('ff20Hide',f==='budget')});
@@ -6722,7 +6874,9 @@ function tradeClean(){var card=q('#hq-trades .hqcard');if(!card||card.dataset.ff
 /* 4/6/7 matchup */
 function matchupClean(){var p=$('hq-matchup');if(!p)return;var old=$('hqMatchup'),bar=q('.projbar',p),prob=$('hqWinProb');
  if(q('#slMatchHome .ffMuTrack,#slMatchHome .slMu',p)){[old,bar,prob].forEach(function(x){if(x)x.remove()})}
- if(!$('ff20MatchHero')){var d=document.createElement('div');d.id='ff20MatchHero';d.className='ff20Hero';d.innerHTML='<p class="eyebrow">WEEKLY MATCHUP</p><h3>Head to head projections</h3><p>Your matchup is first. Swipe sideways or tap the dots to rotate through every league mate matchup, starter by starter.</p>';var card=q('.hqcard',p);if(card)card.insertBefore(d,card.children[1]||null)}
+ if(!$('ff20MatchHero')){var d=document.createElement('div');d.id='ff20MatchHero';d.className='ff20Hero';var card=q('.hqcard',p);if(card)card.insertBefore(d,card.children[1]||null)}
+ var hero=$('ff20MatchHero');
+ if(hero){var hh=format()==='budget'?'<p class="eyebrow">BUDGET LEADERBOARD</p><h3>Most points wins the card</h3><p>No head to head. Your four score against the whole league, 1st to 25th collect season points, 1st 100 down to 25th 2.</p>':'<p class="eyebrow">WEEKLY MATCHUP</p><h3>Head to head projections</h3><p>Your matchup is first. Swipe sideways or tap the dots to rotate through every league mate matchup, starter by starter.</p>';if(hero._h!==hh){hero.innerHTML=hh;hero._h=hh;}}
  var st=ls('fof-fantasy-team-v1',{});var done=st.starters&&st.starters.length>=4;var key='ff20-matchup-seen-'+(localStorage.getItem('fof-fantasy-active-league')||'league');
  if(done&&!sessionStorage.getItem(key)&&/Draft complete|Your four are set/i.test(document.body.textContent)){sessionStorage.setItem(key,'1');setTimeout(function(){goPanel('matchup')},350)}
 }
@@ -6758,6 +6912,7 @@ function sync(){ensureDock();ensureBacks();ensureDraftBoard();decorateDraftRows(
  var inTeam=$('team')&&$('team').classList.contains('active');var isMatch=inTeam&&panel()==='matchup';document.body.classList.toggle('ff20-matchup',!!isMatch);
  qa('#ff20Dock button').forEach(function(b){b.classList.toggle('on',b.dataset.ff20Panel===panel())});
  qa('.leagueTools,.iaTools').forEach(function(x){x.remove()});
+ try{document.dispatchEvent(new Event('ff-format-sync'))}catch(e){}
  var tools=qa('#team .hqcard').filter(function(c){return /^League tools/i.test((q('h3',c)||{}).textContent||'')});tools.forEach(function(c){c.remove()});
 }
 var timer=null;function queueSync(){clearTimeout(timer);timer=setTimeout(sync,90)}
