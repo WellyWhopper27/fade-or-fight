@@ -2842,7 +2842,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=76',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v76'))return;sessionStorage.setItem('fof-fantasy-v76','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=77',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v77'))return;sessionStorage.setItem('fof-fantasy-v77','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3136,7 +3136,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=76',{
     var notes=st.notes?'<p class="meta"><strong style="color:#35e065">Commissioner notes:</strong> '+esc(st.notes)+'</p>':'';
     var commBtn=(mine&&isComm(l))?'<button class="bigbtn" type="button" data-comm="'+esc(l.id)+'" style="margin-bottom:10px">Commissioner settings</button>'
       :(mine?'<button class="bigbtn secondary" type="button" data-commview="'+esc(l.id)+'" style="margin-bottom:10px">League settings</button>':'');
-    return '<div class="leaguecard"><span class="badge">'+esc(FORMATS[l.format]||l.format)+'</span><span class="badge grey">'+esc(l.visibility)+'</span>'+(l.official?'<span class="badge">Official</span>':'')+(mine&&isComm(l)?'<span class="badge">Commissioner</span>':'')
+    var fofPic=(l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'';
+    return '<div class="leaguecard">'+fofPic+'<span class="badge">'+esc(FORMATS[l.format]||l.format)+'</span><span class="badge grey">'+esc(l.visibility)+'</span>'+(l.official?'<span class="badge">Official</span>':'')+(mine&&isComm(l)?'<span class="badge">Commissioner</span>':'')
       +'<h3>'+esc(l.name)+(l.visibility==='private'?'<span class="lockbadge">Locked</span>':'')+'</h3>'+(mine&&teamFor(l.id)?'<p class="meta">Your team: <strong style="color:#35e065">'+esc(teamFor(l.id).teamName)+'</strong></p>':'')+'<p class="meta">'+esc(BLURB[l.format]||'')+'<br>Draft: <strong style="color:#fff">'+esc(fmtDate(l.draft_at))+'</strong><br>'+esc(spots)+' · Commissioner: '+esc(l.owner_username||'Fan')+'</p>'+summary+notes+code+commBtn+btn+'</div>';
   }
 
@@ -3163,6 +3164,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=76',{
         +(l.visibility?'<span class="badge grey">'+esc(l.visibility)+'</span>':'')
         +(isComm(l)?'<span class="badge">Commissioner</span>':'')
         +(isActive?'<span class="badge grey">Last opened</span>':'')
+        +((l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'')
         +'<span class="teamname">'+esc(e.team.teamName)+'</span>'
         +'<span class="meta">'+esc(l.name)+(sizeTxt?' · '+esc(sizeTxt):'')+'</span>'
         +'<span class="teamstats">'
@@ -5281,7 +5283,7 @@ var waiverCard=$('hq-waivers').querySelector('.hqcard');
 var wDiv=document.createElement('div');wDiv.innerHTML='<h4>Waiver wire by weight division</h4><p class="note">Divisions, not positions. Dynasty: 3 waiver spots open Monday to Friday, bid $1000 FAAB a month on a fighter fighting this week or stash one to keep in general, drop someone to make room. Redraft: prelim and early prelim fighters, 3 pickups per card. Suggested bid is priced off projection, average pickup should land near $83 to $100.</p><div class="slPills" id="slWaiverPills"></div><div id="slWaiverList"></div>';
 var poolHead=[].slice.call(waiverCard.querySelectorAll('h4')).filter(function(h){return /Waiver pool/.test(h.textContent)})[0];
 waiverCard.insertBefore(wDiv,poolHead);poolHead.style.display='none';$('hqWaiverPool').style.display='none';
-var curTab='league',curPanel='standings',slMode='trend',slDiv='ALL',wDivSel='ALL';
+var curTab='league',curPanel='standings',slMode='trend',slDiv='ALL',wDivSel='ALL',slWatchOnly=false;
 function setTab(t){curTab=t;document.querySelectorAll('[data-sltab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.sltab===t)});
  document.querySelectorAll('[data-slgo]').forEach(function(b){if(b.classList)b.classList.toggle('on',b.dataset.slgo===curPanel)});}
 function go(panel){
@@ -5302,6 +5304,7 @@ document.addEventListener('click',function(e){
   if(mode==='leaders'){if(window.showTab)showTab('leaders');var lb=document.querySelector('[data-tab="leaders"]');if(lb)lb.click();return}
   if(mode==='trade'){go('trades');return}
   slMode=mode;renderPlayers();if(mode==='search')$('slSearch').focus();return}
+ var wv=e.target.closest?e.target.closest('[data-slwatchview]'):null;if(wv){slWatchOnly=!slWatchOnly;renderPlayers();return}
  var d=e.target.closest?e.target.closest('[data-sldiv]'):null;if(d){slDiv=d.dataset.sldiv;renderPlayers();return}
  var w=e.target.closest?e.target.closest('[data-slwdiv]'):null;if(w){wDivSel=w.dataset.slwdiv;renderWaivers();return}
  var hq=e.target.closest?e.target.closest('[data-hq]'):null;if(hq){curPanel=hq.dataset.hq;setTab(curPanel==='matchup'?'match':curPanel==='roster'?'team':curPanel==='standings'?'league':curTab);setTimeout(renderAll,0)}
@@ -5387,27 +5390,35 @@ function renderLeague(){
 }
 function divisionsOf(list){var seen={},out=['ALL'];list.forEach(function(p){if(!seen[p.division]){seen[p.division]=1;out.push(p.division)}});return out}
 function pillsHTML(divs,cur,attr){return divs.map(function(d){return '<button type="button" '+attr+'="'+esc(d)+'" aria-selected="'+(d===cur)+'">'+esc(d==='ALL'?'ALL':d.replace("Women's ","W "))+'</button>'}).join('')}
+function projCls(v){return v==null?'na':v>=12?'good':v>=8?'med':'bad'}
+function wlNames(){try{return JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){return[]}}
 function prow(p,i,extra){
+ var watched=wlNames().indexOf(p.name)>-1;
+ var right='<span class="projBadge '+projCls(p.proj)+'">'+(p.proj==null?'N/A':'+'+p.proj.toFixed(2))+'<small>PROJ</small></span>'
+  +'<button type="button" class="wlStarBtn'+(watched?' on':'')+'" data-watch="'+esc(p.name)+'" aria-pressed="'+watched+'" aria-label="'+(watched?'Remove ':'Add ')+esc(p.name)+(watched?' from':' to')+' watchlist">'+(watched?'★':'☆')+'</button>'
+  +(extra==='rostered'?'<small>ROSTERED</small>':extra==='claim'?'<button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(p.name)+'">Claim</button>':'');
  return '<div class="slProw"><span style="font-weight:950;color:#c9d4c9">'+(i+1)+'</span>'
  +(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'<span class="ini">'+esc(initials(p.name))+'</span>')
  +'<div style="min-width:0"><button type="button" class="linkbtn" data-slprofile="'+esc(p.name)+'" style="padding:0;text-align:left"><b>'+esc(p.name)+'</b></button>'
  +'<span class="meta">'+esc(p.division)+' - '+SEC[p.section]+', fight '+p.fight+'</span>'
- +'<div class="nums"><span>Rost<b>Jan 16</b></span><span>Start<b>Jan 16</b></span><span>Proj<b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b></span></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div></div>'
- +'<div class="trend">'+(extra||((p.proj==null?'N/A':'+'+p.proj.toFixed(2))+'<small>$'+p.salary.toLocaleString()+'</small>'))+'</div></div>';
+ +'<div class="nums"><span>Rost<b>Jan 16</b></span><span>Start<b>Jan 16</b></span></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div></div>'
+ +'<div class="trend">'+right+'</div></div>';
 }
 function renderPlayers(){
  document.querySelectorAll('[data-slmode]').forEach(function(b){b.classList.toggle('on',b.dataset.slmode===slMode)});
  var own=owned(),q=($('slSearch').value||'').toLowerCase();
  var list=P.filter(function(p){return slDiv==='ALL'||p.division===slDiv});
  if(slMode==='available')list=list.filter(function(p){return !own[p.name]});
+ if(slWatchOnly){var __wl=wlNames();list=list.filter(function(p){return __wl.indexOf(p.name)>-1})}
  if(slMode==='search'&&q)list=list.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1});
  list=list.slice().sort(function(a,b){var av=a.proj==null?-999:a.proj+2*(a.value||0),bv=b.proj==null?-999:b.proj+2*(b.value||0);return bv-av});
- $('slPlayersTitle').textContent=slMode==='available'?'Available':slMode==='search'?'Search':'Trending';
+ $('slPlayersTitle').textContent=slWatchOnly?'My Watchlist':slMode==='available'?'Available':slMode==='search'?'Search':'Trending';
  $('slDivPills').innerHTML=pillsHTML(divisionsOf(P),slDiv,'data-sldiv');
- $('slPlayerList').innerHTML=list.length?list.map(function(p,i){
-   var extra=own[p.name]?'<small>ROSTERED</small>':((p.section!=='main'||slFormat()==='dynasty')?'<button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(p.name)+'">Claim</button>':'');
-   return prow(p,i,extra||undefined)}).join('')
-  :'<p class="note">No fighters here. Try another division or search.</p>';
+ var __wln=wlNames().length;
+ var __bar='<div class="slWatchBar"><button type="button" data-slwatchview aria-pressed="'+slWatchOnly+'" class="'+(slWatchOnly?'on':'')+'">★ My Watchlist ('+__wln+')</button><span>'+(slWatchOnly?'Tap again for all fighters':'Tap ☆ on a fighter to add him')+'</span></div>';
+ $('slPlayerList').innerHTML=__bar+(list.length?list.map(function(p,i){
+   return prow(p,i,own[p.name]?'rostered':undefined)}).join('')
+  :'<p class="note">'+(slWatchOnly?'Your watchlist is empty. Tap ☆ on any fighter to create it.':'No fighters here. Try another division or search.')+'</p>');
 }
 function slFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
 function renderWaivers(){
@@ -5417,7 +5428,7 @@ function renderWaivers(){
  var list=pool.filter(function(p){return wDivSel==='ALL'||p.division===wDivSel});
  var html='',last='';
  list.forEach(function(p,i){if(p.division!==last){last=p.division;html+='<div class="slDivHead">'+esc(p.division)+'</div>'}
-  html+=prow(p,i,'<button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(p.name)+'">Claim</button>')});
+  html+=prow(p,i,'claim')});
  $('slWaiverList').innerHTML=html||'<p class="note">Waiver pool is empty in this division. Every available fighter is owned.</p>';
 }
 function renderTeam(){
@@ -6629,8 +6640,8 @@ function renderFA(){
   list.innerHTML=rows.map(function(f){
    var isOwned=!!owned[f.name];
    return '<div class="hubRow"><div><b>'+esc(f.name)+'</b><span>'+esc(SEC[f.section]||f.section)+' · vs '+esc(f.opp)+' · salary $'+f.salary.toLocaleString()+(isOwned?' · rostered in your league preview':' · free agent')+' · suggested bid $'+suggestedBid(f.proj)+'</span></div>'
-   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum">'+fmt(f.proj)+'<span>proj</span></div>'
-   +'<button type="button" class="hubMini" data-hubwatch="'+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'Watching':'Watch')+'</button>'
+   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum" style="color:'+(f.proj==null?'var(--muted)':f.proj>=12?'#2ee66b':f.proj>=8?'#ffd23f':'#ff5a5a')+'">'+fmt(f.proj)+'<span>proj</span></div>'
+   +'<button type="button" class="wlStarBtn'+(w.indexOf(f.name)>=0?' on':'')+'" data-hubwatch="'+esc(f.name)+'" aria-pressed="'+(w.indexOf(f.name)>=0)+'" aria-label="Watchlist '+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'★':'☆')+'</button>'
    +(isOwned?'':'<button type="button" class="hubMini" data-hubclaim="'+esc(f.name)+'">Claim</button>')+'</div></div>';
   }).join('')||'<p class="sub">No fighters match that search.</p>';
  }else{
@@ -6652,8 +6663,8 @@ function renderFA(){
   list.innerHTML=rows2.map(function(f){
    var act=f.last12>=2?'Very active':(f.last12===1?'Active':'Quiet lately');
    return '<div class="hubRow"><div><b>'+esc(f.name)+'</b><span>'+act+' · '+f.last12+' fights last 12 months · '+f.fights+' tracked · last bout '+esc(f.last)+' · last 5 avg '+fmt(f.avg)+' pts</span></div>'
-   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum">'+fmt(f.value)+'<span>dynasty value</span></div>'
-   +'<button type="button" class="hubMini" data-hubwatch="'+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'Watching':'Watch')+'</button>'
+   +'<div style="display:flex;gap:6px;align-items:center"><div class="hubNum" style="color:'+(f.avg>=12?'#2ee66b':f.avg>=8?'#ffd23f':'#ff5a5a')+'">'+fmt(f.value)+'<span>dynasty value</span></div>'
+   +'<button type="button" class="wlStarBtn'+(w.indexOf(f.name)>=0?' on':'')+'" data-hubwatch="'+esc(f.name)+'" aria-pressed="'+(w.indexOf(f.name)>=0)+'" aria-label="Watchlist '+esc(f.name)+'">'+(w.indexOf(f.name)>=0?'★':'☆')+'</button>'
    +'<button type="button" class="hubMini" data-hubqueue="'+esc(f.name)+'">Queue</button></div></div>';
   }).join('')||'<p class="sub">No active fighters match that search.</p>';
  }
@@ -7354,13 +7365,14 @@ function leagueRows(){
   return mine.slice(0,6).map(function(l){
    var t=teams[l.id];
    var nm=l.id==='official-budget'?'FOF Budget League':(l.name||'Fight League');
-   return '<button type="button" class="ffLg" data-ffhome="league"><span class="badge">'+esc(nm.slice(0,1).toUpperCase())+'</span>'
+   var pic=(l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(nm))?'<img class="badgePic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'<span class="badge">'+esc(nm.slice(0,1).toUpperCase())+'</span>';
+   return '<button type="button" class="ffLg" data-ffhome="league">'+pic
     +'<span class="who"><b>'+esc(nm)+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
     +'<span class="pts"><b>'+(starters?starters+' / 4':'-')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
   }).join('');
  }
  return [['FOF Budget League','Budget · public · unlimited, own the same fighters as everyone']].map(function(x){
-  return '<button type="button" class="ffLg" data-ffhome="join"><span class="badge">F</span><span class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><span class="pts"><b>Jan 16</b><span>Dallas</span></span></button>';
+  return '<button type="button" class="ffLg" data-ffhome="join"><img class="badgePic" alt="FOF Fantasy logo" src="icon-192-v3.svg"><span class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><span class="pts"><b>Jan 16</b><span>Dallas</span></span></button>';
  }).join('');
 }
 function buildHome(){
@@ -7673,6 +7685,19 @@ window.__ffOpenDraftBoard=openBoard;
 .slProw .nums b{color:var(--text);font-size:15px;font-weight:900;text-transform:none;letter-spacing:0;white-space:nowrap}
 .slProw .trend{text-align:right;font-weight:900;color:var(--green);white-space:nowrap;padding-top:4px}
 .slProw .trend small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
+.slProw .trend{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.projBadge{display:block;text-align:right;font-size:17px;font-weight:950;line-height:1.1}
+.projBadge small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.14em;color:var(--muted);margin-top:1px}
+.projBadge.good{color:#2ee66b}.projBadge.med{color:#ffd23f}.projBadge.bad{color:#ff5a5a}.projBadge.na{color:var(--muted)}
+.wlStarBtn{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:19px;line-height:1;color:var(--muted);background:transparent}
+.wlStarBtn.on{color:#ffd23f;border-color:#ffd23f}
+.slWatchBar{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.slWatchBar button{min-height:40px;border-radius:999px;padding:6px 14px;font-weight:900}
+.slWatchBar button.on{background:#ffd23f;color:#031207;border-color:#ffd23f}
+.slWatchBar span{color:var(--muted);font-size:12px}
+.fofLogoPic{width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;background:#000}
+.leaguecard h3 .fofLogoPic,.teamcard .fofLogoPic{width:38px;height:38px}
+.ffLg img.badgePic{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#000}
 .slProw .actLine{margin-top:3px;line-height:1.45}
 .daInputs>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .daInputs>div:last-child{border-bottom:0}
