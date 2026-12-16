@@ -171,7 +171,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .slChips::-webkit-scrollbar,.slPills::-webkit-scrollbar,.mdPills::-webkit-scrollbar{display:none}
 .slChips button,.slPills button,.mdPills button,.leadctl button,.dbseg button,.ffseg button,.mdSeg button{flex:0 0 auto;font-size:13px;min-height:40px;padding:8px 14px;color:var(--muted)}
 .slChips button.on,.slPills button.on,.mdPills button.on,.leadctl button.on,.dbseg button.on,.ffseg button.on,.mdSeg button.on,
-.slChips button[aria-selected="true"],.slPills button[aria-selected="true"],.leadctl button[aria-selected="true"]{background:var(--green);color:#031207;border-color:var(--green)}
+.slChips button[aria-selected="true"],.slPills button[aria-selected="true"],.leadctl button[aria-selected="true"],.dbseg button[aria-selected="true"],.ffseg button[aria-selected="true"],.mdSeg button[aria-selected="true"]{background:var(--green);color:#031207;border-color:var(--green)}
 .slAnchor{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .slAnchor:empty{display:none}
 .slAnchor button{font-size:13px;min-height:40px;padding:8px 14px}
@@ -382,6 +382,20 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ff20Back{font-size:13px;min-height:40px}
 /* Depth, activity, misc injected */
 .ffdepth,.actCard{margin:12px 0}
+.wlArea{margin:12px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:14px}
+.wlArea h3{margin:0;font-size:17px}
+.wlHead{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:0}
+.wlRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wlRow:last-child{border-bottom:0}
+.wlRow img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;background:#000;flex:0 0 auto}
+.wlWho{flex:1;min-width:0}
+.wlWho b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wlWho span{color:var(--muted);font-size:13px}
+.wlProj{text-align:right;flex:0 0 auto}
+.wlProj b{display:block;color:var(--green);font-size:16px}
+.wlProj span{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
+.wlStar{flex:0 0 auto;width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;color:var(--gold);border-color:#5a4a1f}
+button[data-watch].on{color:#031207;background:var(--gold);border-color:var(--gold);font-weight:900}
 .depth{display:flex;flex-direction:column;gap:6px}
 .fftrend{color:var(--green);font-weight:800}
 .ffown{color:var(--muted);font-size:13px}
@@ -1029,12 +1043,15 @@ header h1{flex:0 1 auto;font-size:clamp(16px,4.6vw,19px);overflow:visible;text-o
 <div class="pcontrols"><input id="pSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">
 <select id="pSection" aria-label="Card section"><option value="">All sections</option><option value="main">Main card</option><option value="prelim">Prelims</option><option value="early">Early prelims</option></select>
 <select id="pSort" aria-label="Sort fighters"><option value="proj">Sort: Projection</option><option value="value">Sort: Value</option><option value="salary">Sort: Salary</option><option value="activity">Sort: Activity</option><option value="name">Sort: Name</option></select></div>
-<div class="ffseg" role="tablist" aria-label="Fighter views"><button type="button" data-ffview="all" aria-selected="true">All</button><button type="button" data-ffview="trending" aria-selected="false">Trending</button><button type="button" data-ffview="watch" aria-selected="false">Watchlist <span id="watchCount"></span></button></div>
+<div class="ffseg" role="tablist" aria-label="Fighter views"><button type="button" data-ffview="all" aria-selected="true">All fighters</button><button type="button" data-ffview="trending" aria-selected="false">Trending</button><button type="button" data-ffview="watch" aria-selected="false">★ Watchlist <span id="watchCount"></span></button></div>
+<div class="wlArea" id="wlArea"><div class="wlHead"><h3>★ My Watchlist</h3><span class="note" id="wlAreaCount"></span></div>
+<div id="wlList"></div>
+<p class="note">Tap ☆ Watch on any fighter to favourite him here. Your watchlist saves on this device for draft, waiver and add/drop decisions.</p></div>
+<p class="note" id="pCount"></p><div class="pgrid" id="pGrid"></div>
 <div class="ffdepth"><div class="ffhead"><h3>Compare fighters</h3><span class="note">Head to head, Dallas Jan 16</span></div>
 <div class="ffcmpPick"><select id="cmpA" aria-label="Compare fighter A"></select><span class="ffvs">VS</span><select id="cmpB" aria-label="Compare fighter B"></select></div>
 <div id="cmpOut"></div></div>
 <div class="ffdepth"><div class="ffhead"><h3>News and notes</h3><span class="note">Fantasy notes, Dec 15</span></div><div id="newsNotes"></div></div>
-<p class="note" id="pCount"></p><div class="pgrid" id="pGrid"></div>
 <p class="note">Projections are last 5 fantasy averages where a reliable stat line exists. N/A is never counted as zero. Tap Projections for the full fight by fight breakdown, Leaders for 5 year history.</p></section>
 
 <section id="draftboard"><h2>Draft Board</h2>
@@ -1982,7 +1999,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=49',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v45'))return;sessionStorage.setItem('fof-fantasy-v45','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=50',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v45'))return;sessionStorage.setItem('fof-fantasy-v45','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3581,7 +3598,7 @@ function renderPlayers(){
  if(view!=='trending')list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);if(sort==='activity'){var aa=window.FOF_ACTIVITY?FOF_ACTIVITY.get(a.name):null,bb=window.FOF_ACTIVITY?FOF_ACTIVITY.get(b.name):null;return ((bb?bb.last12*10+bb.perYear:-1)-(aa?aa.last12*10+aa.perYear:-1))||((aa&&aa.days!=null?aa.days:9999)-(bb&&bb.days!=null?bb.days:9999));}var k=sort==='salary'?'salary':sort==='value'?'value':'proj';var av=a[k]==null?-999:a[k],bv=b[k]==null?-999:b[k];return bv-av});
  $('pCount').textContent=list.length+' fighters shown';
  $('pGrid').innerHTML=list.map(function(p){
-  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button><div class="ffcardBtns"><button type="button" class="ffmini" data-watch="'+esc(p.name)+'">'+((wl.indexOf(p.name)>-1)?'★ Watching':'☆ Watch')+'</button><button type="button" class="ffmini" data-compare="'+esc(p.name)+'">Compare</button></div><p class="note ffown">Ownership: switches on Jan 16 lock</p></div></article>'}).join('')||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here for add and drop decisions.</p>':'<p>No fighters match. Clear the search.</p>');
+  return '<article class="pcard">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+p.photo+'">':'')+'<div class="pbody"><h3>'+esc(p.name)+'</h3><div class="ptags"><span class="ptag">'+(secLabel[p.section]||p.section)+'</span><span class="ptag">Fight '+p.fight+'</span></div><div class="pnums"><div><b>'+(p.proj==null?'N/A':p.proj.toFixed(2))+'</b>Proj</div><div><b>$'+p.salary.toLocaleString()+'</b>Salary</div><div><b>'+(p.value==null?'N/A':p.value.toFixed(2))+'</b>Value</div></div><div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(p.name):'Activity loading...')+'</div><button type="button" class="pprofile" onclick="FOF_PROFILE(\''+p.name.replace(/'/g,"\\'")+'\')">View profile</button><div class="ffcardBtns"><button type="button" class="ffmini'+((wl.indexOf(p.name)>-1)?' on':'')+'" data-watch="'+esc(p.name)+'" aria-pressed="'+((wl.indexOf(p.name)>-1)?'true':'false')+'" aria-label="Favourite '+esc(p.name)+' on watchlist">'+((wl.indexOf(p.name)>-1)?'★ Watching':'☆ Watch')+'</button><button type="button" class="ffmini" data-compare="'+esc(p.name)+'">Compare</button></div><p class="note ffown">Ownership: switches on Jan 16 lock</p></div></article>'}).join('')||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here for add and drop decisions.</p>':'<p>No fighters match. Clear the search.</p>');
 }
 ['pSearch','pSection','pSort'].forEach(function(id){$(id).addEventListener('input',renderPlayers);$(id).addEventListener('change',renderPlayers)});
 window.__ffRenderPlayers=renderPlayers;renderPlayers();if(window.FOF_ACTIVITY)FOF_ACTIVITY.ensure(renderPlayers);
@@ -3653,7 +3670,9 @@ if($('trendStrip'))$('trendStrip').innerHTML=trend.map(function(t,i){return '<bu
 // Watchlist add/drop
 var WK='fof-fantasy-watchlist-v1';
 function wl(){try{return JSON.parse(localStorage.getItem(WK)||'[]')}catch(e){return[]}}
-function setWl(a){localStorage.setItem(WK,JSON.stringify(a));if($('watchCount'))$('watchCount').textContent=a.length?'('+a.length+')':''}
+function setWl(a){localStorage.setItem(WK,JSON.stringify(a));if($('watchCount'))$('watchCount').textContent=a.length?'('+a.length+')':'';renderWl(a)}
+function renderWl(a){a=a||wl();if($('wlAreaCount'))$('wlAreaCount').textContent=a.length?a.length+' favourite'+(a.length===1?'':'s'):'No favourites yet';var box=$('wlList');if(!box)return;if(!a.length){box.innerHTML='<p class="note">No favourites yet. Star a fighter below and he lands here.</p>';return}box.innerHTML=a.map(function(n){var f=byNameWl(n);return '<div class="wlRow">'+(f&&f.photo?'<img alt="'+esc(n)+'" src="'+f.photo+'">':'')+'<div class="wlWho"><b>'+esc(n)+'</b><span>'+(f?sec[f.section]+' · Fight '+f.fight:'Watching for future cards')+'</span></div>'+(f?'<div class="wlProj"><b>'+(f.proj==null?'N/A':f.proj.toFixed(2))+'</b><span>Proj</span></div>':'')+'<button type="button" class="ffmini" onclick="FOF_PROFILE(\''+n.replace(/'/g,"\\'")+'\')">Profile</button><button type="button" class="wlStar" data-watch="'+esc(n)+'" aria-pressed="true" aria-label="Remove '+esc(n)+' from watchlist">★</button></div>'}).join('')}
+function byNameWl(n){return P.filter(function(p){return p.name===n})[0]}
 setWl(wl());
 document.addEventListener('click',function(e){
  var w=e.target.closest('[data-watch]');if(w){var a=wl(),n=w.dataset.watch;var i=a.indexOf(n);if(i>-1)a.splice(i,1);else a.push(n);setWl(a);if(window.__ffRenderPlayers)window.__ffRenderPlayers();return}
@@ -3661,7 +3680,7 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('[data-trend]');if(t){window.__ffView='trending';syncSeg();if(typeof showTab==='function')showTab('players');if(window.__ffRenderPlayers)window.__ffRenderPlayers();return}
  var v=e.target.closest('[data-ffview]');if(v){window.__ffView=v.dataset.ffview;syncSeg();if(window.__ffRenderPlayers)window.__ffRenderPlayers()}
 });
-function syncSeg(){document.querySelectorAll('[data-ffview]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ffview===(window.__ffView||'all'))})}
+function syncSeg(){document.querySelectorAll('[data-ffview]').forEach(function(b){var on=b.dataset.ffview===(window.__ffView||'all');b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
 // Compare
 var names=P.map(function(p){return p.name}).sort();
 [$('cmpA'),$('cmpB')].forEach(function(sel){if(sel)sel.innerHTML=names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')});
