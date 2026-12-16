@@ -1322,7 +1322,7 @@ function poolList(){
  return list;
 }
 function byName(name){return poolList().filter(function(p){return p.name===name})[0]||redraftPool().filter(function(p){return p.name===name})[0]}
-function legal(team,p){
+function legal(team,p,relax){
  if(!p)return false;
  var mine=teamPicks(team);
  if(mine.length>=rounds())return false;
@@ -1336,11 +1336,31 @@ function legal(team,p){
  if(counts[p.section]>=cap)return false;
  var after=Object.assign({},counts);after[p.section]++;
  var missing=['main','prelim','early'].filter(function(k){return after[k]<S.roster[k]}).reduce(function(t,k){return t+(S.roster[k]-after[k])},0);
- return missing<=rounds()-(mine.length+1);
+ if(missing>rounds()-(mine.length+1))return false;
+ if(relax)return true;
+ /* feasibility: enough fighters left in each needed section, no fight clash, so a roster can never dead-end at 3 */
+ var taken=takenMap();var fights={};mineF.forEach(function(x){fights[x.fight]=1});fights[p.fight]=1;
+ var left=poolList().filter(function(x){return taken[x.name]==null&&x.name!==p.name&&!fights[x.fight]});
+ if(left.length<rounds()-(mine.length+1))return false;
+ for(var si=0;si<3;si++){var k=['main','prelim','early'][si];var need=Math.max(0,S.roster[k]-after[k]);
+  if(need>0&&left.filter(function(x){return x.section===k}).length<need)return false;}
+ /* global reserve: a flex pick cannot steal the last fighters other teams still need in that section */
+ if(after[p.section]>S.roster[p.section]){
+  var needy=0;
+  for(var t2=0;t2<S.teams;t2++){
+   var tc=t2===team?after:null;
+   if(!tc){tc={main:0,prelim:0,early:0};teamPicks(t2).forEach(function(pk){var pf=byName(pk.name);if(pf&&pf.section)tc[pf.section]++});}
+   if(tc[p.section]<S.roster[p.section])needy+=S.roster[p.section]-tc[p.section];
+  }
+  var remSec=poolList().filter(function(x){return taken[x.name]==null&&x.name!==p.name&&x.section===p.section}).length;
+  if(remSec<=needy)return false;
+ }
+ return true;
 }
 function bestAvailable(team){
  var taken=takenMap();
  var avail=poolList().filter(function(p){return taken[p.name]==null&&!(S.type==='auction'&&auction.passed&&auction.passed[p.name])&&legal(team,p)});
+ if(!avail.length)avail=poolList().filter(function(p){return taken[p.name]==null&&!(S.type==='auction'&&auction.passed&&auction.passed[p.name])&&legal(team,p,true)});
  if(!avail.length)return null;
  var q=queue();
  if(team===mySpot){for(var i=0;i<q.length;i++){var f=avail.filter(function(p){return p.name===q[i]})[0];if(f)return f}}
@@ -1376,7 +1396,7 @@ function fillIncomplete(){
  for(var t=0;t<S.teams;t++){
   var guard=0;
   while(teamPicks(t).length<rounds()&&guard++<50){
-   var avail=poolList().filter(function(p){return taken[p.name]==null&&legal(t,p)});
+   var avail=poolList().filter(function(p){return taken[p.name]==null&&legal(t,p,true)});
    if(!avail.length)break;
    makePick(t,avail[0],0);taken[avail[0].name]=t;
    pushChat('FOF Agent',teamNames()[t]+' filled an empty spot with '+avail[0].name+'.');
@@ -1404,7 +1424,7 @@ function resetDraft(){started=false;done=false;picks=[];idx=0;auction={nom:null,
 function userPick(name){
  if(!myTurn())return;
  var p=byName(name);
- if(!legal(mySpot,p)){pushChat('FOF Agent',name+' does not fit your roster slots or his fight is already taken on your team.');renderAll();return}
+ if(!legal(mySpot,p,true)){pushChat('FOF Agent',name+' does not fit your roster slots or his fight is already taken on your team.');renderAll();return}
  makePick(mySpot,p,0);idx++;cpuRun();renderAll();
 }
 function nextNomination(){
@@ -1709,13 +1729,13 @@ function renderPlayers(){
  $('mdPlayers').innerHTML=page.map(function(p,i){
   var draftedBy=taken[p.name];
   var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
-  var fits=S.type==='auction'?(draftedBy==null&&!(auction.passed&&auction.passed[p.name])):legal(mySpot,p);
+  var fits=S.type==='auction'?(draftedBy==null&&!(auction.passed&&auction.passed[p.name])):legal(mySpot,p,true);var risky=fits&&S.type!=='auction'&&draftedBy==null&&!legal(mySpot,p);
   var label=draftedBy?'Drafted':S.type==='auction'?'Nominate':'Draft';
   var meta=S.format==='dynasty'
    ?((p.division||'UFC')+' · '+p.n+' fights · '+p.last12+' last 12 mo'+(p.age?' · age '+p.age:''))
    :(SEC[p.section]+' · Fight '+p.fight+' vs '+p.opp+(p.division?' · '+p.division:''));
   return '<div class="mdRow'+(draftedBy!=null?' taken':'')+'">'
-   +'<button type="button" class="mdDraftBtn'+(canAct&&fits&&draftedBy==null?'':' wait')+'" data-mddraft="'+esc(p.name)+'"'+(draftedBy!=null?' disabled':'')+'>'+label+'</button>'
+   +'<button type="button" class="mdDraftBtn'+(canAct&&fits&&draftedBy==null?'':' wait')+(risky?' risky':'')+'" data-mddraft="'+esc(p.name)+'"'+(draftedBy!=null?' disabled':'')+'>'+label+'</button>'
    +'<span class="mdRank">'+(p.adp||i+1)+'</span>'
    +'<div class="mdWho"><button type="button" data-mdprofile="'+esc(p.name)+'">'+esc(p.name)+'</button><span>'+esc(draftedBy!=null?('Drafted by '+teamNames()[draftedBy]+' · '+meta):meta)+'</span></div>'
    +'<button type="button" class="mdQBtn'+(queued[p.name]?' on':'')+'" data-mdqueue="'+esc(p.name)+'" aria-label="Queue '+esc(p.name)+'">'+(queued[p.name]?'✓':'+')+'</button>'
@@ -1994,7 +2014,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=41',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=43',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3144,7 +3164,8 @@ function fixStarters(){
   if(S.captain&&S.starters.indexOf(S.captain)<0)S.captain=S.starters[0]||'';
 }
 function fighterRow(name,starter){
-  var f=byName(name);if(!f)return'';
+  var f=byName(name);
+  if(!f){var cap0=S.captain===name;return '<div class="rrow"><div><span class="slotTag'+(starter?'':' bench')+'">'+(starter?'Starter':'Bench')+'</span>'+(cap0?'<span class="slotTag cap">CAPTAIN 1.5x</span>':'')+'<b>'+esc(name)+'</b><span class="sub">Dynasty roster, not on the Dallas card. Start him the week he fights.</span></div><div class="rbtns">'+(starter?'<button type="button" class="miniBtn" data-hqact="bench" data-name="'+esc(name)+'">Bench</button>':'<button type="button" class="miniBtn green" data-hqact="start" data-name="'+esc(name)+'">Start</button>')+'<button type="button" class="miniBtn danger" data-hqact="drop" data-name="'+esc(name)+'">Drop</button></div></div>';}
   var cap=S.captain===name;
   return '<div class="rrow"><div><span class="slotTag'+(starter?'':' bench')+'">'+esc(slotOf(name))+'</span>'+(cap?'<span class="slotTag cap">CAPTAIN 1.5x</span>':'')+'<b>'+esc(name)+'</b><span class="sub">'+SEC[f.section]+' · Fight '+f.fight+' · $'+f.salary.toLocaleString()+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj))+'</span></div>'
   +'<div class="rbtns">'+(starter?'<button type="button" class="miniBtn" data-hqact="bench" data-name="'+esc(name)+'">Bench</button><button type="button" class="miniBtn green" data-hqact="captain" data-name="'+esc(name)+'">Captain</button>'
@@ -6695,6 +6716,46 @@ document.addEventListener('click',function(e){
  else if(/accept trade|accept offer/i.test(t)){setTimeout(function(){postUpdate('Trade accepted. '+ctx);},350);}
  else if(/send offer|send trade/i.test(t)){setTimeout(function(){postUpdate('Trade offer sent. '+ctx);},350);}
 },true);
+})();
+</script>
+<script id="ff-dynasty-league-draft">
+(function(){"use strict";
+function $(id){return document.getElementById(id)}
+var card=document.querySelector('#hq-draft .hqcard');
+if(card&&!$('ffDynastyDraftBtn')){
+ var wrap=document.createElement('div');wrap.className='actions';
+ wrap.innerHTML='<button type="button" id="ffDynastyDraftBtn">Dynasty league draft, own 12</button>';
+ var note=document.createElement('p');note.className='note';note.textContent='Dynasty leagues draft 12 fighters for the year, start 4, bench 8. This opens the dynasty draft room and saves your 12 to My Team when it finishes. Redraft and budget stay in the room above.';
+ card.appendChild(wrap);card.appendChild(note);
+ $('ffDynastyDraftBtn').onclick=function(){
+  try{sessionStorage.setItem('fof-fantasy-dynasty-league-draft','1')}catch(e){}
+  if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock({format:'dynasty',type:'snake'});
+  var st=$('mdStart');if(st)setTimeout(function(){st.click()},120);
+ };
+}
+function saveDynasty(){
+ var flag=false;try{flag=sessionStorage.getItem('fof-fantasy-dynasty-league-draft')==='1'}catch(e){}
+ if(!flag)return;
+ var status=$('mdStatus');if(!status||status.textContent.indexOf('Mock complete')<0)return;
+ var cards=[].slice.call(document.querySelectorAll('#mdTeam .mdTeamCard'));
+ var mine=cards.filter(function(c){return /You \(you\)/.test(c.textContent)})[0]||cards[0];
+ if(!mine)return;
+ var names=[].slice.call(mine.querySelectorAll('li')).map(function(li){return li.textContent.replace(/\s*\(\d+\)\s*$/,'').trim()}).filter(Boolean);
+ if(names.length<12)return;
+ try{sessionStorage.removeItem('fof-fantasy-dynasty-league-draft')}catch(e){}
+ var dallas={};document.querySelectorAll('[data-pick]').forEach(function(b){dallas[b.dataset.name]=1});
+ var S={};try{S=JSON.parse(localStorage.getItem('fof-fantasy-team-v1')||'{}')}catch(e){}
+ S.roster=names.slice(0,12);
+ S.starters=names.filter(function(n){return dallas[n]}).slice(0,4);
+ S.captain=S.starters[0]||'';
+ S.activity=S.activity||[];S.activity.unshift({t:'Dynasty league draft complete. Roster of 12: '+S.roster.join(', ')+'.',at:new Date().toISOString()});S.activity=S.activity.slice(0,30);
+ try{localStorage.setItem('fof-fantasy-team-v1',JSON.stringify(S))}catch(e){}
+ window.__ffDynastySaved=S.roster.slice();
+ if(window.showTab)showTab('team');
+ var msg=$('hqMsg');if(msg){msg.textContent='Dynasty draft complete. Your 12 are saved, start 4, bench 8.';msg.className='hqmsg ok'}
+}
+setInterval(saveDynasty,600);
+window.__ffSaveDynasty=saveDynasty;
 })();
 </script>
 </body></html>
