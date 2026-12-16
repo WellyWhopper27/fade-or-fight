@@ -614,7 +614,29 @@ body.ff-mock-live .mdStart{flex:1}
 .mdBidRow input{flex:1 1 110px;min-width:0}
 .mdBidRow button{flex:1 1 110px}
 .mdCell{min-width:0;overflow-wrap:anywhere}
-.mdGridWrap{overflow-x:auto}
+/* v56: compact grid, fighters sheet right under it, no buried scroll */
+.mdGridWrap{overflow:auto;max-height:32dvh;margin:6px 0;padding:6px}
+.mdGrid{gap:6px}
+.mdGrid>*{padding:6px 8px;font-size:12px;line-height:1.3;min-height:0;border-radius:10px}
+.mdCell b{font-size:12.5px;margin:1px 0;overflow-wrap:anywhere}
+.mdCell small{font-size:11px}
+.mdClaim{min-height:40px}
+.mdStatus{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.mdStatus .pill{padding:4px 10px;font-size:12px}
+.mdNeed{padding:8px 12px;margin:6px 0;font-size:14px;line-height:1.4}
+.mdNeedChips{margin-top:4px}
+.mdSheet{padding:10px;margin:6px 0}
+.mdTabs{position:sticky;top:0;z-index:5;background:var(--panel);padding:2px 0 6px}
+.mdRow{padding:10px 0}
+.mdRow .mdDraftBtn,.mdRow .mdQBtn{min-height:40px}
+.mdTeamsQuick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.mdTeamsQuick b{font-size:13px;letter-spacing:.04em}
+.mdTeamsQuick .mdCircles{padding:0;overflow:visible;flex-wrap:wrap;gap:6px}
+.mdTeamsQuick .mdCircles button{width:44px;height:44px;font-size:14px}
+body.ff-mock-live .mdTeamsQuick{display:none}
+body.ff-mock-live .mdGridWrap{max-height:30dvh}
+.mdCircles{flex-wrap:wrap;overflow:visible}
+.mdCircles button{width:48px;height:48px;font-size:14px}
 
 /* --- Draft board rows (the other screenshot): stacked grid, no squeeze --- */
 .dbhead{display:none}
@@ -1379,6 +1401,7 @@ button.divrow .who span{display:block;color:var(--muted);font-size:12px;line-hei
 <p class="note" id="mdRosterNote" style="color:#9fb0a2"></p>
 <div id="mdRosterRows"></div>
 </div>
+<div class="mdTeamsQuick" id="mdTeamsQuick"><b>TEAMS</b><div class="mdCircles" id="mdTeamsQuickCircles" role="group" aria-label="Number of teams, 4 to 14"></div><span style="color:#9fb0a2;font-size:12px">Pick 4 to 14, claim your spot, start. 8+ team redraft adds an expanded pool.</span></div>
 <div class="mdStatus" id="mdStatus" role="status"></div>
 <div id="mdAuctionBox"></div>
 <div class="mdGridWrap" aria-label="Draft board grid"><div class="mdGrid" id="mdGrid"></div></div>
@@ -1427,6 +1450,7 @@ dallas.forEach(function(p){var o=dallas.filter(function(x){return x.fight===p.fi
 var S={name:'',type:'snake',format:'redraft',teams:6,pool:'all',time:30,autopick:true,third:false,
  roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8},orderMode:'claim',lotteryOrder:null};
 try{var saved=JSON.parse(localStorage.getItem('fof-fantasy-mock-settings-v1')||'null');if(saved)S=Object.assign(S,saved);if(S.dynRoster&&S.dynRoster.starter===5&&S.dynRoster.bench===7)S.dynRoster={starter:4,bench:8};}catch(e){}
+S.teams=Math.max(4,Math.min(14,+S.teams||6));
 var mySpot=2,started=false,done=false,picks=[],idx=0,budgets={},clock=S.time,paused=false,filter='all',limit=40;
 var auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
 var chat=[{who:'FOF Agent',text:'Claim your spot, set your queue, then hit START MOCK DRAFT.'}];
@@ -1501,14 +1525,28 @@ function photoOf(name,fallback){
  return photos[name]||'';
 }
 function ageOf(name){var b=window.FOF_BIO&&window.FOF_BIO[name];return b&&b.age?+b.age:null}
+function expanded(){return S.format==='redraft'&&S.teams*rounds()>dallas.length}
 function redraftPool(){
- return dallas.map(function(p){
+ var base=dallas.map(function(p){
   var h=hist?hist[p.name]:null;
   var model=agent&&agent.redraft[p.name]?agent.redraft[p.name].proj:p.proj;
   return{name:p.name,section:p.section,fight:p.fight,salary:p.salary,opp:p.opp,division:divisionOf(p.name),photo:photoOf(p.name,p.photo),
    proj:model,boardProj:p.proj,adp:agent&&agent.redraft[p.name]?agent.redraft[p.name].adp:null,
    avg:h?h.avg:null,n:h?h.n:0,last12:h?h.last12:0,perYear:h?h.perYear:0,days:h?h.days:null};
- }).sort(function(a,b){return (a.adp||999)-(b.adp||999)||((b.proj==null?-999:b.proj)-(a.proj==null?-999:a.proj))});
+ });
+ if(expanded()&&hist){
+  var onCard={};dallas.forEach(function(p){onCard[p.name]=1});
+  var extra=Object.keys(hist).map(function(k){return hist[k]})
+   .filter(function(a){return a.last>='2025-01-01'&&a.n>=2&&!onCard[a.name]})
+   .sort(function(a,b){return b.l5avg-a.l5avg})
+   .slice(0,Math.max(60,S.teams*rounds()*2));
+  extra.forEach(function(a,i){
+   var ag=agent&&agent.dynasty[a.name];
+   base.push({name:a.name,section:'flex',fight:1000+i,salary:null,opp:'',division:divisionOf(a.name),photo:photoOf(a.name),
+    proj:ag?ag.proj:a.l5avg,boardProj:null,adp:100+i,avg:a.avg,n:a.n,last12:a.last12,perYear:a.perYear,days:a.days,expanded:true});
+  });
+ }
+ return base.sort(function(a,b){return (a.adp||999)-(b.adp||999)||((b.proj==null?-999:b.proj)-(a.proj==null?-999:a.proj))});
 }
 function dynastyPool(){
  if(!hist)return[];
@@ -1522,7 +1560,7 @@ function dynastyPool(){
 }
 var poolCache={key:'',list:null};
 function poolList(){
- var key=S.format+'|'+S.pool+'|'+(agentAt?agentAt.getTime():0)+'|'+(hist?1:0);
+ var key=S.format+'|'+S.pool+'|'+S.teams+'|'+rounds()+'|'+(agentAt?agentAt.getTime():0)+'|'+(hist?1:0);
  if(poolCache.key===key&&poolCache.list)return poolCache.list;
  var list=S.format==='dynasty'?dynastyPool():redraftPool();
  if(S.pool==='rookies')list=list.filter(function(p){return p.n<=2});
@@ -1538,6 +1576,7 @@ function legal(team,p,relax){
  if(mine.some(function(x){return x.name===p.name}))return false;
  if(S.format==='dynasty')return true;
  var mineF=mine.map(function(x){return byName(x.name)}).filter(Boolean);
+ if(expanded()){return !mineF.some(function(x){return x.fight===p.fight})}
  if(mineF.some(function(x){return x.fight===p.fight}))return false;
  var counts={main:0,prelim:0,early:0};
  mineF.forEach(function(x){counts[x.section]++});
@@ -1619,6 +1658,7 @@ function finish(){
 }
 function startDraft(){
  if(mySpot>=S.teams)mySpot=S.teams-1;
+ if(!hist&&(S.format==='dynasty'||expanded())){pushChat('FOF Agent','Loading the fighter pool for '+S.teams+' teams, one sec.');renderChat();loadHist(function(){startDraft()});return}
  var need=S.teams*rounds(),have=poolList().length;
  if(need>have){
   /* Saved settings from an older session can make a draft impossible (10 teams, bench, rookies only).
@@ -1627,7 +1667,7 @@ function startDraft(){
   if(S.pool!=='all'){S.pool='all';fixed.push('fighter pool widened to ALL')}
   if(S.format==='redraft'&&(S.roster.bench>0||rounds()>4)){S.roster={main:1,prelim:1,early:1,flex:1,bench:0};fixed.push('roster reset to main, prelim, early, flex')}
   have=poolList().length;
-  while(S.teams>2&&S.teams*rounds()>have){S.teams-=2;fixed.push('teams set to '+S.teams)}
+  while(S.teams>4&&S.teams*rounds()>have){S.teams-=1;fixed.push('teams set to '+S.teams)}
   if(mySpot>=S.teams)mySpot=S.teams-1;
   need=S.teams*rounds();
   if(need>have){pushChat('FOF Agent','That setup needs '+need+' fighters and the pool only has '+have+'. Drop teams or roster spots in Settings, or widen the fighter pool.');renderAll();return}
@@ -1718,7 +1758,7 @@ function resolveAuction(userBid){
   else if(!top||userBid>top.amt){makePick(mySpot,p,userBid);auction.turn=(auction.turn+1)%S.teams;nextNomination();renderAll();return}
  }
  if(top)makePick(top.team,p,top.amt);
- else if(auction.leader>=0&&auction.leader!==mySpot&&legal(auction.leader,p))makePick(auction.leader,p,1);
+ else if(auction.leader>=0&&legal(auction.leader,p))makePick(auction.leader,p,1); /* opening nomination bid stands, pass cannot strand the last roster spot */
  else{auction.passed[p.name]=1;pushChat('FOF Agent',p.name+' goes unsold and leaves the auction board.');}
  auction.turn=(auction.turn+1)%S.teams;
  nextNomination();renderAll();
@@ -1815,8 +1855,10 @@ function renderSettings(){
  $('mdThirdRow').style.display=S.type==='snake'?'':'none';
  $('mdFormatNote').textContent=S.format==='dynasty'
   ?'Dynasty rankings: active UFC pool, own 12, start 4, bench 8, waivers Monday to Friday with 3 spots a week and $1000 FAAB. Age and activity move ADP.'
-  :'Redraft rankings: Dallas Jan 16 only, 26 fighters, start 1 main card, 1 prelim, 1 early prelim, 1 flex. Slot scarcity moves ADP.';
- $('mdTeams').innerHTML=[4,6,8,10,12,14].map(function(n){return '<button type="button" data-mdteams="'+n+'" class="'+(S.teams===n?'on':'')+'">'+n+'</button>'}).join('');
+  :(expanded()?'Redraft, '+S.teams+' teams: Dallas 26 plus an expanded active pool so every roster fills. Slots open up, best available wins.':'Redraft rankings: Dallas Jan 16 only, 26 fighters, start 1 main card, 1 prelim, 1 early prelim, 1 flex. Slot scarcity moves ADP. 8 to 14 teams adds an expanded pool.');
+ var teamBtns=[4,5,6,7,8,9,10,11,12,13,14].map(function(n){return '<button type="button" data-mdteams="'+n+'" aria-pressed="'+(S.teams===n)+'" class="'+(S.teams===n?'on':'')+'">'+n+'</button>'}).join('');
+ $('mdTeams').innerHTML=teamBtns;
+ var tq=$('mdTeamsQuickCircles');if(tq)tq.innerHTML=teamBtns;
  $('mdTime').innerHTML=[[0,'NO','Limit'],[10,'10','Secs'],[15,'15','Secs'],[20,'20','Secs'],[30,'30','Secs'],[60,'60','Secs']].map(function(x){
   return '<button type="button" data-mdtime="'+x[0]+'" class="'+(S.time===x[0]?'on':'')+'">'+x[1]+'<small>'+x[2]+'</small></button>';
  }).join('');
@@ -1897,7 +1939,7 @@ function renderStatus(){
 }
 function renderGrid(){
  var grid=$('mdGrid');
- grid.style.gridTemplateColumns='repeat('+S.teams+',minmax(128px,1fr))';
+ grid.style.gridTemplateColumns='repeat('+S.teams+',minmax(92px,1fr))';
  var names=teamNames(),ord=order(),taken=takenMap();
  var html='';
  var cols=baseOrder();
@@ -1954,6 +1996,10 @@ function renderNeed(){
   return;
  }
  var c=myCounts();
+ if(expanded()){
+  el.innerHTML='<b>Your picks '+c.total+' / '+rounds()+'</b> <span>'+(done?'Draft complete':(c.total>=rounds()?'Roster full.':'Expanded pool, '+S.teams+' teams. Green Draft buttons fit, take best available.'))+'</span>';
+  return;
+ }
  var flexUsed=Math.max(0,c.main-S.roster.main)+Math.max(0,c.prelim-S.roster.prelim)+Math.max(0,c.early-S.roster.early);
  var need=['main','prelim','early'].filter(function(k){return c[k]<S.roster[k]}).map(function(k){return k.toUpperCase()});
  if(flexUsed<S.roster.flex&&c.total<rounds()&&!need.length)need.push('FLEX');
@@ -1976,7 +2022,7 @@ function renderPlayers(){
  }).join('');
  var shown=list.filter(function(p){
   return (!q||p.name.toLowerCase().indexOf(q)>-1)
-   &&(filter==='all'||(S.format==='dynasty'?p.division===filter:(filter==='flex'||p.section===filter)));
+   &&(filter==='all'||(S.format==='dynasty'?p.division===filter:(filter==='flex'?(expanded()?p.section==='flex':true):p.section===filter)));
  });
  var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
  var anyStrict=shown.some(function(p){return taken[p.name]==null&&legal(mySpot,p)});
@@ -1997,7 +2043,7 @@ function renderPlayers(){
   var label=draftedBy!=null?'Drafted':!fit?'No fit':S.type==='auction'?'Nominate':'Draft';
   var meta=S.format==='dynasty'
    ?((p.division||'UFC')+' · '+p.n+' fights · '+p.last12+' last 12 mo'+(p.age?' · age '+p.age:''))
-   :(SEC[p.section]+' · Fight '+p.fight+' vs '+p.opp+(p.division?' · '+p.division:''));
+   :(p.expanded?('Expanded pool'+(p.division?' · '+p.division:'')+' · '+p.n+' fights'):(SEC[p.section]+' · Fight '+p.fight+' vs '+p.opp+(p.division?' · '+p.division:'')));
   return '<div class="mdRow'+(draftedBy!=null?' taken':'')+(!fit&&draftedBy==null?' nofit':'')+'">'
    +'<button type="button" class="mdDraftBtn'+(canAct&&fit?'':' wait')+'" data-mddraft="'+esc(p.name)+'"'+((draftedBy!=null||!fit||!canAct)?' disabled':'')+'>'+label+'</button>'
    +'<span class="mdRank">'+(p.adp||i+1)+'</span>'
@@ -2039,6 +2085,7 @@ function renderAll(){renderSettings();renderStatus();renderGrid();renderAuction(
 function openMock(opts){
  opts=opts||{};
  if(opts.format)S.format=opts.format;
+ if(opts.teams)S.teams=Math.max(4,Math.min(14,+opts.teams||6));
  if(opts.type)S.type=opts.type==='bid'?'auction':opts.type;
  filter='all';limit=40;saveSettings();
  if(window.showTab)showTab('mockdraft');
@@ -2247,7 +2294,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=52',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v45'))return;sessionStorage.setItem('fof-fantasy-v45','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=56',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v56'))return;sessionStorage.setItem('fof-fantasy-v56','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -6264,8 +6311,8 @@ function buildHome(){
   +'<div id="ffLeagueRows">'+leagueRows()+'</div>'
   +'<h3 class="ffSecT">Mock Drafts</h3><p class="ffSecS">Practice drafting your fantasy team</p>'
   +'<div id="ffMockList">'
-  +'<button type="button" class="ffMockRow" data-ffmock="snake-redraft"><span class="who"><b>6-team Redraft Snake</b><span>1 MAIN, 1 PRELIM, 1 EARLY, 1 FLEX · Dallas Jan 16</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
-  +'<button type="button" class="ffMockRow" data-ffmock="auction-redraft"><span class="who"><b>6-team Redraft Auction</b><span>100 bid points · keep 1 per empty spot</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'<button type="button" class="ffMockRow" data-ffmock="snake-redraft"><span class="who"><b>Redraft Snake</b><span>4 to 14 teams, pick on the next screen · 1 MAIN, 1 PRELIM, 1 EARLY, 1 FLEX · Dallas Jan 16</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'<button type="button" class="ffMockRow" data-ffmock="auction-redraft"><span class="who"><b>Redraft Auction</b><span>4 to 14 teams · 100 bid points · keep 1 per empty spot</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
   +'<button type="button" class="ffMockRow" data-ffmock="snake-dynasty"><span class="who"><b>Mock Dynasty</b><span>Own 12, start 4, bench 8 · full active pool · dynasty ADP and projections differ from redraft, age and activity move the price</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
   +'</div>'
   +'<h3 class="ffSecT">More games</h3><p class="ffSecS">Draft board, leaders and your leagues</p>'
