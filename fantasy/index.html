@@ -1234,7 +1234,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <p>The long game. You draft a roster once and keep those fighters card after card, month after month. Nobody else in your league can own your fighters, so building depth and spotting active fighters before your league mates is the whole game.</p>
 <ul>
 <li><b>Roster:</b> own 12, start 4 every card, bench 8. Starters fill 1 main card, 1 prelim, 1 early prelim and 1 flex slot, one fighter per fight. Name a captain, his points count 1.5x.</li>
-<li><b>Draft:</b> one snake draft to start, 12 rounds. Draft order can be set by your league, run through the animated Royal Rumble, or set by the Loser Lottery, where the lowest scoring teams get the best odds at pick 1.</li>
+<li><b>League size:</b> 4 to 10 teams, capped at 10 so the waiver wire stays alive.</li> <li><b>Draft:</b> one snake draft to start, 12 rounds. Draft order can be set by your league, run through the animated Royal Rumble, or set by the Loser Lottery, where the lowest scoring teams get the best odds at pick 1.</li>
 <li><b>Every card:</b> only your 4 starters score, so check who is actually fighting. Fighters do not fight every week, sometimes not for months, so a quiet month can leave you short. Depth wins, active fighters are gold.</li>
 <li><b>Waivers:</b> open Monday to Friday with 3 spots a week. When fight week starts those 3 spots open as free temp spots, roster 12+3 up to 15, no drop needed for a fighter fighting this week. After the card you must drop back to 12, your choice who, so a hidden gem can stay if you drop someone else. Bid FAAB from your $1000 monthly budget. Stash pickups to keep in general still need a drop to make room on your 12. Plan on about 10 to 12 pickups a month if you bid around $83 to $100.</li>
 <li><b>Trades:</b> swap fighters with league mates any time through the trade centre.</li>
@@ -1248,6 +1248,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <div class="fmtBody" id="fmtRedraftBody" hidden>
 <p>The weekly game. No keeping fighters, no quiet months. Every card you draft a brand new team of 4 from that card only, go head to head with a league mate, then do it all again next card. Standings carry over, fighters do not.</p>
 <ul>
+<li><b>League size:</b> 4 to 6 teams, capped at 6. A card has about 26 fighters, so 6 teams of 4 fills every roster from the card.</li>
 <li><b>Draft:</b> snake draft before the fights, 4 rounds. Round 1 goes first to last, round 2 flips last to first, and it keeps snaking. The pool is the upcoming card only, so for Dallas that is 26 fighters.</li>
 <li><b>Roster:</b> start 4, 1 main card, 1 prelim, 1 early prelim and 1 flex from anywhere. One fighter per fight, and once a fighter is drafted in your league nobody else can take him that week. Name a captain for 1.5x.</li>
 <li><b>Draft order:</b> lowest points from the week before drafts first, unless your league sets its own order. Commissioners can also run the Royal Rumble sim or the Loser Lottery for order.</li>
@@ -1785,7 +1786,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <p class="note" id="mdRosterNote" style="color:#9fb0a2"></p>
 <div id="mdRosterRows"></div>
 </div>
-<div class="mdTeamsQuick" id="mdTeamsQuick"><b>TEAMS</b><div class="mdCircles" id="mdTeamsQuickCircles" role="group" aria-label="Number of teams"></div><span style="color:#9fb0a2;font-size:12px">Claim your spot, start. Redraft is the Dallas card only, 26 fighters, so 4 to 6 teams. Dynasty 4 to 14 teams.</span></div>
+<div class="mdTeamsQuick" id="mdTeamsQuick"><b>TEAMS</b><div class="mdCircles" id="mdTeamsQuickCircles" role="group" aria-label="Number of teams"></div><span style="color:#9fb0a2;font-size:12px">Claim your spot, start. Redraft is the Dallas card only, 26 fighters, so 4 to 6 teams. Dynasty 4 to 10 teams.</span></div>
 <div class="mdStatus" id="mdStatus" role="status"></div>
 <div id="mdAuctionBox"></div>
 <div class="mdGridWrap" aria-label="Draft board grid"><div class="mdGrid" id="mdGrid"></div></div>
@@ -1839,7 +1840,7 @@ dallas.forEach(function(p){var o=dallas.filter(function(x){return x.fight===p.fi
 var S={name:'',type:'snake',format:'redraft',teams:6,pool:'all',time:30,autopick:true,third:false,
  roster:{main:1,prelim:1,early:1,flex:1,bench:0},dynRoster:{starter:4,bench:8},orderMode:'claim',lotteryOrder:null};
 try{var saved=JSON.parse(localStorage.getItem('fof-fantasy-mock-settings-v1')||'null');if(saved)S=Object.assign(S,saved);if(S.dynRoster&&S.dynRoster.starter===5&&S.dynRoster.bench===7)S.dynRoster={starter:4,bench:8};}catch(e){}
-S.teams=Math.max(4,Math.min(14,+S.teams||6));
+S.teams=Math.max(4,Math.min(10,+S.teams||6));
 var mySpot=2,teamView=null,teamPickOpen=false,started=false,done=false,picks=[],idx=0,budgets={},clock=S.time,paused=false,filter='all',limit=40;
 var auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
 var chat=[{who:'FOF Agent',text:'Claim your spot, set your queue, then hit START MOCK DRAFT.'}];
@@ -1954,7 +1955,7 @@ function photoOf(name,fallback){
  return photos[name]||'';
 }
 function ageOf(name){var b=window.FOF_BIO&&window.FOF_BIO[name];return b&&b.age?+b.age:null}
-function maxTeams(){return S.format==='dynasty'?14:Math.max(4,Math.floor(dallas.length/rounds()))}
+function maxTeams(){return S.format==='dynasty'?10:6}
 function clampTeams(){var m=maxTeams();if(S.teams>m)S.teams=m;if(S.teams<4)S.teams=4;if(mySpot>=S.teams)mySpot=S.teams-1}
 function redraftPool(){
  /* Upcoming card only. Card fighters only, nobody off the card in a redraft mock. */
@@ -2546,7 +2547,7 @@ function renderAll(){renderSettings();renderStatus();renderGrid();renderAuction(
 function openMock(opts){
  opts=opts||{};
  if(opts.format)S.format=opts.format;
- if(opts.teams)S.teams=Math.max(4,Math.min(16,+opts.teams||6));
+ if(opts.teams)S.teams=Math.max(4,Math.min(10,+opts.teams||6));
  if(opts.type)S.type=opts.type==='bid'?'auction':opts.type;
  clampTeams();
  started=false;done=false;picks=[];idx=0;auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
@@ -2841,7 +2842,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v73'))return;sessionStorage.setItem('fof-fantasy-v73','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v74'))return;sessionStorage.setItem('fof-fantasy-v74','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3249,7 +3250,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{
   var wizStep=1,wizLeague=null;
   function wizEl(id){return document.getElementById(id);}
   function wizUnlimited(){return wizEl('lgFormat').value==='budget'&&document.querySelector('input[name=lgVis]:checked').value==='public';}
-  function wizSizeNoteSync(){var un=wizUnlimited();document.querySelectorAll('[data-wsize]').forEach(function(x){x.disabled=un;});if(un)wizEl('wizSizeNote').textContent='Public budget is unlimited. Everyone can own the same fighters, so there is no team cap.';}
+  function wizCap(){var f=wizEl('lgFormat').value;return f==='dynasty'?10:(f==='redraft'?6:Infinity);}
+  function wizSizeNoteSync(){var un=wizUnlimited(),cap=wizCap();document.querySelectorAll('[data-wsize]').forEach(function(x){x.disabled=un||+x.dataset.wsize>cap;});if(un){wizEl('wizSizeNote').textContent='Public budget is unlimited. Everyone can own the same fighters, so there is no team cap.';return;}if(+wizEl('lgSize').value>cap){wizEl('lgSize').value=cap;document.querySelectorAll('[data-wsize]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.wsize===cap?'true':'false');});}wizEl('wizSizeNote').textContent=cap===10?'Dynasty caps at 10 teams. Own 12, start 4, bench 8, 3 waiver spots a week.':(cap===6?'Redraft caps at 6 teams. The Dallas card has 26 fighters, so every roster fills from the card.':wizEl('lgSize').value+' teams.');}
   function wizReview(){
     var name=wizEl('lgName').value.trim()||'Your league';
     var format=FORMATS[wizEl('lgFormat').value]||wizEl('lgFormat').value;
@@ -3295,7 +3297,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{
     b.onclick=function(){
       wizEl('lgSize').value=b.dataset.wsize;
       document.querySelectorAll('[data-wsize]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      var notes={'4':'4 teams. Tight crew, everyone drafts stars.','6':'6 teams. Fast draft, deep rosters.','8':'8 teams. Sweet spot for a first league.','10':'10 teams. Prelim hunting starts to matter.','12':'12 teams. Waivers win leagues here.','16':'16 teams. Dynasty depth or death.'};
+      var notes={'4':'4 teams. Tight crew, everyone drafts stars.','6':'6 teams. Fast draft, deep rosters.','8':'8 teams. Sweet spot for a first league.','10':'10 teams. Prelim hunting starts to matter.'};
       wizEl('wizSizeNote').textContent=notes[b.dataset.wsize]||(b.dataset.wsize+' teams.');
     };
   });
@@ -3357,7 +3359,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{
     var draftVal=document.getElementById('lgDraft').value;
     if(!draftVal){setMsg('Pick a draft date and time.','err');return;}
     var league={id:'local-'+Date.now(),name:name,format:document.getElementById('lgFormat').value,
-      size:wizUnlimited()?null:parseInt(document.getElementById('lgSize').value,10),
+      size:wizUnlimited()?null:Math.min(wizCap(),parseInt(document.getElementById('lgSize').value,10)||6),
       visibility:document.querySelector('input[name=lgVis]:checked').value,
       draft_at:new Date(draftVal+':00-06:00').toISOString(),
       owner_username:window.__ffUsername||'Fan',invite_code:genCode(),members:[{username:window.__ffUsername||'Fan',role:'commissioner'}]};
@@ -3413,7 +3415,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{
       +'<div class="commsub"><h4>League</h4><p class="note">Name, format, size and who can join.</p><div class="commgrid">'
       +field('League name','cmName',inp('cmName',l.name,'text','maxlength="40" '+dis))
       +field('Format','cmFormat',sel('cmFormat',[['dynasty','Dynasty'],['redraft','Redraft'],['budget','Budget']],l.format).replace('<select','<select '+dis))
-      +field('League size, teams','cmSize',sel('cmSize',[[4,'4 teams'],[6,'6 teams'],[8,'8 teams'],[10,'10 teams'],[12,'12 teams'],[16,'16 teams'],['','Unlimited (public budget)']],l.size==null?'':l.size).replace('<select','<select '+dis))
+      +field('League size, teams','cmSize',sel('cmSize',[[4,'4 teams'],[5,'5 teams'],[6,'6 teams'],[8,'8 teams'],[10,'10 teams'],['','Unlimited (public budget)']],l.size==null?'':Math.min(l.format==='dynasty'?10:(l.format==='redraft'?6:10),l.size)).replace('<select','<select '+dis))
       +field('Visibility','cmVis',sel('cmVis',[['public','Public, listed for anyone'],['private','Private, invite code only']],l.visibility).replace('<select','<select '+dis))
       +'</div></div>'
       +'<div class="commsub"><h4>Draft</h4><p class="note">When you draft, how the order is set, and how long each pick gets.</p><div class="commgrid">'
@@ -3461,7 +3463,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{
     var g=function(id){return document.getElementById(id);};
     var scoring={};['landed','absorbed','takedown','knockdown','knockedDown','control30','subAttempt','finish','round1Bonus','round2Bonus','decision']
       .forEach(function(k){scoring[k]=parseFloat(g('cmScore_'+k).value)||0;});
-    return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:g('cmSize').value?parseInt(g('cmSize').value,10):null,
+    return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:g('cmSize').value?Math.min(g('cmFormat').value==='dynasty'?10:(g('cmFormat').value==='redraft'?6:10),parseInt(g('cmSize').value,10)):null,
       visibility:g('cmVis').value,draft_at:new Date(g('cmDraft').value+':00-06:00').toISOString(),
       settings:{draftOrderMode:g('cmOrderMode').value,draftType:g('cmDraftType').value,pickClock:parseInt(g('cmClock').value,10),
       rosterSize:Math.max(4,Math.min(20,parseInt(g('cmRoster').value,10)||4)),tempSlot:false,waiverWindow:g('cmWaiverWindow').value,
@@ -7371,7 +7373,7 @@ function buildHome(){
   +'<div id="ffMockList">'
   +'<button type="button" class="ffMockRow" data-ffmock="snake-redraft"><span class="who"><b>Redraft Snake</b><span>4 to 6 teams, Dallas card only · 1 MAIN, 1 PRELIM, 1 EARLY, 1 FLEX · Dallas Jan 16</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
   +'<button type="button" class="ffMockRow" data-ffmock="auction-redraft"><span class="who"><b>Redraft Auction</b><span>4 to 6 teams, Dallas card only · 100 bid points · keep 1 per empty spot</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
-  +'<button type="button" class="ffMockRow" data-ffmock="snake-dynasty"><span class="who"><b>Mock Dynasty</b><span>Own 12, start 4, bench 8 · full active pool · dynasty ADP and projections differ from redraft, age and activity move the price</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'<button type="button" class="ffMockRow" data-ffmock="snake-dynasty"><span class="who"><b>Mock Dynasty</b><span>4 to 10 teams · Own 12, start 4, bench 8 · full active pool · dynasty ADP and projections differ from redraft, age and activity move the price</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
   +'</div>'
   +'<h3 class="ffSecT">More games</h3><p class="ffSecS">Draft board, leaders and your leagues</p>'
   +'<div class="ffGames">'
