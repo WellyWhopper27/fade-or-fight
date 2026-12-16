@@ -1174,6 +1174,7 @@ img,svg,video{max-width:100%}
 <div class="mdStatus" id="mdStatus" role="status"></div>
 <div id="mdAuctionBox"></div>
 <div class="mdGridWrap" aria-label="Draft board grid"><div class="mdGrid" id="mdGrid"></div></div>
+<div id="mdNeed" class="mdNeed" role="status"></div>
 <div class="mdSheet">
 <div class="mdTabs" role="tablist" aria-label="Mock draft panels">
 <button type="button" data-mdtab="players" aria-selected="true">FIGHTERS</button>
@@ -1411,7 +1412,20 @@ function finish(){
 function startDraft(){
  if(mySpot>=S.teams)mySpot=S.teams-1;
  var need=S.teams*rounds(),have=poolList().length;
- if(need>have){pushChat('FOF Agent','That setup needs '+need+' fighters and the pool only has '+have+'. Drop teams or roster spots in Settings, or widen the fighter pool.');renderAll();return}
+ if(need>have){
+  /* Saved settings from an older session can make a draft impossible (10 teams, bench, rookies only).
+     Never dead-end Daniel on START: fix the setup to a draftable one and say so. */
+  var fixed=[];
+  if(S.pool!=='all'){S.pool='all';fixed.push('fighter pool widened to ALL')}
+  if(S.format==='redraft'&&(S.roster.bench>0||rounds()>4)){S.roster={main:1,prelim:1,early:1,flex:1,bench:0};fixed.push('roster reset to main, prelim, early, flex')}
+  have=poolList().length;
+  while(S.teams>2&&S.teams*rounds()>have){S.teams-=2;fixed.push('teams set to '+S.teams)}
+  if(mySpot>=S.teams)mySpot=S.teams-1;
+  need=S.teams*rounds();
+  if(need>have){pushChat('FOF Agent','That setup needs '+need+' fighters and the pool only has '+have+'. Drop teams or roster spots in Settings, or widen the fighter pool.');renderAll();return}
+  saveSettings();
+  pushChat('FOF Agent','Setup fixed so the draft can run: '+fixed.join(', ')+'.');
+ }
  picks=[];idx=0;done=false;started=true;paused=false;clock=S.time;
  budgets={};for(var i=0;i<S.teams;i++)budgets[i]=100;
  auction={nom:null,turn:0,bid:0,leader:-1,passed:{}};
@@ -1424,7 +1438,11 @@ function resetDraft(){started=false;done=false;picks=[];idx=0;auction={nom:null,
 function userPick(name){
  if(!myTurn())return;
  var p=byName(name);
- if(!legal(mySpot,p,true)){pushChat('FOF Agent',name+' does not fit your roster slots or his fight is already taken on your team.');renderAll();return}
+ if(!legal(mySpot,p)){
+  var takenNow=takenMap();
+  var anyStrict=poolList().some(function(x){return takenNow[x.name]==null&&legal(mySpot,x)});
+  if(anyStrict||!legal(mySpot,p,true)){pushChat('FOF Agent',name+' does not fit your open slots. The green Draft buttons are the ones that fit.');renderAll();return}
+ }
  makePick(mySpot,p,0);idx++;cpuRun();renderAll();
 }
 function nextNomination(){
@@ -1702,8 +1720,9 @@ function renderAuction(){
  var p=byName(auction.nom);
  box.innerHTML='<div class="mdAuction"><h3>Now bidding: '+esc(auction.nom)+'</h3>'
   +'<p>Proj '+fmt(p?p.proj:null)+' · ADP '+(p&&p.adp?p.adp:'N/A')+' · Your budget '+budgets[mySpot]+' · Roster '+teamPicks(mySpot).length+' of '+rounds()+'</p>'
+  +(legal(mySpot,p)?'':'<p><b>Does not fit your open slots.</b> Pass and let the league bid, your pick comes back around.</p>')
   +'<div class="mdBidRow"><input id="mdBidAmt" type="number" min="0" max="'+Math.max(0,budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1))+'" value="'+Math.max(0,Math.min(10,budgets[mySpot]-(rounds()-teamPicks(mySpot).length-1)))+'" aria-label="Your bid">'
-  +'<button type="button" id="mdBidGo">Place bid</button><button type="button" class="ghost" id="mdBidPass">Pass</button></div></div>';
+  +'<button type="button" id="mdBidGo"'+(legal(mySpot,p)?'':' disabled')+'>Place bid</button><button type="button" class="ghost" id="mdBidPass">Pass</button></div></div>';
  $('mdBidGo').onclick=function(){resolveAuction(Math.max(0,+$('mdBidAmt').value||0))};
  $('mdBidPass').onclick=function(){resolveAuction(0)};
 }
@@ -1714,33 +1733,69 @@ function pills(){
  }
  return [['all','ALL'],['main','MAIN'],['prelim','PRELIM'],['early','EARLY'],['flex','FLEX']];
 }
+function myCounts(){
+ var c={main:0,prelim:0,early:0,total:0};
+ teamPicks(mySpot).forEach(function(pk){var f=byName(pk.name);c.total++;if(f&&f.section)c[f.section]++});
+ return c;
+}
+function renderNeed(){
+ var el=$('mdNeed');if(!el)return;
+ if(S.format==='dynasty'){
+  el.innerHTML='<b>Your roster '+teamPicks(mySpot).length+' / '+rounds()+'</b><span>Start 4, bench '+(rounds()-4)+' on card night</span>';
+  return;
+ }
+ var c=myCounts();
+ var flexUsed=Math.max(0,c.main-S.roster.main)+Math.max(0,c.prelim-S.roster.prelim)+Math.max(0,c.early-S.roster.early);
+ var need=['main','prelim','early'].filter(function(k){return c[k]<S.roster[k]}).map(function(k){return k.toUpperCase()});
+ if(flexUsed<S.roster.flex&&c.total<rounds()&&!need.length)need.push('FLEX');
+ el.innerHTML='<b>Your picks '+c.total+' / '+rounds()+'</b><span>'+(done?'Draft complete':need.length?('Still need: '+need.join(', ')+'. Green Draft buttons fit.'):'All slots covered.')+'</span>'
+  +'<span class="mdNeedChips">'+['main','prelim','early'].map(function(k){return '<i class="'+(c[k]>=S.roster[k]?'done':'')+'">'+k.toUpperCase()+' '+Math.min(c[k],S.roster[k])+'/'+S.roster[k]+'</i>'}).join('')
+  +'<i class="'+(flexUsed>=S.roster.flex?'done':'')+'">FLEX '+flexUsed+'/'+S.roster.flex+'</i></span>';
+}
 function renderPlayers(){
+ renderNeed();
  var list=poolList(),taken=takenMap(),q=($('mdSearch').value||'').toLowerCase();
+ var c=myCounts();
+ var flexUsed=Math.max(0,c.main-S.roster.main)+Math.max(0,c.prelim-S.roster.prelim)+Math.max(0,c.early-S.roster.early);
  $('mdPills').innerHTML=pills().map(function(x){
-  var count=x[0]==='all'?list.length:list.filter(function(p){return S.format==='dynasty'?p.division===x[0]:(x[0]==='flex'||p.section===x[0])}).length;
-  return '<button type="button" data-mdpill="'+esc(x[0])+'" class="'+(filter===x[0]?'on':'')+'">'+esc(x[1])+'<small>'+count+' fighters</small></button>';
+  var label;
+  if(S.format==='dynasty')label=x[0]==='all'?(c.total+'/'+rounds()):list.filter(function(p){return p.division===x[0]}).length+' fighters';
+  else if(x[0]==='all')label=c.total+'/'+rounds();
+  else if(x[0]==='flex')label=flexUsed+'/'+S.roster.flex;
+  else label=Math.min(c[x[0]],S.roster[x[0]])+'/'+S.roster[x[0]];
+  return '<button type="button" data-mdpill="'+esc(x[0])+'" class="'+(filter===x[0]?'on':'')+'">'+esc(x[1])+'<small>'+label+'</small></button>';
  }).join('');
  var shown=list.filter(function(p){
   return (!q||p.name.toLowerCase().indexOf(q)>-1)
    &&(filter==='all'||(S.format==='dynasty'?p.division===filter:(filter==='flex'||p.section===filter)));
  });
- shown.sort(function(a,b){return (taken[a.name]!=null?1:0)-(taken[b.name]!=null?1:0)});
+ var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
+ var anyStrict=shown.some(function(p){return taken[p.name]==null&&legal(mySpot,p)});
+ function fits(p){
+  if(taken[p.name]!=null)return false;
+  if(S.type==='auction')return !(auction.passed&&auction.passed[p.name]);
+  return legal(mySpot,p)||(!anyStrict&&legal(mySpot,p,true));
+ }
+ /* Fitting fighters first, then available no-fits, drafted last. Daniel never hunts for the one legal pick. */
+ shown.sort(function(a,b){
+  var ra=taken[a.name]!=null?2:(legal(mySpot,a)?0:1),rb=taken[b.name]!=null?2:(legal(mySpot,b)?0:1);
+  return ra-rb||((a.adp||999)-(b.adp||999));
+ });
  var page=shown.slice(0,limit),queued={};queue().forEach(function(n){queued[n]=1});
  $('mdPlayers').innerHTML=page.map(function(p,i){
   var draftedBy=taken[p.name];
-  var canAct=started&&!done&&(S.type==='auction'?(!auction.nom&&auction.turn===mySpot):myTurn());
-  var fits=S.type==='auction'?(draftedBy==null&&!(auction.passed&&auction.passed[p.name])):legal(mySpot,p,true);var risky=fits&&S.type!=='auction'&&draftedBy==null&&!legal(mySpot,p);
-  var label=draftedBy?'Drafted':S.type==='auction'?'Nominate':'Draft';
+  var fit=fits(p);
+  var label=draftedBy!=null?'Drafted':!fit?'No fit':S.type==='auction'?'Nominate':'Draft';
   var meta=S.format==='dynasty'
    ?((p.division||'UFC')+' · '+p.n+' fights · '+p.last12+' last 12 mo'+(p.age?' · age '+p.age:''))
    :(SEC[p.section]+' · Fight '+p.fight+' vs '+p.opp+(p.division?' · '+p.division:''));
-  return '<div class="mdRow'+(draftedBy!=null?' taken':'')+'">'
-   +'<button type="button" class="mdDraftBtn'+(canAct&&fits&&draftedBy==null?'':' wait')+(risky?' risky':'')+'" data-mddraft="'+esc(p.name)+'"'+(draftedBy!=null?' disabled':'')+'>'+label+'</button>'
+  return '<div class="mdRow'+(draftedBy!=null?' taken':'')+(!fit&&draftedBy==null?' nofit':'')+'">'
+   +'<button type="button" class="mdDraftBtn'+(canAct&&fit?'':' wait')+'" data-mddraft="'+esc(p.name)+'"'+((draftedBy!=null||!fit||!canAct)?' disabled':'')+'>'+label+'</button>'
    +'<span class="mdRank">'+(p.adp||i+1)+'</span>'
    +'<div class="mdWho"><button type="button" data-mdprofile="'+esc(p.name)+'">'+esc(p.name)+'</button><span>'+esc(draftedBy!=null?('Drafted by '+teamNames()[draftedBy]+' · '+meta):meta)+'</span></div>'
    +'<button type="button" class="mdQBtn'+(queued[p.name]?' on':'')+'" data-mdqueue="'+esc(p.name)+'" aria-label="Queue '+esc(p.name)+'">'+(queued[p.name]?'✓':'+')+'</button>'
    +'<div class="mdNum adp"><span>ADP</span><b>'+(p.adp||'N/A')+'</b></div>'
-   +'<div class="mdNum"><span>PROJ</span><b>'+fmt(p.proj)+'</b></div></div>';
+   +'<div class="mdNum"><span>PTS</span><b>'+fmt(p.proj)+'</b></div></div>';
  }).join('')||'<p class="mdEmpty">No fighters match. Clear the search or filter, or widen the fighter pool in settings.</p>';
  $('mdMore').hidden=shown.length<=page.length;
 }
@@ -2014,7 +2069,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=43',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=44',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v31'))return;sessionStorage.setItem('fof-fantasy-v31','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3265,7 +3320,7 @@ function snakeOrder(spot){
 }
 function draftedNames(){var o={};if(D)D.picks.forEach(function(p){o[p.name]=p.team;});return o;}
 function teamRoster(team){return D?D.picks.filter(function(p){return p.team===team;}).map(function(p){return p.name;}):[];}
-function slotLegal(team,f){
+function slotLegal(team,f,relax){
   var r=teamRoster(team).map(byName).filter(Boolean);
   if(r.length>=4)return false;
   if(r.some(function(x){return x.fight===f.fight;}))return false;
@@ -3273,11 +3328,31 @@ function slotLegal(team,f){
   if(counts[f.section]>=2)return false;
   var after=Object.assign({},counts);after[f.section]++;
   var missing=['main','prelim','early'].filter(function(k){return after[k]===0;}).length;
-  return missing<=4-(r.length+1);
+  if(missing>4-(r.length+1))return false;
+  if(relax)return true;
+  /* Reserve: a flex pick cannot steal the last fighters other teams still need in that section,
+     and enough fighters must remain for every slot this team still has to fill. */
+  var taken=draftedNames(),fights={};r.forEach(function(x){fights[x.fight]=1;});fights[f.fight]=1;
+  var left=POOL.filter(function(x){return !taken[x.name]&&x.name!==f.name&&!fights[x.fight];});
+  if(left.length<4-(r.length+1))return false;
+  for(var si=0;si<3;si++){var k=['main','prelim','early'][si];
+    if(after[k]===0&&!left.some(function(x){return x.section===k;}))return false;}
+  if(after[f.section]>1){
+    var needy=0;
+    teams().forEach(function(t){
+      var tc=t===team?after:{main:0,prelim:0,early:0};
+      if(t!==team)teamRoster(t).map(byName).filter(Boolean).forEach(function(x){tc[x.section]++;});
+      if(tc[f.section]===0)needy++;
+    });
+    var remSec=POOL.filter(function(x){return !taken[x.name]&&x.name!==f.name&&x.section===f.section;}).length;
+    if(remSec<=needy)return false;
+  }
+  return true;
 }
 function bestPick(team){
   var taken=draftedNames();
   var avail=POOL.filter(function(f){return !taken[f.name]&&slotLegal(team,f);}).sort(function(a,b){return pv(b)-pv(a);});
+  if(!avail.length)avail=POOL.filter(function(f){return !taken[f.name]&&slotLegal(team,f,true);}).sort(function(a,b){return pv(b)-pv(a);});
   var r=teamRoster(team).map(byName).filter(Boolean);
   var counts={main:0,prelim:0,early:0};r.forEach(function(x){counts[x.section]++;});
   var need=avail.filter(function(f){return counts[f.section]===0;});
@@ -3302,7 +3377,7 @@ function fillIncompleteHQ(){
     var guard=0;
     while(teamRoster(team).length<4&&guard++<20){
       var taken=draftedNames();
-      var avail=POOL.filter(function(f){return !taken[f.name]&&slotLegal(team,f);}).sort(function(a,b){return pv(b)-pv(a);});
+      var avail=POOL.filter(function(f){return !taken[f.name]&&slotLegal(team,f,true);}).sort(function(a,b){return pv(b)-pv(a);});
       if(!avail.length)break;
       makePick(team,avail[0],0);act(team+' filled an empty spot with '+avail[0].name+'.');
     }
@@ -3335,7 +3410,11 @@ function userSnakePick(name){
   var turn=D.order[D.idx];
   if(!turn||turn.team!==S.teamName){msg('Not your pick yet.','err');return;}
   var f=byName(name);
-  if(!slotLegal(S.teamName,f)){msg(name+' breaks your slots. You need 1 main, 1 prelim, 1 early prelim, 1 flex, one per fight.','err');return;}
+  if(!slotLegal(S.teamName,f)){
+    var takenNow=draftedNames();
+    var anyStrict=POOL.some(function(x){return !takenNow[x.name]&&slotLegal(S.teamName,x);});
+    if(anyStrict||!slotLegal(S.teamName,f,true)){msg(name+' does not fit your open slots. The green Draft buttons fit.','err');return;}
+  }
   makePick(S.teamName,f,0);D.idx++;act('Drafted '+name+'.');
   cpuSnake();
 }
@@ -3414,11 +3493,16 @@ function renderDraft(){
   if(bg)bg.onclick=function(){resolveBid(Math.max(0,+$('hqBidAmt').value||0));};
   if(bp)bp.onclick=function(){resolveBid(0);};
   var queued={};draftQueue().forEach(function(n){queued[n]=1;});
-  pool.innerHTML=POOL.filter(function(f){return !taken[f.name];}).sort(function(a,b){return ADP[a.name]-ADP[b.name];}).map(function(f){
-    var legal=D.type==='snake'?slotLegal(S.teamName,f):true;
+  var anyStrictHQ=POOL.some(function(x){return !taken[x.name]&&slotLegal(S.teamName,x);});
+  pool.innerHTML=POOL.filter(function(f){return !taken[f.name];}).sort(function(a,b){
+    var la=slotLegal(S.teamName,a)||(!anyStrictHQ&&slotLegal(S.teamName,a,true))?0:1;
+    var lb=slotLegal(S.teamName,b)||(!anyStrictHQ&&slotLegal(S.teamName,b,true))?0:1;
+    return la-lb||ADP[a.name]-ADP[b.name];
+  }).map(function(f){
+    var legal=D.type==='snake'?(slotLegal(S.teamName,f)||(!anyStrictHQ&&slotLegal(S.teamName,f,true))):true;
     return '<div class="rrow"><div><button type="button" class="linkbtn" data-hqact="profile" data-name="'+esc(f.name)+'"><b>'+esc(f.name)+'</b></button><span class="sub">ADP '+ADP[f.name]+' · '+SEC[f.section]+' · Fight '+f.fight+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj))+' · $'+f.salary.toLocaleString()+(legal?'':' · does not fit your slots')+'</span></div>'
     +'<div class="rbtns"><button type="button" class="miniBtn'+(queued[f.name]?' green':'')+'" data-hqact="queue" data-name="'+esc(f.name)+'">'+(queued[f.name]?'✓ Queued':'+ Queue')+'</button>'
-    +(D.type==='snake'&&!D.done?'<button type="button" class="miniBtn '+(legal?'green':'')+'" data-hqact="draftpick" data-name="'+esc(f.name)+'"'+(myTurn?'':' disabled')+'>Draft</button>':'')
+    +(D.type==='snake'&&!D.done?'<button type="button" class="miniBtn '+(legal&&myTurn?'green':'')+'" data-hqact="draftpick" data-name="'+esc(f.name)+'"'+(myTurn&&legal?'':' disabled')+'>'+(legal?'Draft':'No fit')+'</button>':'')
     +'</div></div>';
   }).join('')||'<p class="note">Pool is empty.</p>';
   var ts=teams();
@@ -6756,6 +6840,171 @@ function saveDynasty(){
 }
 setInterval(saveDynasty,600);
 window.__ffSaveDynasty=saveDynasty;
+})();
+</script>
+<style id="ff-sleeper-clean">
+/* Sleeper-clean pass Dec 15: home leagues + scores, mock list, claim grid, bottom sheet. Green/black. */
+#home .bareHero,#home .bareActions,#home .bareNote{display:none!important}
+#ffHome{max-width:640px;margin:0 auto;padding:2px 0 8px}
+.ffHRow{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.ffHRow h2{margin:0;font-size:1.9rem;letter-spacing:-.03em;flex:1}
+.ffIcon{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid #223026;background:#0d1410;color:#fff;font-size:1.15rem;cursor:pointer}
+.ffPlay{flex:none;min-height:46px;border-radius:999px;border:1.5px solid #2ee66b;background:transparent;color:#2ee66b;font:inherit;font-weight:950;letter-spacing:.08em;padding:8px 20px;cursor:pointer}
+.ffScoreStrip{display:flex;align-items:center;gap:12px;background:#0d1410;border:1px solid #1d2a20;border-radius:18px;padding:13px 16px;margin:0 0 10px}
+.ffScoreStrip b{font-size:1.25rem;color:#2ee66b;font-variant-numeric:tabular-nums}
+.ffScoreStrip span{color:#9fb0a2;font-size:.85rem;display:block}
+.ffScoreStrip .r{margin-left:auto;text-align:right}
+.ffLg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:inherit;padding:15px 2px;cursor:pointer;min-height:72px}
+.ffLg .badge{width:44px;height:44px;flex:none;border-radius:50%;background:#123d1d;border:1.5px solid #2ee66b;color:#2ee66b;display:grid;place-items:center;font-weight:950}
+.ffLg .who{flex:1;min-width:0}
+.ffLg .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.02rem}
+.ffLg .who span{color:#9fb0a2;font-size:.85rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffLg .pts{text-align:right;flex:none}
+.ffLg .pts b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.ffLg .pts span{display:block;color:#9fb0a2;font-size:.75rem}
+.ffSecT{margin:22px 0 4px;font-size:1.15rem;letter-spacing:-.01em}
+.ffSecS{color:#9fb0a2;margin:0 0 8px;font-size:.9rem}
+.ffMockRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0d1410;border:1px solid #1d2a20;border-radius:18px;color:#fff;font:inherit;padding:15px 16px;margin:0 0 10px;cursor:pointer;min-height:72px}
+.ffMockRow .who{flex:1;min-width:0}
+.ffMockRow .who b{display:block}
+.ffMockRow .who span{color:#9fb0a2;font-size:.85rem;display:block}
+.ffTag{flex:none;color:#2ee66b;font-weight:950;font-size:.72rem;letter-spacing:.08em;text-align:right}
+.ffTag small{display:block;color:#9fb0a2;letter-spacing:0;font-weight:700}
+.ffGames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ffGame{background:#0d1410;border:1px solid #1d2a20;border-radius:18px;color:#fff;font:inherit;text-align:left;padding:15px;cursor:pointer;min-height:86px}
+.ffGame b{display:block;margin-bottom:3px}
+.ffGame span{color:#9fb0a2;font-size:.85rem}
+.ffGame .ffPlay{margin-top:10px;min-height:38px;padding:5px 16px;font-size:.82rem}
+/* Mock room: claim grid + bottom sheet */
+#mockdraft{max-width:760px;margin:0 auto}
+#ffQuickMock{display:none!important}
+#mockdraft .mdTop{grid-template-columns:48px 1fr 48px;gap:8px;margin:0 0 10px}
+#mockdraft .mdIconBtn{min-width:48px;min-height:48px;border-radius:50%;padding:0;font-size:1.1rem}
+#mockdraft .mdStart{min-height:48px;font-size:.95rem}
+#mockdraft .mdInvite{border:0;border-radius:16px;padding:11px 14px;margin:0 0 10px;background:#0d1a10}
+#mockdraft .mdInvite b{font-size:1rem}
+#mockdraft .mdInvite p{font-size:.85rem}
+#mockdraft .mdInvite button{min-height:42px;padding:7px 20px}
+#mockdraft .mdStatus{margin:0 0 10px;font-size:.85rem}
+#mockdraft .mdGridWrap{border:0;border-radius:16px;padding:6px;background:#080d09}
+#mockdraft .mdGrid{gap:5px}
+#mockdraft .mdClaim{min-height:40px;font-size:.72rem;padding:6px 2px;white-space:nowrap}
+#mockdraft .mdCell{min-height:56px;border-radius:10px;padding:6px}
+#mockdraft .mdCell b{font-size:.78rem}
+#mockdraft .mdTeamHead small{display:block;color:#6f8272}
+.mdNeed{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#0d1a10;border:1px solid rgba(46,230,107,.45);border-radius:16px;padding:11px 14px;margin:12px 0 0}
+.mdNeed b{color:#2ee66b}
+.mdNeed span{color:#c9d4c9;font-size:.9rem}
+.mdNeedChips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.mdNeedChips i{font-style:normal;border:1px solid #2a3a2d;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:900;color:#9fb0a2}
+.mdNeedChips i.done{border-color:#2ee66b;color:#2ee66b}
+#mockdraft .mdSheet{border-radius:22px 22px 0 0;margin-top:10px;background:#0b100c}
+#mockdraft .mdTabs button{min-height:50px;font-size:.85rem}
+#mockdraft .mdPanel{padding:12px}
+#mockdraft .mdSearch input{min-height:46px;border-radius:999px}
+#mockdraft .mdPills button{min-width:58px;min-height:58px;border-radius:50%;padding:6px 4px;font-size:.78rem}
+#mockdraft .mdPills button small{font-size:.7rem}
+#mockdraft .mdRow{grid-template-columns:70px 26px minmax(0,1fr) 42px 40px 46px;gap:7px;padding:10px 0}
+#mockdraft .mdRow.nofit{opacity:.55}
+#mockdraft .mdDraftBtn{min-height:44px;font-size:.82rem;padding:7px 4px}
+#mockdraft .mdDraftBtn:disabled{background:#1c2a1f;color:#7d8f80;opacity:1}
+#mockdraft .mdQBtn{width:42px;height:42px}
+#mockdraft .mdNum.adp{display:block}
+#mockdraft .mdAgent{margin-top:12px}
+#mockdraft details.mdAgentWrap{margin-top:12px}
+#mockdraft details.mdAgentWrap>summary{cursor:pointer;color:#9fb0a2;font-weight:900;padding:12px 4px;min-height:48px}
+@media(max-width:430px){
+ #mockdraft .mdRow{grid-template-columns:62px 22px minmax(0,1fr) 38px 36px 42px;gap:5px}
+ #mockdraft .mdWho span{font-size:.75rem}
+ #mockdraft .mdNum b{font-size:.92rem}
+ .ffGames{grid-template-columns:1fr 1fr}
+}
+</style>
+<script id="ff-sleeper-clean-js">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function go(id){if(window.showTab)showTab(id)}
+var FMT={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget','snake-bid':'Snake Bid'};
+function leagueRows(){
+ var g=ls('fof-fantasy-leagues-v1',{});
+ var mine=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);
+ var teams=ls('fof-fantasy-teams-v1',{});
+ var team=ls('fof-fantasy-team-v1',{});
+ var starters=(team.starters||[]).length;
+ if(mine.length){
+  return mine.slice(0,6).map(function(l){
+   var t=teams[l.id];
+   return '<button type="button" class="ffLg" data-ffhome="league"><span class="badge">'+esc((l.name||'F').slice(0,1).toUpperCase())+'</span>'
+    +'<span class="who"><b>'+esc(l.name||'Fight League')+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
+    +'<span class="pts"><b>'+(starters?starters+' / 4':'—')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
+  }).join('');
+ }
+ return [['FOF Official Redraft','Redraft · public'],['FOF Official Dynasty','Dynasty · public'],['FOF Official Budget','Budget · public']].map(function(x){
+  return '<button type="button" class="ffLg" data-ffhome="join"><span class="badge">F</span><span class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><span class="pts"><b>Jan 16</b><span>Dallas</span></span></button>';
+ }).join('');
+}
+function buildHome(){
+ var home=$('home');if(!home||$('ffHome'))return;
+ var d=document.createElement('div');d.id='ffHome';
+ d.innerHTML='<div class="ffHRow"><h2>Fantasy</h2>'
+  +'<button type="button" class="ffIcon" data-ffhome="fighters" aria-label="Search fighters">⌕</button>'
+  +'<button type="button" class="ffPlay" data-ffhome="mocklist">PLAY</button></div>'
+  +'<div class="ffScoreStrip"><div><b id="ffLock">Jan 16</b><span>Next lock · Dallas</span></div>'
+  +'<div class="r"><b>Rodriguez vs Garcia</b><span>3:00 PM Edmonton</span></div></div>'
+  +'<div id="ffLeagueRows">'+leagueRows()+'</div>'
+  +'<h3 class="ffSecT">Mock Drafts</h3><p class="ffSecS">Practice drafting your fantasy team</p>'
+  +'<div id="ffMockList">'
+  +'<button type="button" class="ffMockRow" data-ffmock="snake-redraft"><span class="who"><b>6-team Redraft Snake</b><span>1 MAIN, 1 PRELIM, 1 EARLY, 1 FLEX · Dallas Jan 16</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'<button type="button" class="ffMockRow" data-ffmock="auction-redraft"><span class="who"><b>6-team Redraft Auction</b><span>100 bid points · keep 1 per empty spot</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'<button type="button" class="ffMockRow" data-ffmock="snake-dynasty"><span class="who"><b>Dynasty Snake</b><span>Own 12, start 4, bench 8 · full active pool</span></span><span class="ffTag">PRE-DRAFT<small>claim your spot</small></span></button>'
+  +'</div>'
+  +'<h3 class="ffSecT">More games</h3><p class="ffSecS">Draft board, leaders and your leagues</p>'
+  +'<div class="ffGames">'
+  +'<button type="button" class="ffGame" data-ffhome="draftboard"><b>Draft Board</b><span>ADP and projected points</span><br><span class="ffPlay">PLAY</span></button>'
+  +'<button type="button" class="ffGame" data-ffhome="leaders"><b>Leaders</b><span>2026, last 2 and last 5 years</span><br><span class="ffPlay">PLAY</span></button>'
+  +'<button type="button" class="ffGame" data-ffhome="league"><b>My Leagues</b><span>Teams, matchup, waivers</span><br><span class="ffPlay">OPEN</span></button>'
+  +'<button type="button" class="ffGame" data-ffhome="create"><b>Create a League</b><span>Dynasty, redraft, budget, bid</span><br><span class="ffPlay">CREATE</span></button>'
+  +'</div>';
+ home.insertBefore(d,home.firstChild);
+ var lock=$('dashCountdown'),fl=$('ffLock');
+ if(lock&&fl){fl.textContent=lock.textContent;new MutationObserver(function(){fl.textContent=lock.textContent}).observe(lock,{childList:true,characterData:true,subtree:true});}
+}
+function refreshHome(){var r=$('ffLeagueRows');if(r)r.innerHTML=leagueRows()}
+document.addEventListener('click',function(e){
+ var m=e.target.closest?e.target.closest('[data-ffmock]'):null;
+ if(m){
+  var parts=m.dataset.ffmock.split('-');
+  if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock({type:parts[0],format:parts[1]});
+  return;
+ }
+ var t=e.target.closest?e.target.closest('[data-ffhome]'):null;
+ if(!t)return;
+ var k=t.dataset.ffhome;
+ if(k==='mocklist'){var l=$('ffMockList');if(l)l.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(k==='fighters'){go('players');return}
+ if(k==='draftboard'){go('draftboard');return}
+ if(k==='leaders'){go('leaders');return}
+ if(k==='league'||k==='join'||k==='create'){
+  go('leagues');
+  if(window.__ffSetLgView)setTimeout(function(){window.__ffSetLgView(k==='league'?'my':k)},30);
+  return;
+ }
+});
+/* Mock room tidy: gear icon, agent collapsed so the sheet stays clean */
+function tidyMock(){
+ var gear=$('mdGear');if(gear&&gear.textContent.trim()==='Settings'){gear.textContent='⚙';gear.setAttribute('aria-label','Draft settings')}
+ var agent=$('mdAgent');
+ if(agent&&agent.parentNode&&!agent.closest('details')){
+  var det=document.createElement('details');det.className='mdAgentWrap';
+  var sum=document.createElement('summary');sum.textContent='Data & Analytics Agent, projections and ADP';
+  agent.parentNode.insertBefore(det,agent);det.appendChild(sum);det.appendChild(agent);
+ }
+}
+buildHome();tidyMock();
+setInterval(function(){refreshHome();tidyMock()},4000);
 })();
 </script>
 </body></html>
