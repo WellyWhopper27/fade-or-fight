@@ -3015,7 +3015,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=102',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v102'))return;sessionStorage.setItem('fof-fantasy-v102','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=103',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v102'))return;sessionStorage.setItem('fof-fantasy-v102','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -8486,6 +8486,247 @@ function open(name){
 }
 window.FOF_PROFILE=open;
 window.__ffFighterPreview=open;
+})();
+</script>
+
+<script id="ff-fighter-click-news-v103">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return n==null||isNaN(n)?'N/A':(+n).toFixed(2)}
+function alias(n){return n==='Carlos Diego Ferreira'?'Diego Ferreira':n}
+/* ---------- context capture / restore ---------- */
+var ctx=null,lastOpen={name:'',at:0};
+var SCROLLERS=['mdPlayers','dbRows','slPlayerList','slWaiverList','hqWaiverPool','budgetEntries','leadBody','overallPointsLeaders','hqStarters','hqBench','wlList','mdQueue','mdTeam'];
+function capture(){
+ var sc={};SCROLLERS.forEach(function(id){var el=$(id);if(el)sc[id]=[el.scrollTop,el.scrollLeft]});
+ var act=document.querySelector('main section.active');
+ ctx={x:window.scrollX||0,y:window.scrollY||0,sc:sc,tab:act?act.id:null,bodyOverflow:document.body.style.overflow,mockLive:document.body.classList.contains('ff-mock-live'),focus:document.activeElement};
+}
+function restore(){
+ if(!ctx)return;var c=ctx;ctx=null;
+ document.body.style.overflow=c.mockLive?'hidden':(c.bodyOverflow||'');
+ Object.keys(c.sc).forEach(function(id){var el=$(id);if(el){el.scrollTop=c.sc[id][0];el.scrollLeft=c.sc[id][1]}});
+ try{window.scrollTo(c.x,c.y)}catch(e){}
+ if(c.focus&&c.focus.focus&&document.contains(c.focus)){try{c.focus.focus({preventScroll:true})}catch(e){}}
+}
+/* Wrap profile open so every entry point captures context first */
+var origOpen=window.FOF_PROFILE;
+if(origOpen&&!origOpen.__ff103){
+ var wrapped=function(name){
+  var now=Date.now();
+  if(name===lastOpen.name&&now-lastOpen.at<600)return; /* dedupe double handlers */
+  lastOpen={name:name,at:now};
+  var sheet=$('ffFighterSheet');
+  if(!sheet||!sheet.classList.contains('open'))capture();
+  return origOpen(name);
+ };
+ wrapped.__ff103=1;window.FOF_PROFILE=wrapped;window.__ffFighterPreview=wrapped;
+}
+/* Restore exact context when sheet closes, however it closes */
+function watchSheet(){
+ var sheet=$('ffFighterSheet');if(!sheet)return false;
+ var wasOpen=sheet.classList.contains('open');
+ new MutationObserver(function(){
+  var open=sheet.classList.contains('open');
+  if(wasOpen&&!open)setTimeout(restore,0);
+  wasOpen=open;
+ }).observe(sheet,{attributes:true,attributeFilter:['class']});
+ return true;
+}
+if(!watchSheet()){var iv=setInterval(function(){if(watchSheet())clearInterval(iv)},300);setTimeout(function(){clearInterval(iv)},8000)}
+/* ---------- known fighter names ---------- */
+var NAMES=null;
+function names(){
+ if(NAMES&&NAMES.length>100)return NAMES;
+ var set={};
+ try{(window.FOF_HISTORY.rows||[]).forEach(function(r){set[r[1]]=1;set[r[2]]=1})}catch(e){}
+ document.querySelectorAll('#projections tbody tr td:first-child,[data-pick]').forEach(function(el){var n=(el.dataset&&el.dataset.name)||el.textContent.trim();if(n)set[n]=1});
+ try{(window.FOF_SCHEDULE||[]).forEach(function(c){(c.bouts||[]).forEach(function(b){set[b[0]]=1;set[b[1]]=1})})}catch(e){}
+ set['Piero Guaylupo']=1;set['Carlos Diego Ferreira']=1;
+ NAMES=Object.keys(set).sort(function(a,b){return b.length-a.length});
+ return NAMES;
+}
+function nameFromText(t){
+ if(!t)return null;t=' '+String(t).replace(/\s+/g,' ').trim()+' ';
+ var list=names();
+ for(var i=0;i<list.length;i++){if(t.indexOf(list[i])>-1)return list[i]}
+ return null;
+}
+function exactName(t){
+ if(!t)return null;t=String(t).replace(/\s+/g,' ').trim().replace(/\s*\(C\)\s*$/,'');
+ var list=names();for(var i=0;i<list.length;i++)if(list[i]===t)return t;
+ return null;
+}
+/* ---------- row click wiring everywhere ---------- */
+var CONTAINERS='#dbRows,#mdPlayers,#mdQueue,#mdTeam,#slPlayerList,#slWaiverList,#hqWaiverPool,#hqStarters,#hqBench,#budgetEntries,#slMatchHome,#slLeagueHome,#slTeamCard,#hq-roster,#leadBody,#overallPointsLeaders,#statLeaders,#divRankList,#histResults,#yearlyAvgLeaders,#wlList,#players,#trendStrip,#hqMatchup,#hqBoard';
+var PROFILE_ATTRS=['fighter','slprofile','dbprofile','mdprofile','ffprofile','schedfighter','ffleader','ffvsprofile'];
+var ACTION_SEL='button,input,select,textarea,a,label,[data-watch],[data-compare],[data-hqact],[data-mddraft],[data-mdqueue],[data-dbdraft],[data-dbqueue],[data-bbswap],[data-bbcaptain],[data-slgo],[data-sltab],[data-slmode],[data-sldiv],[data-slwdiv],[data-dbqup],[data-dbqdown],[data-dbqremove],[data-mdqup],[data-mdqdown],[data-mdqremove]';
+function profileNameFromEl(el){
+ if(!el||!el.dataset)return null;
+ for(var i=0;i<PROFILE_ATTRS.length;i++){var v=el.dataset[PROFILE_ATTRS[i]];if(v)return v}
+ if(el.dataset.hqact==='profile'&&el.dataset.name)return el.dataset.name;
+ return null;
+}
+function findName(target,container){
+ var el=target;
+ while(el&&el!==container.parentNode){
+  var pn=profileNameFromEl(el);if(pn)return pn;
+  if(el.tagName==='IMG'&&el.alt){var en=exactName(el.alt);if(en)return en}
+  el=el.parentElement;
+ }
+ /* row-level: bold/name element exact, then img alt, then longest known name in row text */
+ var row=target.closest?target.closest('.dbrow,.mdRow,.mdQRow,.slProw,.rrow,.wlRow,.pcard,.bbEntry,.bbPicks span,.bbOwnRow,.divrow,.srow,.leadYearRow,tr,li'):null;
+ if(!row)row=container;
+ var cands=row.querySelectorAll('b,h3,button,.dbname,.dbwho button,.mdWho button,.wlWho b,img[alt]');
+ for(var i=0;i<cands.length;i++){
+  var t=cands[i].tagName==='IMG'?cands[i].alt:cands[i].textContent;
+  var ex=exactName(t);if(ex)return ex;
+ }
+ return nameFromText(row.textContent);
+}
+document.addEventListener('click',function(e){
+ var sheet=$('ffFighterSheet');
+ if(sheet&&sheet.contains(e.target))return; /* inside preview, its own handlers */
+ var container=e.target.closest?e.target.closest(CONTAINERS):null;
+ if(!container)return;
+ /* Action buttons stay separate and never open profile */
+ var action=e.target.closest?e.target.closest(ACTION_SEL):null;
+ if(action){
+  var pn=profileNameFromEl(action);
+  if(!pn){
+   var txt=(action.textContent||'').trim();
+   if(action.tagName==='BUTTON'&&exactName(txt))pn=exactName(txt);
+   else return; /* draft/queue/claim/swap/watch/etc: let it do its job */
+  }
+  e.preventDefault();e.stopPropagation();
+  if(window.FOF_PROFILE)window.FOF_PROFILE(pn);
+  return;
+ }
+ var name=findName(e.target,container);
+ if(!name)return;
+ e.preventDefault();e.stopPropagation();
+ if(window.FOF_PROFILE)window.FOF_PROFILE(name);
+},true);
+/* Cursor affordance on clickable rows */
+var st=document.createElement('style');
+st.textContent='#dbRows .dbrow,#mdPlayers .mdRow,#slPlayerList .slProw,#slWaiverList .slProw,#hqStarters .rrow,#hqBench .rrow,#hqWaiverPool .rrow,.wlRow,#budgetEntries .bbPicks span,#budgetEntries .bbOwnRow{cursor:pointer}'
+ +'#ffFighterSheet .ffTabs{grid-template-columns:repeat(5,1fr)}'
+ +'#ffFighterSheet .ffNewsItem{background:#0d1710;border:1px solid #21472c;border-radius:16px;padding:13px;margin:10px 0}'
+ +'#ffFighterSheet .ffNewsItem b{font-size:16px;line-height:1.35}'
+ +'#ffFighterSheet .ffNewsMeta{color:#35e065;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}'
+ +'#ffFighterSheet .ffNewsItem a{color:#35e065;font-weight:900}';
+document.head.appendChild(st);
+/* ---------- sheet enhancement: breakdown + ADP/activity + NEWS ---------- */
+var CURATED=[
+ {names:['Diego Lopes','Charles Oliveira'],date:'Dec 13, 2026',source:'Fade or Fight Fight News',title:'Lopes Knocks Out Oliveira in 58 Seconds, Pereira Stops Pavlovich',body:'UFC 335 recap. Lopes knocked Oliveira out in round 1 at 0:58 to become BMF champion.',link:'../#panel-news'},
+ {names:['Alex Pereira','Sergei Pavlovich'],date:'Dec 13, 2026',source:'Fade or Fight Fight News',title:'Lopes Knocks Out Oliveira in 58 Seconds, Pereira Stops Pavlovich',body:'UFC 335 recap. Pereira knocked Pavlovich out in round 2.',link:'../#panel-news'},
+ {names:['Yair Rodriguez','Steve Garcia'],date:'Dec 14, 2026',source:'Fade or Fight Fight News',title:'Dallas Is Set. Rodriguez vs Garcia Opens 2027',body:'Rodriguez vs Garcia headlines Dallas on Jan 16, 2027. Prelims 4 PM, main card 7 PM Edmonton.',link:'../#panel-news'}
+];
+function boardProj(name){
+ var o={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);o[c[0].textContent.trim().replace(/\s+/g,' ')]=isNaN(v)?null:v}});
+ if(name in o)return o[name];if(alias(name) in o)return o[alias(name)];return undefined;
+}
+function dallasAdp(name){
+ var list=[];document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);list.push({n:c[0].textContent.trim(),v:isNaN(v)?null:v})}});
+ list.sort(function(a,b){return (b.v==null?-999:b.v)-(a.v==null?-999:a.v)});
+ for(var i=0;i<list.length;i++)if(list[i].n===name||list[i].n===alias(name))return i+1;
+ return null;
+}
+function enhance(){
+ var sheet=$('ffFighterSheet'),content=$('ffFighterContent');
+ if(!sheet||!content||!sheet.classList.contains('open'))return;
+ var h2=content.querySelector('.ffHero h2');if(!h2)return;
+ var name=h2.textContent.trim();
+ if(content.dataset.ff103===name&&content.querySelector('[data-ff103-breakdown]'))return;
+ var summary=content.querySelector('[data-ffpanel="0"]');if(!summary)return;
+ content.dataset.ff103=name;
+ var histName=alias(name),rows=[],mine=[];
+ try{rows=window.FOF_HISTORY.rows||[];mine=rows.filter(function(r){return r[1]===histName}).sort(function(a,b){return b[0]<a[0]?-1:1})}catch(e){}
+ var n=mine.length;
+ function avg(f){return n?mine.reduce(function(t,r){return t+f(r)},0)/n:null}
+ var cats=[
+  ['Sig strikes landed',avg(function(r){return r[7]*0.10}),avg(function(r){return r[7]}),'landed / fight'],
+  ['Sig strikes absorbed',avg(function(r){return r[8]*-0.05}),avg(function(r){return r[8]}),'absorbed / fight'],
+  ['Takedowns',avg(function(r){return r[9]*1}),avg(function(r){return r[9]}),'TD / fight'],
+  ['Knockdowns',avg(function(r){return r[10]*2.5}),avg(function(r){return r[10]}),'KD / fight'],
+  ['Knocked down',avg(function(r){return r[11]*-1.5}),avg(function(r){return r[11]}),'down / fight'],
+  ['Control',avg(function(r){return (r[12]/30)*0.10}),avg(function(r){return r[12]}),'sec / fight'],
+  ['Submission attempts',avg(function(r){return r[13]*0.5}),avg(function(r){return r[13]}),'att / fight'],
+  ['Win points, finish/decision',avg(function(r){return r[14]}),null,'finish +10, R1 +5, R2 +3, decision +5']
+ ];
+ var totalAvg=avg(function(r){return r[6]});
+ var last5=mine.slice(0,5),l5avg=last5.length?last5.reduce(function(t,r){return t+r[6]},0)/last5.length:null;
+ var now=new Date(),d12=new Date(now-365*864e5),d24=new Date(now-730*864e5);
+ var f12=mine.filter(function(r){return new Date(r[0])>=d12}).length;
+ var f24=mine.filter(function(r){return new Date(r[0])>=d24}).length;
+ var days=mine.length?Math.round((now-new Date(mine[0][0]))/864e5):null;
+ var proj=boardProj(name),next=null;
+ try{next=window.FOF_NEXT_FIGHT?window.FOF_NEXT_FIGHT(name):null}catch(e){}
+ var dyn=null;try{dyn=window.FOF_DYN_ADP&&window.FOF_DYN_ADP.all?(window.FOF_DYN_ADP.all[name]||window.FOF_DYN_ADP.all[histName]):null}catch(e){}
+ var html='<div data-ff103-breakdown><h3>Category fantasy breakdown</h3>'
+  +'<p class="ffNote">Average fantasy points per fight by category, last 5 years'+(n?' across '+n+' tracked UFC fights':'')+'. Base formula, before captain and underdog bonus.</p>';
+ if(n){
+  html+='<div class="ffGrid">'+cats.map(function(c){
+   return '<div class="ffStat"><b>'+(c[1]>=0?'+':'')+fmt(c[1])+'</b><span>'+esc(c[0])+' pts / fight'+(c[2]!=null?' · '+fmt(c[2])+' '+esc(c[3]):' · '+esc(c[3]))+'</span></div>';
+  }).join('')+'<div class="ffStat"><b>'+fmt(totalAvg)+'</b><span>Total fantasy pts / fight</span></div></div>';
+ }else html+='<p class="ffNote">No tracked UFC fights yet, so no category breakdown. It fills in after his first UFC bout, never invented.</p>';
+ html+='<h3>Projection, activity and ADP</h3><div class="ffGrid">'
+  +'<div class="ffStat"><b>'+(proj===undefined?'N/A':proj==null?'N/A, UFC debut':fmt(proj))+'</b><span>Dallas Jan 16 projection</span></div>'
+  +'<div class="ffStat"><b>'+fmt(l5avg)+'</b><span>Last 5 avg fantasy pts</span></div>'
+  +'<div class="ffStat"><b>'+fmt(totalAvg)+'</b><span>Career avg, last 5 yrs</span></div>'
+  +'<div class="ffStat"><b>'+(next?esc(next.opp):'Not announced')+'</b><span>Next opponent</span></div>'
+  +'<div class="ffStat"><b>'+f12+' / '+f24+'</b><span>Fights last 12 mo / 24 mo</span></div>'
+  +'<div class="ffStat"><b>'+(days==null?'N/A':days+' days')+'</b><span>Since last bout'+(mine.length?', '+esc(mine[0][0]):'')+'</span></div>'
+  +'<div class="ffStat"><b>'+(dallasAdp(name)?'#'+dallasAdp(name):'N/A')+'</b><span>Redraft ADP, Dallas card</span></div>'
+  +'<div class="ffStat"><b>'+(dyn&&dyn.adp?'#'+dyn.adp+' · '+fmt(dyn.proj):'N/A')+'</b><span>Dynasty ADP · value</span></div>'
+  +'</div>';
+ if(dyn){
+  html+='<p class="ffNote">Dynasty value components: 5yr avg '+fmt(dyn.avg5)+', 5yr category stats '+fmt(dyn.stat5)+', last-24mo avg '+fmt(dyn.avg24)+' ('+(dyn.f24||0)+' fights), activity adj '+(dyn.actAdj>=0?'+':'')+fmt(dyn.actAdj)+', activity multiplier x'+fmt(dyn.mult)+(dyn.prospect?', prospect protection on':'')+'. Activity is weighted heavily, so inactive elite fighters slide.</p>';
+ }else html+='<p class="ffNote">Dynasty ADP loads with the analytics model. Redraft ADP is this card only.</p>';
+ html+='</div>';
+ var anchor=null;
+ summary.querySelectorAll('h3').forEach(function(h){if(!anchor&&/Fight preview stats/.test(h.textContent))anchor=h});
+ if(anchor)anchor.insertAdjacentHTML('beforebegin',html);else summary.insertAdjacentHTML('beforeend',html);
+ /* NEWS tab + panel */
+ var tabs=content.querySelector('.ffTabs'),body=content.querySelector('.ffBody');
+ if(tabs&&body&&!tabs.querySelector('[data-fftab="4"]')){
+  var btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+  btn.dataset.fftab='4';btn.setAttribute('aria-selected','false');btn.textContent='NEWS';
+  tabs.appendChild(btn);
+  var items=[];
+  CURATED.forEach(function(c){if(c.names.indexOf(name)>-1||c.names.indexOf(histName)>-1)items.push(c)});
+  if(next)items.push({date:next.card.when,source:'FOF schedule, announced card',title:'Booked vs '+next.opp+', '+next.card.name,body:next.card.when+', '+next.card.venue+(next.note?'. '+next.note:''),link:'#schedule'});
+  if(mine.length){
+   var r=mine[0],meth='';try{meth=window.FOF_HISTORY.methods[r[4]]}catch(e){}
+   items.push({date:r[0],source:'UFCStats history data',title:'Last result: '+(r[3]==='W'?'beat':r[3]==='L'?'lost to':'drew/no contest vs')+' '+r[2],body:(meth||'')+(r[5]?' round '+r[5]:'')+', '+fmt(r[6])+' fantasy points.',link:null});
+  }
+  items.push({date:'Activity check',source:'FOF history data',title:f12+' fight'+(f12===1?'':'s')+' in the last 12 months, '+f24+' in 24 months',body:days==null?'No tracked UFC bout yet. UFC debut, projection stays N/A until he fights.':'Last bout '+days+' days ago ('+mine[0][0]+'). Activity feeds dynasty ADP heavily.',link:null});
+  var panel=document.createElement('section');
+  panel.dataset.ffpanel='4';panel.hidden=true;
+  panel.innerHTML='<h3>Fight news</h3><p class="ffNote">Verified booking, result and activity items only, with date and source. No invented injury news.</p>'
+   +(items.length?items.map(function(it){
+     return '<div class="ffNewsItem"><div class="ffNewsMeta">'+esc(it.date)+' · '+esc(it.source)+'</div><b>'+esc(it.title)+'</b><p class="ffNote">'+esc(it.body)+'</p>'
+      +(it.link?'<a href="'+esc(it.link)+'" '+(it.link.indexOf('../')===0?'target="_blank" rel="noopener"':'')+'>Read source</a>':'')+'</div>';
+    }).join(''):'<p class="ffNote">No verified news for this fighter yet. Booking, injury and result news will show here once confirmed.</p>');
+  body.appendChild(panel);
+  btn.onclick=function(){
+   content.querySelectorAll('[data-fftab]').forEach(function(x){x.setAttribute('aria-selected',x===btn)});
+   content.querySelectorAll('[data-ffpanel]').forEach(function(p){p.hidden=p.dataset.ffpanel!=='4'});
+   var sh=sheet.querySelector('.ffSheet');if(sh)sh.scrollTop=0;
+  };
+  /* existing tabs must also hide NEWS panel */
+  content.querySelectorAll('[data-fftab]').forEach(function(b){
+   if(b===btn)return;
+   b.addEventListener('click',function(){panel.hidden=true;btn.setAttribute('aria-selected','false')});
+  });
+ }
+}
+var contentEl=$('ffFighterContent');
+if(contentEl)new MutationObserver(function(){setTimeout(enhance,0)}).observe(contentEl,{childList:true});
+setInterval(enhance,700);
+window.__ffFighterClickNews={enhance:enhance,restore:restore,names:names};
 })();
 </script>
 
