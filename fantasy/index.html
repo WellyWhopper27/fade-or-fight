@@ -873,6 +873,15 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 .mdTeamPick button.on{background:var(--green);color:#031207;border-color:var(--green)}
 .mdTeamCard.me{border-color:var(--green)}
 @media(max-height:700px){body.ff-mock-live .mdHandle{height:26px}}
+/* v69 sheet drag reliability + settings overlay (was flex-squeezed to a sliver in live mock) */
+body.ff-mock-live .mdHandle{height:44px;margin:-6px -4px 0}
+body.ff-mock-live .mdHandle i{width:64px;height:6px;background:#4c7a5c}
+body.ff-mock-live .mdTabs{touch-action:pan-x}
+.mdSetHead{display:flex;align-items:center;gap:10px}
+.mdSetHead h3{margin:0;flex:1;min-width:0}
+.mdSave{flex:0 0 auto;background:var(--green);color:#031207;border:1px solid var(--green);border-radius:999px;padding:10px 24px;min-height:46px;font-weight:900;letter-spacing:.06em}
+body.ff-mock-live .mdSettings:not([hidden]){position:fixed;left:10px;right:10px;top:calc(62px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;max-height:none;margin:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 18px 60px rgba(0,0,0,.65);border-color:var(--green)}
+body.ff-mock-live .mdSettings .mdSetHead{position:sticky;top:-16px;z-index:2;background:var(--panel);padding:14px 0 10px;margin:-4px 0 4px;border-bottom:1px solid var(--line)}
 
 /* v63 saved mock drafts */
 .mdSaveBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--green);border-radius:16px;padding:10px 12px;margin:6px 0}
@@ -2375,10 +2384,13 @@ window.__ffOpenSleeperMock=openMock;
 /* Events */
 $('mdStart').onclick=function(){loadHist();startDraft();window.scrollTo(0,0);var mp=$('mdPlayers');if(mp)mp.scrollTop=0};
 $('mdClose').onclick=function(){document.body.classList.remove('ff-mock-live');document.body.classList.remove('md-sheet-board');if(window.showTab)showTab('home')};
-$('mdGear').onclick=function(){var s=$('mdSettings');s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:'smooth',block:'start'})};
+var mdSettingsWasLive=false;
+$('mdGear').onclick=function(){var s=$('mdSettings');s.hidden=!s.hidden;if(!s.hidden){mdSettingsWasLive=!!started;renderSettings();s.scrollTop=0;if(!document.body.classList.contains('ff-mock-live'))s.scrollIntoView({behavior:'smooth',block:'start'})}};
 $('mdSaveSettings').onclick=function(){
- S.name=$('mdName').value.trim().slice(0,40);saveSettings();$('mdSettings').hidden=true;resetDraft();
- pushChat('FOF Agent','Settings saved. Claim your spot and start when ready.');renderAll();
+ S.name=$('mdName').value.trim().slice(0,40);clampTeams();saveSettings();$('mdSettings').hidden=true;
+ if(mdSettingsWasLive){loadHist();startDraft();setSheet('mid');pushChat('FOF Agent','Settings saved and applied. New mock running: '+S.teams+' teams, '+S.format+', '+S.type+'.');renderAll()}
+ else{resetDraft();pushChat('FOF Agent','Settings saved. Claim your spot and start when ready.');renderAll()}
+ mdSettingsWasLive=false;
 };
 $('mdName').addEventListener('input',function(){S.name=this.value.trim().slice(0,40);saveSettings()});
 var mdCode=null;
@@ -2415,38 +2427,54 @@ function setSheet(mode){
 window.__mdSetSheet=setSheet;
 (function(){
  var handle=$('mdHandle');if(!handle)return;
- var drag=null;
- handle.addEventListener('pointerdown',function(e){
+ var tabs=document.querySelector('.mdTabs');
+ var drag=null,suppressClick=false;
+ function begin(e){
   if(!document.body.classList.contains('ff-mock-live'))return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
   var grid=document.querySelector('.mdGridWrap');if(!grid)return;
-  drag={y:e.clientY,h:grid.getBoundingClientRect().height,moved:false};
+  drag={y:e.clientY,h:grid.getBoundingClientRect().height,mode:sheetMode,moved:false,id:e.pointerId};
   document.body.classList.add('md-dragging');
-  try{handle.setPointerCapture(e.pointerId)}catch(err){}
-  e.preventDefault();
- });
- handle.addEventListener('pointermove',function(e){
-  if(!drag)return;
+  try{(e.currentTarget||handle).setPointerCapture(e.pointerId)}catch(err){}
+  if(e.currentTarget===handle)e.preventDefault();
+ }
+ function move(e){
+  if(!drag||e.pointerId!==drag.id)return;
   var dy=e.clientY-drag.y;
-  if(Math.abs(dy)>4)drag.moved=true;
+  if(Math.abs(dy)>6)drag.moved=true;
+  if(!drag.moved)return;
+  e.preventDefault();
   var grid=document.querySelector('.mdGridWrap');if(!grid)return;
   var box=$('mockdraft'),H=box?box.clientHeight:window.innerHeight;
   var nh=Math.max(64,Math.min(Math.max(220,H-238),drag.h+dy));
   grid.style.height=nh+'px';grid.style.maxHeight='none';grid.style.minHeight='64px';
-  document.body.classList.toggle('md-sheet-board',nh>=sheetGridH('board')-40);
- });
+  document.body.classList.toggle('md-sheet-board',nh>=sheetGridH('board')-60);
+ }
  function endDrag(e){
-  if(!drag)return;
-  var wasTap=!drag.moved;drag=null;
+  if(!drag||(e.pointerId!=null&&e.pointerId!==drag.id))return;
+  var dy=(e.clientY!=null?e.clientY:drag.y)-drag.y,wasTap=!drag.moved,startMode=drag.mode;drag=null;
   document.body.classList.remove('md-dragging');
-  if(wasTap){setSheet(sheetMode==='board'?'mid':'board');return}
+  if(wasTap){if(e.currentTarget===handle)setSheet(sheetMode==='board'?'mid':'board');return}
+  suppressClick=true;setTimeout(function(){suppressClick=false},350);
+  var modes=['up','mid','board'],i=modes.indexOf(startMode);
+  /* Direction wins: a clear pull down always steps toward full board, pull up steps toward big sheet.
+     Old nearest-snap cancelled any pull under ~175px, which felt stuck on iPhone. */
+  if(dy>=36){setSheet(modes[Math.min(2,i+1)]);return}
+  if(dy<=-36){setSheet(modes[Math.max(0,i-1)]);return}
   var grid=document.querySelector('.mdGridWrap');
   var h=grid?grid.getBoundingClientRect().height:sheetGridH('mid');
-  var modes=['up','mid','board'],best='mid',bd=1e9;
+  var best='mid',bd=1e9;
   modes.forEach(function(m){var d=Math.abs(sheetGridH(m)-h);if(d<bd){bd=d;best=m}});
   setSheet(best);
  }
- handle.addEventListener('pointerup',endDrag);
- handle.addEventListener('pointercancel',endDrag);
+ [handle,tabs].forEach(function(el){
+  if(!el)return;
+  el.addEventListener('pointerdown',begin);
+  el.addEventListener('pointermove',move,{passive:false});
+  el.addEventListener('pointerup',endDrag);
+  el.addEventListener('pointercancel',endDrag);
+ });
+ if(tabs)tabs.addEventListener('click',function(e){if(suppressClick){e.stopPropagation();e.preventDefault()}},true);
  window.addEventListener('resize',function(){if(document.body.classList.contains('ff-mock-live'))setSheet(sheetMode)});
 })();
 document.querySelectorAll('[data-mdtab]').forEach(function(b){b.onclick=function(){
@@ -2471,16 +2499,17 @@ $('mdAgentRun').onclick=function(){
 document.addEventListener('click',function(e){
  var t=e.target.closest?e.target.closest('[data-mdtype],[data-mdformat],[data-mdpool],[data-mdorder],[data-mdteams],[data-mdtime],[data-mdstep],[data-mdclaim],[data-mdpill],[data-mdsort],[data-mddraft],[data-mdqueue],[data-mdprofile],[data-mdqup],[data-mdqdown],[data-mdqremove]'):null;
  if(t){
-  if(t.dataset.mdtype){S.type=t.dataset.mdtype;saveSettings();resetDraft();return}
-  if(t.dataset.mdformat){S.format=t.dataset.mdformat;filter='all';limit=40;saveSettings();resetDraft();loadHist();return}
-  if(t.dataset.mdpool){S.pool=t.dataset.mdpool;saveSettings();resetDraft();return}
-  if(t.dataset.mdorder){S.orderMode=t.dataset.mdorder;if(S.orderMode==='claim')S.lotteryOrder=null;saveSettings();resetDraft();return}
-  if(t.dataset.mdteams){S.teams=+t.dataset.mdteams;if(mySpot>=S.teams)mySpot=S.teams-1;saveSettings();resetDraft();return}
+  var staging=!$('mdSettings').hidden;
+  if(t.dataset.mdtype){S.type=t.dataset.mdtype;saveSettings();if(staging)renderSettings();else resetDraft();return}
+  if(t.dataset.mdformat){S.format=t.dataset.mdformat;filter='all';limit=40;saveSettings();loadHist();if(staging)renderSettings();else resetDraft();return}
+  if(t.dataset.mdpool){S.pool=t.dataset.mdpool;saveSettings();if(staging)renderSettings();else resetDraft();return}
+  if(t.dataset.mdorder){S.orderMode=t.dataset.mdorder;if(S.orderMode==='claim')S.lotteryOrder=null;saveSettings();if(staging)renderSettings();else resetDraft();return}
+  if(t.dataset.mdteams){S.teams=+t.dataset.mdteams;if(mySpot>=S.teams)mySpot=S.teams-1;saveSettings();if(staging)renderSettings();else resetDraft();return}
   if(t.dataset.mdtime!=null){S.time=+t.dataset.mdtime;clock=S.time;saveSettings();renderAll();return}
   if(t.dataset.mdstep){
    var parts=t.dataset.mdstep.split(':'),cfg=rosterConfig();
    cfg[parts[0]]=Math.max(parts[0]==='bench'?0:1,Math.min(12,cfg[parts[0]]+(+parts[1])));
-   saveSettings();resetDraft();return;
+   saveSettings();if(!$('mdSettings').hidden)renderSettings();else resetDraft();return;
   }
   if(t.dataset.mdclaim!=null){if(!started){mySpot=+t.dataset.mdclaim;teamView=null;teamPickOpen=false;pushChat('FOF Agent','You claimed spot '+(mySpot+1)+'.');renderAll()}return}
   if(t.dataset.mdpill){filter=t.dataset.mdpill;limit=40;renderPlayers();return}
@@ -2520,7 +2549,7 @@ document.addEventListener('click',function(e){
   openMock({type:go.dataset.dbgo==='mock-bid'?'auction':'snake',format:'redraft'});
  }
 },true);
-$('mdThird').onclick=function(){S.third=!S.third;saveSettings();resetDraft()};
+$('mdThird').onclick=function(){S.third=!S.third;saveSettings();if(!$('mdSettings').hidden)renderSettings();else resetDraft()};
 $('mdAutopick').onclick=function(){S.autopick=!S.autopick;saveSettings();renderSettings()};
 /* Entry points: More panels and league tools get a Mock Draft button */
 function addEntry(container){
@@ -2636,7 +2665,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=68',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v68'))return;sessionStorage.setItem('fof-fantasy-v68','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=69',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v69'))return;sessionStorage.setItem('fof-fantasy-v69','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
