@@ -748,6 +748,28 @@ button.divrow .who span{display:block;color:var(--muted);font-size:12px;line-hei
 .hubMini{font-size:13px;min-height:40px;padding:7px 12px}
 .feed,.divlist{display:grid;gap:0}
 .pcard .pbody button{margin:6px 6px 0 0}
+/* Fighters: every fighter, compact rows */
+#players .pgrid{grid-template-columns:minmax(0,1fr)}
+.ffFRow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px;margin:0}
+.ffFRow .ffFPhoto{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#000;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--green);border:1px solid var(--line)}
+.ffFRow h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.ffFMeta{color:var(--muted);font-size:13px;line-height:1.45}
+.ffFNext{color:#9fd8ae;font-size:13px;font-weight:700}
+.ffFStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.ffFStats div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 8px;min-width:0}
+.ffFStats b{display:block;color:var(--green);font-size:15px;overflow-wrap:anywhere}
+.ffFStats span{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ffFRecorded{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:8px;overflow-wrap:anywhere}
+.ffFRecorded b{color:var(--text)}
+.ffTrendBadge{display:inline-block;background:var(--green);color:#031207;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-left:6px;vertical-align:middle}
+.ffTrendLine{color:#9fd8ae;font-size:13px;line-height:1.5;margin-top:6px}
+#pTrendNote{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:12px 14px;margin:0 0 12px;line-height:1.55}
+#pMore{width:100%;margin:12px 0}
+.ffRecordedGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ffRecordedGrid div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.ffRecordedGrid b{display:block;color:var(--green);font-size:17px;overflow-wrap:anywhere}
+.ffRecordedGrid span{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
+@media(max-width:400px){.ffFStats{grid-template-columns:repeat(2,minmax(0,1fr))}.ffRecordedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pbody h3{overflow-wrap:anywhere}
 .leadtable button{background:none;border:0;border-radius:0;padding:4px 0;min-height:40px;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .projwrap table,.leadwrap table,.boardwrap table{min-width:520px}
@@ -1418,21 +1440,22 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 <p>UFC 335: Yannis 17.23, Haddon 17.10, Conceicao 16.76, Pinas 16.26, Moreno 15.53. Riyadh: Satybaldiev 18.16, Brener 18.13, Hussein 17.87, Daniyalbekov 17.52, Chokheli 15.60. Doha: Albazi 19.51, Nurgozhay 18.87, Stirling 17.18, Mitchell 16.45, Hooker 16.10.</p>
 </section>
 
-<section id="players"><h2>Fighters, Dallas Jan 16</h2>
-<p>Every Dallas fighter in one place. Search a name, filter by card section, sort by projection, salary or value. Value is projected points per $1,000 of salary, so cheap prelim sleepers can beat expensive stars.</p>
-<div class="pcontrols"><input id="pSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">
-<select id="pSection" aria-label="Card section"><option value="">All sections</option><option value="main">Main card</option><option value="prelim">Prelims</option><option value="early">Early prelims</option></select>
-<select id="pSort" aria-label="Sort fighters"><option value="proj">Sort: Projection</option><option value="value">Sort: Value</option><option value="salary">Sort: Salary</option><option value="activity">Sort: Activity</option><option value="name">Sort: Name</option></select></div>
+<section id="players"><h2>Fighters</h2>
+<p>Every fighter, not just the next card. All 1,145 UFC fighters from the last 5 years plus the Dallas debut, with every recorded fight stat: fantasy points, sig strikes landed and absorbed, takedowns, knockdowns, times knocked down, control time, submission attempts, finishes and decisions. Search a name, filter by division, sort by any stat. Tap Profile for his full fight by fight log. Trending is the upcoming Dallas card only, ranked by waiver adds and upcoming potential points.</p>
+<div class="pcontrols"><input id="pSearch" type="search" placeholder="Search all fighters" aria-label="Search all fighters">
+<select id="pDivision" aria-label="Division"><option value="">All divisions</option></select>
+<select id="pSection" aria-label="Card filter"><option value="">All fighters</option><option value="dallas">Dallas Jan 16 card</option><option value="main">Main card</option><option value="prelim">Prelims</option><option value="early">Early prelims</option><option value="active">Active, fought last 12 months</option></select>
+<select id="pSort" aria-label="Sort fighters"><option value="total">Sort: Total fantasy points</option><option value="potential">Sort: Potential points</option><option value="avg">Sort: Points / fight</option><option value="l5">Sort: Last 5 average</option><option value="year3">Sort: Proj 3-fight year</option><option value="fights">Sort: Fights</option><option value="wins">Sort: Wins</option><option value="fin">Sort: Finishes</option><option value="dec">Sort: Decision wins</option><option value="sig">Sort: Sig strikes landed</option><option value="abs">Sort: Sig strikes absorbed</option><option value="td">Sort: Takedowns</option><option value="kd">Sort: Knockdowns</option><option value="down">Sort: Times knocked down</option><option value="ctrl">Sort: Control time</option><option value="sub">Sort: Submission attempts</option><option value="best">Sort: Best single fight</option><option value="activity">Sort: Activity</option><option value="salary">Sort: Salary, Dallas only</option><option value="value">Sort: Value, Dallas only</option><option value="name">Sort: Name</option></select></div>
 <div class="ffseg" role="tablist" aria-label="Fighter views"><button type="button" data-ffview="all" aria-selected="true">All fighters</button><button type="button" data-ffview="trending" aria-selected="false">Trending</button><button type="button" data-ffview="watch" aria-selected="false">★ Watchlist <span id="watchCount"></span></button></div>
 <div class="wlArea" id="wlArea"><div class="wlHead"><h3>★ My Watchlist</h3><span class="note" id="wlAreaCount"></span></div>
 <div id="wlList"></div>
 <p class="note">Tap ☆ Watch on any fighter to favourite him here. Your watchlist saves on this device for draft, waiver and add/drop decisions.</p></div>
-<p class="note" id="pCount"></p><div class="pgrid" id="pGrid"></div>
+<div id="pTrendNote" hidden></div><p class="note" id="pCount">Loading every fighter...</p><div class="pgrid" id="pGrid"></div><button type="button" class="bigbtn secondary" id="pMore" hidden>Show more fighters</button>
 <div class="ffdepth"><div class="ffhead"><h3>Compare fighters</h3><span class="note">Head to head, Dallas Jan 16</span></div>
 <div class="ffcmpPick"><select id="cmpA" aria-label="Compare fighter A"></select><span class="ffvs">VS</span><select id="cmpB" aria-label="Compare fighter B"></select></div>
 <div id="cmpOut"></div></div>
 <div class="ffdepth"><div class="ffhead"><h3>News and notes</h3><span class="note">Fantasy notes, Dec 15</span></div><div id="newsNotes"></div></div>
-<p class="note">Projections are last 5 fantasy averages where a reliable stat line exists. N/A is never counted as zero. Tap Projections for the full fight by fight breakdown, Leaders for 5 year history.</p></section>
+<p class="note">Recorded stats cover UFC bouts Jan 1, 2022 to Dec 12, 2026. Potential points for Dallas fighters is the Jan 16 projection, for everyone else it is the last 5 average. Salary and value only exist for the Dallas budget card. N/A is never counted as zero, the Dallas debut has no UFC stat line yet.</p></section>
 
 <section id="draftboard"><h2>Draft Board</h2>
 <p>Redraft and dynasty rankings like the fantasy apps you already know. Tap any fighter for his full breakdown: points by year, average per fight, fights and points accumulated across his UFC run, fight log and depth chart.</p>
@@ -2496,7 +2519,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=64',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v64'))return;sessionStorage.setItem('fof-fantasy-v64','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=65',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v65'))return;sessionStorage.setItem('fof-fantasy-v65','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3380,10 +3403,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=64',{
   function allAgg(){
     var d={};
     window.FOF_HISTORY.rows.forEach(function(r){
-      var a=d[r[1]]||(d[r[1]]={name:r[1],n:0,total:0,w:0,l:0,best:-999,sig:0,td:0,kd:0,fin:0,years:{}});
-      a.n++;a.total+=r[6];a.sig+=r[7];a.td+=r[9];a.kd+=r[10];
-      if(r[3]==='W')a.w++;if(r[3]==='L')a.l++;if(r[6]>a.best)a.best=r[6];
-      if(r[3]==='W'&&r[14]>=10)a.fin++;
+      var a=d[r[1]]||(d[r[1]]={name:r[1],n:0,total:0,w:0,l:0,nc:0,best:-999,sig:0,abs:0,td:0,kd:0,down:0,ctrl:0,sub:0,fin:0,dec:0,winpts:0,years:{}});
+      a.n++;a.total+=r[6];a.sig+=r[7];a.abs+=r[8];a.td+=r[9];a.kd+=r[10];a.down+=r[11];a.ctrl+=r[12];a.sub+=r[13];a.winpts+=r[14];
+      if(r[3]==='W')a.w++;if(r[3]==='L')a.l++;if(r[3]!=='W'&&r[3]!=='L')a.nc++;if(r[6]>a.best)a.best=r[6];
+      if(r[3]==='W'&&r[14]>=10)a.fin++;if(r[3]==='W'&&r[14]===5)a.dec++;
       var y=r[0].slice(0,4),yy=a.years[y]||(a.years[y]={n:0,total:0,w:0,l:0});
       yy.n++;yy.total+=r[6];if(r[3]==='W')yy.w++;if(r[3]==='L')yy.l++;
     });
@@ -3443,6 +3466,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=64',{
     // Summary
     html+='<div class="fppanel" data-fppanel="0">';
     html+='<div class="summary"><div class="stat"><b>'+fmt(total)+'</b>total pts, 5 yrs</div><div class="stat"><b>'+fmt(l5avg)+'</b>last 5 avg</div><div class="stat"><b>'+fmt(best)+'</b>best fight</div><div class="stat"><b>'+fmt(l5avg*3)+'</b>proj 3-fight year</div></div><p class="note">Projected 3-fight year is his last 5 average times 3 fights. Activity decides if he gets there.</p>';
+    html+='<h4>Every recorded stat, last 5 years</h4><div class="ffRecordedGrid">'
+      +[['Fights',me.n],['Record',me.w+'-'+me.l+(me.nc?'-'+me.nc+' NC':'')],['Finishes',me.fin],['Decision wins',me.dec],['Sig landed',me.sig],['Sig absorbed',me.abs],['Takedowns',me.td],['Knockdowns',me.kd],['Knocked down',me.down],['Control',ctrl(me.ctrl)],['Sub attempts',me.sub],['Win points',me.winpts]]
+        .map(function(c){return '<div><b>'+c[1]+'</b><span>'+c[0]+'</span></div>';}).join('')+'</div>'
+      +'<p class="note">Totals across all '+me.n+' tracked UFC fights. The Fight Log tab breaks down every single fight with the same stats, opponent, event, method and round.</p>';
     html+=(window.FOF_ACTIVITY?FOF_ACTIVITY.card(name):'');
     if(name in DPROJ)html+='<p class="fpproj">Dallas Jan 16 projection <b>'+(DPROJ[name]==null?'N/A, UFC debut':fmt(DPROJ[name]))+'</b></p>';
     html+='<h4>Points by year</h4><div class="yeargrid">'+years.map(function(y){var yy=me.years[y];
@@ -3483,6 +3510,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=64',{
   window.FOF_PROFILE=function(name){
     if(window.showTab)showTab('leaders');
     load();
+    if(loaded){showFighter(name);return;}
     var t=setInterval(function(){if(loaded){clearInterval(t);showFighter(name);}},100);
   };
 
@@ -3567,12 +3595,15 @@ function renderChart(){
     document.querySelectorAll('#yearChart [data-fighter]').forEach(function(b){b.onclick=function(){showFighter(b.dataset.fighter);};});
   }
   function load(){
-    if(loaded||loading)return;loading=true;
-    var sc=document.createElement('script');sc.src='history-data.js';
-    sc.onload=function(){loaded=true;loading=false;
+    if(loaded||loading)return;
+    function ready(){loaded=true;loading=false;
       var names={};window.FOF_HISTORY.rows.forEach(function(r){names[r[1]]=1;});
       document.getElementById('histNames').innerHTML=Object.keys(names).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('');
-      fillDivSelects();renderChart();render();renderStatLeaders();renderDivRank();renderHistResults();};
+      fillDivSelects();renderChart();render();renderStatLeaders();renderDivRank();renderHistResults();}
+    if(window.FOF_HISTORY){ready();return;}
+    loading=true;
+    var sc=document.createElement('script');sc.src='history-data.js';
+    sc.onload=ready;
     sc.onerror=function(){loading=false;document.getElementById('leadNote').textContent='History could not load. Check your connection and reopen Leaders.';};
     document.head.appendChild(sc);
   }
@@ -4194,6 +4225,264 @@ notes.push({t:'Roberto Soldic, small sample warning',b:'Top projection on the ca
 notes.push({t:'Piero Guaylupo, UFC debut',b:'No UFC stat line yet, so his projection stays N/A instead of a made up number. Cheap early prelim dart throw only.'});
 notes.push({t:'Ownership coming Jan 16',b:'Roster and start percentages switch on when salary lineups lock, 3:00 PM Edmonton. Until then trending is projection value only.'});
 if($('newsNotes'))$('newsNotes').innerHTML=notes.map(function(n){return '<div class="ffnote"><b>'+esc(n.t)+'</b><p>'+esc(n.b)+'</p></div>'}).join('');
+})();
+</script>
+
+<script id="ff-fighters-all">
+(function(){
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(v){return v==null||isNaN(v)?'N/A':(Math.round(v*100)/100).toFixed(2)}
+function ctrl(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function initials(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('').toUpperCase()}
+var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+var DIVORDER=['Heavyweight','Light Heavyweight','Middleweight','Welterweight','Lightweight','Featherweight','Bantamweight','Flyweight',"Women's Bantamweight","Women's Flyweight","Women's Strawweight","Women's Featherweight",'Catchweight'];
+var limit=60,all=null,byNameMap={},trendList=[],loading=false;
+var ALIAS={'Carlos Diego Ferreira':'Diego Ferreira'};
+/* Dallas card from salary picks + projection board */
+var dallasPhotos={};document.querySelectorAll('img.fphoto').forEach(function(im){if(!dallasPhotos[im.alt])dallasPhotos[im.alt]=im.src});
+var proj={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>=2){var n=c[0].textContent.trim(),v=parseFloat(c[1].textContent);if(n&&!(n in proj))proj[n]=isNaN(v)?null:v}});
+var dallas={};
+[].slice.call(document.querySelectorAll('[data-pick]')).forEach(function(b){
+ var n=b.dataset.name,sal=+b.dataset.salary,pr=(n in proj)?proj[n]:null;
+ dallas[n]={name:n,section:b.dataset.section,fight:+b.dataset.fight,salary:sal,proj:pr,value:(pr==null||!sal)?null:pr/(sal/1000),photo:dallasPhotos[n]||''};
+});
+Object.keys(dallas).forEach(function(n){
+ var d=dallas[n];
+ d.opp=Object.keys(dallas).filter(function(x){return x!==n&&dallas[x].fight===d.fight})[0]||'TBA';
+});
+function divisionOf(name){
+ if(window.FOF_DIV&&window.FOF_DIV[name])return window.FOF_DIV[name];
+ if(window.FOF_BIO&&window.FOF_BIO[name]&&window.FOF_BIO[name].wc)return window.FOF_BIO[name].wc;
+ return '';
+}
+function photoOf(f){
+ if(f.dallas&&f.dallas.photo)return f.dallas.photo;
+ if(window.FOF_FIGHTER_PHOTOS&&window.FOF_FIGHTER_PHOTOS[f.name])return window.FOF_FIGHTER_PHOTOS[f.name];
+ return '';
+}
+/* Real waiver adds recorded on this device: pending claims + processed pickups in league activity.
+   No global feed exists yet, so nothing is invented. */
+function waiverAdds(){
+ var adds={};
+ function bump(n){if(n)adds[n]=(adds[n]||0)+1}
+ function scan(o,depth){
+  if(!o||depth>5)return;
+  if(Array.isArray(o)){o.forEach(function(x){scan(x,depth+1)});return}
+  if(typeof o==='object'){
+   if(Array.isArray(o.claims))o.claims.forEach(function(c){if(c&&c.add)bump(c.add)});
+   if(Array.isArray(o.activity))o.activity.forEach(function(a){
+    var t=typeof a==='string'?a:(a&&a.text)||'';
+    var m=/Waiver pickup: (.+?)(?: for |, FAAB|\.)/.exec(t)||/Added free agent (.+?)(?:\.|$)/.exec(t);
+    if(m)bump(m[1].trim());
+   });
+   Object.keys(o).forEach(function(k){if(k!=='claims'&&k!=='activity')scan(o[k],depth+1)});
+  }
+ }
+ ['fof-fantasy-team-v1','fof-fantasy-teams-v1'].forEach(function(k){
+  try{scan(JSON.parse(localStorage.getItem(k)||'null'),0)}catch(e){}
+ });
+ return adds;
+}
+function computeTrend(){
+  /* Trending: upcoming Dallas card only. Heat = potential points x10 + waiver adds x25 + budget value x5. */
+ var adds=waiverAdds();
+ trendList=all.filter(function(f){return !!f.dallas}).map(function(f){
+  var a=adds[f.name]||0;
+  var bid=f.dallas.proj==null?25:Math.max(10,Math.min(225,Math.round(f.dallas.proj*7/5)*5));
+  var heat=(f.dallas.proj==null?0:f.dallas.proj*10)+a*25+(f.dallas.value||0)*5;
+  return{f:f,adds:a,bid:bid,heat:heat};
+ }).sort(function(x,y){return y.heat-x.heat||((y.f.dallas.proj==null?-999:y.f.dallas.proj)-(x.f.dallas.proj==null?-999:x.f.dallas.proj))});
+ trendList.forEach(function(t,i){t.rank=i+1;t.f.trend=t});
+ window.__ffTrend=trendList.map(function(t){return t.f.name});
+ window.__ffFightersAll={count:function(){return all?all.length:0},trend:function(){return trendList.map(function(t){return{name:t.f.name,rank:t.rank,proj:t.f.dallas.proj,adds:t.adds,bid:t.bid,heat:Math.round(t.heat*10)/10}})},get:function(n){return byNameMap[n]||null}};
+ }
+
+function build(){
+ var hist={};
+ window.FOF_HISTORY.rows.forEach(function(r){
+  var a=hist[r[1]]||(hist[r[1]]={name:r[1],n:0,total:0,w:0,l:0,nc:0,best:-999,sig:0,abs:0,td:0,kd:0,down:0,ctrl:0,sub:0,fin:0,dec:0,winpts:0,bouts:[]});
+  a.n++;a.total+=r[6];a.sig+=r[7];a.abs+=r[8];a.td+=r[9];a.kd+=r[10];a.down+=r[11];a.ctrl+=r[12];a.sub+=r[13];a.winpts+=r[14];
+  if(r[3]==='W')a.w++;else if(r[3]==='L')a.l++;else a.nc++;
+  if(r[3]==='W'&&r[14]>=10)a.fin++;
+  if(r[3]==='W'&&r[14]===5)a.dec++;
+  if(r[6]>a.best)a.best=r[6];
+  a.bouts.push(r);
+ });
+ var endT=new Date(window.FOF_HISTORY.meta.end+'T00:00:00').getTime();
+ all=Object.keys(hist).map(function(k){
+  var a=hist[k];
+  a.bouts.sort(function(x,y){return y[0]<x[0]?-1:1});
+  a.avg=a.total/a.n;
+  a.l5avg=a.bouts.slice(0,5).reduce(function(t,r){return t+r[6]},0)/Math.min(5,a.n);
+  a.year3=a.l5avg*3;
+  a.last=a.bouts[0][0];
+  a.days=Math.max(0,Math.round((endT-new Date(a.last+'T00:00:00').getTime())/86400000));
+  a.last12=a.bouts.filter(function(r){return (endT-new Date(r[0]+'T00:00:00').getTime())<=365*86400000}).length;
+  a.perYear=a.n/5;
+  a.division=divisionOf(a.name);
+  a.dallas=dallas[a.name]||null;
+  if(!a.dallas){var dn=Object.keys(ALIAS).filter(function(k){return ALIAS[k]===a.name})[0];if(dn&&dallas[dn]){a.dallas=dallas[dn];a.histName=a.name;a.name=dn;}}
+  a.potential=a.dallas?a.dallas.proj:a.l5avg;
+  delete a.bouts;
+  return a;
+ });
+ /* Dallas debut with no UFC stat line yet still belongs in Fighters */
+ Object.keys(dallas).forEach(function(n){
+  if(hist[n]||(ALIAS[n]&&hist[ALIAS[n]]))return;
+  all.push({name:n,n:0,total:0,w:0,l:0,nc:0,best:null,sig:0,abs:0,td:0,kd:0,down:0,ctrl:0,sub:0,fin:0,dec:0,winpts:0,
+   avg:null,l5avg:null,year3:null,last:null,days:null,last12:0,perYear:0,division:divisionOf(n),dallas:dallas[n],potential:dallas[n].proj,debut:true});
+ });
+ byNameMap={};all.forEach(function(f){byNameMap[f.name]=f;if(f.histName)byNameMap[f.histName]=f});
+ computeTrend();
+ /* Division filter options */
+ var sel=$('pDivision');
+ if(sel&&sel.options.length<=1){
+  var present={};all.forEach(function(f){if(f.division)present[f.division]=1});
+  DIVORDER.filter(function(d){return present[d]}).forEach(function(d){
+   var o=document.createElement('option');o.value=d;o.textContent=d;sel.appendChild(o);
+  });
+  Object.keys(present).filter(function(d){return DIVORDER.indexOf(d)<0}).sort().forEach(function(d){
+   var o=document.createElement('option');o.value=d;o.textContent=d;sel.appendChild(o);
+  });
+  var none=document.createElement('option');none.value='__none';none.textContent='Division not listed';sel.appendChild(none);
+ }
+ render();
+ renderWlAll();
+}
+function load(){
+ if(all||loading)return;
+ if(window.FOF_HISTORY){build();return}
+ loading=true;
+ var sc=document.createElement('script');sc.src='history-data.js';
+ sc.onload=function(){loading=false;build()};
+ sc.onerror=function(){loading=false;var c=$('pCount');if(c)c.textContent='Fighter history could not load. Close and reopen the app to retry.'};
+ document.head.appendChild(sc);
+}
+function wl(){try{return JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){return[]}}
+function card(f,view){
+ var watched=wl().indexOf(f.name)>-1;
+ var photo=photoOf(f);
+ var meta=(f.division||'Division not listed')+' · '+(f.debut?'UFC debut, no tracked fights yet':f.n+' fights · '+f.w+'-'+f.l+(f.nc?'-'+f.nc+' NC':'')+' · last bout '+f.last);
+ var next=f.dallas?'<div class="ffFNext">Dallas Jan 16 · '+SEC[f.dallas.section]+' · Fight '+f.dallas.fight+' vs '+esc(f.dallas.opp)+' · Proj '+fmt(f.dallas.proj)+(f.dallas.salary?' · $'+f.dallas.salary.toLocaleString()+' salary':'')+'</div>':'';
+ var trend=(view==='trending'&&f.trend)?'<div class="ffTrendLine"><b>#'+f.trend.rank+' trending</b> · potential '+fmt(f.dallas.proj)+' pts · waiver adds on this device: '+f.trend.adds+' · suggested bid $'+f.trend.bid+' · heat '+fmt(f.trend.heat)+'</div>':'';
+ var recorded=f.debut
+  ?'<div class="ffFRecorded">No recorded UFC stats yet. His line fills in after his first UFC fight, N/A is never counted as zero.</div>'
+  :'<div class="ffFRecorded">Recorded totals: <b>'+f.sig+'</b> sig landed · <b>'+f.abs+'</b> absorbed · <b>'+f.td+'</b> TD · <b>'+f.kd+'</b> KD · down <b>'+f.down+'</b> · <b>'+ctrl(f.ctrl)+'</b> control · <b>'+f.sub+'</b> sub att · <b>'+f.fin+'</b> finishes · <b>'+f.dec+'</b> decision wins</div>';
+ return '<article class="pcard ffFRow">'
+  +(photo?'<img class="ffFPhoto" alt="'+esc(f.name)+'" src="'+photo+'">':'<div class="ffFPhoto" aria-hidden="true">'+esc(initials(f.name))+'</div>')
+  +'<div><h3>'+esc(f.name)+(view==='trending'&&f.trend?'<span class="ffTrendBadge">#'+f.trend.rank+'</span>':'')+'</h3>'
+  +'<div class="ffFMeta">'+esc(meta)+'</div>'+next+trend
+  +'<div class="ffFStats">'
+  +'<div><b>'+(f.debut?'N/A':fmt(f.total))+'</b><span>Total pts</span></div>'
+  +'<div><b>'+fmt(f.avg)+'</b><span>Pts / fight</span></div>'
+  +'<div><b>'+fmt(f.l5avg)+'</b><span>Last 5 avg</span></div>'
+  +'<div><b>'+fmt(f.potential)+'</b><span>'+(f.dallas?'Dallas proj':'Potential')+'</span></div>'
+  +'</div>'+recorded
+  +'<div class="actLine">'+esc(window.FOF_ACTIVITY?FOF_ACTIVITY.line(f.name):'')+'</div>'
+  +'<button type="button" class="pprofile" data-ffprofile="'+esc(f.histName||f.name)+'">View profile, every fight</button>'
+  +'<div class="ffcardBtns"><button type="button" class="ffmini'+(watched?' on':'')+'" data-watch="'+esc(f.name)+'" aria-pressed="'+watched+'" aria-label="Favourite '+esc(f.name)+' on watchlist">'+(watched?'★ Watching':'☆ Watch')+'</button>'
+  +(f.dallas?'<button type="button" class="ffmini" data-compare="'+esc(f.name)+'">Compare</button>':'')
+  +'</div></div></article>';
+}
+function sortVal(f,sort){
+ if(sort==='salary')return f.dallas?f.dallas.salary:null;
+ if(sort==='value')return f.dallas?f.dallas.value:null;
+ if(sort==='fights')return f.n;
+ if(sort==='wins')return f.w;
+ if(sort==='activity')return f.last12*10+f.perYear;
+ if(sort==='l5')return f.l5avg;
+ return f[sort];
+}
+function render(){
+ var grid=$('pGrid');if(!grid)return;
+ if(!all){load();return}
+ var q=($('pSearch').value||'').toLowerCase().trim();
+ var div=$('pDivision')?$('pDivision').value:'';
+ var sec=$('pSection').value,sort=$('pSort').value;
+ var view=window.__ffView||'all';
+ if(view==='trending')computeTrend();
+ var watch=wl();
+ var list;
+ if(view==='trending'){
+  list=trendList.map(function(t){return t.f});
+ }else{
+  list=all.slice();
+ }
+ list=list.filter(function(f){
+  if(q&&f.name.toLowerCase().indexOf(q)<0&&!(f.histName&&f.histName.toLowerCase().indexOf(q)>-1))return false;
+  if(div==='__none'&&f.division)return false;
+  if(div&&div!=='__none'&&f.division!==div)return false;
+  if(view==='watch'&&watch.indexOf(f.name)<0)return false;
+  if(view!=='trending'){
+   if(sec==='dallas'&&!f.dallas)return false;
+   if((sec==='main'||sec==='prelim'||sec==='early')&&!(f.dallas&&f.dallas.section===sec))return false;
+   if(sec==='active'&&!(f.last12>0))return false;
+  }
+  return true;
+ });
+ if(view==='trending'){
+  list.sort(function(a,b){return a.trend.rank-b.trend.rank});
+ }else if(sort==='name'){
+  list.sort(function(a,b){return a.name.localeCompare(b.name)});
+ }else{
+  list.sort(function(a,b){
+   var av=sortVal(a,sort),bv=sortVal(b,sort);
+   av=(av==null||isNaN(av))?-999999:av;bv=(bv==null||isNaN(bv))?-999999:bv;
+   return bv-av||b.total-a.total||a.name.localeCompare(b.name);
+  });
+ }
+ var note=$('pTrendNote');
+ if(note){
+  if(view==='trending'){
+   var totalAdds=trendList.reduce(function(t,x){return t+x.adds},0);
+   note.hidden=false;
+   note.innerHTML='<b>Trending, Dallas Jan 16.</b> Upcoming card fighters only, ranked by waiver adds and upcoming potential points. Heat = potential points x10 + waiver adds x25 + budget value x5. '
+    +(totalAdds?totalAdds+' waiver add'+(totalAdds===1?'':'s')+' recorded on this device so far.'
+      :'No waiver adds recorded on this device yet, so today the order is potential points and value. As soon as claims and pickups happen in your leagues they move this list. No fake add counts.');
+  }else note.hidden=true;
+ }
+ var shown=list.slice(0,limit);
+ $('pCount').textContent='Showing '+shown.length+' of '+list.length.toLocaleString()+' fighters'
+  +(view==='all'&&!q&&!div&&!sec?' · every fighter in the last 5 years plus the Dallas debut':'')
+  +(view==='trending'?' · upcoming Dallas card, waiver adds + potential points':'');
+ grid.innerHTML=shown.map(function(f){return card(f,view)}).join('')
+  ||(view==='watch'?'<p class="note">Your watchlist is empty. Tap Watch on any fighter to track him here.</p>':'<p>No fighters match. Clear the search or filters.</p>');
+ var more=$('pMore');
+ if(more){more.hidden=list.length<=limit;more.textContent='Show more fighters ('+(list.length-limit).toLocaleString()+' more)';}
+}
+/* Watchlist area works for every fighter, not just Dallas */
+function renderWlAll(){
+ var box=$('wlList');if(!box||!all)return;
+ var a=wl();
+ var cnt=$('wlAreaCount');if(cnt)cnt.textContent=a.length?a.length+' favourite'+(a.length===1?'':'s'):'No favourites yet';
+ if(!a.length){box.innerHTML='<p class="note">No favourites yet. Star a fighter below and he lands here.</p>';return}
+ box.innerHTML=a.map(function(n){
+  var f=byNameMap[n],photo=f?photoOf(f):'';
+  var sub=f?(f.dallas?'Dallas Jan 16 · '+SEC[f.dallas.section]+' · Fight '+f.dallas.fight+' vs '+f.dallas.opp:(f.division||'UFC')+' · '+f.n+' fights · last bout '+(f.last||'N/A')):'Watching';
+  return '<div class="wlRow">'+(photo?'<img alt="'+esc(n)+'" src="'+photo+'">':'<span class="ffFPhoto" style="width:44px;height:44px">'+esc(initials(n))+'</span>')
+   +'<div class="wlWho"><b>'+esc(n)+'</b><span>'+esc(sub)+'</span></div>'
+   +(f?'<div class="wlProj"><b>'+fmt(f.potential)+'</b><span>'+(f.dallas?'Proj':'Potential')+'</span></div>':'')
+   +'<button type="button" class="ffmini" data-ffprofile="'+esc(f&&f.histName?f.histName:n)+'">Profile</button>'
+   +'<button type="button" class="wlStar" data-watch="'+esc(n)+'" aria-pressed="true" aria-label="Remove '+esc(n)+' from watchlist">★</button></div>';
+ }).join('');
+}
+['pSearch','pDivision','pSection','pSort'].forEach(function(id){
+ var el=$(id);if(!el)return;
+ el.addEventListener('input',function(){limit=60;render()});
+ el.addEventListener('change',function(){limit=60;render()});
+});
+var moreBtn=$('pMore');
+if(moreBtn)moreBtn.addEventListener('click',function(){limit+=60;render()});
+document.addEventListener('click',function(e){
+ var p=e.target.closest?e.target.closest('[data-ffprofile]'):null;
+ if(p&&window.FOF_PROFILE){FOF_PROFILE(p.dataset.ffprofile);return}
+ if(e.target.closest&&e.target.closest('[data-watch]'))setTimeout(function(){renderWlAll();render()},0);
+});
+window.__ffRenderPlayers=render;
+window.addEventListener('load',function(){if(all){render();renderWlAll()}});
+load();
+render();
 })();
 </script>
 
@@ -5042,7 +5331,7 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
 function fmt(v){return v==null||isNaN(v)?"N/A":(Math.round(v*100)/100).toFixed(2)}
 
 /* Profile back navigation: never stuck in Leaders */
-var origin={tab:null,label:"Fighters, Dallas card"};
+var origin={tab:null,label:"Fighters"};
 function activeTab(){var a=document.querySelector("main section.active");return a?a.id:null}
 var origProfile=window.FOF_PROFILE;
 if(origProfile){
@@ -5050,7 +5339,7 @@ if(origProfile){
     var t=activeTab();
     if(t&&t!=="leaders"){
       origin.tab=t;
-      origin.label=t==="team"?"League Fighters":t==="players"?"Fighters, Dallas card":t==="draftboard"?"Draft Board":t==="mockdraft"?"Mock Draft":t==="projections"?"Projections":t==="schedule"?"Schedule":"Back";
+      origin.label=t==="team"?"League Fighters":t==="players"?"Fighters":t==="draftboard"?"Draft Board":t==="mockdraft"?"Mock Draft":t==="projections"?"Projections":t==="schedule"?"Schedule":"Back";
     }
     origProfile(name);
   };
@@ -5063,13 +5352,13 @@ function goBack(){
     if(window.showTab)showTab(origin.tab);
   }else if(window.showTab){showTab("players");}
 }
-function goFighters(){origin={tab:"players",label:"Fighters, Dallas card"};if(window.showTab)showTab("players");}
+function goFighters(){origin={tab:"players",label:"Fighters"};if(window.showTab)showTab("players");}
 function addBackBar(){
   var out=$("histOut");if(!out)return;
   var prof=$("fprofile");if(!prof||out.querySelector(".ffBackBar"))return;
   var bar=document.createElement("div");bar.className="ffBackBar";
   var b1=document.createElement("button");b1.type="button";b1.className="primary";
-  b1.textContent="← Back to "+(origin.tab?origin.label:"Fighters, Dallas card");
+  b1.textContent="← Back to "+(origin.tab?origin.label:"Fighters");
   b1.onclick=origin.tab?goBack:goFighters;
   bar.appendChild(b1);
   if(origin.tab!=="players"){
