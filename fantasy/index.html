@@ -1267,14 +1267,16 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <div class="fmtBody" id="fmtBudgetBody" hidden>
 <p>The leaderboard game. No draft, no head to head, no waiting on league mates. Build the best 4 fighter lineup you can under the salary cap, and the most fantasy points on the card tops the board. This is the FOF Budget League format.</p>
 <ul>
-<li><b>Lineup:</b> pick 4 fighters under a $35,000 cap, 1 main card, 1 prelim, 1 early prelim and 1 flex from anywhere. One fighter per fight. Salaries are priced off projection and can move fight week, so cheap prelim sleepers can beat the stars on value.</li>
+<li><b>Lineup:</b> tap Pick My Team and pick 4 fighters under a $35,000 cap, 1 main card, 1 prelim, 1 early prelim and 1 flex from anywhere. One fighter per fight, budget subtracts as you pick. Salaries are priced off each fighter's projected average, so the top projection costs the most and cheap sleepers can beat the stars on value.</li>
+<li><b>Triple scoring:</b> every scoring category counts 3x in Budget only. A finish is +30, a takedown +3, a sig strike +0.30. Projections in Budget are tripled to match. Redraft and dynasty keep normal scoring.</li>
+<li><b>Anonymous picks:</b> submit your team to the leaderboard and your picks stay hidden from everyone else until that specific fight starts, then they reveal fight by fight.</li>
 <li><b>Unlimited teams:</b> everyone can own the same fighters, so the league never fills up. Public budget leagues take unlimited people.</li>
 <li><b>Captain:</b> name one of your 4 as captain, his points count 1.5x. Picking the right captain is where cards are won.</li>
 <li><b>Lock:</b> lineups lock 1 hour before prelims. Dallas locks Jan 16 at 3:00 PM Edmonton. Change your four every card, nothing carries over.</li>
-<li><b>No underdog bonus:</b> budget scoring is unchanged. Cheap fighters already pay off through salary value, so there is no extra +3 for an underdog win here.</li>
+<li><b>No underdog bonus:</b> cheap fighters already pay off through salary value, so there is no extra underdog win bonus here, even with triple scoring.</li>
 <li><b>Winning:</b> highest fantasy points wins the card. 1st to 25th collect season points with differentiating value: 1st 100, 2nd 90, 3rd 80, 4th 72, 5th 65, 6th 58, 7th 52, 8th 47, 9th 42, 10th 38, 11th 34, 12th 31, 13th 28, 14th 25, 15th 22, 16th 20, 17th 18, 18th 16, 19th 14, 20th 12, 21st 10, 22nd 8, 23rd 6, 24th 4, 25th 2. Outside the top 25 banks 0, ties split the tied spots.</li>
 </ul>
-<button type="button" class="bigbtn" data-go="salary">Build your lineup</button>
+<button type="button" class="bigbtn" data-go="salary">Pick My Team</button>
 </div>
 </article>
 </div>
@@ -1295,26 +1297,26 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 })();
 </script>
 </section>
-<section id="salary"><button type="button" class="backlink" data-go="formats">Back to Formats</button><h2>Salary Cap, Dallas Jan 16</h2><p>Pick <strong>4 fighters</strong> under a <strong>$35,000 cap</strong>: <strong>1 main card, 1 prelim, 1 early prelim, and 1 flex</strong> from anywhere. One per fight. Locks Jan 16, 3:00 PM Edmonton. Opening salaries can move fight week.</p><p>Dallas note: the card is listed as main card plus prelims, with no separate early prelim start time. For fantasy, fights 1 to 5 are main card, fights 6 to 9 are prelims, and fights 10 to 13 are early prelims. If the bout order moves fight week, the slots move with it.</p>
-<div class="summary"><div class="stat">Picks<b id="count">0 / 4</b></div><div class="stat">Salary used<b id="used">$0</b></div><div class="stat">Cap left<b id="left">$35,000</b></div></div>
-<p id="msg" role="status">Tap 4 fighters: 1 main card, 1 prelim, 1 early prelim, 1 flex. Account saving is live. Sign in, then save your lineup to your account.</p><div class="actions"><button id="saveEntry">Save lineup to my account</button><button id="copy">Copy my lineup</button><button id="clear">Clear lineup</button></div><p id="entryMsg" role="status"></p>
+<section id="salary"><button type="button" class="backlink" data-go="formats">Back to Formats</button><h2>Pick My Team, Dallas Jan 16</h2><p>Pick <strong>4 fighters</strong> under a <strong>$35,000 cap</strong>: <strong>1 main card, 1 prelim, 1 early prelim, and 1 flex</strong> from anywhere. One per fight. Your budget subtracts as you pick. Locks Jan 16, 3:00 PM Edmonton.</p><p><strong>Budget scoring is triple:</strong> every scoring category counts 3x in Budget only, so projections here are tripled too. Salaries are priced off each fighter's projected average, higher projection, higher price. Submit your team to the leaderboard and your picks stay anonymous, hidden from everyone else until that specific fight starts.</p><p>Dallas note: the card is listed as main card plus prelims, with no separate early prelim start time. For fantasy, fights 1 to 5 are main card, fights 6 to 9 are prelims, and fights 10 to 13 are early prelims. If the bout order moves fight week, the slots move with it.</p>
+<div class="summary"><div class="stat">Picks<b id="count">0 / 4</b></div><div class="stat">Salary used<b id="used">$0</b></div><div class="stat">Cap left<b id="left">$35,000</b></div><div class="stat">Team proj, triple<b id="projTotal">0.00</b></div></div>
+<p id="msg" role="status">Tap 4 fighters: 1 main card, 1 prelim, 1 early prelim, 1 flex. Sign in, then submit your team to the leaderboard. Picks stay anonymous until each fight starts.</p><div class="actions"><button id="saveEntry">Submit my team to leaderboard</button><button id="copy">Copy my lineup</button><button id="clear">Clear lineup</button></div><p id="entryMsg" role="status"></p>
 <div class="grid">
-<div class="fight"><h4>Fight 1, Main event, featherweight, 5 rounds</h4><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Yair Rodriguez" data-salary="10300" aria-pressed="false"><span>Yair Rodriguez</span><span class="salary">$10,300</span></button><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Steve Garcia" data-salary="10000" aria-pressed="false"><span>Steve Garcia</span><span class="salary">$10,000</span></button></div>
-<div class="fight"><h4>Fight 2, Co-main, welterweight</h4><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Daniel Rodriguez" data-salary="9500" aria-pressed="false"><span>Daniel Rodriguez</span><span class="salary">$9,500</span></button><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Roberto Soldic" data-salary="9600" aria-pressed="false"><span>Roberto Soldic</span><span class="salary">$9,600</span></button></div>
-<div class="fight"><h4>Fight 3, Main card, welterweight</h4><button type="button" class="pick" data-pick data-fight="3" data-section="main" data-name="Geoff Neal" data-salary="8900" aria-pressed="false"><span>Geoff Neal</span><span class="salary">$8,900</span></button><button type="button" class="pick" data-pick data-fight="3" data-section="main" data-name="Chris Curtis" data-salary="9000" aria-pressed="false"><span>Chris Curtis</span><span class="salary">$9,000</span></button></div>
-<div class="fight"><h4>Fight 4, Main card, welterweight</h4><button type="button" class="pick" data-pick data-fight="4" data-section="main" data-name="Chidi Njokuani" data-salary="8600" aria-pressed="false"><span>Chidi Njokuani</span><span class="salary">$8,600</span></button><button type="button" class="pick" data-pick data-fight="4" data-section="main" data-name="Ignacio Bahamondes" data-salary="9300" aria-pressed="false"><span>Ignacio Bahamondes</span><span class="salary">$9,300</span></button></div>
-<div class="fight"><h4>Fight 5, Main card, heavyweight</h4><button type="button" class="pick" data-pick data-fight="5" data-section="main" data-name="Ryan Spann" data-salary="9100" aria-pressed="false"><span>Ryan Spann</span><span class="salary">$9,100</span></button><button type="button" class="pick" data-pick data-fight="5" data-section="main" data-name="Louie Sutherland" data-salary="8200" aria-pressed="false"><span>Louie Sutherland</span><span class="salary">$8,200</span></button></div>
-<div class="fight"><h4>Fight 6, Prelims, heavyweight</h4><button type="button" class="pick" data-pick data-fight="6" data-section="prelim" data-name="Kennedy Nzechukwu" data-salary="8800" aria-pressed="false"><span>Kennedy Nzechukwu</span><span class="salary">$8,800</span></button><button type="button" class="pick" data-pick data-fight="6" data-section="prelim" data-name="Elisha Ellison" data-salary="7800" aria-pressed="false"><span>Elisha Ellison</span><span class="salary">$7,800</span></button></div>
-<div class="fight"><h4>Fight 7, Prelims, middleweight</h4><button type="button" class="pick" data-pick data-fight="7" data-section="prelim" data-name="Gilbert Urbina" data-salary="8100" aria-pressed="false"><span>Gilbert Urbina</span><span class="salary">$8,100</span></button><button type="button" class="pick" data-pick data-fight="7" data-section="prelim" data-name="Robert Valentin" data-salary="8200" aria-pressed="false"><span>Robert Valentin</span><span class="salary">$8,200</span></button></div>
-<div class="fight"><h4>Fight 8, Prelims, flyweight</h4><button type="button" class="pick" data-pick data-fight="8" data-section="prelim" data-name="Alden Coria" data-salary="8300" aria-pressed="false"><span>Alden Coria</span><span class="salary">$8,300</span></button><button type="button" class="pick" data-pick data-fight="8" data-section="prelim" data-name="Michael Aljarouj" data-salary="7600" aria-pressed="false"><span>Michael Aljarouj</span><span class="salary">$7,600</span></button></div>
-<div class="fight"><h4>Fight 9, Prelims, lightweight</h4><button type="button" class="pick" data-pick data-fight="9" data-section="prelim" data-name="Carlos Diego Ferreira" data-salary="8400" aria-pressed="false"><span>Carlos Diego Ferreira</span><span class="salary">$8,400</span></button><button type="button" class="pick" data-pick data-fight="9" data-section="prelim" data-name="MarQuel Mederos" data-salary="8500" aria-pressed="false"><span>MarQuel Mederos</span><span class="salary">$8,500</span></button></div>
-<div class="fight"><h4>Fight 10, Early prelims, lightweight</h4><button type="button" class="pick" data-pick data-fight="10" data-section="early" data-name="Magomed Zaynukov" data-salary="9100" aria-pressed="false"><span>Magomed Zaynukov</span><span class="salary">$9,100</span></button><button type="button" class="pick" data-pick data-fight="10" data-section="early" data-name="Piero Guaylupo" data-salary="7400" aria-pressed="false"><span>Piero Guaylupo</span><span class="salary">$7,400</span></button></div>
-<div class="fight"><h4>Fight 11, Early prelims, bantamweight</h4><button type="button" class="pick" data-pick data-fight="11" data-section="early" data-name="John Garza" data-salary="7900" aria-pressed="false"><span>John Garza</span><span class="salary">$7,900</span></button><button type="button" class="pick" data-pick data-fight="11" data-section="early" data-name="Toshiomi Kazama" data-salary="7800" aria-pressed="false"><span>Toshiomi Kazama</span><span class="salary">$7,800</span></button></div>
-<div class="fight"><h4>Fight 12, Early prelims, heavyweight</h4><button type="button" class="pick" data-pick data-fight="12" data-section="early" data-name="Steven Asplund" data-salary="8200" aria-pressed="false"><span>Steven Asplund</span><span class="salary">$8,200</span></button><button type="button" class="pick" data-pick data-fight="12" data-section="early" data-name="Gokhan Saricam" data-salary="8200" aria-pressed="false"><span>Gokhan Saricam</span><span class="salary">$8,200</span></button></div>
-<div class="fight"><h4>Fight 13, Early prelims, women's strawweight</h4><button type="button" class="pick" data-pick data-fight="13" data-section="early" data-name="Sam Hughes" data-salary="7800" aria-pressed="false"><span>Sam Hughes</span><span class="salary">$7,800</span></button><button type="button" class="pick" data-pick data-fight="13" data-section="early" data-name="Karolina Kowalkiewicz" data-salary="8200" aria-pressed="false"><span>Karolina Kowalkiewicz</span><span class="salary">$8,200</span></button></div>
+<div class="fight"><h4>Fight 1, Main event, featherweight, 5 rounds</h4><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Yair Rodriguez" data-salary="8000" data-proj="34.44" aria-pressed="false"><span class="pickName">Yair Rodriguez<small>Proj 34.44 budget pts</small></span><span class="salary">$8,000</span></button><button type="button" class="pick" data-pick data-fight="1" data-section="main" data-name="Steve Garcia" data-salary="8700" data-proj="44.13" aria-pressed="false"><span class="pickName">Steve Garcia<small>Proj 44.13 budget pts</small></span><span class="salary">$8,700</span></button></div>
+<div class="fight"><h4>Fight 2, Co-main, welterweight</h4><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Daniel Rodriguez" data-salary="7700" data-proj="29.67" aria-pressed="false"><span class="pickName">Daniel Rodriguez<small>Proj 29.67 budget pts</small></span><span class="salary">$7,700</span></button><button type="button" class="pick" data-pick data-fight="2" data-section="main" data-name="Roberto Soldic" data-salary="9200" data-proj="50.88" aria-pressed="false"><span class="pickName">Roberto Soldic<small>Proj 50.88 budget pts</small></span><span class="salary">$9,200</span></button></div>
+<div class="fight"><h4>Fight 3, Main card, welterweight</h4><button type="button" class="pick" data-pick data-fight="3" data-section="main" data-name="Geoff Neal" data-salary="6400" data-proj="12.87" aria-pressed="false"><span class="pickName">Geoff Neal<small>Proj 12.87 budget pts</small></span><span class="salary">$6,400</span></button><button type="button" class="pick" data-pick data-fight="3" data-section="main" data-name="Chris Curtis" data-salary="7000" data-proj="20.94" aria-pressed="false"><span class="pickName">Chris Curtis<small>Proj 20.94 budget pts</small></span><span class="salary">$7,000</span></button></div>
+<div class="fight"><h4>Fight 4, Main card, welterweight</h4><button type="button" class="pick" data-pick data-fight="4" data-section="main" data-name="Chidi Njokuani" data-salary="8100" data-proj="35.46" aria-pressed="false"><span class="pickName">Chidi Njokuani<small>Proj 35.46 budget pts</small></span><span class="salary">$8,100</span></button><button type="button" class="pick" data-pick data-fight="4" data-section="main" data-name="Ignacio Bahamondes" data-salary="8000" data-proj="33.9" aria-pressed="false"><span class="pickName">Ignacio Bahamondes<small>Proj 33.90 budget pts</small></span><span class="salary">$8,000</span></button></div>
+<div class="fight"><h4>Fight 5, Main card, heavyweight</h4><button type="button" class="pick" data-pick data-fight="5" data-section="main" data-name="Ryan Spann" data-salary="7600" data-proj="28.95" aria-pressed="false"><span class="pickName">Ryan Spann<small>Proj 28.95 budget pts</small></span><span class="salary">$7,600</span></button><button type="button" class="pick" data-pick data-fight="5" data-section="main" data-name="Louie Sutherland" data-salary="6300" data-proj="11.37" aria-pressed="false"><span class="pickName">Louie Sutherland<small>Proj 11.37 budget pts</small></span><span class="salary">$6,300</span></button></div>
+<div class="fight"><h4>Fight 6, Prelims, heavyweight</h4><button type="button" class="pick" data-pick data-fight="6" data-section="prelim" data-name="Kennedy Nzechukwu" data-salary="7200" data-proj="23.16" aria-pressed="false"><span class="pickName">Kennedy Nzechukwu<small>Proj 23.16 budget pts</small></span><span class="salary">$7,200</span></button><button type="button" class="pick" data-pick data-fight="6" data-section="prelim" data-name="Elisha Ellison" data-salary="5100" data-proj="-5.04" aria-pressed="false"><span class="pickName">Elisha Ellison<small>Proj -5.04 budget pts</small></span><span class="salary">$5,100</span></button></div>
+<div class="fight"><h4>Fight 7, Prelims, middleweight</h4><button type="button" class="pick" data-pick data-fight="7" data-section="prelim" data-name="Gilbert Urbina" data-salary="7600" data-proj="28.65" aria-pressed="false"><span class="pickName">Gilbert Urbina<small>Proj 28.65 budget pts</small></span><span class="salary">$7,600</span></button><button type="button" class="pick" data-pick data-fight="7" data-section="prelim" data-name="Robert Valentin" data-salary="7000" data-proj="20.49" aria-pressed="false"><span class="pickName">Robert Valentin<small>Proj 20.49 budget pts</small></span><span class="salary">$7,000</span></button></div>
+<div class="fight"><h4>Fight 8, Prelims, flyweight</h4><button type="button" class="pick" data-pick data-fight="8" data-section="prelim" data-name="Alden Coria" data-salary="7700" data-proj="29.52" aria-pressed="false"><span class="pickName">Alden Coria<small>Proj 29.52 budget pts</small></span><span class="salary">$7,700</span></button><button type="button" class="pick" data-pick data-fight="8" data-section="prelim" data-name="Michael Aljarouj" data-salary="5700" data-proj="2.94" aria-pressed="false"><span class="pickName">Michael Aljarouj<small>Proj 2.94 budget pts</small></span><span class="salary">$5,700</span></button></div>
+<div class="fight"><h4>Fight 9, Prelims, lightweight</h4><button type="button" class="pick" data-pick data-fight="9" data-section="prelim" data-name="Carlos Diego Ferreira" data-salary="8000" data-proj="34.02" aria-pressed="false"><span class="pickName">Carlos Diego Ferreira<small>Proj 34.02 budget pts</small></span><span class="salary">$8,000</span></button><button type="button" class="pick" data-pick data-fight="9" data-section="prelim" data-name="MarQuel Mederos" data-salary="8000" data-proj="34.35" aria-pressed="false"><span class="pickName">MarQuel Mederos<small>Proj 34.35 budget pts</small></span><span class="salary">$8,000</span></button></div>
+<div class="fight"><h4>Fight 10, Early prelims, lightweight</h4><button type="button" class="pick" data-pick data-fight="10" data-section="early" data-name="Magomed Zaynukov" data-salary="8500" data-proj="41.34" aria-pressed="false"><span class="pickName">Magomed Zaynukov<small>Proj 41.34 budget pts</small></span><span class="salary">$8,500</span></button><button type="button" class="pick" data-pick data-fight="10" data-section="early" data-name="Piero Guaylupo" data-salary="7000" data-proj="" aria-pressed="false"><span class="pickName">Piero Guaylupo<small>Proj N/A, UFC debut budget pts</small></span><span class="salary">$7,000</span></button></div>
+<div class="fight"><h4>Fight 11, Early prelims, bantamweight</h4><button type="button" class="pick" data-pick data-fight="11" data-section="early" data-name="John Garza" data-salary="6400" data-proj="11.82" aria-pressed="false"><span class="pickName">John Garza<small>Proj 11.82 budget pts</small></span><span class="salary">$6,400</span></button><button type="button" class="pick" data-pick data-fight="11" data-section="early" data-name="Toshiomi Kazama" data-salary="5900" data-proj="5.28" aria-pressed="false"><span class="pickName">Toshiomi Kazama<small>Proj 5.28 budget pts</small></span><span class="salary">$5,900</span></button></div>
+<div class="fight"><h4>Fight 12, Early prelims, heavyweight</h4><button type="button" class="pick" data-pick data-fight="12" data-section="early" data-name="Steven Asplund" data-salary="8800" data-proj="45.06" aria-pressed="false"><span class="pickName">Steven Asplund<small>Proj 45.06 budget pts</small></span><span class="salary">$8,800</span></button><button type="button" class="pick" data-pick data-fight="12" data-section="early" data-name="Gokhan Saricam" data-salary="9600" data-proj="55.41" aria-pressed="false"><span class="pickName">Gokhan Saricam<small>Proj 55.41 budget pts</small></span><span class="salary">$9,600</span></button></div>
+<div class="fight"><h4>Fight 13, Early prelims, women's strawweight</h4><button type="button" class="pick" data-pick data-fight="13" data-section="early" data-name="Sam Hughes" data-salary="7700" data-proj="29.46" aria-pressed="false"><span class="pickName">Sam Hughes<small>Proj 29.46 budget pts</small></span><span class="salary">$7,700</span></button><button type="button" class="pick" data-pick data-fight="13" data-section="early" data-name="Karolina Kowalkiewicz" data-salary="7000" data-proj="20.49" aria-pressed="false"><span class="pickName">Karolina Kowalkiewicz<small>Proj 20.49 budget pts</small></span><span class="salary">$7,000</span></button></div>
 
       </div>
-<p>Copy your finished four and drop it in the <a href="https://discord.gg/GA8vmQX5f">Discord</a> to lock it in. Scores post after the card from official fight stats.</p></section>
+<div id="budgetBoard"><h3>Submitted teams</h3><p class="note">Picks are anonymous until that specific fight starts. Your own picks always show for you. Everyone else's fighters reveal as their fights start, prelims 4:00 PM and main card 7:00 PM Edmonton on Jan 16.</p><div id="budgetEntries"><p class="note">Loading submitted teams...</p></div></div><p>Scores post after the card from official fight stats, tripled for Budget.</p></section>
 <section id="snake"><button type="button" class="backlink" data-go="formats">Back to Formats</button><h2>Upcoming Draft, Dallas Jan 16</h2><p><strong>Next draft:</strong> Rodriguez vs Garcia card, Dallas, Jan 16, 2027. Leagues draft at a set time before the fights. First league draft order can be set by the league, after that lowest points from the week before drafts first unless the league sets its own order.</p><p>Leagues redraft a fresh team of 4 every week: 1 main card, 1 prelim, 1 early prelim, and 1 flex from anywhere at a set time before the fights. Standings carry over, fighters do not.</p><table><tbody>
 <tr><td><strong>Draft order</strong></td><td>Lowest points from the week before drafts first, unless the league sets its own order.</td></tr>
 <tr><td><strong>Snake format</strong></td><td>Round 1 first to last, round 2 flips last to first, snaking for all 4 rounds.</td></tr>
@@ -1340,7 +1342,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <div class="hqgrid">
 <div class="hqcard"><h3>Team settings</h3>
 <div class="field"><label for="hqNameInput">Team name</label><input id="hqNameInput" maxlength="32" placeholder="My Team"></div>
-<div class="actions"><button type="button" id="hqSaveName">Save name</button><button type="button" id="hqBuildLineup" class="ff20Hide">Build salary lineup</button><button type="button" id="hqImport">Import salary lineup</button><button type="button" id="hqClear">Clear roster</button></div>
+<div class="actions"><button type="button" id="hqSaveName">Save name</button><button type="button" id="hqBuildLineup" class="ff20Hide">Pick My Team</button><button type="button" id="hqImport">Import salary lineup</button><button type="button" id="hqClear">Clear roster</button></div>
 <p class="note">Account saving is live for lineups and leagues, same login as the main site. This roster planner saves on this device.</p></div>
 <div class="hqcard"><h3>Add a free agent</h3><div class="field"><label for="hqFreeAgent">Available Dallas fighters</label><select id="hqFreeAgent"></select></div>
 <button type="button" class="bigbtn" id="hqAddFree">Add to roster</button>
@@ -1652,7 +1654,8 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <tr><td>Decision win</td><td>+5</td></tr>
 <tr><td><strong>Total</strong></td><td><strong>17.23</strong></td></tr>
 </tbody></table>
-<p><b>Underdog bonus:</b> in redraft and dynasty, a starter who wins as the betting underdog earns +3 extra points on top of his fight score. Underdog is decided by the betting odds at lineup lock, 1 hour before prelims, so a late line move after lock does not change it. It stacks with finish, round and decision points, and a captain still counts 1.5x. Budget leagues do not get this bonus, cheap salaries are already the reward there. Future cards only, starting Dallas on Jan 16, 2027. The 5 year history, leaders and projections are not recalculated, so past scores stay exactly as they were.</p>
+<h3>Budget scoring is triple</h3><p>Budget only: every category above counts <strong>3x</strong>. Sig strike landed +0.30, absorbed -0.15, takedown +3, knockdown +7.5, knocked down -4.5, control +0.30 per 30 seconds, sub attempt +1.5, finish +30 with +15 in round 1 and +9 in round 2, decision +15. Captain still counts 1.5x on top. Budget projections are tripled to match, and salaries are priced off each fighter's projected average. Redraft and dynasty scoring does not change.</p>
+<p><b>Underdog bonus:</b> in redraft and dynasty, a starter who wins as the betting underdog earns +3 extra points on top of his fight score. Underdog is decided by the betting odds at lineup lock, 1 hour before prelims, so a late line move after lock does not change it. It stacks with finish, round and decision points, and a captain still counts 1.5x. Budget leagues do not get this bonus, cheap salaries are already the reward there, and Budget scoring is triple instead. Future cards only, starting Dallas on Jan 16, 2027. The 5 year history, leaders and projections are not recalculated, so past scores stay exactly as they were.</p>
 <p>Good to know: absorbed strikes cost points, so clean defence matters. A fighter who loses can still score from his stats, and a fighter who gets finished early can go negative. No contest pays no win points, stats landed before the stoppage still count.</p>
 </section>
 <section id="leaders"><h2>Leaders, Last 5 Years</h2>
@@ -2802,9 +2805,9 @@ function slotError(btn,sel){
 function render(note){
   let used=0;const sel=selPicks();
   picks.forEach(p=>{const on=chosen.has(p.dataset.name);p.setAttribute('aria-pressed',on);if(on)used+=+p.dataset.salary});
-  usedEl=used;count.textContent=chosen.size+' / '+MAX;
+  usedEl=used;count.textContent=chosen.size+' / '+MAX;var __pt=document.getElementById('projTotal');if(__pt)__pt.textContent=sel.reduce((t,x)=>t+(parseFloat(x.dataset.proj)||0),0).toFixed(2);
   document.getElementById('used').textContent=money(used);left.textContent=money(cap-used);
-  msg.textContent=note||(chosen.size===MAX?'Lineup full: 1 main card, 1 prelim, 1 early prelim, 1 flex. Copy it and drop it in the Discord.':'Still need: '+needed(sel).join(', ')+'. Account saving is live, tap Save lineup to my account.');
+  msg.textContent=note||(chosen.size===MAX?'Team full: 1 main card, 1 prelim, 1 early prelim, 1 flex. Submit it to the leaderboard, picks stay anonymous until each fight starts.':'Still need: '+needed(sel).join(', ')+'. Budget left '+money(cap-used)+'.');
   localStorage.setItem(key,JSON.stringify([...chosen]));
 }
 picks.forEach(p=>p.onclick=()=>{
@@ -2847,7 +2850,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v83'))return;sessionStorage.setItem('fof-fantasy-v83','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=84',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v84'))return;sessionStorage.setItem('fof-fantasy-v84','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2911,20 +2914,20 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{
       if(res.error){if(tableMissing(res.error))entryMsg('Account saving is live, but your saved lineup could not be loaded right now. Try again in a moment.');return;}
       if(res.data&&Array.isArray(res.data.lineup)&&res.data.lineup.length){
         if(window.__ffSetLineup)window.__ffSetLineup(res.data.lineup.map(function(x){return x.name;}));
-        entryMsg('Loaded your saved Dallas lineup from your account.');
+        entryMsg('Loaded your submitted Dallas team from your account.');
       }
     });
   }
   var saveBtn=document.getElementById('saveEntry');
   if(saveBtn)saveBtn.onclick=function(){
-    if(!currentUser){entryMsg('Create an account or sign in first, then save your lineup.');showTab('account');return;}
+    if(!currentUser){entryMsg('Create an account or sign in first, then submit your team.');showTab('account');return;}
     var lineup=window.__ffLineup?window.__ffLineup():[];
     if(lineup.length!==4){entryMsg('Pick your full 4 first: 1 main card, 1 prelim, 1 early prelim, 1 flex.');return;}
-    saveBtn.disabled=true;entryMsg('Saving your lineup...');
+    saveBtn.disabled=true;entryMsg('Submitting your team to the leaderboard...');
     client.from('fantasy_entries').upsert({user_id:currentUser.id,username:usernameOf(currentUser),event:'Dallas Jan 16 2027',mode:'salary',lineup:lineup,salary_used:window.__ffUsed?window.__ffUsed():null,submitted_at:new Date().toISOString()},{onConflict:'user_id,event,mode'}).then(function(res){
       saveBtn.disabled=false;
       if(res.error){entryMsg('Could not save to your account right now. Your lineup is still saved on this device, try again.');return;}
-      entryMsg('Saved to your account as '+usernameOf(currentUser)+'. Locks Jan 16, 3:00 PM Edmonton.');
+      entryMsg('Submitted to the leaderboard as '+usernameOf(currentUser)+'. Your picks stay anonymous until each fight starts. Locks Jan 16, 3:00 PM Edmonton.');if(window.__ffBudgetBoard)window.__ffBudgetBoard();
     });
   };
   document.getElementById('ffSignUpForm').addEventListener('submit',function(e){
@@ -2983,7 +2986,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{
 <script>
 (function(){
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
-  var BLURB={dynasty:'Own 12 fighters. Base pool for a 4 event month: 4 to 6 teams 20 starts max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6. Pool adjusts on the fly with events that month, fewer events proportionally fewer starts: Jan 3 events = 15/14/12, Feb 4 events = 20/18/16, Mar 2 events = 10/9/8. Waiver claims process Thursdays, 3 spots a week, fight week temp spots take you to 15, drop back to 12 after the card. $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card, no head to head. Most fantasy points tops the leaderboard. 1st to 25th collect season points, 1st gets 100 down to 25th gets 2. Unlimited teams, same fighters can be owned by everyone.'};
+  var BLURB={dynasty:'Own 12 fighters. Base pool for a 4 event month: 4 to 6 teams 20 starts max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6. Pool adjusts on the fly with events that month, fewer events proportionally fewer starts: Jan 3 events = 15/14/12, Feb 4 events = 20/18/16, Mar 2 events = 10/9/8. Waiver claims process Thursdays, 3 spots a week, fight week temp spots take you to 15, drop back to 12 after the card. $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card, triple scoring, no head to head. Most fantasy points tops the leaderboard. 1st to 25th collect season points, 1st gets 100 down to 25th gets 2. Unlimited teams, same fighters can be owned by everyone.'};
   var OFFICIAL=[
     {id:'official-budget',name:'FOF Budget League',format:'budget',size:null,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
   ];
@@ -3096,7 +3099,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{
     pickClock:90,rosterSize:l.format==='dynasty'?12:4,starters:4,tempSlot:false,waiversPerCard:3,waiverSource:l.format==='dynasty'?'any':'prelim-early',waiverWindow:l.format==='dynasty'?'mon-fri':'card',
     waiverOrder:'reverse-standings',waiverBudget:1000,waiverProcessDay:'thursday',trades:true,tradeReview:'commissioner',tradeDeadline:'2027-03-01',
     vetoVotes:4,salaryCap:35000,bidBudget:100,notes:'',draftOrder:[],
-    scoring:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:5,round2Bonus:3,decision:5,underdogWin:l.format==='budget'?0:3}};
+    scoring:l.format==='budget'?{landed:0.30,absorbed:-0.15,takedown:3,knockdown:7.5,knockedDown:-4.5,control30:0.30,subAttempt:1.5,finish:30,round1Bonus:15,round2Bonus:9,decision:15,underdogWin:0}:{landed:0.10,absorbed:-0.05,takedown:1,knockdown:2.5,knockedDown:-1.5,control30:0.10,subAttempt:0.5,finish:10,round1Bonus:5,round2Bonus:3,decision:5,underdogWin:3}};
   }
   function settingsFor(l){
     var base=defaultSettings(l),saved=(commLocal()[l.id]||{}),remote=l.settings||{};
@@ -3106,7 +3109,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{
     if(l.format==='dynasty'&&out.starters===5)out.starters=4;
     if(l.format==='dynasty'&&!out.waiverWindow)out.waiverWindow='mon-fri';
     if(!out.waiverProcessDay)out.waiverProcessDay='thursday';
-    if(l.format==='budget')out.scoring.underdogWin=0;
+    if(l.format==='budget'){out.scoring.underdogWin=0;if(out.scoring.landed===0.10&&out.scoring.finish===10){['landed','absorbed','takedown','knockdown','knockedDown','control30','subAttempt','finish','round1Bonus','round2Bonus','decision'].forEach(function(k){out.scoring[k]=Math.round(out.scoring[k]*300)/100;});}}
     if(l.format!=='budget'&&out.scoring.underdogWin===2)out.scoring.underdogWin=3;
     if(out.waiverBudget===100)out.waiverBudget=1000;
     if(l.commissioner_notes&&!out.notes)out.notes=l.commissioner_notes;
@@ -3458,7 +3461,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=83',{
       +field('Votes needed to veto','cmVeto',inp('cmVeto',st.vetoVotes,'number','min="1" max="12" '+dis))
       +field('Trade deadline','cmDeadline',inp('cmDeadline',st.tradeDeadline,'date',dis))
       +'</div></div>'
-      +'<div class="commsub"><h4>Scoring</h4><p class="note">FOF standard scoring. Underdog win pays +3 in redraft and dynasty only, decided by betting odds at lineup lock, future cards only. Budget stays 0. Commissioners can tweak values for their league, the official game stays locked.</p><div class="scoreGrid">'
+      +'<div class="commsub"><h4>Scoring</h4><p class="note">FOF standard scoring. Budget scoring is triple, every category 3x, Budget only. Underdog win pays +3 in redraft and dynasty only, decided by betting odds at lineup lock, future cards only. Budget underdog stays 0. Commissioners can tweak values for their league, the official game stays locked.</p><div class="scoreGrid">'
       +Object.keys(scoreLabels).map(function(k){return field(scoreLabels[k],'cmScore_'+k,inp('cmScore_'+k,st.scoring[k],'number','step="0.05" '+dis));}).join('')
       +'</div>'+(editable?'<button type="button" class="miniBtn" id="cmScoreReset">Reset to FOF standard</button>':'')+'</div>'
       +'<div class="commsub"><h4>Members</h4><p class="note">'+(l.size?ms.length+' of '+esc(l.size)+' spots filled. Draft order runs top to bottom.':'Unlimited teams. Everyone can own the same fighters.')+'</p>'+memberHtml+'</div>'
@@ -4079,7 +4082,7 @@ function slotOf(name){
   if(same.length===1||same[0].name===name)return SEC[f.section];
   return'Flex';
 }
-function starterProj(){return S.starters.map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f)*(S.captain===f.name?1.5:1);},0);}
+function starterProj(){var m=hqFormat()==='budget'?3:1;return S.starters.map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f)*m*(S.captain===f.name?1.5:1);},0);}
 window.__ffStarterProj=function(){return S.starters.length?starterProj():null;};
 function fixStarters(){
   var cap=maxStarters();
@@ -4092,7 +4095,7 @@ function fighterRow(name,starter){
   var f=byName(name);
   if(!f){var cap0=S.captain===name;return '<div class="rrow"><div><span class="slotTag'+(starter?'':' bench')+'">'+(starter?'Starter':'Bench')+'</span>'+(tempList().indexOf(name)>=0?'<span class="slotTag cap">TEMP</span>':'')+(cap0?'<span class="slotTag cap">CAPTAIN 1.5x</span>':'')+'<b>'+esc(name)+'</b><span class="sub">Dynasty roster, not on the Dallas card. Start him the week he fights.</span></div><div class="rbtns">'+(starter?'<button type="button" class="miniBtn" data-hqact="bench" data-name="'+esc(name)+'">Bench</button>':'<button type="button" class="miniBtn green" data-hqact="start" data-name="'+esc(name)+'">Start</button>')+'<button type="button" class="miniBtn danger" data-hqact="drop" data-name="'+esc(name)+'">Drop</button></div></div>';}
   var cap=S.captain===name;
-  return '<div class="rrow"><div><span class="slotTag'+(starter?'':' bench')+'">'+esc(slotOf(name))+'</span>'+(tempList().indexOf(name)>=0?'<span class="slotTag cap">TEMP</span>':'')+(cap?'<span class="slotTag cap">CAPTAIN 1.5x</span>':'')+'<b>'+esc(name)+'</b><span class="sub">'+SEC[f.section]+' · Fight '+f.fight+' · $'+f.salary.toLocaleString()+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj))+'</span></div>'
+  return '<div class="rrow"><div><span class="slotTag'+(starter?'':' bench')+'">'+esc(slotOf(name))+'</span>'+(tempList().indexOf(name)>=0?'<span class="slotTag cap">TEMP</span>':'')+(cap?'<span class="slotTag cap">CAPTAIN 1.5x</span>':'')+'<b>'+esc(name)+'</b><span class="sub">'+SEC[f.section]+' · Fight '+f.fight+' · $'+f.salary.toLocaleString()+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj*(hqFormat()==='budget'?3:1)))+(hqFormat()==='budget'?' budget pts':'')+'</span></div>'
   +'<div class="rbtns">'+(starter?'<button type="button" class="miniBtn" data-hqact="bench" data-name="'+esc(name)+'">Bench</button><button type="button" class="miniBtn green" data-hqact="captain" data-name="'+esc(name)+'">Captain</button>'
   :'<button type="button" class="miniBtn green" data-hqact="start" data-name="'+esc(name)+'">Start</button>')
   +'<button type="button" class="miniBtn danger" data-hqact="drop" data-name="'+esc(name)+'">Drop</button></div></div>';
@@ -5378,7 +5381,8 @@ function bbRowHTML(r,i,seasonMode){
 function bbBoardHTML(){
  var rows=bbRows();rows.forEach(function(r,i){r.cardRank=i;});
  return '<div class="slSecHead"><h3>Leaderboard</h3><span>Dallas Jan 16</span></div>'
- +'<p class="note">No head to head in Budget. Most fantasy points on the card tops the board. 1st to 25th collect season points. Real members only, unlimited teams, everyone can own the same fighters.</p>'
+ +'<p class="note">No head to head in Budget. Triple scoring, most fantasy points on the card tops the board. 1st to 25th collect season points. Real members only, unlimited teams, everyone can own the same fighters. Submitted picks stay anonymous until each fight starts.</p>'
+ +'<button type="button" class="bigbtn" id="bbPickTeam" onclick="showTab(\'salary\')" style="width:100%;margin:8px 0 12px">Pick My Team</button>'
  +'<div class="bbHead"><span>#</span><span>Team</span><span>Card proj</span><span>Earns</span><span>Season</span></div>'
  +rows.map(function(r,i){return bbRowHTML(r,i,false)}).join('')
  +'<p class="note">Preseason board on starter projections. Earns is the season points you bank if this order holds after Dallas scores.</p>';
@@ -5433,11 +5437,11 @@ function renderLeague(){
 }
 function divisionsOf(list){var seen={},out=['ALL'];list.forEach(function(p){if(!seen[p.division]){seen[p.division]=1;out.push(p.division)}});return out}
 function pillsHTML(divs,cur,attr){return divs.map(function(d){return '<button type="button" '+attr+'="'+esc(d)+'" aria-selected="'+(d===cur)+'">'+esc(d==='ALL'?'ALL':d.replace("Women's ","W "))+'</button>'}).join('')}
-function projCls(v){return v==null?'na':v>=12?'good':v>=8?'med':'bad'}
+function projCls(v){var m=(typeof slFormat==='function'&&slFormat()==='budget')?3:1;return v==null?'na':v>=12*m?'good':v>=8*m?'med':'bad'}
 function wlNames(){try{return JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){return[]}}
 function prow(p,i,extra){
  var watched=wlNames().indexOf(p.name)>-1;
- var right='<span class="projBadge '+projCls(p.proj)+'">'+(p.proj==null?'N/A':'+'+p.proj.toFixed(2))+'<small>PROJ</small></span>'
+ var __bm=slFormat()==='budget'?3:1;var right='<span class="projBadge '+projCls(p.proj==null?null:p.proj*__bm)+'">'+(p.proj==null?'N/A':(p.proj*__bm>=0?'+':'')+(p.proj*__bm).toFixed(2))+'<small>'+(__bm===3?'PROJ, TRIPLE':'PROJ')+'</small></span>'
   +'<button type="button" class="wlStarBtn'+(watched?' on':'')+'" data-watch="'+esc(p.name)+'" aria-pressed="'+watched+'" aria-label="'+(watched?'Remove ':'Add ')+esc(p.name)+(watched?' from':' to')+' watchlist">'+(watched?'★':'☆')+'</button>'
   +(extra==='rostered'?'<small>ROSTERED</small>':extra==='claim'?'<button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(p.name)+'">Claim</button>':'');
  return '<div class="slProw"><span style="font-weight:950;color:#c9d4c9">'+(i+1)+'</span>'
@@ -7187,7 +7191,7 @@ function scrubSalary(root){if(isBudget())return;var scope=root||document.body;if
 }
 /* 3 setup page, small gear */
 function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=document.createElement('div');d.id='ff20Setup';d.className='ff20Hero ff20Setup';
- d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary ff20Hide" id="ff20SetupBudget">Build my salary lineup</button><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
+ d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary ff20Hide" id="ff20SetupBudget">Pick My Team</button><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
  var tabs=q('.slTabs',team);team.insertBefore(d,tabs||team.children[1]||null);
  $('ff20EditSettings').onclick=function(){var b=$('hqOpenSettings');if(b)b.click();setTimeout(function(){var p=$('hq-settings');if(p)p.scrollIntoView({behavior:'smooth'})},100)};
  $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};var __sd=$('ff20SetupDone');if(__sd)__sd.textContent=format()==='budget'?'Done, go to leaderboard':'Done, go to matchup';var sb=$('ff20SetupBudget');if(sb)sb.onclick=function(){closeSetup();goTab('salary')};
@@ -7196,8 +7200,8 @@ function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=
 function renderSetup(){ensureSetup();var l=activeLeague(),f=format();var sb=$('ff20SetupBudget');if(sb)sb.classList.toggle('ff20Hide',f!=='budget');$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
  var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
  dynasty:['Dynasty','Own 12. Base pool for a 4 event month: 4 to 6 teams 20 starts max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6. Pool adjusts on the fly with events that month, fewer events proportionally fewer starts: Jan 3 events = 15/14/12, Feb 4 events = 20/18/16, Mar 2 events = 10/9/8.','Waivers Monday to Friday, 3 spots a week. Fight week temp spots take the roster to 15 with no drop needed, drop back to 12 after the card, your choice who. Bid $1000 FAAB a month.'],
- budget:['Budget','Build 4 under the $35,000 salary cap. No matchup, most fantasy points tops the leaderboard.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
- $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring',f==='budget'?'Locked FOF scoring. Captain 1.5x. No underdog bonus in budget, cheap salaries are the reward.':'Locked FOF scoring. Captain 1.5x. Underdog win +3, decided by betting odds at lineup lock.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+ budget:['Budget','Pick My Team: build 4 under the $35,000 salary cap, priced off projected averages. Triple scoring, no matchup, most fantasy points tops the leaderboard.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
+ $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring',f==='budget'?'Triple scoring, every category 3x in Budget only. Captain 1.5x. No underdog bonus, cheap salaries are the reward. Picks anonymous until each fight starts.':'Locked FOF scoring. Captain 1.5x. Underdog win +3, decided by betting odds at lineup lock.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
 }
 function openSetup(){renderSetup();var d=$('ff20Setup');if(d){d.classList.add('open');d.scrollIntoView({behavior:'smooth',block:'start'})}}
 function closeSetup(){var d=$('ff20Setup');if(d)d.classList.remove('open')}
@@ -7243,7 +7247,7 @@ function waiverFormat(){var card=q('#hq-waivers .hqcard');if(!card)return;var f=
   if(f==='budget'&&panel()==='rumble')goPanel('standings');
  var build=$('hqBuildLineup');if(build){build.classList.toggle('ff20Hide',f!=='budget');build.onclick=function(){if(window.showTab)showTab('salary');window.scrollTo({top:0,behavior:'smooth'})}}
  qa('[data-hqgo="draft"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget');
-  if(f==='budget'&&b.parentNode&&!q('#ffBudgetOverviewBuild',b.parentNode)){var bb=document.createElement('button');bb.type='button';bb.id='ffBudgetOverviewBuild';bb.className='miniBtn green';bb.textContent='Build salary lineup';bb.onclick=function(){if(window.showTab)showTab('salary');window.scrollTo({top:0,behavior:'smooth'})};b.parentNode.appendChild(bb)}
+  if(f==='budget'&&b.parentNode&&!q('#ffBudgetOverviewBuild',b.parentNode)){var bb=document.createElement('button');bb.type='button';bb.id='ffBudgetOverviewBuild';bb.className='miniBtn green';bb.textContent='Pick My Team';bb.onclick=function(){if(window.showTab)showTab('salary');window.scrollTo({top:0,behavior:'smooth'})};b.parentNode.appendChild(bb)}
   var ob=$('ffBudgetOverviewBuild');if(ob)ob.classList.toggle('ff20Hide',f!=='budget')});
 }
 /* 15 trade clean */
@@ -7759,4 +7763,85 @@ window.__ffOpenDraftBoard=openBoard;
  .slIconRow button{font-size:11px;min-height:52px}
 }
 </style>
+
+<style id="ff-budget-triple-css">
+.pickName{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pickName small{color:var(--muted);font-weight:800;font-size:12px}
+.pick .salary{margin-left:auto;white-space:nowrap}
+#budgetBoard{margin:18px 0}
+.bbEntry{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.bbEntry .bbWho{display:flex;justify-content:space-between;gap:10px;font-weight:900}
+.bbEntry .bbWho small{color:var(--muted);font-weight:700}
+.bbPicks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px}
+.bbPicks span{color:var(--muted);font-size:13px}
+.bbPicks b{color:var(--text)}
+@media(max-width:430px){.bbPicks{grid-template-columns:1fr}}
+</style>
+<script id="ff-budget-triple">
+(function(){"use strict";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* Reveal as each fight starts: prelims 4 PM, main card 7 PM Edmonton Jan 16 2027 */
+var REVEAL={early:new Date('2027-01-16T16:00:00-06:00').getTime(),prelim:new Date('2027-01-16T16:00:00-06:00').getTime(),main:new Date('2027-01-16T19:00:00-06:00').getTime()};
+var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
+function revealed(sec){return Date.now()>=(REVEAL[sec]||REVEAL.main)}
+window.__ffBudgetReveal=revealed;
+function renderEntries(rows){
+ var host=$('budgetEntries');if(!host)return;
+ if(!rows||!rows.length){host.innerHTML='<p class="note">No teams submitted yet. Pick your four above and be the first on the board.</p>';return}
+ var me=window.__ffUsername||'';
+ host.innerHTML=rows.map(function(r){
+  var mine=me&&r.username===me;
+  var picks=Array.isArray(r.lineup)?r.lineup:[];
+  var seen={};
+  var cells=picks.map(function(p){
+   var sec=p.section||'main';seen[sec]=(seen[sec]||0)+1;
+   var slot=seen[sec]>1?'Flex':(SEC[sec]||sec);
+   var show=mine||revealed(sec);
+   return '<span>'+esc(slot)+': '+(show?'<b>'+esc(p.name)+'</b>':'hidden pick, reveals when his fight starts')+'</span>';
+  }).join('');
+  var when=r.submitted_at?new Date(r.submitted_at).toLocaleDateString():'';
+  return '<div class="bbEntry"><div class="bbWho"><span>'+esc(r.username||'Fan')+(mine?' (you)':'')+'</span><small>submitted '+esc(when)+'</small></div><div class="bbPicks">'+cells+'</div></div>';
+ }).join('');
+}
+var loading=false;
+window.__ffBudgetBoard=function(){
+ var host=$('budgetEntries');if(!host||loading)return;
+ var client=window.__ffClient;
+ if(!client){host.innerHTML='<p class="note">Sign in to see submitted teams. Picks stay anonymous until each fight starts.</p>';return}
+ loading=true;
+ client.from('fantasy_entries').select('username,lineup,submitted_at').eq('event','Dallas Jan 16 2027').eq('mode','salary').order('submitted_at',{ascending:true}).then(function(res){
+  loading=false;
+  if(res.error){host.innerHTML='<p class="note">Submitted teams could not load right now. Your team still submits from the button above.</p>';return}
+  renderEntries(res.data||[]);
+ },function(){loading=false;});
+};
+/* load when salary opens, refresh after auth */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-go="salary"],#bbPickTeam,#hqBuildLineup,#ffBudgetOverviewBuild,#ff20SetupBudget'):null;
+ if(b)setTimeout(window.__ffBudgetBoard,350);
+});
+window.addEventListener('ff-auth',function(){setTimeout(window.__ffBudgetBoard,350)});
+setTimeout(window.__ffBudgetBoard,1200);
+/* score strip triple in budget, normal elsewhere */
+var TRIPLE='<b>Budget scoring, triple</b><span>Landed +0.30</span><span>Absorbed -0.15</span><span>Takedown +3</span><span>Knockdown +7.5</span><span>Knocked down -4.5</span><span>Control +0.30 / 30s</span><span>Sub attempt +1.5</span><span>Finish +30</span><span>R1 +15, R2 +9</span><span>Decision +15</span><span>No underdog bonus</span><span>Captain 1.5x</span><a href="#scoring" data-ffscore>Full breakdown</a>';
+var NORMAL=null;
+function budgetActive(){
+ var sal=$('salary');if(sal&&sal.classList.contains('active'))return true;
+ try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(id==='official-budget')return true;
+  var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');
+  var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);
+  var f=all.filter(function(l){return String(l.id)===String(id)})[0];
+  return !!(f&&String(f.format).toLowerCase()==='budget');}catch(e){return false}
+}
+function syncStrip(){
+ document.querySelectorAll('.ffScoreStrip').forEach(function(d){
+  if(!NORMAL&&d.innerHTML.indexOf('Budget scoring')<0)NORMAL=d.innerHTML;
+  var want=budgetActive()?TRIPLE:NORMAL;
+  if(want&&d.innerHTML!==want)d.innerHTML=want;
+ });
+}
+setInterval(syncStrip,800);syncStrip();
+})();
+</script>
 </body></html>
