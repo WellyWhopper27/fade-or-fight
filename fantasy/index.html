@@ -3052,7 +3052,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=91',{
     var team=teamFor(l.id);
     var eb=document.getElementById('hqLeagueEyebrow');if(eb)eb.textContent='LEAGUE HOME · '+String(l.name||'').toUpperCase();
     var sub=document.getElementById('hqSub');if(sub)sub.textContent=(FORMATS[l.format]||l.format)+' · Draft '+fmtDate(l.draft_at)+' · '+(team?team.teamName:'');
-    var ov=document.getElementById('ovLeagueName');if(ov)ov.textContent=l.name;
+    var ov=document.getElementById('ovLeagueName');if(ov){var __fof=l.official||String(l.id).indexOf('official-')===0||/^(FOF|Fade or Fight)\b.*\b(Official|Budget|Redraft|Dynasty|Fantasy)\b/i.test(l.name||'');ov.innerHTML=(__fof?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg"> ':'')+esc(l.name);}
     var meta=document.getElementById('ovLeagueMeta');if(meta)meta.textContent=(FORMATS[l.format]||l.format)+' · '+l.visibility+' · Draft '+fmtDate(l.draft_at)+' · Commissioner '+(l.owner_username||'Fan')+(l.invite_code?' · Invite code '+l.invite_code:'');
     var ms=membersFor(l);
     var isB=l.format==='budget';
@@ -3164,7 +3164,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=91',{
     var notes=st.notes?'<p class="meta"><strong style="color:#35e065">Commissioner notes:</strong> '+esc(st.notes)+'</p>':'';
     var commBtn=(mine&&isComm(l))?'<button class="bigbtn" type="button" data-comm="'+esc(l.id)+'" style="margin-bottom:10px">Commissioner settings</button>'
       :(mine?'<button class="bigbtn secondary" type="button" data-commview="'+esc(l.id)+'" style="margin-bottom:10px">League settings</button>':'');
-    var fofPic=(l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'';
+    var fofPic=(l.official||/^(Fade or Fight|Welly|Gordo)$/i.test(l.owner_username||'')&&/^(FOF|Fade or Fight)\b/i.test(l.name||'')||String(l.id).indexOf('official-')===0||/^(FOF|Fade or Fight)\b.*\b(Official|Budget|Redraft|Dynasty|Fantasy)\b/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'';
     return '<div class="leaguecard">'+fofPic+'<span class="badge">'+esc(FORMATS[l.format]||l.format)+'</span><span class="badge grey">'+esc(l.visibility)+'</span>'+(l.official?'<span class="badge">Official</span>':'')+(mine&&isComm(l)?'<span class="badge">Commissioner</span>':'')
       +'<h3>'+esc(l.name)+(l.visibility==='private'?'<span class="lockbadge">Locked</span>':'')+'</h3>'+(mine&&teamFor(l.id)?'<p class="meta">Your team: <strong style="color:#35e065">'+esc(teamFor(l.id).teamName)+'</strong></p>':'')+'<p class="meta">'+esc(BLURB[l.format]||'')+'<br>Draft: <strong style="color:#fff">'+esc(fmtDate(l.draft_at))+'</strong><br>'+esc(spots)+' · Commissioner: '+esc(l.owner_username||'Fan')+'</p>'+summary+notes+code+commBtn+btn+'</div>';
   }
@@ -3192,7 +3192,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=91',{
         +(l.visibility?'<span class="badge grey">'+esc(l.visibility)+'</span>':'')
         +(isComm(l)?'<span class="badge">Commissioner</span>':'')
         +(isActive?'<span class="badge grey">Last opened</span>':'')
-        +((l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'')
+         +((l.official||/^(Fade or Fight|Welly|Gordo)$/i.test(l.owner_username||'')&&/^(FOF|Fade or Fight)\b/i.test(l.name||'')||String(l.id).indexOf('official-')===0||/^(FOF|Fade or Fight)\b.*\b(Official|Budget|Redraft|Dynasty|Fantasy)\b/i.test(l.name||''))?'<img class="fofLogoPic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'')
         +'<span class="teamname">'+esc(e.team.teamName)+'</span>'
         +'<span class="meta">'+esc(l.name)+(sizeTxt?' · '+esc(sizeTxt):'')+'</span>'
         +'<span class="teamstats">'
@@ -7489,7 +7489,7 @@ function leagueRows(){
   return mine.slice(0,6).map(function(l){
    var t=teams[l.id];
    var nm=l.id==='official-budget'?'FOF Budget League':(l.name||'Fight League');
-   var pic=(l.official||String(l.id).indexOf('official-')===0||/^FOF (Official|Budget)/i.test(nm))?'<img class="badgePic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'<span class="badge">'+esc(nm.slice(0,1).toUpperCase())+'</span>';
+   var pic=(l.official||/^(Fade or Fight|Welly|Gordo)$/i.test(l.owner_username||'')&&/^(FOF|Fade or Fight)\b/i.test(nm)||String(l.id).indexOf('official-')===0||/^(FOF|Fade or Fight)\b.*\b(Official|Budget|Redraft|Dynasty|Fantasy)\b/i.test(nm))?'<img class="badgePic" alt="FOF Fantasy logo" src="icon-192-v3.svg">':'<span class="badge">'+esc(nm.slice(0,1).toUpperCase())+'</span>';
    return '<button type="button" class="ffLg" data-ffhome="league">'+pic
     +'<span class="who"><b>'+esc(nm)+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
     +'<span class="pts"><b>'+(starters?starters+' / 4':'-')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
