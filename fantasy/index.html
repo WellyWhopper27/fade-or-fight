@@ -262,6 +262,9 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .mdIconBtn{width:42px;height:42px;border-radius:50%;padding:0;flex:0 0 auto}
 .mdStart{flex:0 0 auto;letter-spacing:.04em}
 .mdInvite{justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:8px 0}
+.mdInviteCode{display:inline-block;font-size:1.15rem;font-weight:900;letter-spacing:.06em;color:var(--green);border:1px dashed var(--green);border-radius:10px;padding:4px 10px;margin-top:6px}
+.mdInviteBtns{display:flex;gap:8px;flex-wrap:wrap}
+.mdInviteBtns button{min-height:48px;border-radius:999px;padding:0 18px;font-weight:900}
 .mdGrid{display:grid;gap:8px;min-width:min-content}
 .mdGrid>*{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;min-height:52px}
 .mdClaim{width:100%;border-radius:999px;min-height:48px}
@@ -1352,7 +1355,7 @@ button.divrow .who span{display:block;color:var(--muted);font-size:12px;line-hei
 <button type="button" class="mdStart" id="mdStart">START MOCK DRAFT</button>
 <button type="button" class="mdIconBtn" id="mdGear" aria-label="Draft settings">Settings</button>
 </div>
-<div class="mdInvite"><div><b>Invite friends</b><p>Mock draft together. Send the invite, claim your spot below.</p></div><button type="button" id="mdInviteBtn">INVITE</button></div>
+<div class="mdInvite"><div><b>Invite friends</b><p>Mock draft together. Share the code, claim your spot below.</p><span class="mdInviteCode" id="mdInviteCode">FOF-·····</span><p class="note" id="mdInviteNote" aria-live="polite"></p></div><div class="mdInviteBtns"><button type="button" id="mdInviteBtn">Share invite</button><button type="button" id="mdInviteCopyBtn">Copy code</button></div></div>
 <div class="mdSettings" id="mdSettings" hidden>
 <div class="mdSetHead"><h3>Draft Settings</h3><button type="button" class="mdSave" id="mdSaveSettings">SAVE</button></div>
 <p class="mdLabel">Draft name</p>
@@ -2103,12 +2106,21 @@ $('mdSaveSettings').onclick=function(){
  pushChat('FOF Agent','Settings saved. Claim your spot and start when ready.');renderAll();
 };
 $('mdName').addEventListener('input',function(){S.name=this.value.trim().slice(0,40);saveSettings()});
+var mdCode=null;
+function mdInviteCode(){if(!mdCode){try{mdCode=localStorage.getItem('fof-mock-invite-code')}catch(e){}if(!mdCode){mdCode='FOF-'+Math.random().toString(36).slice(2,7).toUpperCase();try{localStorage.setItem('fof-mock-invite-code',mdCode)}catch(e){}}}var el=$('mdInviteCode');if(el)el.textContent=mdCode;return mdCode}
+function mdInviteText(){return 'Mock draft with me on FOF Fantasy. '+(S.name||'FOF Mock Draft')+', '+S.teams+' teams, '+S.format+', '+S.type+'. Code '+mdInviteCode()+'. '+location.origin+location.pathname+'#mockdraft'}
+function mdInviteNote(t){var el=$('mdInviteNote');if(el)el.textContent=t}
+mdInviteCode();
 $('mdInviteBtn').onclick=function(){
- var code='FOF-'+Math.random().toString(36).slice(2,7).toUpperCase();
- var text='Mock draft with me on FOF Fantasy. '+(S.name||'FOF Mock Draft')+', '+S.teams+' teams, '+S.format+', '+S.type+'. Code '+code+'. '+location.origin+location.pathname+'#mockdraft';
- if(navigator.share){navigator.share({title:'FOF Fantasy Mock Draft',text:text}).catch(function(){})}
- else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){pushChat('FOF Agent','Invite copied. Paste it in the group chat. Code '+code+'.');renderChat()})}
- else{pushChat('FOF Agent',text);renderChat()}
+ var text=mdInviteText();
+ if(navigator.share){navigator.share({title:'FOF Fantasy Mock Draft',text:text}).then(function(){mdInviteNote('Invite shared. Code '+mdInviteCode()+'.')}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){mdInviteNote('Invite copied. Paste it in the group chat. Code '+mdInviteCode()+'.')})}
+ else{mdInviteNote(text)}
+};
+$('mdInviteCopyBtn').onclick=function(){
+ var code=mdInviteCode();
+ if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){mdInviteNote('Code '+code+' copied. Send it to your friends.')}).catch(function(){mdInviteNote('Your code is '+code+'.')})}
+ else{mdInviteNote('Your code is '+code+'.')}
 };
 document.querySelectorAll('[data-mdtab]').forEach(function(b){b.onclick=function(){
  document.querySelectorAll('[data-mdtab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
@@ -2294,7 +2306,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=56',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v56'))return;sessionStorage.setItem('fof-fantasy-v56','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v57'))return;sessionStorage.setItem('fof-fantasy-v57','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2432,9 +2444,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=56',{
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
   var BLURB={dynasty:'Own 12 fighters, start 4, bench 8. Waivers Monday to Friday, 3 spots a week, $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.'};
   var OFFICIAL=[
-    {id:'official-redraft',name:'FOF Official Redraft',format:'redraft',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
-    {id:'official-dynasty',name:'FOF Official Dynasty',format:'dynasty',size:8,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true},
-    {id:'official-budget',name:'FOF Official Budget',format:'budget',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
+    {id:'official-budget',name:'FOF Budget League',format:'budget',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
   ];
   var LS='fof-fantasy-leagues-v1';
   var state={public:[],mine:[],counts:{},roles:{},members:{},device:false,loaded:false,commId:null};
@@ -2633,7 +2643,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=56',{
   function mergeDevice(){
     var v=local(),seen={},pub=[],mine=[];
     OFFICIAL.concat(v.created).forEach(function(l){if(!seen[l.id]){seen[l.id]=1;if(l.visibility==='public')pub.push(l);}});
-    v.created.concat(v.joined).forEach(function(l){if(!mine.some(function(x){return x.id===l.id;}))mine.push(l);});
+    v.created.concat(v.joined).forEach(function(l){if(l.id==='official-redraft'||l.id==='official-dynasty')return;if(l.id==='official-budget')l.name='FOF Budget League';if(!mine.some(function(x){return x.id===l.id;}))mine.push(l);});
     return{pub:pub,mine:mine};
   }
   function load(){
@@ -6072,7 +6082,7 @@ var OPP={},NAMES=[];PAIRS.forEach(function(p){OPP[p[0]]=p[1];OPP[p[1]]=p[0];NAME
 function projMap(){var o={};qa('#projections .proj summary').forEach(function(s){var n=s.querySelector('span'),b=s.querySelector('b');if(!n||!b)return;var m=b.textContent.match(/-?\d+(?:\.\d+)?/);o[n.textContent.trim()]=m?parseFloat(m[0]):null});return o}
 var PROJ=projMap();
 function activeLeague(){var id=localStorage.getItem('fof-fantasy-active-league')||'';var g=ls('fof-fantasy-leagues-v1',{});var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f)return f;
- if(/^official-/.test(id))return{id:id,name:'FOF Official '+id.replace('official-',''),format:id.replace('official-','')};
+ if(id==='official-budget')return{id:id,name:'FOF Budget League',format:'budget'};
  var meta=($('ovLeagueMeta')||{}).textContent||'';var fmt=/dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';
  return{id:id,name:($('ovLeagueName')||{}).textContent||'Your league',format:fmt}}
 function format(){var l=activeLeague();var f=String(l.format||'redraft').toLowerCase();return (f==='dynasty'||f==='budget')?f:'redraft'}
@@ -6282,19 +6292,20 @@ function go(id){if(window.showTab)showTab(id)}
 var FMT={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
 function leagueRows(){
  var g=ls('fof-fantasy-leagues-v1',{});
- var mine=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);
+ var mine=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]).filter(function(l){return l.id!=='official-redraft'&&l.id!=='official-dynasty'});
  var teams=ls('fof-fantasy-teams-v1',{});
  var team=ls('fof-fantasy-team-v1',{});
  var starters=(team.starters||[]).length;
  if(mine.length){
   return mine.slice(0,6).map(function(l){
    var t=teams[l.id];
-   return '<button type="button" class="ffLg" data-ffhome="league"><span class="badge">'+esc((l.name||'F').slice(0,1).toUpperCase())+'</span>'
-    +'<span class="who"><b>'+esc(l.name||'Fight League')+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
+   var nm=l.id==='official-budget'?'FOF Budget League':(l.name||'Fight League');
+   return '<button type="button" class="ffLg" data-ffhome="league"><span class="badge">'+esc(nm.slice(0,1).toUpperCase())+'</span>'
+    +'<span class="who"><b>'+esc(nm)+'</b><span>'+esc(FMT[l.format]||l.format||'Fantasy')+(t?' · '+esc(t.teamName):' · create your team')+'</span></span>'
     +'<span class="pts"><b>'+(starters?starters+' / 4':'-')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
   }).join('');
  }
- return [['FOF Official Redraft','Redraft · public'],['FOF Official Dynasty','Dynasty · public'],['FOF Official Budget','Budget · public']].map(function(x){
+ return [['FOF Budget League','Budget · public']].map(function(x){
   return '<button type="button" class="ffLg" data-ffhome="join"><span class="badge">F</span><span class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><span class="pts"><b>Jan 16</b><span>Dallas</span></span></button>';
  }).join('');
 }
