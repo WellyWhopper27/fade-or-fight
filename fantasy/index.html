@@ -2868,7 +2868,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=85',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v85'))return;sessionStorage.setItem('fof-fantasy-v85','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=86',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v86'))return;sessionStorage.setItem('fof-fantasy-v86','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2926,15 +2926,22 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=85',{
   }
   function entryMsg(t){var e=document.getElementById('entryMsg');if(e)e.textContent=t||'';}
   function tableMissing(err){return err&&(err.code==='PGRST205'||err.code==='42P01'||/fantasy_entries/.test(err.message||''));}
-  function loadEntry(){
+  function loadEntry(retry){
     if(!client||!currentUser)return;
     client.from('fantasy_entries').select('lineup,salary_used,submitted_at').eq('user_id',currentUser.id).eq('event','Dallas Jan 16 2027').eq('mode','salary').maybeSingle().then(function(res){
-      if(res.error){if(tableMissing(res.error))entryMsg('Account saving is live, but your saved lineup could not be loaded right now. Try again in a moment.');return;}
+      if(res.error){
+        if(!retry){setTimeout(function(){loadEntry(true);},1200);return;}
+        entryMsg('Could not load your saved team from your account right now. Your picks on this device are safe, keep picking and submit when ready.');
+        return;
+      }
       if(res.data&&Array.isArray(res.data.lineup)&&res.data.lineup.length){
-        if(window.__ffSetLineup)window.__ffSetLineup(res.data.lineup.map(function(x){return x.name;}),((res.data.lineup.filter(function(x){return x.captain;})[0]||{}).name));
+        if(window.__ffSetLineup)window.__ffSetLineup(res.data.lineup.map(function(x){return x&&x.name;}).filter(Boolean),((res.data.lineup.filter(function(x){return x&&x.captain;})[0]||{}).name));
         if(window.__ffMarkSubmitted)window.__ffMarkSubmitted(true);
         entryMsg('Loaded your submitted Dallas team from your account. Edit picks or captain and resubmit any time before lock, Jan 16, 3:00 PM Edmonton.');
       }
+    },function(){
+      if(!retry){setTimeout(function(){loadEntry(true);},1200);return;}
+      entryMsg('Could not load your saved team from your account right now. Your picks on this device are safe, keep picking and submit when ready.');
     });
   }
   var saveBtn=document.getElementById('saveEntry');
@@ -4233,7 +4240,7 @@ function renderMatchup(){
   }
   if(mTitle)mTitle.textContent='Matchup, Dallas Jan 16';
   var oppName=oppTeams()[0]||'Team 1';
-  if(mSub)mSub.textContent="Your starters against "+oppName+", slot by slot on projections. Captain counts 1.5x.";
+  if(mSub)mSub.textContent="Score is 0.00 v 0.00 right now, preseason. Your starters against "+oppName+", slot by slot on projections. Captain counts 1.5x.";
   var __bw2=$('hqWinBar');if(__bw2&&__bw2.parentNode)__bw2.parentNode.style.display='';
   var maxS=maxStarters();
   var opp=((S.cpuRosters||{})[oppName]||[]).slice(0,maxS);
@@ -4245,11 +4252,11 @@ function renderMatchup(){
   var __hm=$('hqMatchup');if(__hm)__hm.innerHTML=slots.map(function(sl,i){
     var a=byName(mine[i]),b=byName(opp[i]);
     var av=a?pv(a)*(S.captain===a.name?1.5:1):0,bv=b?pv(b):0;myTot+=av;opTot+=bv;
-    return '<div class="murow"><div><b>'+esc(a?a.name:'Empty slot')+'</b><span>'+sl+' · '+fmt(av)+'</span></div><div class="vs">VS</div><div class="r"><b>'+esc(b?b.name:'')+'</b><span>'+fmt(bv)+'</span></div></div>';
-  }).join('')+'<div class="murow"><div><b>'+esc(S.teamName)+'</b><span>'+fmt(myTot)+' projected</span></div><div class="vs">TOTAL</div><div class="r"><b>'+esc(oppName)+'</b><span>'+fmt(opTot)+' projected</span></div></div>';
-  var prob=myTot+opTot>0?Math.round(100*myTot/(myTot+opTot)):50;
-  var __wb=$('hqWinBar');if(__wb)__wb.style.width=prob+'%';
-  var __wp=$('hqWinProb');if(__wp)__wp.textContent='Win probability '+prob+'% on projections. Fights still have to happen.';
+    return '<div class="murow"><div><b>'+esc(a?a.name:'Empty slot')+'</b><span>'+sl+' · '+fmt(av)+' proj</span></div><div class="vs">VS</div><div class="r"><b>'+esc(b?b.name:'')+'</b><span>'+fmt(bv)+' proj</span></div></div>';
+  }).join('')+'<div class="murow"><div><b>'+esc(S.teamName)+'</b><span>0.00 score · '+fmt(myTot)+' proj</span></div><div class="vs">SCORE</div><div class="r"><b>'+esc(oppName)+'</b><span>0.00 score · '+fmt(opTot)+' proj</span></div></div>';
+  var prob=(myTot>0&&opTot>0)?Math.max(5,Math.min(95,Math.round(100*myTot/(myTot+opTot)))):null;
+  var __wb=$('hqWinBar');if(__wb)__wb.style.width=(prob==null?50:prob)+'%';
+  var __wp=$('hqWinProb');if(__wp)__wp.textContent=prob==null?'Preseason, score is 0.00 v 0.00. Projected win chance shows once both lineups are set.':'Score is 0.00 v 0.00 until fights score. Projected win chance '+prob+'% on projections only.';
 }
 document.addEventListener('ff-format-sync',function(){try{renderStandings();renderMatchup();}catch(e){}});
 var TOGGLES=[['draft','Draft alerts','Clock, your pick, draft starting'],['waiver','Waiver results','Claims processed, pickups and drops'],['trade','Trade offers','New offers and answers'],['lock','Lineup lock','One hour before lineups lock'],['results','Results','Scores and standings after the card']];
@@ -5429,17 +5436,18 @@ function standingsRows(){
 function reportHTML(rows){
  var top=rows.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean);
  return '<div class="slReport"><span class="slReportTag">DALLAS REPORT, PROJECTED</span><div class="slPodium">'
- +order.map(function(r){var rank=rows.indexOf(r)+1;return '<div class="slPod'+(rank===1?' first':'')+'"><div class="rk">'+rank+'</div><div class="av">'+esc(initials(r.team))+'</div><b>'+esc(r.team)+'</b><span>'+r.proj.toFixed(2)+' proj</span></div>'}).join('')
+ +order.map(function(r){var rank=rows.indexOf(r)+1;return '<div class="slPod'+(rank===1?' first':'')+'"><div class="rk">'+rank+'</div><div class="av">'+esc(initials(r.team))+'</div><b>'+esc(r.team)+'</b><span>0.00 pts</span><span style="color:var(--muted);font-size:12px">'+r.proj.toFixed(2)+' proj</span></div>'}).join('')
  +'</div><p class="note" style="text-align:center;margin:12px 0 0">Preseason podium on starter projections. Real weekly report lands after Dallas scores.</p></div>';
 }
 function matchupsHTML(rows){
  var pairs=[[0,5],[1,4],[2,3]].filter(function(p){return rows[p[0]]&&rows[p[1]]});
  pairs.sort(function(x,y){var xm=(rows[x[0]].me||rows[x[1]].me)?0:1,ym=(rows[y[0]].me||rows[y[1]].me)?0:1;return xm-ym});
  return '<div class="slSecHead"><h3>Matchups</h3><span>Dallas Jan 16</span></div>'+pairs.map(function(p,pi){
-  var a=rows[p[0]],b=rows[p[1]],tot=a.proj+b.proj||1,aw=Math.round(100*a.proj/tot),bw=100-aw;
-  function side(r,w,cls){return '<div class="slMuSide '+cls+'"><span class="av">'+esc(initials(r.team))+'</span> <span class="win'+(w<50?' low':'')+'">'+w+'% WIN</span><div class="pts">'+r.proj.toFixed(2)+'</div><div class="proj">projected</div><div class="slBar"><i style="width:'+w+'%"></i></div><div class="slMuName">'+esc(r.team)+'</div><div class="slMuMeta">0-0, preseason'+(r.me?', you':'')+'</div></div>'}
+  var a=rows[p[0]],b=rows[p[1]];
+  var aw=(a.proj>0&&b.proj>0)?Math.max(5,Math.min(95,Math.round(100*a.proj/(a.proj+b.proj)))):null,bw=aw==null?null:100-aw;
+  function side(r,w,cls){return '<div class="slMuSide '+cls+'"><span class="av">'+esc(initials(r.team))+'</span> <span class="win'+(w==null||w<50?' low':'')+'">'+(w==null?'PRESEASON':w+'% proj win')+'</span><div class="pts">0.00</div><div class="proj">score, not started</div><div class="proj" style="color:var(--green)">'+r.proj.toFixed(2)+' proj</div><div class="slBar"><i style="width:'+(w==null?50:w)+'%"></i></div><div class="slMuName">'+esc(r.team)+'</div><div class="slMuMeta">0-0, preseason'+(r.me?', you':'')+'</div></div>'}
   return '<div class="slMu'+((a.me||b.me)?' me':'')+'" data-ffmu="'+pi+'" role="button" tabindex="0" aria-label="Open matchup, swipe for all"><div class="slMuTop">'+side(a,aw,'')+'<div class="slVs">VS</div>'+side(b,bw,'r')+'</div>'+((a.me||b.me)?'<p class="note" style="margin:10px 0 0;color:#2ee66b;font-weight:900">YOUR MATCHUP. Tap for starters, swipe for the rest.</p>':'<p class="note" style="margin:10px 0 0">Tap for starters, swipe for every matchup.</p>')+'</div>';
- }).join('')+'<p class="note">Win percentage is projection share only until fights score.</p>';
+ }).join('')+'<p class="note">Score is 0.00 v 0.00 until fights score. Projections and projected win chance are secondary, and only show a percentage once both lineups are set.</p>';
 }
 function renderLeague(){
  var rows=standingsRows(),s=teamState(),faab=(s.faab==null||s.faab===100)?1000:s.faab;
@@ -5508,9 +5516,7 @@ function renderTeam(){
   +'<div class="slTeamLinks"><button type="button" data-slgo="matchup">leaderboard</button><button type="button" data-slgo="standings">season</button><button type="button" data-slgo="players">fighters</button></div>';
   return;
  }
- var __wp2=$('hqWinProb');var prob=((__wp2?__wp2.textContent:'').match(/(\d+)%/)||[])[1]||'50';
- teamCard.innerHTML='<div class="top"><span class="av">'+esc(initials(me.team))+'</span><div style="min-width:0"><h3>'+esc(me.team)+'</h3><p>0-0, '+rank+ordinal(rank)+' - PF -, PA -</p><p style="color:var(--green,#2ee66b)">'+prob+'% WIN <span style="color:#9aa79b">on projections, '+me.proj.toFixed(2)+' projected</span></p></div></div>'
- +'<div class="slBar"><i style="width:'+prob+'%"></i></div>'
+ teamCard.innerHTML='<div class="top"><span class="av">'+esc(initials(me.team))+'</span><div style="min-width:0"><h3>'+esc(me.team)+'</h3><p>0-0, '+rank+ordinal(rank)+' - PF 0.00, PA 0.00</p><p><b>0.00 pts</b> <span style="color:#9aa79b">score, preseason · </span><span style="color:var(--green,#2ee66b)">'+me.proj.toFixed(2)+' proj</span></p></div></div>'
  +'<div class="slTeamLinks"><button type="button" data-slgo="matchup">sched.</button><button type="button" data-slgo="alerts">trans.</button><button type="button" data-slgo="players">news</button></div>';
  document.querySelectorAll('#hqStarters .rrow, #hqBench .rrow').forEach(function(row){
   if(row.dataset.slDone)return;row.dataset.slDone='1';
@@ -6247,22 +6253,22 @@ function buildPairs(rows){
 }
 function fighterCell(name,side,slotIdx){
  var f=byName(name);
- if(!f)return '<div class="ffMuF'+(side==='r'?' r':'')+'"><b>Empty slot</b><span class="meta">Set a starter on TEAM</span><span class="pts">0.00</span></div>';
+ if(!f)return '<div class="ffMuF'+(side==='r'?' r':'')+'"><b>Empty slot</b><span class="meta">Set a starter on TEAM</span><span class="pts">0.00 proj</span></div>';
  var cap=side.captain===name;
  var val=pv(f)*(cap?1.5:1);
  return '<div class="ffMuF'+(side==='r'?' r':'')+'"><b>'+esc(name)+'</b>'
   +'<span class="meta">'+SEC[f.section]+' · Fight '+f.fight+(f.proj==null?' · Proj N/A, debut':'')+'</span>'
   +(cap?'<span class="cap">CAPTAIN 1.5x</span><br>':'')
-  +'<span class="pts">'+fmt(val)+'</span></div>';
+  +'<span class="pts">'+fmt(val)+' proj</span></div>';
 }
 function slideHTML(pair,idx){
- var a=pair[0],b=pair[1],tot=a.total+b.total||1;
- var aw=Math.round(100*a.total/tot),bw=100-aw,mine=a.me||b.me;
+ var a=pair[0],b=pair[1];
+ var aw=(a.total>0&&b.total>0)?Math.max(5,Math.min(95,Math.round(100*a.total/(a.total+b.total)))):null,bw=aw==null?null:100-aw,mine=a.me||b.me;
  function side(r,w,cls){
   return '<div class="ffMuSide '+cls+(r.me?' me':'')+'"><span class="av">'+esc(initials(r.team))+'</span> '
-   +'<span class="win'+(w<50?' low':'')+'">'+w+'% WIN</span>'
-   +'<div class="pts">'+fmt(r.total)+'</div><div class="proj">projected</div>'
-   +'<div class="ffMuBar"><i style="width:'+w+'%"></i></div>'
+   +'<span class="win'+(w==null||w<50?' low':'')+'">'+(w==null?'PRESEASON':w+'% proj win')+'</span>'
+   +'<div class="pts">0.00</div><div class="proj">score, not started</div><div class="proj" style="color:var(--green)">'+fmt(r.total)+' proj</div>'
+   +'<div class="ffMuBar"><i style="width:'+(w==null?50:w)+'%"></i></div>'
    +'<div class="ffMuName">'+esc(r.team)+'</div>'
    +'<div class="ffMuMeta">0-0, preseason'+(r.me?', you':'')+'</div></div>';
  }
@@ -6278,7 +6284,7 @@ function slideHTML(pair,idx){
   +'<div class="ffMuStartersHead"><h4>Starters</h4><span>Dallas Jan 16</span></div>'+rows
   +'<p class="note" style="margin:12px 0 0">Fight by fight on projections. Captain counts 1.5x.'
   +((a.projected||b.projected)?' Projected lineups show until the draft sets real rosters.':'')
-  +' Win percentage is projection share until fights score.</p>'
+  +' Score is 0.00 v 0.00 until fights score, projections are secondary.</p>'
   +(opp&&!opp.me?'<button type="button" class="ffMuTrade" data-fftradeopp="'+esc(opp.team)+'">Trade with '+esc(opp.team)+'</button>':'')
   +'</article>';
 }
@@ -7788,6 +7794,17 @@ window.__ffOpenDraftBoard=openBoard;
 </style>
 
 <style id="ff-budget-triple-css">
+/* v86 Pick My Team iPhone: salary fight cards are stacked rows, not the 3-col matchup grid */
+#salary{max-width:100%;overflow-x:clip}
+#salary .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-width:100%}
+#salary .fight{display:block;text-align:left;padding:10px 0;max-width:100%}
+#salary .fight h4{margin:6px 0 8px;overflow-wrap:anywhere}
+#salary .pick{width:100%;max-width:100%;box-sizing:border-box}
+#salary .pickName{flex:1 1 auto;overflow-wrap:anywhere}
+#salary .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#salary .actions button{flex:1 1 150px;min-width:0}
+#salary .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#salary p,#salary h2{overflow-wrap:anywhere}
 .pickName{display:flex;flex-direction:column;gap:1px;min-width:0}
 .pickName small{color:var(--muted);font-weight:800;font-size:12px}
 .pick .salary{margin-left:auto;white-space:nowrap}
@@ -7855,7 +7872,7 @@ window.__ffBudgetBoard=function(){
   loading=false;
   if(res.error){host.innerHTML='<p class="note">Submitted teams could not load right now. Your team still submits from the button above.</p>';return}
   renderEntries(res.data||[]);
- },function(){loading=false;});
+ },function(){loading=false;host.innerHTML='<p class="note">Submitted teams could not load right now. Your team still submits from the button above.</p>';});
 };
 /* load when salary opens, refresh after auth */
 document.addEventListener('click',function(e){

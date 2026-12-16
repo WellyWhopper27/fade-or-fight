@@ -1,4 +1,4 @@
-const C='fade-or-fight-fantasy-v85';
+const C='fade-or-fight-fantasy-v86';
 const ASSETS=['./','./index.html','./manifest-v3.webmanifest','./icon-192-v3.svg','./icon-512-v3.svg','./history-data.js','./fighter-data.js'];
 self.addEventListener('install',e=>{
   self.skipWaiting();
