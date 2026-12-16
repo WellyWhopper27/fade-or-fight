@@ -2842,7 +2842,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=73',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v74'))return;sessionStorage.setItem('fof-fantasy-v74','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=75',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v75'))return;sessionStorage.setItem('fof-fantasy-v75','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -7574,6 +7574,78 @@ window.addEventListener('ff-auth',pullRemote);
 window.__ffSavedMocks={list:load,save:saveMock,remove:deleteMock,view:viewMock,render:renderLists};
 renderLists();pullRemote();
 setInterval(renderLists,3000);
+})();
+</script>
+<style id="ff-draftboard-cta-v75-css">
+.ffDbCta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--green);color:#031207;border:0;border-radius:16px;padding:14px 16px;margin:10px 0 4px;min-height:64px;cursor:pointer}
+.ffDbCta b{display:block;font-size:18px;line-height:1.2}
+.ffDbCta small{display:block;font-size:13px;font-weight:700;line-height:1.35;opacity:.85;margin-top:2px}
+.ffDbCta .ffDbChev{margin-left:auto;font-size:26px;font-weight:900;flex:0 0 auto}
+.ffDbCta .ffDbIco{font-size:24px;flex:0 0 auto}
+#ff20Setup .ffDbCta{margin:0 0 10px}
+details.ffAgentWrap{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+details.ffAgentWrap>summary{cursor:pointer;font-weight:900;padding:12px 0;min-height:44px}
+</style>
+<script id="ff-draftboard-cta-v75">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function fmt(){
+ try{var id=localStorage.getItem('fof-fantasy-active-league')||'';
+  if(/^official-/.test(id))return id.replace('official-','');
+  var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');
+  var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);
+  var f=all.filter(function(l){return String(l.id)===String(id)})[0];
+  if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}
+ var meta=($('ovLeagueMeta')||{}).textContent||'';
+ return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';
+}
+function openBoard(){
+ var f=fmt();
+ if(window.showTab)showTab('draftboard');
+ var mode=f==='dynasty'?'dynasty':'redraft';
+ var b=document.querySelector('[data-dbmode="'+mode+'"]');
+ if(b&&b.getAttribute('aria-selected')!=='true')b.click();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function cta(id){
+ var b=document.createElement('button');b.type='button';b.id=id;b.className='ffDbCta';
+ b.setAttribute('aria-label','Open draft board, upcoming card projections, previous fight stats and overall fantasy points average');
+ b.innerHTML='<span class="ffDbIco" aria-hidden="true">&#9638;</span><span><b>Draft Board</b><small>Upcoming card projections, previous fight stats, overall FP average (pts/fight), ADP and last 5. Tap any fighter for his full fight log.</small></span><span class="ffDbChev" aria-hidden="true">&#8250;</span>';
+ b.onclick=openBoard;return b;
+}
+function sync(){
+ var team=$('team');if(!team)return;
+ /* 1. obvious button right under MATCH/TEAM/FIGHTERS/LEAGUE, every league panel */
+ var tabs=team.querySelector('.slTabs');
+ if(tabs&&!$('ffDbCta'))tabs.parentNode.insertBefore(cta('ffDbCta'),tabs.nextSibling);
+ /* 2. same button first thing on the league setup page */
+ var setup=$('ff20Setup');
+ if(setup&&!$('ffDbCtaSetup')){
+  var grid=$('ff20SetupGrid');
+  if(grid)setup.insertBefore(cta('ffDbCtaSetup'),grid);else setup.appendChild(cta('ffDbCtaSetup'));
+ }
+ /* 3. remove duplicate dock tabs, segmented MATCH/TEAM/FIGHTERS/LEAGUE already covers them */
+ document.querySelectorAll('#ff20Dock [data-ff20-panel="matchup"],#ff20Dock [data-ff20-panel="roster"],#ff20Dock [data-ff20-panel="players"]').forEach(function(x){x.remove()});
+ /* 4. agent no longer buries Fighters: collapsed at the bottom of the panel */
+ var panel=$('daPanel'),players=$('hq-players');
+ if(panel&&players&&!panel.closest('details.ffAgentWrap')){
+  var det=document.createElement('details');det.className='ffAgentWrap';det.id='ffAgentWrap';
+  var sum=document.createElement('summary');sum.textContent='Data & Analytics Agent, live projection model';
+  det.appendChild(sum);players.appendChild(det);det.appendChild(panel);
+ }
+ /* 5. draft board intro says exactly what Daniel asked for */
+ var sec=$('draftboard');
+ if(sec&&!sec.dataset.ffDbCopy){sec.dataset.ffDbCopy='1';
+  var intro=sec.querySelector('p');
+  if(intro)intro.textContent='Upcoming card projections, ADP, overall FP average (pts/fight across his tracked UFC run), last 5 average and total points on every row. Tap any fighter for previous fight stats, his full fight by fight log and points by year.';
+ }
+}
+var t=null;function queue(){clearTimeout(t);t=setTimeout(sync,80)}
+new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(){setTimeout(sync,90)},true);
+sync();setTimeout(sync,400);setTimeout(sync,1200);
+window.__ffOpenDraftBoard=openBoard;
 })();
 </script>
 </body></html>
