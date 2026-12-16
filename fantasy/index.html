@@ -1395,7 +1395,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <p class="note" id="hqStandFoot">Tiebreakers: total points for, then head to head, then best single fighter score.</p></div></div>
 
 <div class="hqpanel" id="hq-matchup">
-<div class="hqcard"><h3 id="hqMatchTitle">Matchup, Dallas Jan 16</h3><p class="note" id="hqMatchSub">Your starters against Gordo's Gym, slot by slot on projections. Captain counts 1.5x.</p>
+<div class="hqcard"><h3 id="hqMatchTitle">Matchup, Dallas Jan 16</h3><p class="note" id="hqMatchSub">Your starters against Team 1, slot by slot on projections. Captain counts 1.5x.</p>
 <div id="hqMatchup"></div>
 <div class="projbar"><i id="hqWinBar" style="width:50%"></i></div>
 <p class="note" id="hqWinProb" style="text-align:center">Win probability 50%</p>
@@ -1831,7 +1831,7 @@ function $(id){return document.getElementById(id)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return n==null||isNaN(n)?'N/A':(Math.round(n*100)/100).toFixed(2)}
 var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
-var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons","c1scog","jescraze","jordo","Dolphcini","Welly's B Team","Fade Squad"];
+var CPU=["Team 1","Team 2","Team 3","Team 4","Team 5","Team 6","Team 7","Team 8","Team 9","Team 10","Team 11"];
 var board={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);board[c[0].textContent.trim().replace(/\s+/g,' ')]=isNaN(v)?null:v}});
 var photos={};document.querySelectorAll('img.fphoto').forEach(function(im){if(!photos[im.alt])photos[im.alt]=im.src});
 var dallas=[],seen={};
@@ -2842,7 +2842,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=77',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v77'))return;sessionStorage.setItem('fof-fantasy-v77','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=78',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v78'))return;sessionStorage.setItem('fof-fantasy-v78','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -4001,18 +4001,22 @@ var PROJ=(function(){var o={},t=document.querySelector('#projections .projwrap t
 var POOL=[].slice.call(document.querySelectorAll('[data-pick]')).map(function(b){return{name:b.dataset.name,section:b.dataset.section,fight:+b.dataset.fight,salary:+b.dataset.salary,proj:PROJ[b.dataset.name]};});
 var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
 var ADP={};(function(){var repl={};['main','prelim','early'].forEach(function(sec){var known=POOL.filter(function(f){return f.section===sec&&f.proj!=null}).sort(function(a,b){return b.proj-a.proj});repl[sec]=known.length>=6?known[5].proj:0;});POOL.slice().sort(function(a,b){var av=a.proj==null?-999:a.proj-repl[a.section],bv=b.proj==null?-999:b.proj-repl[b.section];return bv-av;}).forEach(function(f,i){ADP[f.name]=i+1;});})();
-var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons"];
+var CPU=["Team 1","Team 2","Team 3","Team 4","Team 5"];
 var KEY='fof-fantasy-team-v1';
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function $(id){return document.getElementById(id);}
 function fmt(n){return (Math.round(n*100)/100).toFixed(2);}
 function pv(f){return f&&f.proj!=null?f.proj:7.5;}
 function byName(n){return POOL.filter(function(f){return f.name===n;})[0];}
-function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',tempSlots:[],tempCard:'',waiversUsed:0,waiversWeek:'',faab:1000,faabMonth:'',claims:[],trades:[{id:'seed1',dir:'in',partner:"Gordo's Gym",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
+function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',tempSlots:[],tempCard:'',waiversUsed:0,waiversWeek:'',faab:1000,faabMonth:'',claims:[],trades:[{id:'seed1',dir:'in',partner:"Team 1",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
 var S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
 /* FAAB is $1000 a month now: migrate the old untouched $100 budget, reset each new month */
 (function(){var m=new Date().toISOString().slice(0,7);if(S.faab===100&&!(S.claims||[]).length)S.faab=1000;if(S.faabMonth&&S.faabMonth!==m)S.faab=1000;S.faabMonth=m;S.tempSlots=Array.isArray(S.tempSlots)?S.tempSlots:[];if(S.tempSlot){if(S.roster.indexOf(S.tempSlot)<0)S.roster.push(S.tempSlot);if(S.roster.length>12&&S.tempSlots.indexOf(S.tempSlot)<0)S.tempSlots.push(S.tempSlot);S.tempSlot='';}})();
 S.settings=Object.assign(def().settings,S.settings||{});
+/* v78: fake seeded names retired. Placeholders Team 1-5 until real members fill the league. Migrate saved device state. */
+(function(){var REN={"Gordo's Gym":"Team 1","TourTwig":"Team 2","Zoommba":"Team 3","Astronautics":"Team 4","JohnnyMelons":"Team 5"};
+ var cr={};Object.keys(S.cpuRosters||{}).forEach(function(k){cr[REN[k]||k]=S.cpuRosters[k];});S.cpuRosters=cr;
+ (S.trades||[]).forEach(function(t){if(REN[t.partner])t.partner=REN[t.partner];});})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function hqFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();var hint=localStorage.getItem('fof-fantasy-active-format');if(hint)return hint;}catch(e){}var meta=($('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
 function isDynasty(){return hqFormat()==='dynasty';}
@@ -4099,7 +4103,7 @@ function render(){
   $('hqWaiverDrop').innerHTML=rosterOptions('No drop, roster has room');
   $('hqWaiverPool').innerHTML=pool.length?pool.map(function(f){return '<div class="rrow"><div><b>'+esc(f.name)+'</b><span class="sub">'+SEC[f.section]+' · Fight '+f.fight+' · Proj '+(f.proj==null?'N/A, UFC debut':fmt(f.proj))+(isDynasty()?' · Fighting this week':'')+'</span></div><button type="button" class="miniBtn green" data-hqact="claimpick" data-name="'+esc(f.name)+'">Claim</button></div>';}).join('')+(isDynasty()?'<p class="note">Stash pickups to keep in general are in the Add picker above, under Stash. Bid FAAB, drop someone to make room.</p>':''):'<p class="note">Waiver pool is empty. Every available fighter is owned.</p>';
   $('hqClaims').innerHTML=S.claims.length?S.claims.map(function(c,i){return '<div class="rrow"><div><b>Add '+esc(c.add)+'</b><span class="sub">Drop '+(c.drop?esc(c.drop):'nobody')+' · FAAB $'+c.bid+' · '+esc(c.status)+'</span></div><button type="button" class="miniBtn danger" data-hqact="cancelclaim" data-i="'+i+'">Cancel</button></div>';}).join(''):'<p class="note">No pending claims.</p>';
-  $('hqTradePartner').innerHTML=hqFormat()==='budget'?'<option value="">No trades in Budget, everyone can own the same fighters</option>':CPU.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
+  $('hqTradePartner').innerHTML=hqFormat()==='budget'?'<option value="">No trades in Budget, everyone can own the same fighters</option>':oppTeams().map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
   $('hqTradeGive').innerHTML=rosterOptions();
   var getPool=free.concat(Object.keys(S.cpuRosters||{}).reduce(function(a,t){return a.concat((S.cpuRosters[t]||[]).map(byName).filter(Boolean));},[]));
   $('hqTradeGet').innerHTML=options(getPool);
@@ -4118,7 +4122,7 @@ window.FOF_BUDGET_POINTS=[100,90,80,72,65,58,52,47,42,38,34,31,28,25,22,20,18,16
 function budgetSeason(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'official-budget';return (JSON.parse(localStorage.getItem('fof-budget-season-v1')||'{}')[id])||{};}catch(e){return{};}}
 function realMembers(){
   var out=[],seen={},fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
-  document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]){seen[n]=1;out.push(n);}});
+  document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!/^Team \d+$/.test(n)&&!seen[n]){seen[n]=1;out.push(n);}});
   return out;
 }
 function budgetRows(){
@@ -4130,8 +4134,14 @@ function budgetRows(){
 function cpuProj(team){
   var r=(S.cpuRosters||{})[team]||[];
   if(r.length)return r.slice(0,maxStarters()).map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f);},0);
-  var seed={"Gordo's Gym":41.20,"TourTwig":39.85,"Zoommba":43.10,"Astronautics":38.40,"JohnnyMelons":37.65};
-  return seed[team]||38;
+  var seed={"Team 1":41.20,"Team 2":39.85,"Team 3":43.10,"Team 4":38.40,"Team 5":37.65};
+  return seed[team]||0;
+}
+function oppTeams(){
+  var real=realMembers().filter(function(n){return n!==S.teamName&&n!==window.__ffUsername&&!/^Team \d+$/.test(n);});
+  var out=real.slice(0,5);
+  for(var i=out.length;i<5;i++)out.push('Team '+(i+1));
+  return out;
 }
 function renderStandings(){
   var head=$('hqStandHead'),title=$('hqStandTitle'),note=$('hqStandNote'),foot=$('hqStandFoot');
@@ -4149,7 +4159,7 @@ function renderStandings(){
   if(note)note.textContent='Preseason table for the Dallas league. Points for and against start at zero, projected points update from your starters and the draft. Weekly table, monthly table for dynasty.';
   if(head)head.innerHTML='<tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>Proj</th><th>Streak</th></tr>';
   if(foot)foot.textContent='Tiebreakers: total points for, then head to head, then best single fighter score.';
-  var rows=[{team:S.teamName,proj:starterProj(),me:true}].concat(CPU.map(function(t){return{team:t,proj:cpuProj(t)};}));
+  var rows=[{team:S.teamName,proj:starterProj(),me:true}].concat(oppTeams().map(function(t){return{team:t,proj:cpuProj(t)};}));
   rows.sort(function(a,b){return b.proj-a.proj;});
   $('hqStandings').innerHTML=rows.map(function(r,i){return '<tr'+(r.me?' style="background:#123d1d"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(r.team)+'</b>'+(r.me?' <span class="slotTag">YOU</span>':'')+'</td><td>0</td><td>0</td><td>0.00</td><td>0.00</td><td>'+fmt(r.proj)+'</td><td>-</td></tr>';}).join('');
 }
@@ -4167,10 +4177,11 @@ function renderMatchup(){
     return;
   }
   if(mTitle)mTitle.textContent='Matchup, Dallas Jan 16';
-  if(mSub)mSub.textContent="Your starters against Gordo's Gym, slot by slot on projections. Captain counts 1.5x.";
+  var oppName=oppTeams()[0]||'Team 1';
+  if(mSub)mSub.textContent="Your starters against "+oppName+", slot by slot on projections. Captain counts 1.5x.";
   var __bw2=$('hqWinBar');if(__bw2&&__bw2.parentNode)__bw2.parentNode.style.display='';
   var maxS=maxStarters();
-  var opp=((S.cpuRosters||{})["Gordo's Gym"]||[]).slice(0,maxS);
+  var opp=((S.cpuRosters||{})[oppName]||[]).slice(0,maxS);
   if(opp.length<maxS)opp=["Steve Garcia","MarQuel Mederos","Sam Hughes","Ignacio Bahamondes","Ryan Spann"].slice(0,maxS);
   var slots=maxS>=5?['Main card','Prelim','Early prelim','Flex','Flex']:['Main card','Prelim','Early prelim','Flex'];
   var usedMine={},mine=slots.map(function(sl){var hit=S.starters.filter(function(n){return !usedMine[n]&&slotOf(n)===sl;})[0]||'';if(hit)usedMine[hit]=1;return hit;});
@@ -4180,7 +4191,7 @@ function renderMatchup(){
     var a=byName(mine[i]),b=byName(opp[i]);
     var av=a?pv(a)*(S.captain===a.name?1.5:1):0,bv=b?pv(b):0;myTot+=av;opTot+=bv;
     return '<div class="murow"><div><b>'+esc(a?a.name:'Empty slot')+'</b><span>'+sl+' · '+fmt(av)+'</span></div><div class="vs">VS</div><div class="r"><b>'+esc(b?b.name:'')+'</b><span>'+fmt(bv)+'</span></div></div>';
-  }).join('')+'<div class="murow"><div><b>'+esc(S.teamName)+'</b><span>'+fmt(myTot)+' projected</span></div><div class="vs">TOTAL</div><div class="r"><b>Gordo\'s Gym</b><span>'+fmt(opTot)+' projected</span></div></div>';
+  }).join('')+'<div class="murow"><div><b>'+esc(S.teamName)+'</b><span>'+fmt(myTot)+' projected</span></div><div class="vs">TOTAL</div><div class="r"><b>'+esc(oppName)+'</b><span>'+fmt(opTot)+' projected</span></div></div>';
   var prob=myTot+opTot>0?Math.round(100*myTot/(myTot+opTot)):50;
   var __wb=$('hqWinBar');if(__wb)__wb.style.width=prob+'%';
   var __wp=$('hqWinProb');if(__wp)__wp.textContent='Win probability '+prob+'% on projections. Fights still have to happen.';
@@ -5320,7 +5331,7 @@ function bbRows(){
  var rows=[{team:my,proj:parseFloat(($('hqProj')||{}).textContent)||0,me:true,season:+season[my]||0}],seen={};
  seen[my]=1;if(window.__ffUsername)seen[window.__ffUsername]=1;
  var fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
- document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]){seen[n]=1;rows.push({team:n,proj:0,me:false,season:+season[n]||0});}});
+ document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!/^Team \d+$/.test(n)&&!seen[n]){seen[n]=1;rows.push({team:n,proj:0,me:false,season:+season[n]||0});}});
  rows.sort(function(a,b){return b.proj-a.proj||b.season-a.season;});
  return rows;
 }
@@ -5462,11 +5473,14 @@ setInterval(function(){if(teamSec.classList.contains('active'))renderAll()},1500
 <script id="ff-rumble">
 (function(){
 var F=["Yair Rodriguez","Steve Garcia","Daniel Rodriguez","Roberto Soldic","Geoff Neal","Chris Curtis","Chidi Njokuani","Ignacio Bahamondes","Ryan Spann","Louie Sutherland","Kennedy Nzechukwu","Elisha Ellison","Gilbert Urbina","Robert Valentin","Alden Coria","Michael Aljarouj","Carlos Diego Ferreira","MarQuel Mederos","Magomed Zaynukov","Piero Guaylupo","John Garza","Toshiomi Kazama","Steven Asplund","Gokhan Saricam","Sam Hughes","Karolina Kowalkiewicz"];
-var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons","Team 6","Team 7","Team 8","Team 9","Team 10","Team 11"];
+var CPU=["Team 1","Team 2","Team 3","Team 4","Team 5","Team 6","Team 7","Team 8","Team 9","Team 10","Team 11"];
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(id){return document.getElementById(id)}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 var teamSec=$('team'); if(!teamSec) return;
+(function(){var REN={"Gordo's Gym":"Team 1","TourTwig":"Team 2","Zoommba":"Team 3","Astronautics":"Team 4","JohnnyMelons":"Team 5"};
+ try{var dms=store('fof-dms');if(Array.isArray(dms)){dms.forEach(function(d){if(REN[d.to])d.to=REN[d.to];});store('fof-dms',dms);}
+ var ro=store('fof-rumble-order');if(Array.isArray(ro)){ro.forEach(function(o){if(REN[o.team])o.team=REN[o.team];});store('fof-rumble-order',ro);}}catch(e){}})();
 var subnav=document.getElementById('slAnchor');
 function addBtn(key,label){var b=document.createElement('button');b.type='button';b.dataset.hq=key;b.setAttribute('aria-selected','false');b.textContent=label;subnav.appendChild(b);
  b.onclick=function(){document.querySelectorAll('[data-hq]').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-'+key)});};return b}
@@ -5522,13 +5536,13 @@ function list(id,arr,fmt,empty){$(id).innerHTML=arr.length?arr.map(fmt).join('')
 function exBudget(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(id==='official-budget')return true;var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f)return f.format==='budget';}catch(e){}return /budget/i.test(($('ovLeagueMeta')||{}).textContent||'');}
 function exRealMembers(){
  var out=[],seen={},fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
- document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!seen[n]&&n!==myTeam()&&n!==window.__ffUsername){seen[n]=1;out.push(n);}});
+ document.querySelectorAll('#ovMembers .who b').forEach(function(b){var n=b.textContent.trim();if(n&&!fake[n]&&!/^Team \d+$/.test(n)&&!seen[n]&&n!==myTeam()&&n!==window.__ffUsername){seen[n]=1;out.push(n);}});
  return out;
 }
 function renderExtras(){
  var dmSel=$('exDmTo');
- if(dmSel){var dmOpts=exBudget()?exRealMembers():CPU;var dmHtml=dmOpts.length?dmOpts.map(function(t){return '<option>'+esc(t)+'</option>'}).join(''):'<option value="">No real members yet</option>';if(dmSel.innerHTML!==dmHtml)dmSel.innerHTML=dmHtml;}
- var seeds=exBudget()?exRealMembers().map(function(n){return[n,0];}):[["Zoommba",43.10],["Gordo's Gym",41.20],["TourTwig",39.85],["Astronautics",38.40],["JohnnyMelons",37.65]];
+ if(dmSel){var dmOpts=exBudget()?exRealMembers():(function(){var r=exRealMembers().slice(0,5);for(var i=r.length;i<5;i++)r.push('Team '+(i+1));return r;})();var dmHtml=dmOpts.length?dmOpts.map(function(t){return '<option>'+esc(t)+'</option>'}).join(''):'<option value="">No real members yet</option>';if(dmSel.innerHTML!==dmHtml)dmSel.innerHTML=dmHtml;}
+ var seeds=exBudget()?exRealMembers().map(function(n){return[n,0];}):(function(){var sd={"Team 1":41.20,"Team 2":39.85,"Team 3":43.10,"Team 4":38.40,"Team 5":37.65};return dmOpts.map(function(n){return[n,sd[n]||0];});})();
  var rows=[{t:myTeam(),p:parseFloat(($('hqProj')||{}).textContent)||0}].concat(seeds.map(function(x){return{t:x[0],p:x[1]}})).sort(function(a,b){return b.p-a.p});
  $('exPower').innerHTML=rows.map(function(r,i){return '<div class="rrRow"><b>'+(i+1)+'. '+esc(r.t)+'</b><span>'+r.p.toFixed(2)+'</span></div>'}).join('');
  list('exBlockList',block,function(b){return '<div class="rrRow"><b>'+esc(b.f)+'</b><span>'+esc(b.n||'Open to offers')+'</span></div>'},'Nobody on the block yet.');
@@ -6110,7 +6124,7 @@ if(fightersSec&&!$("ffVs")){
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t==null?'':t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
-var CPU=["Gordo's Gym","TourTwig","Zoommba","Astronautics","JohnnyMelons"];
+var CPU=["Team 1","Team 2","Team 3","Team 4","Team 5"];
 var SEC={main:'Main card',prelim:'Prelim',early:'Early prelim'};
 var SLOT=[['main','MAIN'],['prelim','PRELIM'],['early','EARLY'],['flex','FLEX']];
 function muFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();}catch(e){}var meta=(document.getElementById('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
@@ -6264,11 +6278,14 @@ sheet.innerHTML='<div class="ffChatHead"><h3>Chat</h3><button type="button" id="
  +'<p class="note" style="margin:10px 0 0">Chat saves on this device until league account sync lands.</p>';
 document.body.appendChild(sheet);
 function members(){
- var out=muFormat()==='budget'?[]:CPU.slice(),s=state();
+ var s=state(),real=[],fake={"Gordo's Gym":1,TourTwig:1,Zoommba:1,Astronautics:1,JohnnyMelons:1,c1scog:1,jescraze:1,jordo:1,Dolphcini:1,"Fade or Fight":1,Commissioner:1};
  document.querySelectorAll('#ovMembers .who b').forEach(function(b){
   var n=b.textContent.trim();
-  if(n&&out.indexOf(n)<0&&n!==s.teamName&&n!==window.__ffUsername)out.push(n);
+  if(n&&!fake[n]&&!/^Team \d+$/.test(n)&&real.indexOf(n)<0&&n!==s.teamName&&n!==window.__ffUsername)real.push(n);
  });
+ if(muFormat()==='budget')return real;
+ var out=real.slice(0,5);
+ for(var i=out.length;i<5;i++)out.push('Team '+(i+1));
  return out;
 }
 function leagueKey(){
@@ -7535,7 +7552,7 @@ function viewMock(id){
  var teams=(m.teamNames||[]).map(function(name,t){
   var ps=(m.picks||[]).filter(function(p){return p.team===t});
   var proj=ps.reduce(function(s,p){return s+(p.proj||0)},0);
-  return '<div class="ffMockTeam'+(t===m.mySpot?' me':'')+'"><b>'+esc(t===m.mySpot?'You':name)+'</b> <span class="meta">'+ps.length+' picks · proj '+proj.toFixed(2)+'</span><ol>'
+  return '<div class="ffMockTeam'+(t===m.mySpot?' me':'')+'"><b>'+esc(t===m.mySpot?'You':'Team '+(t<m.mySpot?t+1:t))+'</b> <span class="meta">'+ps.length+' picks · proj '+proj.toFixed(2)+'</span><ol>'
    +ps.map(function(p){return '<li>'+esc(p.name)+' <span class="meta">pick '+p.pick+(p.price?' · '+p.price+' bid points':'')+(p.proj==null?' · proj N/A':' · proj '+Number(p.proj).toFixed(2))+'</span></li>'}).join('')
    +'</ol></div>';
  }).join('');
