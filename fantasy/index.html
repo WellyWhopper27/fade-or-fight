@@ -2842,7 +2842,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=75',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v75'))return;sessionStorage.setItem('fof-fantasy-v75','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=76',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v76'))return;sessionStorage.setItem('fof-fantasy-v76','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -5247,9 +5247,10 @@ subnav.parentNode.insertBefore(tabs,subnav);
 
 /* fighters panel */
 var pp=document.createElement('div');pp.className='hqpanel';pp.id='hq-players';
-pp.innerHTML='<div class="slIconRow" id="slIconRow">'
- +[['search','&#128269;','Search'],['trend','&#8599;','Trend'],['available','+','Available'],['leaders','&#9776;','Leaders'],['trade','&#8646;','Trade']].map(function(x){return '<button type="button" data-slmode="'+x[0]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')
- +'</div><input class="slSearch" id="slSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">'
+pp.innerHTML='<input class="slSearch" id="slSearch" type="search" placeholder="Search fighters" aria-label="Search fighters">'
+ +'<div class="slIconRow" id="slIconRow">'
+ +[['search','&#128269;','Search'],['trend','&#8599;','Trend'],['available','+','Available'],['leaders','&#9776;','Leaders'],['trade','&#8646;','Trade']].map(function(x){return '<button type="button" data-slmode="'+x[0]+'"><i aria-hidden="true">'+x[1]+'</i><span>'+x[2]+'</span></button>'}).join('')
+ +'</div>'
  +'<div class="slSecHead"><h3 id="slPlayersTitle">Trending</h3><span>Dallas Jan 16</span></div>'
  +'<div class="slPills" id="slDivPills"></div><div id="slPlayerList"></div>'
  +'<p class="note">Roster and start percentages switch on when lineups lock Jan 16, 3:00 PM Edmonton. No fake percentages before then. Trending is projection plus salary value.</p>';
@@ -5696,7 +5697,11 @@ panel.innerHTML='<div class="daTop"><div><h3>Data &amp; Analytics Agent</h3><p c
 +'<div id="daOut"><p class="sub">Loading fight history and running the model...</p></div>'
 +'<p class="sub" id="daStamp"></p>';
 var players=$('hq-players');
-if(players)players.insertBefore(panel,players.firstChild);
+if(players){
+ var det=document.createElement('details');det.className='ffAgentWrap';det.id='ffAgentWrap';
+ var sum=document.createElement('summary');sum.textContent='Data & Analytics Agent, live projection model';
+ det.appendChild(sum);det.appendChild(panel);players.appendChild(det);
+}
 var projSec=$('projections');
 if(projSec&&!players)projSec.insertBefore(panel,projSec.children[1]||null);
 var sel=$('daFighter');
@@ -7648,4 +7653,36 @@ sync();setTimeout(sync,400);setTimeout(sync,1200);
 window.__ffOpenDraftBoard=openBoard;
 })();
 </script>
+<style id="ff-fighters-first-v76-css">
+/* v76 league Fighters: search + trending first, agent collapsed at bottom only */
+#hq-players>.slSearch{display:block;width:100%;margin:4px 0 10px}
+.slIconRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 6px;padding:0;border:0}
+.slIconRow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:56px;padding:8px 2px;border-radius:14px;font-size:11.5px;font-weight:800;line-height:1.15;color:var(--muted);white-space:nowrap}
+.slIconRow button i{font-style:normal;font-size:17px;line-height:1}
+.slIconRow button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.slIconRow button.on{background:var(--green);color:#031207;border-color:var(--green)}
+#hq-players .slSecHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#hq-players .slSecHead h3{margin:8px 0 2px;font-size:20px;color:var(--text);text-transform:none;letter-spacing:0}
+.slProw{align-items:start;padding:12px 0}
+.slProw>img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#000}
+.slProw .ini{width:44px;height:44px}
+.slProw .linkbtn{font-size:16px;min-height:0;padding:2px 0}
+.slProw .meta{margin-top:1px}
+.slProw .nums{display:flex;flex-wrap:wrap;gap:8px 18px;margin:7px 0 3px}
+.slProw .nums>span{display:flex;flex-direction:column;gap:1px;color:var(--muted);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.slProw .nums b{color:var(--text);font-size:15px;font-weight:900;text-transform:none;letter-spacing:0;white-space:nowrap}
+.slProw .trend{text-align:right;font-weight:900;color:var(--green);white-space:nowrap;padding-top:4px}
+.slProw .trend small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
+.slProw .actLine{margin-top:3px;line-height:1.45}
+.daInputs>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.daInputs>div:last-child{border-bottom:0}
+.daInputs span{color:var(--muted);font-size:14px}
+.daInputs b{text-align:right;white-space:nowrap}
+#hq-players details.ffAgentWrap{margin:18px 0 6px}
+@media(max-width:430px){
+ .slProw>img{width:44px;height:44px}
+ .slProw .nums{gap:6px 14px}
+ .slIconRow button{font-size:11px;min-height:52px}
+}
+</style>
 </body></html>
