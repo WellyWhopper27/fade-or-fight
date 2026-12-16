@@ -1070,7 +1070,7 @@ body.ff-mock-live.md-sheet-board .mdTabs{margin-bottom:0}
 <div class="hqgrid">
 <div class="hqcard"><h3>Team settings</h3>
 <div class="field"><label for="hqNameInput">Team name</label><input id="hqNameInput" maxlength="32" placeholder="My Team"></div>
-<div class="actions"><button type="button" id="hqSaveName">Save name</button><button type="button" id="hqImport">Import salary lineup</button><button type="button" id="hqClear">Clear roster</button></div>
+<div class="actions"><button type="button" id="hqSaveName">Save name</button><button type="button" id="hqBuildLineup" class="ff20Hide">Build salary lineup</button><button type="button" id="hqImport">Import salary lineup</button><button type="button" id="hqClear">Clear roster</button></div>
 <p class="note">Account saving is live for lineups and leagues, same login as the main site. This roster planner saves on this device.</p></div>
 <div class="hqcard"><h3>Add a free agent</h3><div class="field"><label for="hqFreeAgent">Available Dallas fighters</label><select id="hqFreeAgent"></select></div>
 <button type="button" class="bigbtn" id="hqAddFree">Add to roster</button>
@@ -2496,7 +2496,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=63',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v63'))return;sessionStorage.setItem('fof-fantasy-v63','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=64',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v64'))return;sessionStorage.setItem('fof-fantasy-v64','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -3254,7 +3254,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=63',{
     window.__commHostId='hq-settings';openComm(l.id,isComm(l));
     var cp=document.getElementById('commPanel');if(cp)setTimeout(function(){cp.scrollIntoView({behavior:'smooth',block:'start'});},60);
   };
-  document.querySelectorAll('[data-hqgo]').forEach(function(b){b.onclick=function(){var t=document.querySelector('[data-hq="'+b.dataset.hqgo+'"]');if(t)t.click();};});
+  document.querySelectorAll('[data-hqgo]').forEach(function(b){b.onclick=function(){var t=document.querySelector('[data-hq="'+b.dataset.hqgo+'"]');if(t)t.click();else document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-'+b.dataset.hqgo)});};});
   var cf=document.getElementById('lgChatForm');if(cf)cf.addEventListener('submit',function(e){
     e.preventDefault();var l=findLeague(state.activeLeagueId);if(!l)return;
     var inp=document.getElementById('lgChatInput'),txt=inp.value.trim();if(!txt)return;
@@ -4515,7 +4515,7 @@ function setTab(t){curTab=t;document.querySelectorAll('[data-sltab]').forEach(fu
 function go(panel){
  curPanel=panel;
  if(panel==='players'){document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-players')});setTab('players');renderPlayers();return}
- var b=document.querySelector('[data-hq="'+panel+'"]');if(b)b.click();
+ var b=document.querySelector('[data-hq="'+panel+'"]');if(b)b.click();else document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-'+panel)});
  setTab(panel==='matchup'?'match':panel==='roster'?'team':panel==='standings'?'league':curTab);
  renderAll();
 }
@@ -6279,7 +6279,7 @@ function format(){var l=activeLeague();var f=String(l.format||'redraft').toLower
 function isBudget(){return format()==='budget'||($('salary')&&$('salary').classList.contains('active'))}
 function panel(){var p=q('#team .hqpanel.active');return p?p.id.replace('hq-',''):''}
 function goPanel(name){if(window.showTab)showTab('team');setTimeout(function(){var b=q('[data-sltab="'+(name==='matchup'?'match':name==='roster'?'team':name==='players'?'players':name==='standings'?'league':'')+'"]');
- if(b){b.click()}else{var h=q('[data-hq="'+name+'"]');if(h)h.click()}window.scrollTo({top:0,behavior:'smooth'});sync()},60)}
+ if(b){b.click()}else{var h=q('[data-hq="'+name+'"]');if(h)h.click();else qa('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id==='hq-'+name)})}window.scrollTo({top:0,behavior:'smooth'});sync()},60)}
 function goTab(id){if(window.showTab)showTab(id);window.scrollTo({top:0,behavior:'smooth'});setTimeout(sync,60)}
 /* 1 salary only budget */
 function scrubSalary(root){if(isBudget())return;var scope=root||document.body;if(!scope)return;
@@ -6293,13 +6293,13 @@ function scrubSalary(root){if(isBudget())return;var scope=root||document.body;if
 }
 /* 3 setup page, small gear */
 function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=document.createElement('div');d.id='ff20Setup';d.className='ff20Hero ff20Setup';
- d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
+ d.innerHTML='<button type="button" class="ff20Back" data-ff20-back="league">‹ Back</button><p class="eyebrow">LEAGUE SETUP</p><h3 id="ff20SetupTitle">Set your league once</h3><p>Pick the rules here, then this page disappears. After setup, everything lives behind the small gear button.</p><div class="ff20SetupGrid" id="ff20SetupGrid"></div><div class="ff20Actions"><button type="button" class="primary ff20Hide" id="ff20SetupBudget">Build my salary lineup</button><button type="button" class="primary" id="ff20EditSettings">Edit all league settings</button><button type="button" id="ff20SetupDone">Done, go to matchup</button></div>';
  var tabs=q('.slTabs',team);team.insertBefore(d,tabs||team.children[1]||null);
  $('ff20EditSettings').onclick=function(){var b=$('hqOpenSettings');if(b)b.click();setTimeout(function(){var p=$('hq-settings');if(p)p.scrollIntoView({behavior:'smooth'})},100)};
- $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};
+ $('ff20SetupDone').onclick=function(){closeSetup();goPanel('matchup')};var sb=$('ff20SetupBudget');if(sb)sb.onclick=function(){closeSetup();goTab('salary')};
  d.querySelector('[data-ff20-back]').onclick=function(){closeSetup();goPanel('standings')};
 }
-function renderSetup(){ensureSetup();var l=activeLeague(),f=format();$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
+function renderSetup(){ensureSetup();var l=activeLeague(),f=format();var sb=$('ff20SetupBudget');if(sb)sb.classList.toggle('ff20Hide',f!=='budget');$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
  var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
  dynasty:['Dynasty','Own 12, start 4, bench 8.','Waivers Monday to Friday, 3 spots a week. Bid $1000 FAAB a month on a fighter fighting this week or stash one to keep in general, drop someone to make room.'],
  budget:['Budget','Build 4 under the $35,000 salary cap. Salary shows only in this model.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
@@ -6309,7 +6309,7 @@ function openSetup(){renderSetup();var d=$('ff20Setup');if(d){d.classList.add('o
 function closeSetup(){var d=$('ff20Setup');if(d)d.classList.remove('open')}
 /* 8/13/19 league dock, waivers easy, redirects */
 function ensureDock(){var team=$('team');if(!team||$('ff20Dock'))return;var d=document.createElement('div');d.id='ff20Dock';d.className='ff20Dock';d.setAttribute('aria-label','League shortcuts');
- d.innerHTML=[['matchup','◉','Matchup'],['roster','▦','Team'],['players','♟','Fighters'],['waivers','＋','Waivers'],['trades','⇄','Trades']].map(function(x){return '<button type="button" data-ff20-panel="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');
+ d.innerHTML=[['matchup','◉','Matchup'],['roster','▦','Team'],['players','♟','Fighters'],['draft','◈','Draft'],['waivers','＋','Waivers'],['trades','⇄','Trades']].map(function(x){return '<button type="button" data-ff20-panel="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');
  var tabs=q('.slTabs',team);if(tabs&&tabs.nextSibling)team.insertBefore(d,tabs.nextSibling);else team.appendChild(d);
  d.addEventListener('click',function(e){var b=e.target.closest('[data-ff20-panel]');if(b)goPanel(b.dataset.ff20Panel)});
  var head=q('.slHead',team);if(head&&!$('ff20Gear')){var g=document.createElement('button');g.type='button';g.id='ff20Gear';g.className='ff20Gear';g.setAttribute('aria-label','League setup and settings');g.textContent='⚙';g.onclick=openSetup;head.appendChild(g)}
@@ -6337,6 +6337,11 @@ function waiverFormat(){var card=q('#hq-waivers .hqcard');if(!card)return;var f=
   hero.querySelector('[data-ff20-panel]').onclick=function(){goPanel('players')}}
  qa('#hq-roster .hqcard').forEach(function(c){if(/Waiver spots, Monday to Friday/i.test(c.textContent))c.classList.toggle('ff20Hide',f!=='dynasty')});
  var imp=$('hqImport');if(imp)imp.classList.toggle('ff20Hide',f!=='budget');
+ qa('#ff20Dock [data-ff20-panel="draft"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget')});
+ var build=$('hqBuildLineup');if(build){build.classList.toggle('ff20Hide',f!=='budget');build.onclick=function(){if(window.showTab)showTab('salary');window.scrollTo({top:0,behavior:'smooth'})}}
+ qa('[data-hqgo="draft"]').forEach(function(b){b.classList.toggle('ff20Hide',f==='budget');
+  if(f==='budget'&&b.parentNode&&!q('#ffBudgetOverviewBuild',b.parentNode)){var bb=document.createElement('button');bb.type='button';bb.id='ffBudgetOverviewBuild';bb.className='miniBtn green';bb.textContent='Build salary lineup';bb.onclick=function(){if(window.showTab)showTab('salary');window.scrollTo({top:0,behavior:'smooth'})};b.parentNode.appendChild(bb)}
+  var ob=$('ffBudgetOverviewBuild');if(ob)ob.classList.toggle('ff20Hide',f!=='budget')});
 }
 /* 15 trade clean */
 function tradeClean(){var card=q('#hq-trades .hqcard');if(!card||card.dataset.ff20)return;card.dataset.ff20='1';
