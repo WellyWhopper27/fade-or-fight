@@ -3015,7 +3015,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=101',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v101'))return;sessionStorage.setItem('fof-fantasy-v101','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=102',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v102'))return;sessionStorage.setItem('fof-fantasy-v102','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -8295,4 +8295,198 @@ setInterval(function(){
 },700);
 })();
 </script>
+<script id="ff-fighter-preview-v102">
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return n==null||isNaN(n)?'N/A':(+n).toFixed(2)}
+function ctrl(s){s=+s||0;return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+var LABELS=['Height','Reach','Stance','Avg Fight Time','Sig Strikes Landed / Round','Striking Accuracy','Sig Strikes Absorbed / Round','Striking Defense','Takedowns / Round','Takedown Accuracy','Takedown Defense','Submissions / Round'];
+var DALLAS={"Yair Rodriguez": {"stats": ["5'11\"", "71\"", "Orthodox", "13:14", "23.25", "46%", "18.90", "52%", "0.24", "29%", "59%", "0.20"], "form": "WLLWW", "opp": "Steve Garcia"}, "Steve Garcia": {"stats": ["6'0\"", "75\"", "Southpaw", "5:58", "27.30", "48%", "11.10", "59%", "0.26", "40%", "89%", "0.13"], "form": "LWWWW", "opp": "Yair Rodriguez", "debut": false}, "Daniel Rodriguez": {"stats": ["6'1\"", "74\"", "Southpaw", "11:08", "35.95", "49%", "27.20", "57%", "0.17", "50%", "64%", "0.03"], "form": "LWWWL", "opp": "Roberto Soldic"}, "Roberto Soldic": {"stats": ["5'10\"", "73\"", "Southpaw", "15:00", "31.35", "58%", "9.00", "74%", "1.00", "100%", "N/A", "0.00"], "form": "WWLNW", "opp": "Daniel Rodriguez", "debut": false}, "Geoff Neal": {"stats": ["5'11\"", "75\"", "Southpaw", "9:17", "25.10", "50%", "27.50", "57%", "0.18", "45%", "88%", "0.03"], "form": "LLWLL", "opp": "Chris Curtis"}, "Chris Curtis": {"stats": ["5'10\"", "75\"", "Orthodox", "13:00", "27.60", "50%", "28.75", "54%", "0.00", "0%", "65%", "0.00"], "form": "LWLLW", "opp": "Geoff Neal", "debut": false}, "Chidi Njokuani": {"stats": ["6'3\"", "80\"", "Orthodox", "9:41", "28.90", "62%", "17.55", "57%", "0.00", "0%", "76%", "0.03"], "form": "WLLWW", "opp": "Ignacio Bahamondes"}, "Ignacio Bahamondes": {"stats": ["6'3\"", "75\"", "Orthodox", "11:11", "29.50", "46%", "19.65", "56%", "0.00", "0%", "69%", "0.20"], "form": "WLLWW", "opp": "Chidi Njokuani", "debut": false}, "Ryan Spann": {"stats": ["6'5\"", "79\"", "Orthodox", "5:33", "15.30", "39%", "20.80", "41%", "0.38", "33%", "51%", "0.57"], "form": "LWWLW", "opp": "Louie Sutherland"}, "Louie Sutherland": {"stats": ["6'3\"", "76\"", "Orthodox", "5:01", "9.00", "69%", "9.75", "35%", "1.50", "40%", "33%", "0.00"], "form": "LWLLW", "opp": "Ryan Spann", "debut": false}, "Kennedy Nzechukwu": {"stats": ["6'5\"", "83\"", "Southpaw", "8:25", "24.70", "47%", "22.75", "51%", "0.16", "45%", "80%", "0.07"], "form": "LDLWW", "opp": "Elisha Ellison"}, "Elisha Ellison": {"stats": ["6'0\"", "78\"", "Orthodox", "2:13", "18.05", "38%", "78.95", "34%", "0.00", "0%", "100%", "0.00"], "form": "LLWWW", "opp": "Kennedy Nzechukwu", "debut": false}, "Gilbert Urbina": {"stats": ["6'3\"", "75\"", "Orthodox", "4:24", "33.40", "58%", "23.60", "48%", "0.91", "44%", "0%", "0.23"], "form": "WLLWL", "opp": "Robert Valentin"}, "Robert Valentin": {"stats": ["6'2\"", "77\"", "Orthodox", "5:55", "5.75", "55%", "11.85", "33%", "0.34", "67%", "52%", "0.85"], "form": "WWLLL", "opp": "Gilbert Urbina", "debut": false}, "Alden Coria": {"stats": ["5'8\"", "67\"", "Orthodox", "11:00", "19.20", "41%", "12.50", "68%", "0.68", "55%", "53%", "0.45"], "form": "LWWWW", "opp": "Michael Aljarouj"}, "Michael Aljarouj": {"stats": ["5'5\"", "66\"", "Orthodox", "15:00", "3.35", "31%", "9.35", "43%", "0.00", "0%", "63%", "0.33"], "form": "LNWWW", "opp": "Alden Coria", "debut": false}, "Carlos Diego Ferreira": {"stats": ["5'9\"", "74\"", "Orthodox", "10:00", "24.75", "41%", "17.90", "57%", "0.36", "33%", "58%", "0.17"], "form": "WLLWW", "opp": "MarQuel Mederos"}, "MarQuel Mederos": {"stats": ["5'10\"", "69.5\"", "Orthodox", "11:53", "29.70", "60%", "26.05", "52%", "0.07", "6%", "81%", "0.00"], "form": "WDWWW", "opp": "Carlos Diego Ferreira", "debut": false}, "Magomed Zaynukov": {"stats": ["5'10\"", "68\"", "Orthodox", "15:00", "51.50", "60%", "14.65", "62%", "0.67", "50%", "86%", "0.00"], "form": "WWWWW", "opp": "Piero Guaylupo"}, "Piero Guaylupo": {"stats": ["5'8\"", "68.5\"", "Switch", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"], "form": "WWWWW", "opp": "Magomed Zaynukov", "debut": true}, "John Garza": {"stats": ["5'7\"", "68\"", "Orthodox", "15:00", "27.35", "44%", "28.65", "36%", "0.00", "N/A", "77%", "0.00"], "form": "LWWWW", "opp": "Toshiomi Kazama"}, "Toshiomi Kazama": {"stats": ["5'7\"", "69\"", "Orthodox", "6:11", "7.45", "53%", "22.80", "38%", "0.65", "16%", "67%", "0.32"], "form": "LWLLW", "opp": "John Garza", "debut": false}, "Steven Asplund": {"stats": ["6'5\"", "78\"", "Orthodox", "9:46", "39.40", "53%", "26.25", "48%", "0.00", "0%", "100%", "0.13"], "form": "WLWWW", "opp": "Gokhan Saricam"}, "Gokhan Saricam": {"stats": ["6'3\"", "75.5\"", "Orthodox", "9:43", "29.35", "47%", "30.90", "38%", "0.00", "0%", "100%", "0.00"], "form": "WWWWL", "opp": "Steven Asplund", "debut": false}, "Sam Hughes": {"stats": ["5'5\"", "64\"", "Orthodox", "13:24", "22.05", "48%", "23.45", "58%", "0.37", "29%", "63%", "0.06"], "form": "LWWWL", "opp": "Karolina Kowalkiewicz"}, "Karolina Kowalkiewicz": {"stats": ["5'3\"", "64\"", "Orthodox", "13:14", "27.70", "43%", "28.85", "57%", "0.12", "23%", "75%", "0.06"], "form": "LLLWW", "opp": "Sam Hughes", "debut": false}};
+var style=document.createElement('style');
+style.textContent=[
+'#ffFighterSheet{position:fixed;inset:0;z-index:9500;display:none;background:rgba(2,8,4,.88)}',
+'#ffFighterSheet.open{display:block}',
+'#ffFighterSheet .ffSheet{position:absolute;inset:0;background:#071009;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}',
+'@media(min-width:700px){#ffFighterSheet .ffSheet{inset:18px auto 18px 50%;width:min(680px,calc(100vw - 36px));transform:translateX(-50%);border:1px solid #35e065;border-radius:24px}}',
+'#ffFighterSheet .ffHero{position:relative;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;background:radial-gradient(circle at 85% 10%,rgba(53,224,101,.38),transparent 42%),linear-gradient(145deg,#12351d,#071009 68%);border-bottom:1px solid #245c34}',
+'#ffFighterSheet .ffClose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #35e065;background:#0b1c10;color:#fff;font-size:28px;line-height:1}',
+'#ffFighterSheet .ffHeroGrid{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding-right:48px}',
+'#ffFighterSheet .ffPhoto{width:112px;height:112px;object-fit:cover;object-position:top center;border-radius:20px;border:2px solid #35e065;background:#102016}',
+'#ffFighterSheet .ffInit{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#35e065}',
+'#ffFighterSheet h2{margin:2px 0 4px;font-size:clamp(28px,8vw,42px);line-height:1.02}',
+'#ffFighterSheet .ffTag{color:#35e065;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:12px}',
+'#ffFighterSheet .ffMeta{color:#c8d8cc;line-height:1.45}',
+'#ffFighterSheet .ffActions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}',
+'#ffFighterSheet button{font:inherit}',
+'#ffFighterSheet .ffAction{min-height:48px;border-radius:14px;border:1px solid #35e065;background:#102016;color:#fff;font-weight:900;padding:8px}',
+'#ffFighterSheet .ffAction.on{background:#35e065;color:#041007}',
+'#ffFighterSheet .ffTabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;background:rgba(7,16,9,.97);border-bottom:1px solid #245c34}',
+'#ffFighterSheet .ffTabs button{min-height:46px;border-radius:999px;border:0;background:transparent;color:#b9cbbd;font-weight:900;font-size:12px;letter-spacing:.03em}',
+'#ffFighterSheet .ffTabs button[aria-selected="true"]{background:#35e065;color:#041007}',
+'#ffFighterSheet .ffBody{padding:16px 16px calc(28px + env(safe-area-inset-bottom))}',
+'#ffFighterSheet h3{margin:22px 0 10px;font-size:20px}#ffFighterSheet h3:first-child{margin-top:0}',
+'#ffFighterSheet .ffGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}',
+'#ffFighterSheet .ffStat{background:#0d1710;border:1px solid #21472c;border-radius:16px;padding:12px;min-width:0}',
+'#ffFighterSheet .ffStat b{display:block;font-size:20px;overflow-wrap:anywhere}#ffFighterSheet .ffStat span{color:#a9bda9;font-size:12px;line-height:1.3}',
+'#ffFighterSheet .ffCard{background:#0d1710;border:1px solid #21472c;border-radius:18px;padding:14px;margin:10px 0}',
+'#ffFighterSheet .ffNote{color:#a9bda9;line-height:1.45}',
+'#ffFighterSheet .ffForm{display:flex;gap:8px;align-items:center;margin:8px 0}',
+'#ffFighterSheet .ffCircle{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #5b6b5e;background:#263029;color:#fff}',
+'#ffFighterSheet .ffCircle.W{background:#35e065;border-color:#35e065;color:#041007}#ffFighterSheet .ffCircle.L{background:#b42318;border-color:#ff6b5e}#ffFighterSheet .ffCircle.D,#ffFighterSheet .ffCircle.N{background:#5b6b5e}',
+'#ffFighterSheet .ffRecent{display:grid;grid-template-columns:repeat(5,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}',
+'#ffFighterSheet .ffRecent .ffCard{margin:0;min-height:118px}',
+'#ffFighterSheet .ffTableWrap{overflow-x:auto;border:1px solid #21472c;border-radius:16px}',
+'#ffFighterSheet table{border-collapse:collapse;min-width:760px;width:100%;font-size:13px}',
+'#ffFighterSheet th,#ffFighterSheet td{padding:10px;border-bottom:1px solid #1c3524;text-align:left;white-space:nowrap}',
+'#ffFighterSheet th{color:#35e065;background:#0b1c10;position:sticky;top:0}',
+'#ffFighterSheet tr.win td:first-child{border-left:5px solid #35e065}#ffFighterSheet tr.loss td:first-child{border-left:5px solid #ff6b5e}#ffFighterSheet tr.nc td:first-child{border-left:5px solid #8a9a8d}',
+'#ffFighterSheet .ffPts{font-weight:900;color:#35e065}#ffFighterSheet .ffBad{color:#ff8a7a}',
+'#ffFighterSheet .ffRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1c3524}',
+'#ffFighterSheet .ffRow img,#ffFighterSheet .ffRow .ffInit{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px;font-size:14px}',
+'#ffFighterSheet .ffRow button{background:none;border:0;color:#fff;font-weight:900;text-align:left;padding:4px}',
+'#ffFighterSheet .ffSpacer{flex:1}#ffFighterSheet .ffLoading{padding:calc(40px + env(safe-area-inset-top)) 20px;text-align:center}'
+].join('');
+document.head.appendChild(style);
+var wrap=document.createElement('div');wrap.id='ffFighterSheet';wrap.setAttribute('aria-hidden','true');
+wrap.innerHTML='<div class="ffSheet" role="dialog" aria-modal="true" aria-label="Fighter preview"><div id="ffFighterContent"></div></div>';
+document.body.appendChild(wrap);
+var current='';
+function close(){wrap.classList.remove('open');wrap.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('open'))close()});
+function alias(n){return n==='Carlos Diego Ferreira'?'Diego Ferreira':n}
+function photo(name){var p=(window.FOF_FIGHTER_PHOTOS||{})[name];if(p)return p;var im=document.querySelector('img.fphoto[alt="'+CSS.escape(name)+'"]');return im?im.src:''}
+function initials(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('').toUpperCase()}
+function boardProj(name){var o={};document.querySelectorAll('#projections tbody tr').forEach(function(r){var c=r.querySelectorAll('td');if(c.length>1){var v=parseFloat(c[1].textContent);o[c[0].textContent.trim().replace(/\s+/g,' ')]=isNaN(v)?null:v}});return name in o?o[name]:(alias(name) in o?o[alias(name)]:undefined)}
+function aggregate(rows){
+ var d={};
+ rows.forEach(function(r){var a=d[r[1]]||(d[r[1]]={name:r[1],n:0,total:0,w:0,l:0,nc:0,best:-999,sig:0,abs:0,td:0,kd:0,down:0,ctrl:0,sub:0,fin:0,dec:0,winpts:0,years:{}});
+  a.n++;a.total+=r[6];a.sig+=r[7];a.abs+=r[8];a.td+=r[9];a.kd+=r[10];a.down+=r[11];a.ctrl+=r[12];a.sub+=r[13];a.winpts+=r[14];
+  if(r[3]==='W')a.w++;else if(r[3]==='L')a.l++;else a.nc++;
+  if(r[6]>a.best)a.best=r[6];if(r[3]==='W'&&r[14]>=10)a.fin++;if(r[3]==='W'&&r[14]===5)a.dec++;
+  var y=r[0].slice(0,4),yy=a.years[y]||(a.years[y]={n:0,total:0,w:0,l:0});yy.n++;yy.total+=r[6];if(r[3]==='W')yy.w++;if(r[3]==='L')yy.l++;
+ });
+ return Object.keys(d).map(function(k){var a=d[k];a.avg=a.total/a.n;return a});
+}
+function rank(list,name,key,minN){var f=list.filter(function(a){return !minN||a.n>=minN}).sort(function(a,b){return b[key]-a[key]});for(var i=0;i<f.length;i++)if(f[i].name===name)return i+1;return null}
+function formHtml(form){if(!form)return '<p class="ffNote">LAST 5 form N/A.</p>';return '<div class="ffForm" aria-label="Last 5 form, newest first">'+form.split('').slice(0,5).map(function(x){return '<span class="ffCircle '+esc(x)+'">'+esc(x)+'</span>'}).join('')+'<span class="ffNote">newest first</span></div>'}
+function statGrid(cells){return '<div class="ffGrid">'+cells.map(function(c){return '<div class="ffStat"><b>'+esc(c[1]==null||c[1]===''?'N/A':c[1])+'</b><span>'+esc(c[0])+'</span></div>'}).join('')+'</div>'}
+function render(name){
+ current=name;
+ var histName=alias(name),rows=window.FOF_HISTORY.rows,mine=rows.filter(function(r){return r[1]===histName}).sort(function(a,b){return b[0]<a[0]?-1:1});
+ var all=aggregate(rows),me=all.filter(function(a){return a.name===histName})[0]||{name:histName,n:0,total:0,w:0,l:0,nc:0,best:null,sig:0,abs:0,td:0,kd:0,down:0,ctrl:0,sub:0,fin:0,dec:0,winpts:0,years:{},avg:null};
+ var bio=(window.FOF_BIO||{})[name]||(window.FOF_BIO||{})[histName]||{};
+ var div=(window.FOF_DIV||{})[histName]||bio.wc||'UFC';
+ var divList=all.filter(function(a){return (window.FOF_DIV||{})[a.name]===div});
+ var dallas=DALLAS[name]||DALLAS[histName];
+ var preview=dallas?dallas.stats:[bio.height,'N/A',bio.stance,'N/A','N/A','N/A','N/A','N/A','N/A','N/A','N/A','N/A'];
+ var form=dallas?dallas.form:mine.slice(0,5).map(function(r){return r[3]==='W'?'W':r[3]==='L'?'L':r[3]==='D'?'D':'N'}).join('');
+ var proj=boardProj(name),next=window.FOF_NEXT_FIGHT?window.FOF_NEXT_FIGHT(name):null;
+ var last5=mine.slice(0,5),l5avg=last5.length?last5.reduce(function(t,r){return t+r[6]},0)/last5.length:null;
+ var wl=[];try{wl=JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){}
+ var watched=wl.indexOf(name)>-1;
+ var team={};try{team=JSON.parse(localStorage.getItem('fof-fantasy-team-v1')||'{}')}catch(e){}
+ var rostered=(team.roster||[]).indexOf(name)>-1||(team.roster||[]).indexOf(histName)>-1;
+ var starter=(team.starters||[]).indexOf(name)>-1||(team.starters||[]).indexOf(histName)>-1;
+ var years=Object.keys(me.years).sort().reverse();
+ function yearRank(y){var list=all.filter(function(a){return a.years[y]}).sort(function(a,b){return b.years[y].total-a.years[y].total});for(var i=0;i<list.length;i++)if(list[i].name===histName)return i+1;return null}
+ var mates=bio.gym?Object.keys(window.FOF_BIO||{}).filter(function(n){return n!==name&&window.FOF_BIO[n].gym===bio.gym}):[];
+ var depth=divList.slice().sort(function(a,b){return b.total-a.total}).slice(0,10);
+ var activity=(team.activity||[]).filter(function(a){return a&&a.t&&a.t.indexOf(name)>-1});
+ var ph=photo(name)||photo(histName);
+ var experience=me.n?me.n+' tracked UFC fights, last 5 yrs':'UFC debut / no tracked UFC fights';
+ var html='';
+ html+='<div class="ffHero"><button type="button" class="ffClose" id="ffFighterClose" aria-label="Close fighter preview">×</button><div class="ffHeroGrid">'
+  +(ph?'<img class="ffPhoto" alt="'+esc(name)+'" src="'+ph+'">':'<div class="ffPhoto ffInit">'+initials(name)+'</div>')
+  +'<div><div class="ffTag">'+esc(div)+(bio.record?' · '+esc(bio.record):me.n?' · '+me.w+'-'+me.l+' UFC last 5 yrs':' · UFC debut')+'</div><h2>'+esc(name)+'</h2>'
+  +'<div class="ffMeta">'+esc(bio.gym||'Gym not verified yet')+'<br>'+esc(experience)+'</div></div></div>'
+  +'<div class="ffActions"><button type="button" class="ffAction'+(watched?' on':'')+'" id="ffWatchBtn" aria-pressed="'+watched+'">'+(watched?'★ Watching':'☆ Watchlist')+'</button>'
+  +'<button type="button" class="ffAction" id="ffClaimBtn">'+(rostered?'On your roster':'Claim / add')+'</button>'
+  +'<button type="button" class="ffAction" id="ffDropBtn">'+(rostered?'Drop context':'Not rostered')+'</button></div>'
+  +'<p class="ffNote" id="ffActionNote">'+(rostered?(starter?'Currently in your starters. Drop context opens your league roster tools.':'On your roster, not starting. Drop context opens your league roster tools.'):'Claim opens your league waiver/add tools. Nothing is added without your confirm there.')+'</p></div>';
+ html+='<div class="ffTabs" role="tablist">'+['SUMMARY','FIGHT LOG','GYM','HISTORY'].map(function(t,i){return '<button type="button" role="tab" data-fftab="'+i+'" aria-selected="'+(i===0)+'">'+t+'</button>'}).join('')+'</div>';
+ html+='<div class="ffBody">';
+ // SUMMARY
+ html+='<section data-ffpanel="0"><h3>Summary</h3>'+statGrid([
+  ['Overall rank, total pts',me.n?'#'+rank(all,histName,'total'):'N/A'],
+  ['Division rank, total pts',divList.length&&me.n?'#'+rank(divList,histName,'total')+' '+div:'N/A'],
+  ['Fantasy pts / fight',fmt(me.avg)],['Last 5 avg',fmt(l5avg)],
+  ['Next fight projection',proj===undefined?'N/A':proj==null?'N/A, UFC debut':fmt(proj)],
+  ['Ownership %','Preseason, switches on Jan 16 lock'],['Start %','Preseason, switches on Jan 16 lock'],
+  ['Total pts, 5 yrs',fmt(me.total)]
+ ]);
+ html+='<div class="ffCard"><b>Next fight</b><p class="ffNote">'+(next?'vs '+esc(next.opp)+', '+esc(next.card.name)+'<br>'+esc(next.card.when)+', '+esc(next.card.venue):dallas?'vs '+esc(dallas.opp)+', Dallas Jan 16, 2027':'Not announced yet for Jan to Mar 2027.')+'</p></div>';
+ html+='<h3>Fight preview stats</h3><p class="ffNote">'+(dallas?'Verified Dallas preview stats, per round where shown.':'Verified bio where available. Per-round preview stats are N/A until a verified preview line exists, never invented.')+'</p>';
+ html+=statGrid(LABELS.map(function(l,i){return [l,preview[i]||'N/A']}));
+ html+='<h3>LAST 5</h3>'+formHtml(form);
+ html+='<h3>Bio</h3>'+statGrid([['Age',bio.age],['Height',bio.height||preview[0]],['Weight',bio.weight],['Reach',preview[1]],['Stance',bio.stance||preview[2]],['Experience',experience],['Gym / team',bio.gym],['Division',div]]);
+ html+='<h3>Recent performance</h3>'+(last5.length?'<div class="ffRecent">'+last5.map(function(r){return '<div class="ffCard"><b class="'+(r[3]==='L'?'ffBad':'ffPts')+'">'+esc(r[3])+' · '+fmt(r[6])+' fpts</b><p class="ffNote">vs '+esc(r[2])+'<br>'+esc(r[0])+'<br>'+esc(window.FOF_HISTORY.methods[r[4]])+(r[5]?' R'+r[5]:'')+'</p></div>'}).join('')+'</div>':'<p class="ffNote">No tracked UFC performance yet. Projection stays N/A, never zero.</p>');
+ html+='<h3>Recorded totals, last 5 years</h3>'+statGrid([['Fights',me.n],['Record',me.w+'-'+me.l+(me.nc?'-'+me.nc+' NC':'')],['Finishes',me.fin],['Decision wins',me.dec],['Sig landed',me.sig],['Sig absorbed',me.abs],['Takedowns',me.td],['Knockdowns',me.kd],['Knocked down',me.down],['Control',ctrl(me.ctrl)],['Sub attempts',me.sub],['Best fight',fmt(me.best)]]);
+ html+='</section>';
+ // FIGHT LOG
+ html+='<section data-ffpanel="1" hidden><h3>Fight log</h3><p class="ffNote">'+mine.length+' tracked UFC fights, newest first. Green edge is a win, red is a loss, grey is draw/no contest.</p>';
+ if(mine.length){
+  html+='<div class="ffTableWrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th>Method</th><th>Rd</th><th>Fantasy pts</th><th>Sig landed</th><th>Absorbed</th><th>TD</th><th>KD</th><th>Down</th><th>Control</th><th>Sub att</th><th>Win pts</th></tr></thead><tbody>'
+   +mine.map(function(r){var cls=r[3]==='W'?'win':r[3]==='L'?'loss':'nc';return '<tr class="'+cls+'"><td>'+esc(r[0])+'</td><td>vs '+esc(r[2])+'</td><td><b>'+esc(r[3])+'</b></td><td>'+esc(window.FOF_HISTORY.methods[r[4]])+'</td><td>'+(r[5]||'—')+'</td><td class="ffPts">'+fmt(r[6])+'</td><td>'+r[7]+'</td><td>'+r[8]+'</td><td>'+r[9]+'</td><td>'+r[10]+'</td><td>'+r[11]+'</td><td>'+ctrl(r[12])+'</td><td>'+r[13]+'</td><td>'+r[14]+'</td></tr>'}).join('')
+   +'</tbody></table></div>';
+ }else html+='<p class="ffNote">No tracked UFC fight log yet.</p>';
+ html+='</section>';
+ // GYM
+ html+='<section data-ffpanel="2" hidden><h3>Gym / team</h3>';
+ if(bio.gym){html+='<div class="ffCard"><b style="font-size:24px">'+esc(bio.gym)+'</b><p class="ffNote">Verified gym from fighter bio data. Training partners below are other profiled fighters verified at the same gym.</p></div>';
+  html+=mates.length?mates.map(function(n){var p=photo(n);return '<div class="ffRow">'+(p?'<img alt="" src="'+p+'">':'<span class="ffInit">'+initials(n)+'</span>')+'<button type="button" data-ffmate="'+esc(n)+'">'+esc(n)+'</button><span class="ffSpacer"></span><span class="ffNote">'+esc((window.FOF_BIO[n]||{}).wc||'')+'</span></div>'}).join(''):'<p class="ffNote">No other profiled training partners verified at this gym yet.</p>';
+ }else html+='<p class="ffNote">Gym not verified yet for this fighter. We omit it instead of guessing.</p>';
+ html+='<h3>Division depth, '+esc(div)+'</h3><p class="ffNote">Top 10 by total fantasy points, last 5 years.</p>';
+ html+=depth.length?depth.map(function(a,i){var p=photo(a.name);return '<div class="ffRow"><b>#'+(i+1)+'</b>'+(p?'<img alt="" src="'+p+'">':'<span class="ffInit">'+initials(a.name)+'</span>')+'<button type="button" data-ffmate="'+esc(a.name)+'">'+esc(a.name)+'</button><span class="ffSpacer"></span><b>'+fmt(a.total)+'</b></div>'}).join(''):'<p class="ffNote">Division depth N/A until division/history data is verified.</p>';
+ html+='</section>';
+ // HISTORY
+ html+='<section data-ffpanel="3" hidden><h3>History</h3>';
+ html+=years.length?statGrid(years.map(function(y){var yy=me.years[y];return [y+' · '+yy.n+' fights · rank #'+yearRank(y),fmt(yy.total)+' pts · '+fmt(yy.total/yy.n)+' avg · '+yy.w+'-'+yy.l]})):'<p class="ffNote">No yearly UFC fantasy history yet.</p>';
+ html+='<h3>Transactions</h3>'+(activity.length?activity.map(function(a){return '<div class="ffCard">'+esc(a.t)+'<p class="ffNote">'+esc(a.at||'')+'</p></div>'}).join(''):'<p class="ffNote">No league moves recorded for this fighter yet. Drafted, added, dropped and keeper history will show here once leagues move.</p>');
+ html+='<h3>Ownership</h3><p class="ffNote">Preseason. Roster and start rates switch on when league lineups lock for Dallas, Jan 16. No fake percentages before then.</p></section>';
+ html+='</div>';
+ $('ffFighterContent').innerHTML=html;
+ wrap.querySelector('.ffSheet').scrollTop=0;
+ $('ffFighterClose').onclick=close;
+ wrap.querySelectorAll('[data-fftab]').forEach(function(b){b.onclick=function(){
+  wrap.querySelectorAll('[data-fftab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  wrap.querySelectorAll('[data-ffpanel]').forEach(function(p){p.hidden=p.dataset.ffpanel!==b.dataset.fftab});
+  wrap.querySelector('.ffSheet').scrollTop=0;
+ }});
+ wrap.querySelectorAll('[data-ffmate]').forEach(function(b){b.onclick=function(){open(b.dataset.ffmate)}});
+ $('ffWatchBtn').onclick=function(){
+  var list=[];try{list=JSON.parse(localStorage.getItem('fof-fantasy-watchlist-v1')||'[]')}catch(e){}
+  var i=list.indexOf(name);if(i>-1)list.splice(i,1);else list.push(name);
+  try{localStorage.setItem('fof-fantasy-watchlist-v1',JSON.stringify(list))}catch(e){}
+  render(name);
+ };
+ function route(panel){
+  close();
+  if(window.showTab)showTab('team');
+  setTimeout(function(){
+   document.querySelectorAll('.hqpanel').forEach(function(p){p.classList.toggle('active',p.id===panel)});
+   var el=$(panel);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },80);
+ }
+ $('ffClaimBtn').onclick=function(){if(rostered)route('hq-roster');else route('hq-waivers')};
+ $('ffDropBtn').onclick=function(){route('hq-roster')};
+}
+function open(name){
+ if(!name)return;
+ wrap.classList.add('open');wrap.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(window.FOF_HISTORY){try{render(name)}catch(err){$('ffFighterContent').innerHTML='<div class="ffLoading"><h2>Fighter preview did not open</h2><p class="ffNote">'+esc(err.message)+'</p><button type="button" class="ffAction" onclick="document.getElementById(\'ffFighterSheet\').classList.remove(\'open\')">Exit preview</button></div>'}return}
+ $('ffFighterContent').innerHTML='<div class="ffLoading"><h2>'+esc(name)+'</h2><p class="ffNote">Loading fighter history...</p><button type="button" class="ffAction" id="ffLoadExit">Exit preview</button></div>';
+ $('ffLoadExit').onclick=close;
+ var sc=document.createElement('script');sc.src='history-data.js';
+ sc.onload=function(){if(wrap.classList.contains('open'))render(name)};
+ sc.onerror=function(){$('ffFighterContent').innerHTML='<div class="ffLoading"><h2>History could not load</h2><p class="ffNote">Retry the preview, or exit safely.</p><button type="button" class="ffAction" id="ffLoadRetry">Retry</button> <button type="button" class="ffAction" id="ffLoadExit2">Exit preview</button></div>';$('ffLoadRetry').onclick=function(){open(name)};$('ffLoadExit2').onclick=close};
+ document.head.appendChild(sc);
+}
+window.FOF_PROFILE=open;
+window.__ffFighterPreview=open;
+})();
+</script>
+
 </body></html>
