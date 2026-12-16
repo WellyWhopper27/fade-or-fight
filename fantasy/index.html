@@ -911,7 +911,7 @@ button.divrow .who span{display:block;color:var(--muted);font-size:12px;line-hei
 
 <div id="commPanel" class="authcard commwrap" hidden></div>
 </section>
-<section id="formats"><h2>Formats</h2><p class="note">Three ways to play FOF Fantasy: Redraft, Dynasty and Budget. Redraft and Budget start 4 fighters on fight night, one main card, one prelim, one early prelim and one flex. Dynasty owns 12 and starts up to 5, explained below. Tap a format to see how it works.</p>
+<section id="formats"><h2>Formats</h2><p class="note">Three ways to play FOF Fantasy: Redraft, Dynasty and Budget. Redraft and Budget start 4 fighters on fight night, one main card, one prelim, one early prelim and one flex. Dynasty owns 12, starts 4, bench 8, explained below. Tap a format to see how it works.</p>
 <div class="fmtgrid">
 <button type="button" class="fmt" data-go="leagues"><b>Dynasty</b><span>Own 12 fighters per person and keep them across cards. Start 4 each card, bench 8. Waivers open Monday to Friday with 3 spots a week. Bid FAAB from your $1000 monthly budget on a fighter fighting this week, or stash a fighter to keep in general. Drop someone to make room on your 12. Scoring runs in monthly seasons, points add up across every card that month and the monthly table decides the winner. Fighters do not fight every week, sometimes not for months, so setting a lineup is never a guarantee. That is the game. Depth wins, active fighters are gold, and the three Monday to Friday waiver spots are how you cover a quiet month and maximize points.</span><em>Create a dynasty league</em></button>
 <button type="button" class="fmt" data-go="snake"><b>Redraft</b><span>Fresh team every card. Snake draft before the fights, lowest points from the week before drafts first unless your league sets its own order.</span><em>See the upcoming draft</em></button>
@@ -1488,10 +1488,10 @@ function queue(){return queueAll()[S.format]}
 function loadHist(cb){
  if(hist){if(cb)cb();return}
  if(window.FOF_HISTORY){buildHist();if(cb)cb();return}
- if(histLoading)return;histLoading=true;
+ if(histLoading){if(cb)setTimeout(function(){loadHist(cb)},250);return}histLoading=true;
  var sc=document.createElement('script');sc.src='history-data.js';
  sc.onload=function(){histLoading=false;buildHist();renderAll();if(cb)cb()};
- sc.onerror=function(){histLoading=false;$('mdAgentOut').innerHTML='<p class="sub">History could not load. Tap recompute to retry.</p>'};
+ sc.onerror=function(){histLoading=false;$('mdAgentOut').innerHTML='<p class="sub">History could not load. Tap START again to retry.</p>';var st=$('mdStatus');if(st)st.innerHTML='<span class="pill">Fighter pool could not load. Tap START MOCK DRAFT to retry.</span>'};
  document.head.appendChild(sc);
 }
 function buildHist(){
@@ -2088,7 +2088,7 @@ function renderAll(){renderSettings();renderStatus();renderGrid();renderAuction(
 function openMock(opts){
  opts=opts||{};
  if(opts.format)S.format=opts.format;
- if(opts.teams)S.teams=Math.max(4,Math.min(14,+opts.teams||6));
+ if(opts.teams)S.teams=Math.max(4,Math.min(16,+opts.teams||6));
  if(opts.type)S.type=opts.type==='bid'?'auction':opts.type;
  filter='all';limit=40;saveSettings();
  if(window.showTab)showTab('mockdraft');
@@ -2306,7 +2306,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v57'))return;sessionStorage.setItem('fof-fantasy-v57','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=58',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v58'))return;sessionStorage.setItem('fof-fantasy-v58','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2444,7 +2444,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
   var BLURB={dynasty:'Own 12 fighters, start 4, bench 8. Waivers Monday to Friday, 3 spots a week, $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card. Best four under the cap wins.'};
   var OFFICIAL=[
-    {id:'official-budget',name:'FOF Budget League',format:'budget',size:12,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
+    {id:'official-budget',name:'FOF Budget League',format:'budget',size:null,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
   ];
   var LS='fof-fantasy-leagues-v1';
   var state={public:[],mine:[],counts:{},roles:{},members:{},device:false,loaded:false,commId:null};
@@ -2563,8 +2563,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   }
   function card(l,mine){
     var count=state.counts[l.id];
-    var spots=(count==null)?'Open spots':count+' / '+l.size+' teams';
-    var full=count!=null&&count>=l.size;
+    var spots=!l.size?'Unlimited teams, same fighters can be owned by everyone':((count==null)?'Open spots':count+' / '+l.size+' teams');
+    var full=!!l.size&&count!=null&&count>=l.size;
     var btn=mine?'<button class="bigbtn openbtn" type="button" data-openleague="'+esc(l.id)+'">'+(teamFor(l.id)?'Open league':'Create your team')+'</button><button class="bigbtn secondary" type="button" data-leave="'+esc(l.id)+'">Leave league</button>'
       :(full?'<button class="bigbtn secondary" type="button" disabled>League full</button>'
       :'<button class="bigbtn" type="button" data-join="'+esc(l.id)+'">Join league</button>');
@@ -2595,7 +2595,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
       var projTxt=(proj==null||isNaN(proj))?'Set starters':(Math.round(proj*100)/100).toFixed(2);
       var draftTxt=l.draft_at?fmtDate(l.draft_at):'See league';
       var count=state.counts[l.id];
-      var sizeTxt=(count!=null&&l.size)?count+' / '+l.size+' teams':(l.size?l.size+' team league':'');
+      var sizeTxt=(count!=null&&l.size)?count+' / '+l.size+' teams':(l.size?l.size+' team league':'Unlimited teams');
       return '<button type="button" class="teamcard" data-openleague="'+esc(l.id)+'" aria-label="Open '+esc(e.team.teamName)+' in '+esc(l.name)+'">'
         +'<span class="badge">'+esc(FORMATS[l.format]||'League')+'</span>'
         +(l.visibility?'<span class="badge grey">'+esc(l.visibility)+'</span>':'')
@@ -2687,6 +2687,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   /* Create league wizard: 3 steps, format cards, invite share */
   var wizStep=1,wizLeague=null;
   function wizEl(id){return document.getElementById(id);}
+  function wizUnlimited(){return wizEl('lgFormat').value==='budget'&&document.querySelector('input[name=lgVis]:checked').value==='public';}
+  function wizSizeNoteSync(){var un=wizUnlimited();document.querySelectorAll('[data-wsize]').forEach(function(x){x.disabled=un;});if(un)wizEl('wizSizeNote').textContent='Public budget is unlimited. Everyone can own the same fighters, so there is no team cap.';}
   function wizReview(){
     var name=wizEl('lgName').value.trim()||'Your league';
     var format=FORMATS[wizEl('lgFormat').value]||wizEl('lgFormat').value;
@@ -2698,7 +2700,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     wizEl('wizReview').innerHTML=
       '<div><span>League</span><b>'+esc(name)+'</b></div>'
       +'<div><span>Format</span><b>'+esc(format)+'</b></div>'
-      +'<div><span>Size</span><b>'+esc(size)+' teams</b></div>'
+      +'<div><span>Size</span><b>'+(wizUnlimited()?'Unlimited teams':esc(size)+' teams')+'</b></div>'
       +'<div><span>Draft</span><b>'+esc(draftTxt)+'</b></div>'
       +'<div><span>Who can join</span><b>'+(vis==='private'?'Private, invite code only':'Public, anyone')+'</b></div>'
       +'<div><span>Your team</span><b>'+esc(team)+'</b></div>';
@@ -2725,7 +2727,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   document.querySelectorAll('[data-wformat]').forEach(function(b){
     b.onclick=function(){
       wizEl('lgFormat').value=b.dataset.wformat;
-      document.querySelectorAll('[data-wformat]').forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('on',on);});
+      document.querySelectorAll('[data-wformat]').forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('on',on);});wizSizeNoteSync();
     };
   });
   document.querySelectorAll('[data-wsize]').forEach(function(b){
@@ -2746,6 +2748,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     var v=this.value;
     document.querySelectorAll('[data-wdraft]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.wdraft===v?'true':'false');});
   });
+  document.querySelectorAll('input[name=lgVis]').forEach(function(r){r.addEventListener('change',wizSizeNoteSync);});wizSizeNoteSync();
   ['lgName','lgTeamName'].forEach(function(id){wizEl(id).addEventListener('input',function(){if(wizStep===3)wizReview();});});
   document.querySelectorAll('[data-wnext]').forEach(function(b){
     b.onclick=function(){var to=parseInt(b.dataset.wnext,10);if(wizValid(wizStep))wizGo(to);};
@@ -2756,7 +2759,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   function wizInviteText(){
     if(!wizLeague)return '';
     var url=location.origin+location.pathname+'#leagues';
-    return 'Join '+wizLeague.name+' on FOF Fantasy. '+(FORMATS[wizLeague.format]||wizLeague.format)+', '+wizLeague.size+' teams, draft '+fmtDate(wizLeague.draft_at)+'. Tap Join a League and use code '+wizLeague.invite_code+'. '+url;
+    return 'Join '+wizLeague.name+' on FOF Fantasy. '+(FORMATS[wizLeague.format]||wizLeague.format)+', '+(wizLeague.size?wizLeague.size+' teams':'unlimited teams, own the same fighters as everyone')+', draft '+fmtDate(wizLeague.draft_at)+'. Tap Join a League and use code '+wizLeague.invite_code+'. '+url;
   }
   function wizCopyInvite(){
     var text=wizInviteText();if(!text)return;
@@ -2786,7 +2789,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     e.preventDefault();
     if(wizStep==='done')return;
     if(wizStep<3){if(wizValid(wizStep))wizGo(wizStep+1);return;}
-    if(needAccount())return;
     var name=document.getElementById('lgName').value.trim();
     var teamName=document.getElementById('lgTeamName').value.trim();
     if(teamName.length<2){setMsg('Name your team too. Your team is created with the league.','err');document.getElementById('lgTeamName').focus();return;}
@@ -2794,7 +2796,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     var draftVal=document.getElementById('lgDraft').value;
     if(!draftVal){setMsg('Pick a draft date and time.','err');return;}
     var league={id:'local-'+Date.now(),name:name,format:document.getElementById('lgFormat').value,
-      size:parseInt(document.getElementById('lgSize').value,10),
+      size:wizUnlimited()?null:parseInt(document.getElementById('lgSize').value,10),
       visibility:document.querySelector('input[name=lgVis]:checked').value,
       draft_at:new Date(draftVal+':00-06:00').toISOString(),
       owner_username:window.__ffUsername||'Fan',invite_code:genCode(),members:[{username:window.__ffUsername||'Fan',role:'commissioner'}]};
@@ -2805,7 +2807,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
       setMsg('League created. Invite code '+league.invite_code+'.','ok');load();wizShowInvite(league,note);
     }
     var client=window.__ffClient,user=window.__ffUser;
-    if(!client||state.device){deviceSave();return;}
+    if(!client||state.device||!user){deviceSave(user?undefined:'League created on this device. Sign in from Home to save it to your name and share the invite code with your crew.');return;}
     var row={name:league.name,format:league.format,size:league.size,visibility:league.visibility,draft_at:league.draft_at,owner_id:user.id,owner_username:league.owner_username,invite_code:league.invite_code};
     client.from('fantasy_leagues').insert(row).select('*').single().then(function(res){
       if(res.error){deviceSave('League created on this device because account saving could not be reached. Invite code '+league.invite_code+'. Try again when you are back online.');return;}
@@ -2850,7 +2852,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
       +'<div class="commsub"><h4>League</h4><p class="note">Name, format, size and who can join.</p><div class="commgrid">'
       +field('League name','cmName',inp('cmName',l.name,'text','maxlength="40" '+dis))
       +field('Format','cmFormat',sel('cmFormat',[['dynasty','Dynasty'],['redraft','Redraft'],['budget','Budget']],l.format).replace('<select','<select '+dis))
-      +field('League size, teams','cmSize',sel('cmSize',[[4,'4 teams'],[6,'6 teams'],[8,'8 teams'],[10,'10 teams'],[12,'12 teams'],[16,'16 teams']],l.size).replace('<select','<select '+dis))
+      +field('League size, teams','cmSize',sel('cmSize',[[4,'4 teams'],[6,'6 teams'],[8,'8 teams'],[10,'10 teams'],[12,'12 teams'],[16,'16 teams'],['','Unlimited (public budget)']],l.size==null?'':l.size).replace('<select','<select '+dis))
       +field('Visibility','cmVis',sel('cmVis',[['public','Public, listed for anyone'],['private','Private, invite code only']],l.visibility).replace('<select','<select '+dis))
       +'</div></div>'
       +'<div class="commsub"><h4>Draft</h4><p class="note">When you draft, how the order is set, and how long each pick gets.</p><div class="commgrid">'
@@ -2882,7 +2884,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
       +'<div class="commsub"><h4>Scoring</h4><p class="note">FOF standard scoring. Commissioners can tweak values for their league, the official game stays locked.</p><div class="scoreGrid">'
       +Object.keys(scoreLabels).map(function(k){return field(scoreLabels[k],'cmScore_'+k,inp('cmScore_'+k,st.scoring[k],'number','step="0.05" '+dis));}).join('')
       +'</div>'+(editable?'<button type="button" class="miniBtn" id="cmScoreReset">Reset to FOF standard</button>':'')+'</div>'
-      +'<div class="commsub"><h4>Members</h4><p class="note">'+ms.length+' of '+esc(l.size)+' spots filled. Draft order runs top to bottom.</p>'+memberHtml+'</div>'
+      +'<div class="commsub"><h4>Members</h4><p class="note">'+(l.size?ms.length+' of '+esc(l.size)+' spots filled. Draft order runs top to bottom.':'Unlimited teams. Everyone can own the same fighters.')+'</p>'+memberHtml+'</div>'
       +'<div class="commsub"><h4>Invite</h4><p class="note">Share the code or link. Private leagues only open with the code.</p>'
       +'<p class="meta">Invite code: <strong style="color:#35e065;font-size:1.2rem">'+esc(l.invite_code||'Not set')+'</strong></p>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="miniBtn green" id="cmCopyCode">Copy invite code</button>'
@@ -2898,7 +2900,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     var g=function(id){return document.getElementById(id);};
     var scoring={};['landed','absorbed','takedown','knockdown','knockedDown','control30','subAttempt','finish','round1Bonus','round2Bonus','decision']
       .forEach(function(k){scoring[k]=parseFloat(g('cmScore_'+k).value)||0;});
-    return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:parseInt(g('cmSize').value,10),
+    return {name:g('cmName').value.trim(),format:g('cmFormat').value,size:g('cmSize').value?parseInt(g('cmSize').value,10):null,
       visibility:g('cmVis').value,draft_at:new Date(g('cmDraft').value+':00-06:00').toISOString(),
       settings:{draftOrderMode:g('cmOrderMode').value,draftType:g('cmDraftType').value,pickClock:parseInt(g('cmClock').value,10),
       rosterSize:Math.max(4,Math.min(20,parseInt(g('cmRoster').value,10)||4)),tempSlot:false,waiverWindow:g('cmWaiverWindow').value,
@@ -2995,7 +2997,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
   }
   function findLeague(id){return state.public.concat(state.mine).filter(function(l){return String(l.id)===String(id);})[0];}
   function joinLeague(id,btn){
-    if(needAccount())return;
     var joinTeam=(document.getElementById('joinTeamName')||{}).value||'';
     joinTeam=joinTeam.trim();
     if(joinTeam.length<2){setMsg('Name your team first, up top in Join a League. Your team is created when you join.','err');setLgView('join');var jt=document.getElementById('joinTeamName');if(jt)jt.focus();return;}
@@ -3009,7 +3010,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
       btn.disabled=false;setMsg(note||('You are in. Welcome to '+l.name+'. Draft '+fmtDate(l.draft_at)+'.'),'ok');load();openLeague(l.id);
     }
     var client=window.__ffClient,user=window.__ffUser;
-    if(!client||state.device||l.official||String(l.id).indexOf('local-')===0){deviceJoin();return;}
+    if(!client||state.device||!user||l.official||String(l.id).indexOf('local-')===0){deviceJoin(user?undefined:'You are in on this device. Sign in from Home to save '+l.name+' to your name.');return;}
     client.from('fantasy_league_members').insert({league_id:l.id,user_id:user.id,username:window.__ffUsername||'Fan',role:'member'}).then(function(res){
       btn.disabled=false;
       if(res.error){if(res.error.code==='23505'){setMsg('You are already in '+l.name+'.','ok');load();}else deviceJoin('You are in on this device because account saving could not be reached. Welcome to '+l.name+'.');return;}
@@ -3029,7 +3030,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     }else{setMsg('You left the league.','ok');load();}
   }
   document.getElementById('joinCodeBtn').onclick=function(){
-    if(needAccount())return;
     var code=document.getElementById('lgCode').value.trim().toUpperCase();
     if(!code){setMsg('Enter an invite code first.','err');return;}
     var jt0=(document.getElementById('joinTeamName')||{}).value||'';
@@ -3038,7 +3038,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=57',{
     var hit=all.filter(function(l){return (l.invite_code||'').toUpperCase()===code;})[0];
     if(hit){joinLeague(hit.id,this);return;}
     var client=window.__ffClient;
-    if(!client||state.device){setMsg('No league found with that code. Check the code and try again.','err');return;}
+    if(!client||state.device||!window.__ffUser){setMsg('No league found with that code on this device. Sign in first if a friend sent you this code, then try again.','err');return;}
     var self=this;self.disabled=true;setMsg('Finding your league...');
     client.rpc('join_fantasy_league',{p_code:code,p_username:window.__ffUsername||'Fan'}).then(function(res){
       self.disabled=false;
@@ -4059,7 +4059,7 @@ function buildHist(){
 function loadHist(cb){
  if(histReady){if(cb)cb();return}
  if(window.FOF_HISTORY){buildHist();if(cb)cb();return}
- if(histLoading)return;histLoading=true;
+ if(histLoading){if(cb)setTimeout(function(){loadHist(cb)},250);return}histLoading=true;
  var sc=document.createElement('script');sc.src='history-data.js';
  sc.onload=function(){histLoading=false;buildHist();render();if(cb)cb()};
  sc.onerror=function(){histLoading=false;var n=$('dbNote');if(n)n.textContent='History could not load. Check your connection and reopen the Draft Board.'};
@@ -6250,32 +6250,45 @@ if(card&&!$('ffDynastyDraftBtn')){
  wrap.innerHTML='<button type="button" id="ffDynastyDraftBtn">Dynasty league draft, own 12</button>';
  var note=document.createElement('p');note.className='note';note.textContent='Dynasty leagues draft 12 fighters for the year, start 4, bench 8. Waivers open Monday to Friday, 3 spots a week, $1000 FAAB. This opens the dynasty draft room and saves your 12 to My Team when it finishes. Redraft and budget stay in the room above.';
  card.appendChild(wrap);card.appendChild(note);
+ function activeLeague(){try{var id=localStorage.getItem('fof-fantasy-active-league');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[]);return all.filter(function(l){return String(l.id)===String(id)})[0]||all[all.length-1]||null}catch(e){return null}}
+ window.__ffActiveLeague=activeLeague;
  $('ffDynastyDraftBtn').onclick=function(){
-  try{sessionStorage.setItem('fof-fantasy-dynasty-league-draft','1')}catch(e){}
-  if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock({format:'dynasty',type:'snake'});
+  try{sessionStorage.setItem('fof-fantasy-dynasty-league-draft','dynasty')}catch(e){}
+  var lg=activeLeague();
+  if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock({format:'dynasty',type:'snake',teams:lg&&lg.size?lg.size:6});
   var st=$('mdStart');if(st)setTimeout(function(){st.click()},120);
  };
+ var hqStart=$('hqStartDraft');
+ if(hqStart)hqStart.addEventListener('click',function(e){
+  var lg=activeLeague();
+  if(lg&&lg.format==='redraft'&&lg.size&&+lg.size!==6){
+   e.preventDefault();e.stopImmediatePropagation();
+   try{sessionStorage.setItem('fof-fantasy-dynasty-league-draft','redraft')}catch(err){}
+   if(window.__ffOpenSleeperMock)window.__ffOpenSleeperMock({format:'redraft',type:'snake',teams:+lg.size});
+   var st=$('mdStart');if(st)setTimeout(function(){st.click()},120);
+  }
+ },true);
 }
 function saveDynasty(){
- var flag=false;try{flag=sessionStorage.getItem('fof-fantasy-dynasty-league-draft')==='1'}catch(e){}
+ var flag='';try{flag=sessionStorage.getItem('fof-fantasy-dynasty-league-draft')||''}catch(e){} if(flag==='1')flag='dynasty';
  if(!flag)return;
  var status=$('mdStatus');if(!status||status.textContent.indexOf('Mock complete')<0)return;
  var cards=[].slice.call(document.querySelectorAll('#mdTeam .mdTeamCard'));
  var mine=cards.filter(function(c){return /You \(you\)/.test(c.textContent)})[0]||cards[0];
  if(!mine)return;
  var names=[].slice.call(mine.querySelectorAll('li')).map(function(li){return li.textContent.replace(/\s*\(\d+\)\s*$/,'').trim()}).filter(Boolean);
- if(names.length<12)return;
+ var need=flag==='dynasty'?12:4; if(names.length<need)return;
  try{sessionStorage.removeItem('fof-fantasy-dynasty-league-draft')}catch(e){}
  var dallas={};document.querySelectorAll('[data-pick]').forEach(function(b){dallas[b.dataset.name]=1});
  var S={};try{S=JSON.parse(localStorage.getItem('fof-fantasy-team-v1')||'{}')}catch(e){}
- S.roster=names.slice(0,12);
+ S.roster=names.slice(0,need);
  S.starters=names.filter(function(n){return dallas[n]}).slice(0,4);try{localStorage.setItem('fof-fantasy-active-format','dynasty')}catch(e){}
  S.captain=S.starters[0]||'';
- S.activity=S.activity||[];S.activity.unshift({t:'Dynasty league draft complete. Roster of 12: '+S.roster.join(', ')+'.',at:new Date().toISOString()});S.activity=S.activity.slice(0,30);
+ S.activity=S.activity||[];S.activity.unshift({t:(flag==='dynasty'?'Dynasty':'Redraft')+' league draft complete. Roster of '+need+': '+S.roster.join(', ')+'.',at:new Date().toISOString()});S.activity=S.activity.slice(0,30);
  try{localStorage.setItem('fof-fantasy-team-v1',JSON.stringify(S))}catch(e){}
  window.__ffDynastySaved=S.roster.slice();
  if(window.showTab)showTab('team');
- var msg=$('hqMsg');if(msg){msg.textContent='Dynasty draft complete. Your 12 are saved, start 4, bench 8.';msg.className='hqmsg ok'}
+ var msg=$('hqMsg');if(msg){msg.textContent=flag==='dynasty'?'Dynasty draft complete. Your 12 are saved, start 4, bench 8.':'Redraft draft complete. Your 4 are saved to My Team.';msg.className='hqmsg ok'}
 }
 setInterval(saveDynasty,600);
 window.__ffSaveDynasty=saveDynasty;
@@ -6305,7 +6318,7 @@ function leagueRows(){
     +'<span class="pts"><b>'+(starters?starters+' / 4':'-')+'</b><span>'+(starters?'starters set':'set your four')+'</span></span></button>';
   }).join('');
  }
- return [['FOF Budget League','Budget · public']].map(function(x){
+ return [['FOF Budget League','Budget · public · unlimited, own the same fighters as everyone']].map(function(x){
   return '<button type="button" class="ffLg" data-ffhome="join"><span class="badge">F</span><span class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><span class="pts"><b>Jan 16</b><span>Dallas</span></span></button>';
  }).join('');
 }
