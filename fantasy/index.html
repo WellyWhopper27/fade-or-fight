@@ -1161,7 +1161,7 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <input type="hidden" id="lgFormat" value="redraft">
 <div class="fmtcards" role="group" aria-label="League format">
 <button type="button" class="fmtcard on" data-wformat="redraft" aria-pressed="true"><span class="tick">&#10003;</span><b>Redraft</b><span>Fresh snake draft before every card. Lowest points last week drafts first.</span><em>Best first league</em></button>
-<button type="button" class="fmtcard" data-wformat="dynasty" aria-pressed="false"><span class="tick">&#10003;</span><b>Dynasty</b><span>Own 12 fighters, start 4, bench 8. Draft any date your crew picks. Waiver claims process Thursdays, 3 spots a week, $1000 FAAB. Monthly seasons.</span><em>Keep your fighters</em></button>
+<button type="button" class="fmtcard" data-wformat="dynasty" aria-pressed="false"><span class="tick">&#10003;</span><b>Dynasty</b><span>Own 12 fighters, monthly starts scale by league size. Draft any date your crew picks. Waiver claims process Thursdays, 3 spots a week, $1000 FAAB. Monthly seasons.</span><em>Keep your fighters</em></button>
 <button type="button" class="fmtcard" data-wformat="budget" aria-pressed="false"><span class="tick">&#10003;</span><b>Budget</b><span>Salary cap lineup every card. Pick 4 under $35,000, no head to head. Most fantasy points tops the leaderboard, 1st to 25th collect season points.</span><em>No draft, unlimited teams</em></button>
 </div>
 <div class="wiznav single"><button class="bigbtn" type="button" data-wnext="2">Continue</button></div>
@@ -1230,13 +1230,13 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 <section id="formats"><h2>Formats</h2><p class="note">Three ways to play FOF Fantasy. Same base scoring in all three, captain counts 1.5x. Redraft and dynasty also pay an underdog win bonus, budget does not. Tap a format title to expand how it works.</p>
 <div class="fmtgrid">
 <article class="fmtItem" data-format="dynasty">
-<button type="button" class="fmtHead" aria-expanded="false" aria-controls="fmtDynastyBody"><span class="fmtTitle"><b>Dynasty</b><small>Own 12 fighters, start 4, bench 8. Keep your team across cards.</small></span><span class="fmtHow">How it works</span><span class="fmtChev" aria-hidden="true">&#8250;</span></button>
+<button type="button" class="fmtHead" aria-expanded="false" aria-controls="fmtDynastyBody"><span class="fmtTitle"><b>Dynasty</b><small>Own 12 fighters, monthly starts scale by league size. Keep your team across cards.</small></span><span class="fmtHow">How it works</span><span class="fmtChev" aria-hidden="true">&#8250;</span></button>
 <div class="fmtBody" id="fmtDynastyBody" hidden>
 <p>The long game. You draft a roster once and keep those fighters card after card, month after month. Nobody else in your league can own your fighters, so building depth and spotting active fighters before your league mates is the whole game.</p>
 <ul>
-<li><b>Roster:</b> own 12, start 4 every card, bench 8. Starters fill 1 main card, 1 prelim, 1 early prelim and 1 flex slot, one fighter per fight. Name a captain, his points count 1.5x.</li>
+<li><b>Roster:</b> own 12, bench the rest. Monthly starts scale by league size: 4 to 6 teams get 20 starts a month, max 8 in one week. 7 to 8 teams get 18 a month, max 7 a week. 9 to 10 teams get 16 a month, max 6 a week. Spend them how you want, go heavy on a loaded week and light on a quiet one, but once your monthly starts are gone you cannot start anyone else that month. One fighter per fight. Name a captain, his points count 1.5x.</li>
 <li><b>League size:</b> 4 to 10 teams, capped at 10 so the waiver wire stays alive.</li> <li><b>Draft:</b> one snake draft to start, 12 rounds, on any date and time your commissioner sets. He can edit it anytime in commissioner settings. Draft order can be set by your league, run through the animated Royal Rumble, or set by the Loser Lottery, where the lowest scoring teams get the best odds at pick 1.</li>
-<li><b>Every card:</b> only your 4 starters score, so check who is actually fighting. Fighters do not fight every week, sometimes not for months, so a quiet month can leave you short. Depth wins, active fighters are gold.</li>
+<li><b>Every card:</b> only your starters score, up to your weekly max and your monthly starts left, so check who is actually fighting. Fighters do not fight every week, sometimes not for months, so a quiet month can leave you short. Depth wins, active fighters are gold.</li>
 <li><b>Waivers:</b> claims go in Monday to Friday and process every Thursday, 3 spots a week. When fight week starts those 3 spots open as free temp spots, roster 12+3 up to 15, no drop needed for a fighter fighting this week. After the card you must drop back to 12, your choice who, so a hidden gem can stay if you drop someone else. Bid FAAB from your $1000 monthly budget. Stash pickups to keep in general still need a drop to make room on your 12. Plan on about 10 to 12 pickups a month if you bid around $83 to $100.</li>
 <li><b>Trades:</b> swap fighters with league mates any time through the trade centre.</li>
 <li><b>Underdog bonus:</b> if your starter wins as the betting underdog, he earns +3 extra points. Underdog is decided by the betting odds at lineup lock. Future cards only, starting Dallas Jan 16, 2027. Past fight history is not recalculated.</li>
@@ -1334,8 +1334,8 @@ body.ff-mock-live .mdMyPicks{flex:0 0 auto;margin:0}
 </div>
 
 <div class="hqpanel" id="hq-roster">
-<div class="hqcard"><h3>Starters</h3><p class="note">Every format starts 4: 1 main card, 1 prelim, 1 early prelim, 1 flex. Captain scores 1.5x. Tap a bench fighter to start him, tap a starter to bench him.</p><div id="hqStarters"></div></div>
-<div class="hqcard"><h3>Bench</h3><p class="note">Dynasty rosters carry 12, start 4, bench 8. Redraft and Budget roster 4 and churn the waiver wire.</p><div id="hqBench"></div></div>
+<div class="hqcard"><h3>Starters</h3><p class="note" id="hqStartsNote">Redraft and Budget start 4: 1 main card, 1 prelim, 1 early prelim, 1 flex. Dynasty uses monthly starts that scale by league size. Captain scores 1.5x. Tap a bench fighter to start him, tap a starter to bench him.</p><div id="hqStarters"></div></div>
+<div class="hqcard"><h3>Bench</h3><p class="note">Dynasty rosters carry 12 and spend monthly starts that scale by league size. Redraft and Budget roster 4 and churn the waiver wire.</p><div id="hqBench"></div></div>
 <div class="hqcard"><h3>Waiver spots, claims process Thursdays</h3><p class="note">Dynasty gets 3 waiver spots a week, open Monday to Friday. When fight week starts those 3 spots open as free temp spots: roster goes 12+3, up to 15, no drop needed for a fighter fighting this week. After the card you must drop back to 12, your choice who, so keep a hidden gem and drop someone else. Stash pickups to keep in general still need a drop. Bids come out of your $1000 monthly FAAB.</p><div id="hqTemp"></div></div>
 <div class="hqgrid">
 <div class="hqcard"><h3>Team settings</h3>
@@ -2770,7 +2770,7 @@ setInterval(function(){
 <p class="note">League accounts are live. Chat and activity in this preview save on this device. Activity from drafts, waivers and trades shows in My Team, Alerts.</p>
 <h3>FAQ</h3>
 <details class="faq"><summary>How do I start?</summary><p>Create your free account, same login as the main Fade or Fight site. Join a public league or create a Fight League and send friends the invite code.</p></details>
-<details class="faq"><summary>What is my roster?</summary><p>Redraft and Budget start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 12, starts 4 and benches 8.</p></details>
+<details class="faq"><summary>What is my roster?</summary><p>Redraft and Budget start 4 every card: 1 main card, 1 prelim, 1 early prelim, 1 flex from anywhere. Dynasty owns 12. Monthly starts scale by league size: 4 to 6 teams get 20 starts a month, max 8 in one week. 7 to 8 teams get 18 a month, max 7 a week. 9 to 10 teams get 16 a month, max 6 a week. Spend them how you want, go heavy on a loaded week and light on a quiet one, but once your monthly starts are gone you cannot start anyone else that month.</p></details>
 <details class="faq"><summary>When do lineups lock?</summary><p>Salary cap locks 1 hour before prelims. Dallas locks Jan 16, 3:00 PM Edmonton. Draft leagues lock at their draft time set by the commissioner.</p></details>
 <details class="faq"><summary>Can a losing fighter score well?</summary><p>Yes. Strikes, takedowns, control and knockdowns score even in a loss. That is the whole point, performance beats just picking winners.</p></details>
 <details class="faq"><summary>How do waivers work?</summary><p>Dynasty waiver claims go in Monday to Friday and process every Thursday, 3 spots a week. When fight week starts those 3 spots open as free temp spots, roster 12+3 up to 15, no drop needed for a fighter fighting this week. After the card you must drop back to 12, your choice who, so keep a hidden gem and drop someone else. Bid FAAB from your $1000 monthly budget. Stash pickups still need a drop to make room on your 12. That is about 10 to 12 pickups a month if you average $83 to $100 a bid, and the app prices a suggested bid off each fighter's projection. FAAB bids decide contested fighters. The wire closes Saturday and Sunday, reopens Monday, and claims process Thursday.</p></details>
@@ -2847,7 +2847,7 @@ if(!matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('fof
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block'});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;box.style.display='none'}else installText.scrollIntoView()};
 installDismiss.onclick=()=>{localStorage.setItem('fof-fantasy-install-dismissed','1');box.style.display='none'};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=81',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v81'))return;sessionStorage.setItem('fof-fantasy-v81','1');}catch(e){}location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=82',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});var __ffReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(__ffReloaded)return;__ffReloaded=true;try{if(sessionStorage.getItem('fof-fantasy-v82'))return;sessionStorage.setItem('fof-fantasy-v82','1');}catch(e){}location.reload();});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -2983,7 +2983,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=81',{
 <script>
 (function(){
   var FORMATS={dynasty:'Dynasty',redraft:'Redraft',budget:'Budget'};
-  var BLURB={dynasty:'Own 12 fighters, start 4, bench 8. Waiver claims process Thursdays, 3 spots a week, fight week temp spots take you to 15, drop back to 12 after the card. $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card, no head to head. Most fantasy points tops the leaderboard. 1st to 25th collect season points, 1st gets 100 down to 25th gets 2. Unlimited teams, same fighters can be owned by everyone.'};
+  var BLURB={dynasty:'Own 12 fighters. Monthly starts scale by league size: 4 to 6 teams 20 a month max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6. Waiver claims process Thursdays, 3 spots a week, fight week temp spots take you to 15, drop back to 12 after the card. $1000 FAAB a month. Monthly scoring seasons.',redraft:'Fresh snake draft before every card. Lowest points last week drafts first.',budget:'Salary cap lineup every card, no head to head. Most fantasy points tops the leaderboard. 1st to 25th collect season points, 1st gets 100 down to 25th gets 2. Unlimited teams, same fighters can be owned by everyone.'};
   var OFFICIAL=[
     {id:'official-budget',name:'FOF Budget League',format:'budget',size:null,visibility:'public',draft_at:'2027-01-16T01:00:00Z',owner_username:'Fade or Fight',official:true}
   ];
@@ -3261,7 +3261,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=81',{
   function wizEl(id){return document.getElementById(id);}
   function wizUnlimited(){return wizEl('lgFormat').value==='budget'&&document.querySelector('input[name=lgVis]:checked').value==='public';}
   function wizCap(){var f=wizEl('lgFormat').value;return f==='dynasty'?10:(f==='redraft'?6:Infinity);}
-  function wizSizeNoteSync(){var un=wizUnlimited(),cap=wizCap();document.querySelectorAll('[data-wsize]').forEach(function(x){x.disabled=un||+x.dataset.wsize>cap;});if(un){wizEl('wizSizeNote').textContent='Public budget is unlimited. Everyone can own the same fighters, so there is no team cap.';return;}if(+wizEl('lgSize').value>cap){wizEl('lgSize').value=cap;document.querySelectorAll('[data-wsize]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.wsize===cap?'true':'false');});}wizEl('wizSizeNote').textContent=cap===10?'Dynasty caps at 10 teams. Own 12, start 4, bench 8, 3 waiver spots a week.':(cap===6?'Redraft caps at 6 teams. The Dallas card has 26 fighters, so every roster fills from the card.':wizEl('lgSize').value+' teams.');}
+  function wizSizeNoteSync(){var un=wizUnlimited(),cap=wizCap();document.querySelectorAll('[data-wsize]').forEach(function(x){x.disabled=un||+x.dataset.wsize>cap;});if(un){wizEl('wizSizeNote').textContent='Public budget is unlimited. Everyone can own the same fighters, so there is no team cap.';return;}if(+wizEl('lgSize').value>cap){wizEl('lgSize').value=cap;document.querySelectorAll('[data-wsize]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.wsize===cap?'true':'false');});}wizEl('wizSizeNote').textContent=cap===10?'Dynasty caps at 10 teams. Own 12, 3 waiver spots a week. Monthly starts scale by size: 4 to 6 teams 20 a month max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6.':(cap===6?'Redraft caps at 6 teams. The Dallas card has 26 fighters, so every roster fills from the card.':wizEl('lgSize').value+' teams.');}
   function wizReview(){
     var name=wizEl('lgName').value.trim()||'Your league';
     var format=FORMATS[wizEl('lgFormat').value]||wizEl('lgFormat').value;
@@ -4020,7 +4020,7 @@ function $(id){return document.getElementById(id);}
 function fmt(n){return (Math.round(n*100)/100).toFixed(2);}
 function pv(f){return f&&f.proj!=null?f.proj:7.5;}
 function byName(n){return POOL.filter(function(f){return f.name===n;})[0];}
-function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',tempSlots:[],tempCard:'',waiversUsed:0,waiversWeek:'',faab:1000,faabMonth:'',claims:[],trades:[{id:'seed1',dir:'in',partner:"Team 1",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
+function def(){return{teamName:'My Team',roster:[],starters:[],captain:'',tempSlot:'',tempSlots:[],tempCard:'',waiversUsed:0,waiversWeek:'',startsLog:{},faab:1000,faabMonth:'',claims:[],trades:[{id:'seed1',dir:'in',partner:"Team 1",give:'',get:'',note:'Open to a prelim swap before Dallas. Send me an offer.',status:'open'}],activity:[],settings:{draft:true,waiver:true,trade:true,lock:true,results:true,email:'weekly'},draft:null,cpuRosters:{}};}
 var S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
 /* FAAB is $1000 a month now: migrate the old untouched $100 budget, reset each new month */
 (function(){var m=new Date().toISOString().slice(0,7);if(S.faab===100&&!(S.claims||[]).length)S.faab=1000;if(S.faabMonth&&S.faabMonth!==m)S.faab=1000;S.faabMonth=m;S.tempSlots=Array.isArray(S.tempSlots)?S.tempSlots:[];if(S.tempSlot){if(S.roster.indexOf(S.tempSlot)<0)S.roster.push(S.tempSlot);if(S.roster.length>12&&S.tempSlots.indexOf(S.tempSlot)<0)S.tempSlots.push(S.tempSlot);S.tempSlot='';}})();
@@ -4032,7 +4032,14 @@ S.settings=Object.assign(def().settings,S.settings||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function hqFormat(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';if(/^official-/.test(id))return id.replace('official-','');var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];if(f&&f.format)return String(f.format).toLowerCase();var hint=localStorage.getItem('fof-fantasy-active-format');if(hint)return hint;}catch(e){}var meta=($('ovLeagueMeta')||{}).textContent||'';return /dynasty/i.test(meta)?'dynasty':/budget/i.test(meta)?'budget':'redraft';}
 function isDynasty(){return hqFormat()==='dynasty';}
-function maxStarters(){return 4;}
+function leagueSize(){try{var id=localStorage.getItem('fof-fantasy-active-league')||'';var g=JSON.parse(localStorage.getItem('fof-fantasy-leagues-v1')||'{}');var all=[].concat(g.created||[],g.joined||[],g.mine||[],Array.isArray(g)?g:[]);var f=all.filter(function(l){return String(l.id)===String(id)})[0];var n=f?parseInt(f.size,10):NaN;if(n>=4&&n<=10)return n;var cs=JSON.parse(localStorage.getItem('fof-commissioner-settings-v1')||'{}');n=parseInt((cs[id]||{}).leagueSize,10);if(n>=4&&n<=10)return n;}catch(e){}return 6;}
+function startsScale(size){size=size||leagueSize();if(size<=6)return{month:20,week:8};if(size<=8)return{month:18,week:7};return{month:16,week:6};}
+function maxStarters(){return isDynasty()?startsScale().week:4;}
+function startsCardKey(){return nextCard()||'2027-01-16';}
+function monthStartsUsed(excludeCurrent){var card=startsCardKey(),month=card.slice(0,7),log=(S.startsLog||{})[month]||{},total=0;Object.keys(log).forEach(function(c){if(excludeCurrent&&c===card)return;total+=+log[c]||0;});return total;}
+function monthStartsLeft(){return Math.max(0,startsScale().month-monthStartsUsed(false));}
+function syncStartsLog(){if(!isDynasty())return;var card=startsCardKey(),month=card.slice(0,7);S.startsLog=S.startsLog||{};S.startsLog[month]=S.startsLog[month]||{};S.startsLog[month][card]=S.starters.length;}
+window.FOF_STARTS_SCALE={scale:startsScale,size:leagueSize,used:function(){return monthStartsUsed(false);},left:monthStartsLeft};
 function edmontonDay(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',weekday:'short'}).format(new Date());}catch(e){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];}}
 function waiverWindowOpen(){return ['Mon','Tue','Wed','Thu','Fri'].indexOf(edmontonDay())>-1;}
 var WAIVER_DAYS={monday:'Mon',tuesday:'Tue',wednesday:'Wed',thursday:'Thu',friday:'Fri'};
@@ -4073,7 +4080,10 @@ function slotOf(name){
 function starterProj(){return S.starters.map(byName).filter(Boolean).reduce(function(t,f){return t+pv(f)*(S.captain===f.name?1.5:1);},0);}
 window.__ffStarterProj=function(){return S.starters.length?starterProj():null;};
 function fixStarters(){
-  S.starters=S.starters.filter(function(n){return S.roster.indexOf(n)>=0;}).slice(0,maxStarters());
+  var cap=maxStarters();
+  if(isDynasty())cap=Math.min(cap,Math.max(0,startsScale().month-monthStartsUsed(true)));
+  S.starters=S.starters.filter(function(n){return S.roster.indexOf(n)>=0;}).slice(0,cap);
+  syncStartsLog();
   if(S.captain&&S.starters.indexOf(S.captain)<0)S.captain=S.starters[0]||'';
 }
 function fighterRow(name,starter){
@@ -4093,6 +4103,7 @@ function render(){
   $('hqProj').textContent=fmt(starterProj());
   $('hqWaivers').textContent=Math.max(0,3-S.waiversUsed);var __wl=$('hqWaivers').nextElementSibling;if(__wl)__wl.textContent=isDynasty()?'Waiver spots, process '+waiverProcessLabel().slice(0,3):'Waivers left';var __pb=$('hqProcess');if(__pb){__pb.textContent=isDynasty()?(waiverProcessToday()?'Process claims now ('+waiverProcessLabel().slice(0,-1)+' run)':'Claims process '+waiverProcessLabel()):'Process claims now';__pb.disabled=isDynasty()&&!waiverProcessToday();}
   $('hqFaab').textContent='$'+S.faab;
+  var __sn=$('hqStartsNote');if(__sn){if(isDynasty()){var __sc=startsScale(),__used=monthStartsUsed(false);__sn.innerHTML='<b>Monthly starts: '+__used+' of '+__sc.month+' used, '+Math.max(0,__sc.month-__used)+' left this month.</b> '+leagueSize()+' team league, max '+__sc.week+' starters in one week, '+S.starters.length+' starting this card. Scale: 4 to 6 teams 20 a month max 8 a week, 7 to 8 teams 18 max 7, 9 to 10 teams 16 max 6. Captain scores 1.5x.';}else __sn.textContent='Start 4: 1 main card, 1 prelim, 1 early prelim, 1 flex. Captain scores 1.5x. Tap a bench fighter to start him, tap a starter to bench him.';}
   $('hqStarters').innerHTML=S.starters.length?S.starters.map(function(n){return fighterRow(n,true);}).join(''):'<p class="note">No starters yet. Import your salary lineup, add free agents, or run the draft room.</p>';
   var bench=S.roster.filter(function(n){return S.starters.indexOf(n)<0;});
   $('hqBench').innerHTML=bench.length?bench.map(function(n){return fighterRow(n,false);}).join(''):'<p class="note">Bench is empty. Dynasty bench holds 8.</p>';
@@ -4199,8 +4210,8 @@ function renderMatchup(){
   var __bw2=$('hqWinBar');if(__bw2&&__bw2.parentNode)__bw2.parentNode.style.display='';
   var maxS=maxStarters();
   var opp=((S.cpuRosters||{})[oppName]||[]).slice(0,maxS);
-  if(opp.length<maxS)opp=["Steve Garcia","MarQuel Mederos","Sam Hughes","Ignacio Bahamondes","Ryan Spann"].slice(0,maxS);
-  var slots=maxS>=5?['Main card','Prelim','Early prelim','Flex','Flex']:['Main card','Prelim','Early prelim','Flex'];
+  if(opp.length<maxS)opp=["Steve Garcia","MarQuel Mederos","Sam Hughes","Ignacio Bahamondes","Ryan Spann","Kennedy Nzechukwu","Gilbert Urbina","Alden Coria"].slice(0,maxS);
+  var slots=['Main card','Prelim','Early prelim'];while(slots.length<maxS)slots.push('Flex');slots=slots.slice(0,maxS);
   var usedMine={},mine=slots.map(function(sl){var hit=S.starters.filter(function(n){return !usedMine[n]&&slotOf(n)===sl;})[0]||'';if(hit)usedMine[hit]=1;return hit;});
   mine=mine.map(function(n){if(n)return n;var extra=S.starters.filter(function(x){return !usedMine[x];})[0]||'';if(extra)usedMine[extra]=1;return extra;});
   var myTot=0,opTot=0;
@@ -4471,7 +4482,8 @@ document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-hqact]'):null;if(!b)return;
   var name=b.dataset.name,actn=b.dataset.hqact;
   if(actn==='start'){
-    if(S.starters.length>=maxStarters()){msg('Starters are full at '+maxStarters()+'. Bench someone first.','err');return;}
+    if(isDynasty()&&monthStartsLeft()<=0){msg('Monthly starts are gone: '+startsScale().month+' used this month in a '+leagueSize()+' team league. No more starters until next month.','err');return;}
+    if(S.starters.length>=maxStarters()){msg(isDynasty()?'Weekly max hit: '+maxStarters()+' starters this week in a '+leagueSize()+' team league ('+startsScale().month+' starts a month). Bench someone first.':'Starters are full at '+maxStarters()+'. Bench someone first.','err');return;}
     if(S.starters.indexOf(name)<0)S.starters.push(name);act(name+' moved into the starters.');msg(name+' is starting.','ok');
   }else if(actn==='bench'){
     S.starters=S.starters.filter(function(n){return n!==name;});act(name+' moved to the bench.');msg(name+' benched.','ok');
@@ -7181,7 +7193,7 @@ function ensureSetup(){var team=$('team');if(!team||$('ff20Setup'))return;var d=
 }
 function renderSetup(){ensureSetup();var l=activeLeague(),f=format();var sb=$('ff20SetupBudget');if(sb)sb.classList.toggle('ff20Hide',f!=='budget');$('ff20SetupTitle').textContent=(l.name||'Your league')+' setup';
  var rules={redraft:['Redraft','Draft 4 every card. Start main, prelim, early and flex.','Waivers: Dallas prelim and early prelim pool, 3 pickups a card, $1000 FAAB a month.'],
- dynasty:['Dynasty','Own 12, start 4, bench 8.','Waivers Monday to Friday, 3 spots a week. Fight week temp spots take the roster to 15 with no drop needed, drop back to 12 after the card, your choice who. Bid $1000 FAAB a month.'],
+ dynasty:['Dynasty','Own 12. Monthly starts scale by league size: 4 to 6 teams 20 a month, max 8 a week. 7 to 8 teams 18, max 7. 9 to 10 teams 16, max 6.','Waivers Monday to Friday, 3 spots a week. Fight week temp spots take the roster to 15 with no drop needed, drop back to 12 after the card, your choice who. Bid $1000 FAAB a month.'],
  budget:['Budget','Build 4 under the $35,000 salary cap. No matchup, most fantasy points tops the leaderboard.','Waivers: salary cap swaps only, stay under $35,000.']}[f]||[];
  $('ff20SetupGrid').innerHTML=[['Format',rules[0]||f],['Roster',rules[1]||'Start 4 every card.'],['Waiver wire',rules[2]||'3 pickups a card.'],['Leaderboard',f==='budget'?'No draft, no matchup. Unlimited teams, everyone can own the same fighters. 1st to 25th each card collect season points: 1st 100, 2nd 90, 3rd 80, down to 25th 2. Most season points wins.':'Lowest points first, loser lottery, Royal Rumble, random or commissioner set.'],['Scoring',f==='budget'?'Locked FOF scoring. Captain 1.5x. No underdog bonus in budget, cheap salaries are the reward.':'Locked FOF scoring. Captain 1.5x. Underdog win +3, decided by betting odds at lineup lock.'],['Invite','Share the code from league settings. Friends join, name a team, done.']].map(function(x){return '<div class="ff20SetupItem"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
 }
