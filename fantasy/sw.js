@@ -1,10 +1,10 @@
-/* FOF Fantasy service worker v131.
+/* FOF Fantasy service worker v132.
    Navigation is network-first and never modifies the navigate request:
    fetch(request,{cache:'no-store'}) on a navigate request throws in Safari,
    which made the old worker fall back to stale cached HTML forever
    (installed app stuck black on an old build). Fetch by URL string instead.
    Cache is offline fallback only, never the source of truth for HTML. */
-const C='fade-or-fight-fantasy-v131';
+const C='fade-or-fight-fantasy-v132';
 const ASSETS=['./manifest-v3.webmanifest','./icon-192-v3.svg','./icon-512-v3.svg','./history-data.js','./fighter-data.js'];
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('install',e=>{
