@@ -1316,6 +1316,40 @@ body:not(.show-account) .auth-wrap{display:none}
   /* Preview sharpness v5: retina Dallas graphics, no CSS upscale blur */
   .pv-card img,.lb-media img,.dallas-hero-banner{image-rendering:auto}
   .pv-card img[data-hires]{background:#060b06}
+
+  /* ===== Fit v6 Dec 18: safe-area header, compact mobile header, solid
+     bottom nav, preview grid fit. Daniel screenshots: header under iPhone
+     status bar in installed app, old link row clutter, countdown text
+     showing through bottom nav, preview card cropped at top / one giant
+     card per screen at 390px. ===== */
+  .topbar{padding-top:env(safe-area-inset-top,0px)}
+  .panel,.auth-wrap{scroll-margin-top:16px}
+  .pv-card{clip-path:none;border-radius:14px}
+  .pv-card button.pv-img{padding:0}
+  .pv-card img{clip-path:none;border-radius:14px 14px 0 0;object-fit:contain;background:#060b06}
+  .account-links{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
+  .account-links a,.account-links button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #2a3a2a;border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer}
+  .account-links [hidden]{display:none!important}
+  @media(max-width:860px){
+    .topbar-inner{flex-wrap:nowrap;gap:10px;padding-top:10px;padding-bottom:10px}
+    .brand{flex:1 1 auto;min-width:0;gap:10px}
+    .brand-logo{width:48px;height:48px;flex-basis:48px}
+    .brand-name{font-size:23px;white-space:nowrap}
+    .brand-sub{display:none}
+    .top-links{display:flex;flex:0 0 auto;width:auto}
+    .top-links>a{display:none!important}
+    .top-links .top-account{grid-column:auto;min-height:36px;padding:6px 12px;border-radius:999px;clip-path:none;border:1px solid #2a3a2a;background:rgba(46,224,111,.12);font-size:12.5px;white-space:nowrap}
+    .top-account .top-settings,.top-account #topSignOut{display:none!important}
+    .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+    .panel{padding-top:18px}
+    .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .pv-body{padding:10px 11px 12px}
+    .pv-fight{font-size:16px}
+    .pv-note{font-size:12.5px}
+    body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+    .bottom-nav{background:#070a07;box-shadow:0 -10px 28px rgba(0,0,0,.65)}
+  }
+  @media(min-width:641px) and (max-width:860px){.pv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1334,7 +1368,7 @@ body:not(.show-account) .auth-wrap{display:none}
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
       <a href="#fan-account" id="topSignUp">Sign Up</a>
-      <span class="top-account" id="topAccount" hidden><span class="top-who">Signed in as <strong id="topUsername">Fan</strong></span><span class="top-vip" id="topVip" hidden>VIP</span><button type="button" class="top-settings" id="topSettings" aria-label="Settings, edit profile" title="Settings">&#9881;</button><button type="button" id="topSignOut">Sign Out</button></span>
+      <span class="top-account" id="topAccount" hidden><span class="top-who">Welcome, <strong id="topUsername">Fan</strong></span><span class="top-vip" id="topVip" hidden>VIP</span><button type="button" class="top-settings" id="topSettings" aria-label="Settings, edit profile" title="Settings">&#9881;</button><button type="button" id="topSignOut">Sign Out</button></span>
       <a href="#controlroom" id="topControl" data-goto="controlroom" class="primary" hidden>Control Room</a>
     </nav>
   </div>
@@ -1443,6 +1477,12 @@ body:not(.show-account) .auth-wrap{display:none}
           <button type="button" class="auth-btn secondary" id="signOutBtn">Sign Out</button>
         </div>
       </div>
+    </div>
+    <div class="account-links" aria-label="Account links">
+      <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Join Discord</a>
+      <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
+      <button type="button" id="acctControl" hidden>Control Room</button>
+      <button type="button" id="acctSignOut" hidden>Sign Out</button>
     </div>
   </section>
 
@@ -7025,7 +7065,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v5 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v6 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
@@ -7072,6 +7112,20 @@ document.getElementById('install-app-close').onclick=function(){box.hidden=true;
     imgs.forEach(function(img){io.observe(img);});
   } else if('requestIdleCallback' in window){ requestIdleCallback(load,{timeout:2500}); }
   else { setTimeout(load,1200); }
+})();
+</script>
+<script>
+/* Fit v6: Account link row proxies header actions, visibility synced */
+(function(){
+  var ac=document.getElementById('acctControl'), as=document.getElementById('acctSignOut');
+  var tc=document.getElementById('topControl'), ta=document.getElementById('topAccount');
+  if(ac&&tc) ac.addEventListener('click',function(){ tc.click(); });
+  if(as) as.addEventListener('click',function(){ var b=document.getElementById('topSignOut'); if(b) b.click(); });
+  function sync(){ if(ac&&tc) ac.hidden=tc.hidden; if(as&&ta) as.hidden=ta.hidden; }
+  sync();
+  if('MutationObserver' in window){ var mo=new MutationObserver(sync);
+    if(tc) mo.observe(tc,{attributes:true,attributeFilter:['hidden']});
+    if(ta) mo.observe(ta,{attributes:true,attributeFilter:['hidden']}); }
 })();
 </script>
 </body>
