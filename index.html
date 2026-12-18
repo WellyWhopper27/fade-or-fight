@@ -3786,7 +3786,35 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var FIGHTER_STATS = [{"a": ["5'11\"", "71\"", "Orthodox", "13:14", "23.25", "46%", "18.90", "52%", "0.24", "29%", "59%", "0.20"], "b": ["6'0\"", "75\"", "Southpaw", "5:58", "27.30", "48%", "11.10", "59%", "0.26", "40%", "89%", "0.13"], "fa": "WLLWW", "fb": "LWWWW", "debutB": false}, {"a": ["6'1\"", "74\"", "Southpaw", "11:08", "35.95", "49%", "27.20", "57%", "0.17", "50%", "64%", "0.03"], "b": ["5'10\"", "73\"", "Southpaw", "15:00", "31.35", "58%", "9.00", "74%", "1.00", "100%", "N/A", "0.00"], "fa": "LWWWL", "fb": "WWLNW", "debutB": false}, {"a": ["5'11\"", "75\"", "Southpaw", "9:17", "25.10", "50%", "27.50", "57%", "0.18", "45%", "88%", "0.03"], "b": ["5'10\"", "75\"", "Orthodox", "13:00", "27.60", "50%", "28.75", "54%", "0.00", "0%", "65%", "0.00"], "fa": "LLWLL", "fb": "LWLLW", "debutB": false}, {"a": ["6'3\"", "80\"", "Orthodox", "9:41", "28.90", "62%", "17.55", "57%", "0.00", "0%", "76%", "0.03"], "b": ["6'3\"", "75\"", "Orthodox", "11:11", "29.50", "46%", "19.65", "56%", "0.00", "0%", "69%", "0.20"], "fa": "WLLWW", "fb": "WLLWW", "debutB": false}, {"a": ["6'5\"", "79\"", "Orthodox", "5:33", "15.30", "39%", "20.80", "41%", "0.38", "33%", "51%", "0.57"], "b": ["6'3\"", "76\"", "Orthodox", "5:01", "9.00", "69%", "9.75", "35%", "1.50", "40%", "33%", "0.00"], "fa": "LWWLW", "fb": "LWLLW", "debutB": false}, {"a": ["6'5\"", "83\"", "Southpaw", "8:25", "24.70", "47%", "22.75", "51%", "0.16", "45%", "80%", "0.07"], "b": ["6'0\"", "78\"", "Orthodox", "2:13", "18.05", "38%", "78.95", "34%", "0.00", "0%", "100%", "0.00"], "fa": "LDLWW", "fb": "LLWWW", "debutB": false}, {"a": ["6'3\"", "75\"", "Orthodox", "4:24", "33.40", "58%", "23.60", "48%", "0.91", "44%", "0%", "0.23"], "b": ["6'2\"", "77\"", "Orthodox", "5:55", "5.75", "55%", "11.85", "33%", "0.34", "67%", "52%", "0.85"], "fa": "WLLWL", "fb": "WWLLL", "debutB": false}, {"a": ["5'8\"", "67\"", "Orthodox", "11:00", "19.20", "41%", "12.50", "68%", "0.68", "55%", "53%", "0.45"], "b": ["5'5\"", "66\"", "Orthodox", "15:00", "3.35", "31%", "9.35", "43%", "0.00", "0%", "63%", "0.33"], "fa": "LWWWW", "fb": "LNWWW", "debutB": false}, {"a": ["5'9\"", "74\"", "Orthodox", "10:00", "24.75", "41%", "17.90", "57%", "0.36", "33%", "58%", "0.17"], "b": ["5'10\"", "69.5\"", "Orthodox", "11:53", "29.70", "60%", "26.05", "52%", "0.07", "6%", "81%", "0.00"], "fa": "WLLWW", "fb": "WDWWW", "debutB": false}, {"a": ["5'10\"", "68\"", "Orthodox", "15:00", "51.50", "60%", "14.65", "62%", "0.67", "50%", "86%", "0.00"], "b": ["5'8\"", "68.5\"", "Switch", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"], "fa": "WWWWW", "fb": "WWWWW", "debutB": true}, {"a": ["5'7\"", "68\"", "Orthodox", "15:00", "27.35", "44%", "28.65", "36%", "0.00", "N/A", "77%", "0.00"], "b": ["5'7\"", "69\"", "Orthodox", "6:11", "7.45", "53%", "22.80", "38%", "0.65", "16%", "67%", "0.32"], "fa": "LWWWW", "fb": "LWLLW", "debutB": false}, {"a": ["6'5\"", "78\"", "Orthodox", "9:46", "39.40", "53%", "26.25", "48%", "0.00", "0%", "100%", "0.13"], "b": ["6'3\"", "75.5\"", "Orthodox", "9:43", "29.35", "47%", "30.90", "38%", "0.00", "0%", "100%", "0.00"], "fa": "WLWWW", "fb": "WWWWL", "debutB": false}, {"a": ["5'5\"", "64\"", "Orthodox", "13:24", "22.05", "48%", "23.45", "58%", "0.37", "29%", "63%", "0.06"], "b": ["5'3\"", "64\"", "Orthodox", "13:14", "27.70", "43%", "28.85", "57%", "0.12", "23%", "75%", "0.06"], "fa": "LWWWL", "fb": "LLLWW", "debutB": false}];
     var STAT_LABELS = ['Height','Reach','Stance','Avg Fight Time','Sig Strikes Landed / Round','Striking Accuracy','Sig Strikes Absorbed / Round','Striking Defense','Takedowns / Round','Takedown Accuracy','Takedown Defense','Submissions / Round'];
     var methods = ['KO','DEC','SUB'];
+    var DRAFT_KEY = 'fof-dallas-sheet-draft-v1';
     var picks = fights.map(function(){ return {winner:null, method:null, round:null}; });
+    var draftDirty = false;
+    function validPick(p, f){
+      if(!p) return {winner:null, method:null, round:null};
+      var w = (p.winner === f.a || p.winner === f.b) ? p.winner : null;
+      var m = methods.indexOf(p.method) !== -1 ? p.method : null;
+      var r = (m && m !== 'DEC' && p.round >= 1 && p.round <= f.rounds) ? Number(p.round) : null;
+      return {winner:w, method:m, round:r};
+    }
+    function saveDraft(){
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(picks)); } catch(e) {}
+    }
+    try {
+      var savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if(Array.isArray(savedDraft)) picks = fights.map(function(f, i){ return validPick(savedDraft[i], f); });
+    } catch(e) {}
+    window.__fofRestoreSubmittedSheet = function(){
+      var c = window.__fofClient, user = window.__fofGetUser ? window.__fofGetUser() : null;
+      if(!c || !user || draftDirty) return;
+      c.from('community_entries').select('picks,submitted_at').eq('user_id', user.id).eq('event', 'Dallas Jan 16 2027').maybeSingle().then(function(res){
+        if(res.error || !res.data || !Array.isArray(res.data.picks) || draftDirty) return;
+        picks = fights.map(function(f, i){ return validPick(res.data.picks[i], f); });
+        saveDraft();
+        cards.forEach(function(card, i){ refreshCard(i); });
+        refreshSummary();
+        copyMsg.textContent = 'Your submitted Dallas sheet is loaded. Edit any pick and hit Submit my sheet again before lock to update it.';
+      });
+    };
     var progress = document.getElementById('cpProgress');
     var barFill = document.getElementById('cpBarFill');
     var sumRows = document.getElementById('cpSumRows');
@@ -3857,7 +3885,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       else if(done === 13) sumSub.textContent = 'Sheet complete — all 13 fights picked. Sign in and hit Submit my sheet below to send it in and get on the Community Leaderboard.';
       else sumSub.textContent = done + ' of 13 fights locked in — ' + (13 - done) + ' to go.';
     }
-    function refresh(i){ refreshCard(i); refreshSummary(); }
+    function refresh(i){ draftDirty = true; saveDraft(); refreshCard(i); refreshSummary(); }
 
     DISPLAY_ORDER.forEach(function(i, pos){
       var f = fights[i];
@@ -3957,9 +3985,11 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       refreshCard(i);
     });
     refreshSummary();
+    if(picks.some(function(p){ return p.winner || p.method; })) copyMsg.textContent = 'Your saved draft sheet is back. Finish it and hit Submit my sheet to send it in.';
 
     document.getElementById('cpClear').addEventListener('click', function(){
       picks = fights.map(function(){ return {winner:null, method:null, round:null}; });
+      draftDirty = true; saveDraft();
       cards.forEach(function(c, i){ refreshCard(i); });
       refreshSummary();
       copyMsg.textContent = 'Sheet cleared — start again.';
@@ -4414,6 +4444,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     if(user) ensureProfile(user);
     if(window.__fofAdminChange) window.__fofAdminChange(admin ? user : null);
     if(window.__fofUserChange) window.__fofUserChange(user || null);
+    if(user && window.__fofRestoreSubmittedSheet) window.__fofRestoreSubmittedSheet();
     /* Re-sync the members-only gates (track record bet slips, past-card
        preview notes) directly on every auth change, so a signed-in free
        member is recognised here even if the later script's callback
@@ -4484,13 +4515,23 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     var checkedUsername = validateUsername(username);
     if(!checkedUsername.ok){ setMsg(checkedUsername.error, 'err'); return; }
     username = checkedUsername.username;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setMsg('Enter a valid email address.', 'err'); return; }
+    if(password.length < 6){ setMsg('Password must be at least 6 characters.', 'err'); return; }
     var btn = document.getElementById('signUpBtn');
-    btn.disabled = true; setMsg('Creating your account…');
+    btn.disabled = true; setMsg('Checking that username…');
+    var wantedName = username.toLowerCase();
+    if(wantedName === 'welly' || wantedName === 'gordo' || wantedName === 'fadeorfight' || wantedName === 'admin'){
+      btn.disabled = false; setMsg('That username is reserved. Pick another one.', 'err'); return;
+    }
+    client.from('community_entries').select('username').then(function(nameRes){
+      var taken = !nameRes.error && (nameRes.data || []).some(function(row){ return String(row.username || '').toLowerCase() === wantedName; });
+      if(taken){ btn.disabled = false; setMsg('That username is already taken. Pick another one.', 'err'); return; }
+      setMsg('Creating your account…');
     client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
       btn.disabled = false;
       if(res.error){
         if(/already registered|already exists|user already/i.test(res.error.message || '')){ setMsg('An account with that email already exists. Sign in instead, one account per email.', 'err'); return; }
-        setMsg(res.error.message, 'err'); return;
+        setMsg(/password/i.test(res.error.message || '') ? 'Password must be at least 6 characters.' : /rate|too many/i.test(res.error.message || '') ? 'Too many tries. Wait a minute and try again.' : res.error.message, 'err'); return;
       }
       /* Supabase returns a user with no identities when the email is
          already registered. One account per email, send them to sign in. */
@@ -4500,19 +4541,20 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(res.data && res.data.session){ if(res.data.user) ensureProfile(res.data.user, username); setMsg('Account created — you are signed in as ' + username + '.', 'ok'); }
       else { setMsg('Account created, sign in with your email and password.', 'ok'); }
     }, function(){ btn.disabled = false; setMsg('Something went wrong creating your account — try again.', 'err'); });
+    }, function(){ btn.disabled = false; setMsg('Could not check that username. Check your connection and try again.', 'err'); });
   });
 
   document.getElementById('signInForm').addEventListener('submit', function(e){
     e.preventDefault();
     if(!client){ notLive(); return; }
-    var email = document.getElementById('siEmail').value.trim();
+    var email = document.getElementById('siEmail').value.trim().toLowerCase();
     var password = document.getElementById('siPassword').value;
     if(!email || !password){ setMsg('Enter your email and password to sign in.', 'err'); return; }
     var btn = document.getElementById('signInBtn');
     btn.disabled = true; setMsg('Signing you in…');
     client.auth.signInWithPassword({ email: email, password: password }).then(function(res){
       btn.disabled = false;
-      if(res.error){ setMsg(res.error.message, 'err'); return; }
+      if(res.error){ setMsg(/invalid login|invalid credentials/i.test(res.error.message || '') ? 'Email or password is wrong. Check both and try again, or create an account if you are new.' : /rate|too many/i.test(res.error.message || '') ? 'Too many tries. Wait a minute and try again.' : res.error.message, 'err'); return; }
       if(res.data && res.data.user) ensureProfile(res.data.user);
       setMsg('Signed in — welcome back.', 'ok');
     }, function(){ btn.disabled = false; setMsg('Something went wrong signing in — try again.', 'err'); });
@@ -5096,6 +5138,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
         var s = slot(e.event || EVENT);
         if(!hasUser(s.entries, e.username)) s.entries.push(e);
       });
+      if(er.error){ var st = wrap.querySelector('.clb-status'); if(st) st.textContent = 'Leaderboard could not load. Check your connection and refresh.'; }
       c.from('fight_results').select('event,fight_index,winner,method,round').then(function(rr){
         if(!rr.error && rr.data) rr.data.forEach(function(r){ slot(r.event || EVENT).results[r.fight_index] = {winner: r.winner, method: r.method, round: r.round}; });
         render();
@@ -7007,6 +7050,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v2 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
@@ -7014,7 +7058,9 @@ var box=document.getElementById('install-app'),btn=document.getElementById('inst
 if(localStorage.getItem('fof-install-dismissed')||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;box.hidden=false;});
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ios){txt.textContent="Tap Share, then Add to Home Screen. Same account, pick 'ems and leaderboard.";btn.textContent='Got it';setTimeout(function(){box.hidden=false;},1500);}
+var inApp=/Instagram|FBAN|FBAV|Messenger/i.test(navigator.userAgent||'');
+if(inApp){txt.textContent='You are in an in-app browser. Open this page in Safari on iPhone or Chrome on Android first, then Add to Home Screen.';btn.textContent='Got it';setTimeout(function(){box.hidden=false;},1500);}
+else if(ios){txt.textContent="Tap Share, then Add to Home Screen. Same account, pick 'ems and leaderboard.";btn.textContent='Got it';setTimeout(function(){box.hidden=false;},1500);}
 btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.hidden=true;});}else{box.hidden=true;localStorage.setItem('fof-install-dismissed','1');}};
 document.getElementById('install-app-close').onclick=function(){box.hidden=true;localStorage.setItem('fof-install-dismissed','1');};})();
 </script>
