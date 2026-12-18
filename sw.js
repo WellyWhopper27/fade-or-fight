@@ -1,4 +1,4 @@
-/* Fade or Fight service worker v9.
+/* Fade or Fight service worker v10.
    Dec 18, 2026: Daniel's installed app kept showing the pre-v6 header.
    Causes: navigation fetch used default HTTP cache (GitHub Pages serves
    max-age=600, so stale HTML could be served for 10 minutes), install
@@ -9,7 +9,7 @@
    object, fetch(request,{cache:'no-store'}) throws in Safari and the old
    worker then serves stale cached HTML forever. Cache is offline
    fallback only, never the source of truth for HTML. */
-const C='fade-or-fight-v9';
+const C='fade-or-fight-v10';
 const ASSETS=['./manifest.webmanifest','./icon-192.svg','./icon-512.svg'];
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('install',e=>{

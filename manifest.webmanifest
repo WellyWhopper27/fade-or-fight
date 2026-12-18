@@ -20,5 +20,11 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "id": "./",
+  "lang": "en-CA",
+  "categories": [
+    "sports",
+    "entertainment"
   ]
 }
