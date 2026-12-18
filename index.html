@@ -1262,6 +1262,56 @@
     .top-links:has(#topControl:not([hidden])) .top-account{grid-column:1/4}
     .top-links a#topControl{grid-column:4;min-height:44px;font-size:11px;padding:6px 3px}
   }
+
+/* ===== Redesign v4: app-like home, bottom nav mobile, wide laptop ===== */
+.snapshot{display:none}
+.flip-bar{display:none!important}
+.wrap{max-width:1240px}
+.hub-nav{padding:10px 0}
+.main-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.main-tabs::-webkit-scrollbar{display:none}
+.tab-btn{white-space:nowrap;min-height:44px}
+body:not(.show-account) .auth-wrap{display:none}
+.home-hero{background:linear-gradient(160deg,#123d1e,#0a140b 65%);border:1px solid #1f5c33;border-radius:20px;padding:26px 22px;margin:6px 0 16px}
+.home-eyebrow{color:var(--green);font-weight:800;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
+.home-hero h1{font-family:Anton,Barlow,sans-serif;font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:8px 0;text-transform:uppercase}
+.home-hero h1 em{color:var(--green);font-style:normal}
+.home-hero p{color:var(--muted);max-width:640px;margin:0 0 14px}
+.home-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.home-meta span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem;background:rgba(0,0,0,.35)}
+.home-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--green);color:#04140a;font-weight:800;font-size:1.05rem;text-decoration:none}
+.home-cta:active{transform:scale(.98)}
+.home-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+.home-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);text-decoration:none;min-height:44px}
+.home-card:hover{border-color:#2c7a45}
+.home-card h2{font-family:Anton,Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px;font-size:1.45rem}
+.home-card h2 span{color:var(--green)}
+.home-card p{color:var(--muted);margin:0}
+.home-card .go{color:var(--green);font-weight:800;margin-top:12px;display:inline-block}
+.lb-rows{margin:10px 0 4px}
+.lb-row{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px}
+.lb-row:nth-child(odd){background:rgba(255,255,255,.03)}
+.lb-row.me{outline:1px solid #2c7a45}
+.lb-row b{color:var(--green)}
+.discord-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:22px}
+.discord-strip a{background:var(--green);color:#04140a;font-weight:800;border-radius:999px;padding:12px 22px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bottom-nav{display:none}
+@media(min-width:861px){
+  .home-grid{grid-template-columns:repeat(3,1fr)}
+  .home-card.wide{grid-column:span 2}
+  .panel{padding-top:30px}
+  .auth-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:641px) and (max-width:860px){.home-grid{grid-template-columns:1fr 1fr}.home-card.wide{grid-column:span 2}}
+@media(max-width:860px){
+  .hub-nav{display:none}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(7,10,7,.98);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.72rem;font-weight:700;min-height:52px;border-radius:12px;cursor:pointer;padding:4px 2px}
+  .bottom-nav button .ic{display:block;font-size:1.15rem;line-height:1.2}
+  .bottom-nav button[aria-current="page"]{color:var(--green);background:rgba(46,224,111,.1)}
+  input,select,textarea{font-size:16px!important}
+}
 </style>
 </head>
 <body>
@@ -1307,11 +1357,12 @@
 <div class="hub-nav">
   <div class="wrap">
     <div class="main-tabs" role="tablist" aria-label="Main sections" id="mainTabs">
-      <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="true">Dallas Jan 16</button>
+      <button class="tab-btn" role="tab" data-main="home" aria-selected="true">Home</button>
+      <button class="tab-btn" role="tab" data-main="pickems" aria-selected="false">Pick 'Ems</button>
+      <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Previews</button>
+      <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays</button>
       <button class="tab-btn" role="tab" data-main="news" aria-selected="false">Fight News</button>
-      <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
-      <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
-      <button class="tab-btn" role="tab" data-main="pickems" aria-selected="false">Weekly Pick 'Ems</button>
+      <button class="tab-btn" role="tab" data-main="ufc335" aria-selected="false">Next Card</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
       <button class="tab-btn" role="tab" data-main="controlroom" aria-selected="false" id="controlTab" hidden>Control Room</button>
@@ -1326,6 +1377,32 @@
 </div>
 
 <main class="wrap" id="panels">
+  <section class="panel active" id="panel-home" data-panel="home" aria-labelledby="home-h">
+    <div class="home-hero">
+      <div class="home-eyebrow">Next Card · Dallas · Jan 16, 2027</div>
+      <h1 id="home-h">Rodriguez vs Garcia<br><em>opens 2027.</em></h1>
+      <p>Welly vs Gordo every card, plus the whole community on the board. Pick every winner, method and round.</p>
+      <div class="home-meta"><span>Sheets lock <strong>3:00 PM Edmonton</strong></span><span>Prelims 4 PM</span><span>Main card 7 PM</span><span>13 fights</span></div>
+      <a class="home-cta" href="#pickems" data-goto-sheet>Submit Picks</a>
+      <div class="pick-last-call" data-pick-last-call style="margin-top:16px"><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
+    </div>
+    <div class="home-grid">
+      <a class="home-card wide" href="#pickems" data-goto="pickems"><h2>Leaderboard <span>Top 5</span></h2>
+        <div class="lb-rows">
+          <div class="lb-row"><span>1 · Zoommba</span><b>30</b></div>
+          <div class="lb-row"><span>2 · TourTwig</span><b>28</b></div>
+          <div class="lb-row me"><span>3 · Welly</span><b>24</b></div>
+          <div class="lb-row me"><span>4 · Gordo</span><b>23</b></div>
+          <div class="lb-row"><span>5 · Astronautics</span><b>22</b></div>
+        </div><p>UFC 335 final. The 2027 board starts fresh Jan 16. Welly leads Gordo 102 to 81 all time.</p><span class="go">Full leaderboard →</span></a>
+      <a class="home-card" href="#previews" data-goto="previews"><h2>Fight <span>Previews</span></h2><p>Every card, stats and breakdowns. Main card free, prelim notes VIP.</p><span class="go">Open previews →</span></a>
+      <a class="home-card" href="#news" data-goto="news"><h2>Fight <span>News</span></h2><p>UFC 337 loads up, Fiorot vs Wang booked, London date set, plus Dallas stakes.</p><span class="go">Latest news →</span></a>
+      <a class="home-card" href="#playsweek" data-goto="playsweek"><h2>Plays / <span>Bets</span></h2><p>Play of the Day, Long Shots, VIP picks, Welly and Gordo track record and money charts.</p><span class="go">See the plays →</span></a>
+      <a class="home-card" href="#recaps" data-goto="recaps"><h2>Recaps</h2><p>Scored results after every card. Wins and losses stay on the record.</p><span class="go">Read recaps →</span></a>
+    </div>
+    <div class="discord-strip"><div><strong>Talk fights with the community.</strong><div style="color:var(--muted)">Full card gets picked in Discord on fight week. Leans, not locks.</div></div><a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Join Discord</a></div>
+  </section>
+
 
   <!-- ======== FAN ACCOUNT — SIGN UP / SIGN IN (Supabase Auth) ======== -->
   <section class="auth-wrap" id="fan-account" aria-labelledby="fan-account-h">
@@ -1384,7 +1461,7 @@
   </div>
 
   <!-- ======== 1. UFC 335 ======== -->
-  <section class="panel active" id="panel-ufc335" data-panel="ufc335" aria-labelledby="ufc335-h">
+  <section class="panel" id="panel-ufc335" data-panel="ufc335" aria-labelledby="ufc335-h">
     <div class="section-head"><h2 id="ufc335-h">Next Up, Dallas</h2><span class="section-note">Launch card, Jan 16, 2027</span></div>
     <p class="panel-lede">Saturday, January 16, 2027, American Airlines Center, Dallas. Prelims 4 PM Edmonton, main card 7 PM Edmonton.</p>
     <div class="subtabs" role="tablist" aria-label="Dallas subsections">
@@ -3082,6 +3159,14 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   </div>
 </div>
 
+
+<nav class="bottom-nav" aria-label="Main">
+  <button type="button" data-nav="home" aria-current="page"><span class="ic">⌂</span>Home</button>
+  <button type="button" data-nav="pickems"><span class="ic">▦</span>Pick 'Ems</button>
+  <button type="button" data-nav="previews"><span class="ic">◉</span>Previews</button>
+  <button type="button" data-nav="playsweek"><span class="ic">★</span>Plays</button>
+  <button type="button" data-nav="account"><span class="ic">●</span>Account</button>
+</nav>
 <footer>
   <div class="wrap footer-inner">
     <div>
@@ -3157,8 +3242,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['ufc335','news','previews','playsweek','pickems','recaps','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'Dallas Jan 16', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
+  var order = ['home','pickems','previews','playsweek','news','ufc335','recaps','about'];
+  var labels = {home:'Home', pickems:"Weekly Pick 'Ems", ufc335:'Next Card', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -3183,6 +3268,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     nextLabel.textContent = labels[order[(idx + 1) % order.length]];
     flipPos.textContent = 'Section ' + (idx + 1) + ' of ' + order.length + ' — ' + labels[id];
     if(history.replaceState) history.replaceState(null, '', '#' + id);
+    document.querySelectorAll('.bottom-nav button').forEach(function(b){ if(b.getAttribute('data-nav')===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     if(scroll){ var nav = document.querySelector('.hub-nav'); if(nav) window.scrollTo({top: nav.offsetTop, behavior: 'smooth'}); }
     /* Opening the Control Room always pulls fresh lists — an admin who
        taps into it sees the accounts and sheets as they are right now,
@@ -3212,7 +3298,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(tab) tab.hidden = true;
       if(panel){ panel.hidden = true; panel.classList.remove('active'); }
       if(idx >= 0) order.splice(idx, 1);
-      if(order[current] === undefined || labels[order[current]] === 'Control Room') activate('ufc335', false, true);
+      if(order[current] === undefined || labels[order[current]] === 'Control Room') activate('home', false, true);
       else refreshFlip();
     }
   };
@@ -3639,7 +3725,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       closeLb();
       var fa = document.getElementById('fan-account');
       if(window.__fofOpenFanAccount) window.__fofOpenFanAccount();
-      if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
+      if(fa&&fa.scrollIntoView) fa.scrollIntoView({behavior:'smooth', block:'start'});
     });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
     window.__fofPvSync();
@@ -3952,6 +4038,10 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.querySelectorAll('[data-goto]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); activate(a.getAttribute('data-goto'), true); });
   });
+  function showAccount(){ document.body.classList.add('show-account'); var fa=document.getElementById('fan-account'); if(fa&&fa.scrollIntoView) fa.scrollIntoView({behavior:'smooth',block:'start'}); var t=document.getElementById('authToggle'); var body=document.getElementById('authBody'); if(t&&body&&getComputedStyle(body).display==='none') t.click(); }
+  document.querySelectorAll('.bottom-nav button').forEach(function(b){ b.addEventListener('click', function(){ var id=b.getAttribute('data-nav'); if(id==='account'){ showAccount(); } else { document.body.classList.remove('show-account'); activate(id,false); window.scrollTo({top:0,behavior:'smooth'}); } }); });
+  var topSU=document.getElementById('topSignUp'); if(topSU) topSU.addEventListener('click', function(e){ e.preventDefault(); showAccount(); });
+  if((location.hash||'')==='#fan-account') document.body.classList.add('show-account');
   /* Jumps that land on a specific subsection inside a section */
   document.querySelectorAll('[data-goto-sub]').forEach(function(a){
     a.addEventListener('click', function(e){
@@ -3984,7 +4074,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.querySelectorAll('[data-goto-sheet]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); gotoSheet(); });
   });
-  var hashMap = {leaderboard:'pickems', 'community-leaderboard':'pickems', board:'pickems', 'card-by-card':'pickems', pickems:'pickems', fantasy:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
+  var hashMap = {home:'home', leaderboard:'pickems', 'community-leaderboard':'pickems', board:'pickems', 'card-by-card':'pickems', pickems:'pickems', fantasy:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false, true);
   if(h === 'leaderboard' || h === 'community-leaderboard' || h === 'board'){ var cpan=document.querySelector('[data-panel="pickems"]'); if(cpan){ var cbtn=cpan.querySelector('.sub-btn[data-sub="community"]'); if(cbtn) cbtn.click(); } }
@@ -4650,7 +4740,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       finish('You need a free fan account to submit — create one or sign in in the Fan Account area, then hit Submit again.');
       var fa = document.getElementById('fan-account');
       if(window.__fofOpenFanAccount) window.__fofOpenFanAccount();
-      if(fa) fa.scrollIntoView({behavior:'smooth', block:'start'});
+      if(fa&&fa.scrollIntoView) fa.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
     var row = { user_id: user.id, username: usernameOf(user), event: sheet.event, picks: sheet.picks };
@@ -6930,7 +7020,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v3 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v4 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
