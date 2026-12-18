@@ -1401,6 +1401,34 @@ body:not(.show-account) .auth-wrap{display:none}
     .tr-score-box{padding:12px 6px}
     .tr-score-box .pts{font-size:40px}
   }
+
+  /* ===== Bottom nav taps + Fight News v9 Dec 18: Daniel screenshot,
+     Account label text-selected (Copy/Look Up/Translate) instead of
+     tapping, and Fight News was buried. Six tabs with newspaper News,
+     real touch buttons, no text selection or iOS callout anywhere on
+     nav/header pill/home cards. ===== */
+  .bottom-nav,.bottom-nav button,.bottom-nav button .ic,
+  .top-account,.top-account .top-who,.top-account .top-vip,
+  .home-card,.tab-btn,.account-links a,.account-links button{
+    -webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .bottom-nav button{touch-action:manipulation;pointer-events:auto;position:relative;z-index:1}
+  .bottom-nav button:active{color:var(--green);background:rgba(46,224,111,.16);transform:scale(.96)}
+  .bottom-nav button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .top-account .top-who,.top-account .top-vip{cursor:pointer;touch-action:manipulation}
+  .home-news-card h2 a{color:var(--ink);text-decoration:none}
+  .home-news-card h2 a span{color:var(--green)}
+  .home-news-list{display:grid;gap:2px;margin:6px 0 4px}
+  .home-news-list a{display:block;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3;padding:9px 10px;border-radius:10px;border:1px solid rgba(46,224,111,.14);background:rgba(0,0,0,.28);min-height:44px;touch-action:manipulation}
+  .home-news-list a:active{border-color:var(--green);background:rgba(46,224,111,.12)}
+  .news-post{scroll-margin-top:18px}
+  @media(max-width:860px){
+    .bottom-nav button{font-size:.66rem;padding:4px 1px;min-height:54px;letter-spacing:0}
+    .bottom-nav button .ic{font-size:1.05rem}
+    .top-links .top-account{min-height:44px}
+  }
 </style>
 </head>
 <body>
@@ -1415,6 +1443,7 @@ body:not(.show-account) .auth-wrap{display:none}
       </div>
     </div>
     <nav class="top-links" aria-label="Community links">
+      <a href="#news" data-goto="news" class="top-news">📰 News</a>
       <a href="#pickems" class="submit-cta" data-goto-sheet>Submit Picks</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
@@ -1477,8 +1506,8 @@ body:not(.show-account) .auth-wrap{display:none}
     </div>
     <div class="home-grid">
       <a class="home-card wide" href="#pickems" data-goto="pickems"><h2>2027 <span>Leaderboard</span></h2> <div class="lb-rows"> <div class="lb-row me"><span>Welly · 2026 champion</span><b>0</b></div> <div class="lb-row me"><span>Gordo</span><b>0</b></div> <div class="lb-row"><span>Community board</span><b>Open</b></div> </div><p>Clean slate. 2027 starts Dallas Jan 16 with new scoring. 2026 final archived: Welly 102, Gordo 81. UFC 335 community crown, Zoommba 30.</p><span class="go">Full leaderboard →</span></a>
+      <div class="home-card home-news-card"><h2><a href="#news" data-goto="news">📰 Fight <span>News</span></a></h2><div class="home-news-list"><a href="#news" data-goto-article="news-ufc337-fiorot-wang">UFC 337 Loads Up, Fiorot vs Wang Booked, London Date Set</a><a href="#news" data-goto-article="news-dallas-jan16">Dallas Jan 16: Yair vs Garcia and Soldic in the Co-Main Open 2027</a><a href="#news" data-goto-article="news-title-picture-ufc335">Title Picture After UFC 335: Lopes Takes BMF, Pereira Makes Heavyweight Noise</a></div><a class="go" href="#news" data-goto="news">Latest news →</a></div>
       <a class="home-card" href="#previews" data-goto="previews"><h2>Fight <span>Previews</span></h2><p>Every card, stats and breakdowns. Main card free, prelim notes VIP.</p><span class="go">Open previews →</span></a>
-      <a class="home-card" href="#news" data-goto="news"><h2>Fight <span>News</span></h2><p>UFC 337 loads up, Fiorot vs Wang booked, London date set, plus Dallas stakes.</p><span class="go">Latest news →</span></a>
       <a class="home-card" href="#playsweek" data-goto="playsweek"><h2>Plays / <span>Bets</span></h2><p>Play of the Day, Long Shots, VIP picks, Welly and Gordo track record and money charts.</p><span class="go">See the plays →</span></a>
       <a class="home-card" href="#recaps" data-goto="recaps"><h2>Recaps</h2><p>Scored results after every card. Wins and losses stay on the record.</p><span class="go">Read recaps →</span></a>
     </div>
@@ -1523,6 +1552,7 @@ body:not(.show-account) .auth-wrap{display:none}
       </div>
     </div>
     <div class="account-links" aria-label="Account links">
+      <a href="#news" data-goto="news">📰 Fight News</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
       <button type="button" id="acctControl" hidden>Control Room</button>
@@ -1597,7 +1627,7 @@ body:not(.show-account) .auth-wrap{display:none}
     <div class="section-head"><h2 id="news-h">Fight News</h2><span class="section-note">New fights, card changes &amp; fight-week stories</span></div>
     <p class="panel-lede">The latest from around the cards we're covering — new fights added, bouts moved, and what it all means for pick 'ems.</p>
 
-    <article class="news-post">
+    <article class="news-post" id="news-ufc337-fiorot-wang">
       <div class="np-kicker">Fight News · New Fights Announced</div>
       <h3>UFC 337 Loads Up, Fiorot vs Wang Booked, London Date Set</h3>
       <p>The break is on, but the UFC is not sitting still. A stack of new fights landed this week for February, and the early 2027 schedule is starting to look real. Here is the news, plus a brief breakdown of every new fight. No leans yet, those land fight week.</p>
@@ -1641,7 +1671,7 @@ body:not(.show-account) .auth-wrap{display:none}
       <p>Sources: UFC announcements Dec 15 to 17, 2026, UFC.com event pages and rankings, Sherdog, Cageside Press, MMA Junkie, MMA Fighting, Sportsnet.</p>
     </article>
 
-    <article class="news-post">
+    <article class="news-post" id="news-dallas-jan16">
       <div class="np-kicker">Fight News · Dallas</div>
       <h3>Dallas Jan 16: Yair vs Garcia and Soldic in the Co-Main Open 2027</h3>
       <p>First card of 2027 is Dallas, Jan 16 at American Airlines Center. Yair Rodriguez vs Steve Garcia headlines at featherweight, Daniel Rodriguez vs Roberto Soldic sits in the co-main at welterweight. Thirteen fights total, prelims 4 PM Edmonton, main card 7 PM Edmonton.</p>
@@ -1653,7 +1683,7 @@ body:not(.show-account) .auth-wrap{display:none}
       <p>Leans land fight week, nothing filled in early. Card can still move, we update if it does. Fade with us or fight with us.</p>
     </article>
 
-    <article class="news-post">
+    <article class="news-post" id="news-title-picture-ufc335">
       <div class="np-kicker">Fight News · Title Picture</div>
       <h3>Title Picture After UFC 335: Lopes Takes BMF, Pereira Makes Heavyweight Noise</h3>
       <p>UFC 335 closed 2026 loud. Diego Lopes knocked Charles Oliveira out in 58 seconds and took the BMF belt. Alex Pereira knocked Sergei Pavlovich out in round 2. Two finishes, two divisions shaken up in one night.</p>
@@ -3242,6 +3272,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   <button type="button" data-nav="pickems"><span class="ic">▦</span>Pick 'Ems</button>
   <button type="button" data-nav="previews"><span class="ic">◉</span>Previews</button>
   <button type="button" data-nav="playsweek"><span class="ic">★</span>Plays</button>
+  <button type="button" data-nav="news" aria-label="Fight News"><span class="ic" aria-hidden="true">📰</span>News</button>
   <button type="button" data-nav="account"><span class="ic">●</span>Account</button>
 </nav>
 <footer>
@@ -3338,6 +3369,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   function activate(id, scroll, keepFull){
     var idx = order.indexOf(id); if(idx < 0){ idx = 0; id = order[0]; }
     current = idx;
+    document.body.classList.remove('show-account');
     if(!keepFull) setCompact(true);
     tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-main') === id ? 'true' : 'false'); });
     panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === id); });
@@ -4116,9 +4148,30 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.querySelectorAll('[data-goto]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); activate(a.getAttribute('data-goto'), true); });
   });
-  function showAccount(){ document.body.classList.add('show-account'); var fa=document.getElementById('fan-account'); if(fa&&fa.scrollIntoView) fa.scrollIntoView({behavior:'smooth',block:'start'}); var t=document.getElementById('authToggle'); var body=document.getElementById('authBody'); if(t&&body&&getComputedStyle(body).display==='none') t.click(); }
-  document.querySelectorAll('.bottom-nav button').forEach(function(b){ b.addEventListener('click', function(){ var id=b.getAttribute('data-nav'); if(id==='account'){ showAccount(); } else { document.body.classList.remove('show-account'); activate(id,false); window.scrollTo({top:0,behavior:'smooth'}); } }); });
+  function showAccount(){
+    document.body.classList.add('show-account');
+    document.querySelectorAll('.bottom-nav button').forEach(function(b){ if(b.getAttribute('data-nav')==='account') b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    if(window.__fofOpenFanAccount) window.__fofOpenFanAccount();
+    var fa=document.getElementById('fan-account');
+    if(fa){ var go=function(){ fa.scrollIntoView({behavior:'smooth',block:'start'}); }; if(window.requestAnimationFrame) requestAnimationFrame(go); else go(); }
+    if(history.replaceState) history.replaceState(null,'','#fan-account');
+  }
+  document.querySelectorAll('.bottom-nav button').forEach(function(b){
+    b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    b.addEventListener('selectstart', function(e){ e.preventDefault(); });
+    b.addEventListener('click', function(){ var id=b.getAttribute('data-nav'); if(id==='account'){ showAccount(); } else { activate(id,false); window.scrollTo({top:0,behavior:'smooth'}); } });
+  });
   var topSU=document.getElementById('topSignUp'); if(topSU) topSU.addEventListener('click', function(e){ e.preventDefault(); showAccount(); });
+  var topAcct=document.getElementById('topAccount');
+  if(topAcct) topAcct.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('button')) return; showAccount(); });
+  document.querySelectorAll('[data-goto-article]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      activate('news', false);
+      var art=document.getElementById(a.getAttribute('data-goto-article'));
+      if(art){ var go=function(){ art.scrollIntoView({behavior:'smooth',block:'start'}); }; if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(go); }); else go(); }
+    });
+  });
   if((location.hash||'')==='#fan-account') document.body.classList.add('show-account');
   /* Jumps that land on a specific subsection inside a section */
   document.querySelectorAll('[data-goto-sub]').forEach(function(a){
@@ -7102,7 +7155,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v8 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v9 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){
