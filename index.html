@@ -1253,35 +1253,10 @@
     img{max-width:100%;height:auto}
   }
 
-  /* Fantasy */
-  .fantasy-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-  .fantasy-stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
-  .fantasy-stat .fs-label{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
-  .fantasy-stat .fs-value{color:var(--green);font-size:1.55rem;font-weight:900;line-height:1.2}
-  .fantasy-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
-  .fantasy-actions button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#04140a;font-weight:800;cursor:pointer}
-  .fantasy-actions button.secondary{background:transparent;color:var(--green)}
-  .fantasy-msg{color:var(--muted);min-height:1.4em;margin:4px 0 10px}
-  .fantasy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .fantasy-fight{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
-  .fantasy-fight h4{margin:0 0 10px;font-size:.92rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-  .fantasy-pick{width:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:700;cursor:pointer;text-align:left}
-  .fantasy-pick .salary{color:var(--green);font-weight:900;white-space:nowrap}
-  .fantasy-pick[aria-pressed="true"]{border-color:var(--green);background:#12351f;box-shadow:inset 0 0 0 1px var(--green)}
-  .fantasy-table{width:100%;border-collapse:collapse;margin:12px 0 22px}
-  .fantasy-table th,.fantasy-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
-  .fantasy-table th{color:var(--muted);text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
-  .fantasy-table td:last-child,.fantasy-table th:last-child{text-align:right;color:var(--green);font-weight:900}
-  .fantasy-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .fantasy-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-  .fantasy-card h4{margin:0 0 6px;color:var(--green)}
-  @media (max-width:760px){.fantasy-grid,.fantasy-cards{grid-template-columns:1fr}.fantasy-summary{grid-template-columns:repeat(3,1fr);gap:6px}.fantasy-stat{padding:10px 4px}.fantasy-stat .fs-value{font-size:1.15rem}}
-
   /* Mobile top bar Dec 15: all four community links in one row, signed in or out */
   @media (max-width:680px){
     .top-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
     .top-links a{flex:none;min-width:0;min-height:44px;padding:6px 3px;font-size:11px;line-height:1.15;white-space:normal;text-align:center}
-    .top-links a.fantasy-signup{color:var(--green-bright);border-color:rgba(46,224,111,.55)}
     .top-links #topSignUp{grid-column:1/-1}
     .top-links .top-account{grid-column:1/-1;flex:none;min-width:0;justify-content:center}
     .top-links:has(#topControl:not([hidden])) .top-account{grid-column:1/4}
@@ -1301,7 +1276,6 @@
       </div>
     </div>
     <nav class="top-links" aria-label="Community links">
-      <a href="fantasy/" class="fantasy-signup">FOF Fantasy Sign Up</a>
       <a href="#pickems" class="submit-cta" data-goto-sheet>Submit Picks</a>
       <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener" class="primary">Join Discord</a>
       <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">Instagram</a>
@@ -1338,14 +1312,13 @@
       <button class="tab-btn" role="tab" data-main="previews" aria-selected="false">Fight Previews</button>
       <button class="tab-btn" role="tab" data-main="playsweek" aria-selected="false">Plays of the Week</button>
       <button class="tab-btn" role="tab" data-main="pickems" aria-selected="false">Weekly Pick 'Ems</button>
-      <button class="tab-btn" role="tab" data-main="fantasy" aria-selected="false">Fantasy</button>
       <button class="tab-btn" role="tab" data-main="recaps" aria-selected="false">Recaps</button>
       <button class="tab-btn" role="tab" data-main="about" aria-selected="false">About Us</button>
       <button class="tab-btn" role="tab" data-main="controlroom" aria-selected="false" id="controlTab" hidden>Control Room</button>
     </div>
     <div class="flip-bar">
       <button class="flip-btn" id="flipPrev" type="button">← <strong id="prevLabel">About Us</strong></button>
-      <span class="flip-pos" id="flipPos">Section 1 of 10 — Dallas Jan 16</span>
+      <span class="flip-pos" id="flipPos">Section 1 of 7 — Dallas Jan 16</span>
       <button class="flip-btn" id="flipNext" type="button"><strong id="nextLabel">Fight News</strong> →</button>
       <button class="flip-btn nav-expand" id="navExpand" type="button" hidden>Expand tabs</button>
     </div>
@@ -1498,7 +1471,7 @@
       <p>Wang Cong is 10-2, ranked No. 8, won four straight to earn a vacant title shot, then lost a five round decision to Natalia Silva in October. Fiorot has the power edge with seven knockouts, Wang is steady and hard to shake. Two recent title challengers, both coming off losses, winner stays in the title line and loser drops out of it. That is a real fight, not filler.</p>
       <h4>London, Mar 20</h4>
       <p>The UFC is going back to The O2 in London on Mar 20. No fights announced yet, just the date and the building. We will update when names land. No guessing, no rumours dressed up as news.</p>
-      <p>What it means for us: Dallas on Jan 16 is still the launch, pick 'ems and FOF Fantasy start there. After that the run is loaded. Toronto Jan 30, Sydney Feb 7, Cleveland Feb 13, Orlando Feb 20. January is where 2027 gets decided, and February is where it gets tested.</p>
+      <p>What it means for us: Dallas on Jan 16 is still the launch, pick 'ems start there. After that the run is loaded. Toronto Jan 30, Sydney Feb 7, Cleveland Feb 13, Orlando Feb 20. January is where 2027 gets decided, and February is where it gets tested.</p>
       <p>Fade with us or fight with us.</p>
       <p>Sources: UFC announcements Dec 15 to 17, 2026, UFC.com event pages and rankings, Sherdog, Cageside Press, MMA Junkie, MMA Fighting, Sportsnet.</p>
     </article>
@@ -2780,95 +2753,6 @@
   </section>
 
 
-  <!-- ======== FANTASY ======== -->
-  <section class="panel" id="panel-fantasy" data-panel="fantasy" aria-labelledby="fantasy-h">
-    <div class="section-head"><h2 id="fantasy-h">Fantasy</h2><span class="section-note">Build your four, every card</span></div>
-    <p class="panel-lede"><a href="fantasy/">Open the separate Fade or Fight Fantasy app</a> and add it to your Home Screen on its own. Pick 'ems is winner, method and round. Fantasy is fighter performance. Strikes, takedowns, knockdowns, control and finishes all score, so a fighter can lose the fight and still help your team, and a boring win can still let you down.</p>
-    <div class="subtabs" role="tablist" aria-label="Fantasy subsections">
-      <button class="sub-btn" data-sub="salary" aria-selected="true">Salary Cap</button>
-      <button class="sub-btn" data-sub="snake" aria-selected="false">Snake Draft Leagues</button>
-      <button class="sub-btn" data-sub="fantasyscoring" aria-selected="false">Scoring</button>
-      <button class="sub-btn" data-sub="pasttop" aria-selected="false">Past Top Scorers</button>
-    </div>
-
-    <div class="subpanel active" data-subpanel="salary">
-      <h3>Salary Cap, Dallas Jan 16</h3>
-      <p>Pick <strong>any 4 fighters</strong> under a <strong>$32,500 salary cap</strong>, from any part of the card. No main, prelim, early or flex slots. One fighter per fight. Budget scoring is triple, every category counts 3x in Budget only, and your captain in the Fantasy app scores 1.5x. Salaries blend projected stats with betting odds win chance where odds are posted, so stacking the top projected fighters breaks the cap and you have to find value. Lineups lock Saturday, Jan 16 at 3:00 PM Edmonton, 1 hour before the prelims, same as pick 'ems.</p>
-      <p class="bouts-note">Dallas note: section labels only tell you where a fight sits on the card. They do not restrict who you can pick. Open the Fantasy app to name your captain and submit your team to the leaderboard.</p>
-      <div class="fantasy-summary">
-        <div class="fantasy-stat"><div class="fs-label">Picks</div><div class="fs-value" id="fantasyCount">0 / 4</div></div>
-        <div class="fantasy-stat"><div class="fs-label">Salary used</div><div class="fs-value" id="fantasyUsed">$0</div></div>
-        <div class="fantasy-stat"><div class="fs-label">Cap left</div><div class="fs-value" id="fantasyLeft">$32,500</div></div>
-      </div>
-      <p class="fantasy-msg" id="fantasyMsg" role="status">Tap any 4 fighters to build your lineup under the $32,500 cap, one per fight. Account saving, captain and leaderboard submit are live in FOF Fantasy.</p>
-      <div class="fantasy-actions">
-        <button type="button" id="fantasyCopy">Copy my lineup</button>
-        <button type="button" class="secondary" id="fantasyClear">Clear lineup</button>
-      </div>
-      <div class="fantasy-grid">
-<div class="fantasy-fight"><h4>Fight 1, Main event, featherweight, 5 rounds</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="1" data-section="main" data-name="Yair Rodriguez" data-salary="7900" aria-pressed="false"><span>Yair Rodriguez</span><span class="salary">$7,900</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="1" data-section="main" data-name="Steve Garcia" data-salary="8900" aria-pressed="false"><span>Steve Garcia</span><span class="salary">$8,900</span></button></div>
-<div class="fantasy-fight"><h4>Fight 2, Co-main, welterweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="2" data-section="main" data-name="Daniel Rodriguez" data-salary="7200" aria-pressed="false"><span>Daniel Rodriguez</span><span class="salary">$7,200</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="2" data-section="main" data-name="Roberto Soldic" data-salary="8900" aria-pressed="false"><span>Roberto Soldic</span><span class="salary">$8,900</span></button></div>
-<div class="fantasy-fight"><h4>Fight 3, Main card, welterweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="3" data-section="main" data-name="Geoff Neal" data-salary="6300" aria-pressed="false"><span>Geoff Neal</span><span class="salary">$6,300</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="3" data-section="main" data-name="Chris Curtis" data-salary="6500" aria-pressed="false"><span>Chris Curtis</span><span class="salary">$6,500</span></button></div>
-<div class="fantasy-fight"><h4>Fight 4, Main card, welterweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="4" data-section="main" data-name="Chidi Njokuani" data-salary="8200" aria-pressed="false"><span>Chidi Njokuani</span><span class="salary">$8,200</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="4" data-section="main" data-name="Ignacio Bahamondes" data-salary="8000" aria-pressed="false"><span>Ignacio Bahamondes</span><span class="salary">$8,000</span></button></div>
-<div class="fantasy-fight"><h4>Fight 5, Main card, heavyweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="5" data-section="main" data-name="Ryan Spann" data-salary="7600" aria-pressed="false"><span>Ryan Spann</span><span class="salary">$7,600</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="5" data-section="main" data-name="Louie Sutherland" data-salary="6300" aria-pressed="false"><span>Louie Sutherland</span><span class="salary">$6,300</span></button></div>
-<div class="fantasy-fight"><h4>Fight 6, Prelims, heavyweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="6" data-section="prelim" data-name="Kennedy Nzechukwu" data-salary="6600" aria-pressed="false"><span>Kennedy Nzechukwu</span><span class="salary">$6,600</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="6" data-section="prelim" data-name="Elisha Ellison" data-salary="5300" aria-pressed="false"><span>Elisha Ellison</span><span class="salary">$5,300</span></button></div>
-<div class="fantasy-fight"><h4>Fight 7, Prelims, middleweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="7" data-section="prelim" data-name="Gilbert Urbina" data-salary="8100" aria-pressed="false"><span>Gilbert Urbina</span><span class="salary">$8,100</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="7" data-section="prelim" data-name="Robert Valentin" data-salary="7500" aria-pressed="false"><span>Robert Valentin</span><span class="salary">$7,500</span></button></div>
-<div class="fantasy-fight"><h4>Fight 8, Prelims, flyweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="8" data-section="prelim" data-name="Alden Coria" data-salary="7800" aria-pressed="false"><span>Alden Coria</span><span class="salary">$7,800</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="8" data-section="prelim" data-name="Michael Aljarouj" data-salary="6400" aria-pressed="false"><span>Michael Aljarouj</span><span class="salary">$6,400</span></button></div>
-<div class="fantasy-fight"><h4>Fight 9, Prelims, lightweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="9" data-section="prelim" data-name="Carlos Diego Ferreira" data-salary="8300" aria-pressed="false"><span>Carlos Diego Ferreira</span><span class="salary">$8,300</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="9" data-section="prelim" data-name="MarQuel Mederos" data-salary="8900" aria-pressed="false"><span>MarQuel Mederos</span><span class="salary">$8,900</span></button></div>
-<div class="fantasy-fight"><h4>Fight 10, Early prelims, lightweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="10" data-section="early" data-name="Magomed Zaynukov" data-salary="8300" aria-pressed="false"><span>Magomed Zaynukov</span><span class="salary">$8,300</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="10" data-section="early" data-name="Piero Guaylupo" data-salary="7500" aria-pressed="false"><span>Piero Guaylupo</span><span class="salary">$7,500</span></button></div>
-<div class="fantasy-fight"><h4>Fight 11, Early prelims, bantamweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="11" data-section="early" data-name="John Garza" data-salary="7000" aria-pressed="false"><span>John Garza</span><span class="salary">$7,000</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="11" data-section="early" data-name="Toshiomi Kazama" data-salary="5500" aria-pressed="false"><span>Toshiomi Kazama</span><span class="salary">$5,500</span></button></div>
-<div class="fantasy-fight"><h4>Fight 12, Early prelims, heavyweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="12" data-section="early" data-name="Steven Asplund" data-salary="8800" aria-pressed="false"><span>Steven Asplund</span><span class="salary">$8,800</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="12" data-section="early" data-name="Gokhan Saricam" data-salary="8700" aria-pressed="false"><span>Gokhan Saricam</span><span class="salary">$8,700</span></button></div>
-<div class="fantasy-fight"><h4>Fight 13, Early prelims, women's strawweight</h4><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="13" data-section="early" data-name="Sam Hughes" data-salary="8200" aria-pressed="false"><span>Sam Hughes</span><span class="salary">$8,200</span></button><button type="button" class="fantasy-pick" data-fantasy-pick data-fight="13" data-section="early" data-name="Karolina Kowalkiewicz" data-salary="6500" aria-pressed="false"><span>Karolina Kowalkiewicz</span><span class="salary">$6,500</span></button></div>
-
-      </div>
-      <p class="bouts-note">Copy your finished four and drop it in the Discord to lock it in with the community. Scores post after the card from the official fight stats.</p>
-    </div>
-
-    <div class="subpanel" data-subpanel="snake">
-      <h3>Snake Draft Leagues</h3>
-      <p>Leagues draft a fresh team of any 4 fighters every week, one per fight, at a set draft time before the fights. No keeping fighters week to week, every card is a new draft.</p>
-      <table class="fantasy-table"><tbody>
-        <tr><td><strong>Draft order</strong></td><td>Lowest points from the week before drafts first, unless the league sets its own order. First week order is set by the league.</td></tr>
-        <tr><td><strong>Snake format</strong></td><td>Round 1 goes first to last, round 2 flips last to first, and it keeps snaking for all 4 rounds. Picking last in round 1 means you pick twice in a row at the turn.</td></tr>
-        <tr><td><strong>Roster</strong></td><td>Draft and start any 4 fighters from the card, one per fight. No main, prelim, early or flex slots.</td></tr>
-        <tr><td><strong>One owner per fighter</strong></td><td>Once a fighter is drafted in your league, nobody else in that league can take him that week.</td></tr>
-        <tr><td><strong>Redraft every week</strong></td><td>Teams reset after every card. The standings carry over, the fighters do not.</td></tr>
-        <tr><td><strong>Scoring</strong></td><td>Same locked scoring as salary cap. Check the Scoring tab for every point value.</td></tr>
-      </tbody></table>
-      <p>Example with 4 teams, draft order A, B, C, D. Round 1: A, B, C, D. Round 2: D, C, B, A. Round 3: A, B, C, D again, until every team has 4 fighters.</p>
-    </div>
-
-    <div class="subpanel" data-subpanel="fantasyscoring">
-      <h3>Fantasy Scoring</h3>
-      <p>Locked scoring, tested on UFC 335, Riyadh and Doha before launch. Defence matters, grappling pays, and finishes pay most.</p>
-      <table class="fantasy-table"><thead><tr><th>Stat</th><th>Points</th></tr></thead><tbody>
-        <tr><td>Significant strike landed</td><td>+0.10 each</td></tr>
-        <tr><td>Significant strike absorbed</td><td>-0.05 each</td></tr>
-        <tr><td>Takedown</td><td>+1 each</td></tr>
-        <tr><td>Knockdown</td><td>+2.5 each</td></tr>
-        <tr><td>Knocked down</td><td>-1.5 each</td></tr>
-        <tr><td>Control time</td><td>+0.10 per 30 seconds</td></tr>
-        <tr><td>Submission attempt</td><td>+0.5 each</td></tr>
-        <tr><td>Finish win, KO or submission</td><td>+10</td></tr>
-        <tr><td>Round 1 finish bonus</td><td>+2</td></tr>
-        <tr><td>Round 2 finish bonus</td><td>+1</td></tr>
-        <tr><td>Decision win</td><td>+5</td></tr>
-        <tr><td>Loss or no contest</td><td>0 win points, stats still count</td></tr>
-      </tbody></table>
-      <p>So a round 1 finish is worth 12 win points before stats, a round 2 finish is 11, a later finish is 10, and a decision win is 5.</p>
-    </div>
-
-    <div class="subpanel" data-subpanel="pasttop">
-      <h3>Past Top Scorers</h3>
-      <p>We ran the locked scoring back over the last 3 cards to test it. These are the top 5 fantasy scorers from each card.</p>
-      <div class="fantasy-cards">
-<div class="fantasy-card"><h4>UFC 335</h4><table class="fantasy-table"><thead><tr><th>#</th><th>Fighter</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>John Yannis</td><td>17.23</td></tr><tr><td>2</td><td>Cody Haddon</td><td>17.10</td></tr><tr><td>3</td><td>Roque Conceicao</td><td>16.76</td></tr><tr><td>4</td><td>Damian Pinas</td><td>16.26</td></tr><tr><td>5</td><td>Brandon Moreno</td><td>15.53</td></tr></tbody></table></div><div class="fantasy-card"><h4>Riyadh</h4><table class="fantasy-table"><thead><tr><th>#</th><th>Fighter</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>Uran Satybaldiev</td><td>18.16</td></tr><tr><td>2</td><td>Elves Brener</td><td>18.13</td></tr><tr><td>3</td><td>Abdul Hussein</td><td>17.87</td></tr><tr><td>4</td><td>Anvarbek Daniyalbekov</td><td>17.52</td></tr><tr><td>5</td><td>Levan Chokheli</td><td>15.60</td></tr></tbody></table></div><div class="fantasy-card"><h4>Doha</h4><table class="fantasy-table"><thead><tr><th>#</th><th>Fighter</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>Amir Albazi</td><td>19.51</td></tr><tr><td>2</td><td>Diyar Nurgozhay</td><td>18.87</td></tr><tr><td>3</td><td>Navajo Stirling</td><td>17.18</td></tr><tr><td>4</td><td>John Mitchell</td><td>16.45</td></tr><tr><td>5</td><td>Dan Hooker</td><td>16.10</td></tr></tbody></table></div>
-      </div>
-      <p class="bouts-note">Volume, knockdowns and finishes all reached the top. Nobody broke the card, and that is the point.</p>
-    </div>
-  </section>
-
-
   <!-- ======== 7. RECAPS ======== -->
   <section class="panel" id="panel-recaps" data-panel="recaps" aria-labelledby="recaps-h">
     <div class="section-head"><h2 id="recaps-h">Recaps</h2><span class="section-note">Scored results after each event</span></div>
@@ -3273,8 +3157,8 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   tick();
 
   /* Main sections — flip through / click */
-  var order = ['ufc335','news','previews','playsweek','pickems','fantasy','recaps','about'];
-  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'Dallas Jan 16', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', fantasy:'Fantasy', controlroom:'Control Room'};
+  var order = ['ufc335','news','previews','playsweek','pickems','recaps','about'];
+  var labels = {pickems:"Weekly Pick 'Ems", ufc335:'Dallas Jan 16', news:'Fight News', previews:'Fight Previews', recaps:'Recaps', playsweek:'Plays of the Week', about:'About Us', controlroom:'Control Room'};
   var current = 0;
   var tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
   var panels = document.querySelectorAll('.panel');
@@ -4100,7 +3984,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
   document.querySelectorAll('[data-goto-sheet]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); gotoSheet(); });
   });
-  var hashMap = {leaderboard:'pickems', 'community-leaderboard':'pickems', board:'pickems', 'card-by-card':'pickems', pickems:'pickems', fantasy:'fantasy', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
+  var hashMap = {leaderboard:'pickems', 'community-leaderboard':'pickems', board:'pickems', 'card-by-card':'pickems', pickems:'pickems', fantasy:'pickems', ufc335:'ufc335', 'fight-week':'ufc335', news:'news', 'fight-news':'news', previews:'previews', recaps:'recaps', plays:'playsweek', 'public-plays':'playsweek', 'plays-of-the-week':'playsweek', playsweek:'playsweek', 'long-shots':'playsweek', longshots:'playsweek', vip:'playsweek', 'vip-membership':'playsweek', 'vip-plays':'playsweek', vipplays:'playsweek', 'track-record':'playsweek', money:'playsweek', 'money-charts':'playsweek', about:'about'};
   var h = (location.hash || '').replace('#','');
   if(hashMap[h]) activate(hashMap[h], false, true);
   if(h === 'leaderboard' || h === 'community-leaderboard' || h === 'board'){ var cpan=document.querySelector('[data-panel="pickems"]'); if(cpan){ var cbtn=cpan.querySelector('.sub-btn[data-sub="community"]'); if(cbtn) cbtn.click(); } }
@@ -4128,8 +4012,6 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
       { head:'Welly leads.<br><em>Gordo\'s closing.</em>', sub:'Welly leads Gordo 102 to 81 all time after UFC 335. Dallas, Jan 16, is next. Get your sheet in and chase the board.', go:'tally' },
       { head:'Get the app.<br><em>Home screen ready.</em>', sub:'iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open in Chrome, tap Install or the three dots, then Add to Home screen.', go:'app' },
-      { head:'Fantasy is here.<br><em>Build your four.</em>', sub:'Any 4 fighters under a $32,500 cap, one per fight. Budget, redraft and dynasty leagues.', go:'fantasy' },
-      { head:'FOF Fantasy league<br><em>coming in the new year.</em>', sub:'As far as we know, the first ever dynasty, redraft and budget style UFC fantasy formats for you to try. Tap to open FOF Fantasy and sign up.', go:'fantasyapp' }
     ];
     var i = 6, timer = null;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4150,8 +4032,6 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(window.getSelection && String(window.getSelection())) return;
       if(go === 'app'){ var ib=document.getElementById('install-app'); if(ib){ ib.hidden=false; ib.scrollIntoView({behavior:'smooth', block:'nearest'}); } return; }
       if(go === 'news'){ activate('news', true); return; }
-      if(go === 'fantasy'){ activate('fantasy', true); return; }
-      if(go === 'fantasyapp'){ window.location.href = 'fantasy/'; return; }
       if(go === 'board'){ activate('pickems', true); var bp=document.getElementById('panel-pickems'); if(bp){ var bb=bp.querySelector('.sub-btn[data-sub="community"]'); if(bb) bb.click(); } return; }
       if(go === 'submit'){
         activate('pickems', true);
@@ -7050,7 +6930,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v2 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v3 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
@@ -7065,103 +6945,6 @@ btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(f
 document.getElementById('install-app-close').onclick=function(){box.hidden=true;localStorage.setItem('fof-install-dismissed','1');};})();
 </script>
 
-<script>
-(function(){
-  var CAP = 32500, MAX = 4;
-  var SECTIONS = ['main','prelim','early'];
-  var LABELS = { main:'Main card', prelim:'Prelim', early:'Early prelim' };
-  var picks = Array.prototype.slice.call(document.querySelectorAll('[data-fantasy-pick]'));
-  if(!picks.length) return;
-  var countEl = document.getElementById('fantasyCount');
-  var usedEl = document.getElementById('fantasyUsed');
-  var leftEl = document.getElementById('fantasyLeft');
-  var msgEl = document.getElementById('fantasyMsg');
-  function money(n){ return '$' + n.toLocaleString('en-US'); }
-  function selected(){ return picks.filter(function(b){ return b.getAttribute('aria-pressed') === 'true'; }); }
-  function counts(sel){
-    var c = { main:0, prelim:0, early:0 };
-    sel.forEach(function(b){ c[b.getAttribute('data-section')]++; });
-    return c;
-  }
-  function missing(sel){
-    var c = counts(sel);
-    return SECTIONS.filter(function(k){ return c[k] === 0; });
-  }
-  function needed(sel){
-    var c = counts(sel), need = missing(sel).map(function(k){ return LABELS[k]; });
-    var flexUsed = SECTIONS.some(function(k){ return c[k] >= 2; });
-    if(!flexUsed && sel.length < MAX) need.push('Flex');
-    return need;
-  }
-  function slotError(btn, sel){ return ''; }
-  function render(note){
-    var sel = selected();
-    var used = sel.reduce(function(t,b){ return t + Number(b.getAttribute('data-salary')); }, 0);
-    countEl.textContent = sel.length + ' / ' + MAX;
-    usedEl.textContent = money(used);
-    leftEl.textContent = money(CAP - used);
-    if(note) msgEl.textContent = note;
-    else if(sel.length === MAX) msgEl.textContent = 'Lineup full: any 4 fighters under the $32,500 cap. Open FOF Fantasy to name your captain and submit it.';
-    else msgEl.textContent = 'Pick ' + (MAX - sel.length) + ' more, any fighters, one per fight. Budget left ' + money(CAP - used) + '.';
-    try{ localStorage.setItem('fof-fantasy-dallas-v2', JSON.stringify(sel.map(function(b){ return b.getAttribute('data-name'); }))); }catch(e){}
-  }
-  picks.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var on = btn.getAttribute('aria-pressed') === 'true';
-      if(on){ btn.setAttribute('aria-pressed','false'); render(); return; }
-      var sel = selected();
-      if(sel.length >= MAX){ render('Lineup is full at 4 fighters. Tap a picked fighter to remove him first.'); return; }
-      if(sel.some(function(b){ return b.getAttribute('data-fight') === btn.getAttribute('data-fight'); })){
-        render('One fighter per fight. Remove his opponent first if you want to switch sides.'); return;
-      }
-      var err = slotError(btn, sel);
-      if(err){ render(err); return; }
-      var used = sel.reduce(function(t,b){ return t + Number(b.getAttribute('data-salary')); }, 0);
-      if(used + Number(btn.getAttribute('data-salary')) > CAP){
-        render('That pick puts you over the $32,500 cap. You have ' + money(CAP - used) + ' left.'); return;
-      }
-      btn.setAttribute('aria-pressed','true');
-      render();
-    });
-  });
-  document.getElementById('fantasyClear').addEventListener('click', function(){
-    picks.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-    render('Lineup cleared. Pick any 4 fighters under the $32,500 cap, one per fight.');
-  });
-  document.getElementById('fantasyCopy').addEventListener('click', function(){
-    var sel = selected();
-    if(sel.length < MAX){ render('Pick ' + (MAX - sel.length) + ' more, any fighters under the cap, before you copy your lineup.'); return; }
-    var used = sel.reduce(function(t,b){ return t + Number(b.getAttribute('data-salary')); }, 0);
-    var lines = sel.map(function(b){ return b.getAttribute('data-name') + ' (' + money(Number(b.getAttribute('data-salary'))) + ')'; });
-    var text = 'Fade or Fight Fantasy, Dallas Jan 16\n' + lines.join('\n') + '\nSalary used: ' + money(used) + ' of $32,500';
-    function done(){ render('Lineup copied. Drop it in the Discord to lock it in.'); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){ render('Copy did not work on this browser. Screenshot your four instead.'); }
-      document.body.removeChild(ta);
-    }
-  });
-  try{
-    var saved = JSON.parse(localStorage.getItem('fof-fantasy-dallas-v2') || '[]');
-    saved.forEach(function(name){
-      var btn = picks.filter(function(b){ return b.getAttribute('data-name') === name; })[0];
-      if(!btn) return;
-      var sel = selected();
-      var used = sel.reduce(function(t,b){ return t + Number(b.getAttribute('data-salary')); }, 0);
-      if(sel.length < MAX && !slotError(btn, sel) &&
-         !sel.some(function(b){ return b.getAttribute('data-fight') === btn.getAttribute('data-fight'); }) &&
-         used + Number(btn.getAttribute('data-salary')) <= CAP){
-        btn.setAttribute('aria-pressed','true');
-      }
-    });
-  }catch(e){}
-  render();
-})();
-</script>
 </body>
 </html>
 
