@@ -1350,6 +1350,15 @@ body:not(.show-account) .auth-wrap{display:none}
     .bottom-nav{background:#070a07;box-shadow:0 -10px 28px rgba(0,0,0,.65)}
   }
   @media(min-width:641px) and (max-width:860px){.pv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+  /* ===== Cache/update v7 Dec 18: header specificity hardening so the
+     signed-in admin row can never override compact mobile header ===== */
+  @media(max-width:860px){
+    .topbar .brand-sub{display:none!important}
+    .topbar .top-links>a{display:none!important}
+    .topbar .top-account .top-settings,.topbar .top-account #topSignOut{display:none!important}
+    .bottom-nav{background:#070a07!important;opacity:1!important}
+  }
 </style>
 </head>
 <body>
@@ -7065,10 +7074,42 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v6 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v7 · Dec 18, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
-(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+(function(){
+/* Cache/update v7: force update checks on load/resume, reload once when a
+   new worker takes control. Daniel's installed app sat on pre-v6 HTML:
+   no update() on resume, no controllerchange reload, HTTP cache max-age. */
+if('serviceWorker' in navigator){
+  var hadController=!!navigator.serviceWorker.controller;
+  var reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController||reloaded)return;
+    try{
+      if(sessionStorage.getItem('fof-sw-reloaded-v7'))return;
+      sessionStorage.setItem('fof-sw-reloaded-v7','1');
+    }catch(e){}
+    reloaded=true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+    function poke(){
+      if(reg.waiting&&navigator.serviceWorker.controller){reg.waiting.postMessage({type:'SKIP_WAITING'});}
+      reg.update().catch(function(){});
+    }
+    poke();
+    reg.addEventListener('updatefound',function(){
+      var nw=reg.installing;
+      if(!nw)return;
+      nw.addEventListener('statechange',function(){
+        if(nw.state==='installed'&&navigator.serviceWorker.controller){nw.postMessage({type:'SKIP_WAITING'});}
+      });
+    });
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')poke();});
+    window.addEventListener('pageshow',poke);
+  }).catch(function(){});
+}
 var box=document.getElementById('install-app'),btn=document.getElementById('install-app-btn'),txt=document.getElementById('install-app-text'),deferred=null;
 if(localStorage.getItem('fof-install-dismissed')||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;box.hidden=false;});
