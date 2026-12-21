@@ -1506,7 +1506,7 @@ body:not(.show-account) .auth-wrap{display:none}
     </div>
     <div class="home-grid">
       <a class="home-card wide" href="#pickems" data-goto="pickems"><h2>2027 <span>Leaderboard</span></h2> <div class="lb-rows"> <div class="lb-row me"><span>Welly · 2026 champion</span><b>0</b></div> <div class="lb-row me"><span>Gordo</span><b>0</b></div> <div class="lb-row"><span>Community board</span><b>Open</b></div> </div><p>Clean slate. 2027 starts Dallas Jan 16 with new scoring. 2026 final archived: Welly 102, Gordo 81. UFC 335 community crown, Zoommba 30.</p><span class="go">Full leaderboard →</span></a>
-      <div class="home-card home-news-card"><h2><a href="#news" data-goto="news">📰 Fight <span>News</span></a></h2><div class="home-news-list"><a href="#news" data-goto-article="news-ufc337-fiorot-wang">UFC 337 Loads Up, Fiorot vs Wang Booked, London Date Set</a><a href="#news" data-goto-article="news-dallas-jan16">Dallas Jan 16: Yair vs Garcia and Soldic in the Co-Main Open 2027</a><a href="#news" data-goto-article="news-title-picture-ufc335">Title Picture After UFC 335: Lopes Takes BMF, Pereira Makes Heavyweight Noise</a></div><a class="go" href="#news" data-goto="news">Latest news →</a></div>
+      <div class="home-card home-news-card"><h2><a href="#news" data-goto="news">📰 Fight <span>News</span></a></h2><div class="home-news-list"><a href="#news" data-goto-article="news-makhachev-raf-sterling">Makhachev Signs With RAF, Sterling Hurt On The Mats</a><a href="#news" data-goto-article="news-ufc337-fiorot-wang">UFC 337 Loads Up, Fiorot vs Wang Booked, London Date Set</a><a href="#news" data-goto-article="news-dallas-jan16">Dallas Jan 16: Yair vs Garcia and Soldic in the Co-Main Open 2027</a></div><a class="go" href="#news" data-goto="news">Latest news →</a></div>
       <a class="home-card" href="#previews" data-goto="previews"><h2>Fight <span>Previews</span></h2><p>Every card, stats and breakdowns. Main card free, prelim notes VIP.</p><span class="go">Open previews →</span></a>
       <a class="home-card" href="#playsweek" data-goto="playsweek"><h2>Plays / <span>Bets</span></h2><p>Play of the Day, Long Shots, VIP picks, Welly and Gordo track record and money charts.</p><span class="go">See the plays →</span></a>
       <a class="home-card" href="#recaps" data-goto="recaps"><h2>Recaps</h2><p>Scored results after every card. Wins and losses stay on the record.</p><span class="go">Read recaps →</span></a>
@@ -1626,6 +1626,17 @@ body:not(.show-account) .auth-wrap{display:none}
   <section class="panel" id="panel-news" data-panel="news" aria-labelledby="news-h">
     <div class="section-head"><h2 id="news-h">Fight News</h2><span class="section-note">New fights, card changes &amp; fight-week stories</span></div>
     <p class="panel-lede">The latest from around the cards we're covering — new fights added, bouts moved, and what it all means for pick 'ems.</p>
+
+    <article class="news-post" id="news-makhachev-raf-sterling">
+      <div class="np-kicker">Fight News · Signing and Injury</div>
+      <h3>Makhachev Signs With RAF, Sterling Hurt On The Mats</h3>
+      <p>The UFC is on break, but the names did not stop moving.</p>
+      <p>Real American Freestyle announced Friday that it has signed UFC welterweight champion Islam Makhachev. No opponent yet. No date yet. Just the champ putting his name on the wrestling mats for 2027.</p>
+      <p>That is a real get for RAF. Makhachev is still the UFC welterweight champion, and this does not change that. It just means his next big announcement might come on a mat before it comes in the Octagon.</p>
+      <p>The other side of the RAF weekend was uglier. Aljamain Sterling got hurt early against Juan Archuleta on Saturday and lost by technical fall in 44 seconds. Sterling said after that he is pretty sure it is a grade 2 or 3 groin tear and he is getting an MRI this week.</p>
+      <p>Nothing is confirmed on the injury yet, so we wait on the scan. But that is the risk every time a UFC name steps on the mats. One bad shot and the next fight camp is on hold.</p>
+      <p>Fade with us or fight with us.</p>
+    </article>
 
     <article class="news-post" id="news-ufc337-fiorot-wang">
       <div class="np-kicker">Fight News · New Fights Announced</div>
@@ -7154,7 +7165,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v10 · Dec 18, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v11 · Dec 21, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){
@@ -7262,6 +7273,210 @@ document.getElementById('install-app-close').onclick=function(){box.hidden=true;
   if('MutationObserver' in window){ var mo=new MutationObserver(sync);
     if(tc) mo.observe(tc,{attributes:true,attributeFilter:['hidden']});
     if(ta) mo.observe(ta,{attributes:true,attributeFilter:['hidden']}); }
+})();
+</script>
+
+<style>
+.fof-legal{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.78);overflow:auto;padding:18px 12px 90px}
+.fof-legal[hidden]{display:none}
+.fof-legal-card{position:relative;max-width:760px;margin:24px auto;background:#0b120b;color:#f2f5f0;border:1px solid #2e7d46;border-radius:16px;padding:24px 20px;line-height:1.55;font-size:16px}
+.fof-legal-card h2{margin:0 44px 6px 0;font-size:28px;line-height:1.15}
+.fof-legal-card h3{color:#39d353;margin:24px 0 8px;font-size:20px}
+.fof-legal-card a{color:#39d353;font-weight:700}
+.fof-legal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid #2e7d46;background:#111a11;color:#fff;font-size:26px;cursor:pointer}
+.fof-legal-note{color:#a9b8a9}
+.fof-acct-box{margin-top:18px;padding-top:16px;border-top:1px solid rgba(57,211,83,.35);text-align:left}
+.fof-acct-box h4{margin:0 0 8px;font-size:17px}
+.fof-acct-box label,.fof-recovery-card label{display:block;font-weight:700;margin:12px 0 6px}
+.fof-acct-box input,.fof-recovery-card input{width:100%;box-sizing:border-box;min-height:48px;border-radius:10px;border:1px solid #445544;background:#070a07;color:#fff;padding:12px;font-size:16px}
+.fof-acct-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;padding:12px 16px;border-radius:10px;border:0;background:#39d353;color:#041004;font-weight:800;cursor:pointer;font-size:15px}
+.fof-acct-btn.secondary{background:transparent;color:#39d353;border:1px solid #39d353}
+.fof-acct-btn.danger{background:transparent;color:#ff8a8a;border:1px solid #8a3b3b}
+.fof-acct-btn:disabled{opacity:.55}
+.fof-acct-msg{min-height:22px;margin:10px 0 0}
+.fof-acct-msg.ok{color:#39d353}.fof-acct-msg.err{color:#ff8a8a}
+.fof-forgot{margin-top:10px;background:none;border:0;color:#39d353;font-weight:800;min-height:44px;cursor:pointer;padding:8px 4px;font-size:15px}
+.fof-legal-link{color:#39d353;font-weight:800}
+@media(max-width:520px){.fof-legal-card{padding:20px 16px}.fof-acct-btn{width:100%}}
+</style>
+
+<div class="fof-legal" id="fofPrivacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="fofPrivacyTitle">
+ <div class="fof-legal-card">
+  <button type="button" class="fof-legal-close" id="fofPrivacyClose" aria-label="Close privacy and terms">&times;</button>
+  <h2 id="fofPrivacyTitle">Privacy, Terms, VIP and Support</h2>
+  <p class="fof-legal-note">Last updated Dec 21, 2026.</p>
+  <h3>Privacy</h3>
+  <p>Fade or Fight collects only what the site needs to run your account.</p>
+  <ul>
+   <li>Your email address and username, so you can sign in and appear on the leaderboard.</li>
+   <li>Your pick 'ems sheets, fantasy teams and league activity, so your scores and teams are saved.</li>
+   <li>Basic technical information your browser sends, so the site loads and bugs can be fixed.</li>
+  </ul>
+  <p>We do not sell your information. We do not share it for advertising. Your email is used for your account, your welcome email, password reset emails, and important account messages. No spam. Your username and scores are public on the leaderboard. Your email is never shown publicly. VIP picks and locked notes are only shown to admins and active VIP members.</p>
+  <p>Want your account or data deleted? Message us in Discord or on Instagram and we will delete it. Want a copy of your data, or a correction? Same place, just ask.</p>
+  <h3>Terms</h3>
+  <p>Fade or Fight is a fan community for UFC previews, pick 'ems, plays and recaps. Pick 'ems is a free game. Points have no cash value and cannot be exchanged for money or prizes unless we clearly say otherwise for a specific contest. Our picks and leans are opinions, not guarantees. Nothing on this site is financial advice.</p>
+  <p>Do not create accounts for other people, impersonate Welly, Gordo or another member, or try to access VIP content without an active VIP membership. Accounts that cheat the leaderboard or abuse other members can be removed. Fight dates, cards and times can change. We update the site when the UFC confirms a change.</p>
+  <h3>VIP</h3>
+  <p>VIP is $9.99 CAD per month. There is no card checkout on this site yet. VIP is set up manually. Message us in Discord or on Instagram, we sort payment directly with you, then switch your account to VIP.</p>
+  <p>VIP gets you the locked prelim preview notes and upcoming VIP plays while your membership is active. Past VIP results stay public on the track record either way. You can cancel any time by messaging us. Cancellation stops the next month. You keep VIP until the end of the month you already paid for. No refunds once VIP is switched on and locked content has been available to you, unless we made a mistake.</p>
+  <h3>Responsible play</h3>
+  <p>Fade or Fight is for fans 18 and older where betting content is concerned. Never bet money you cannot afford to lose. Our plays are entertainment, not income. If betting stops being fun, take a break and talk to someone you trust. In Canada you can call or text 1-800-668-6868 any time.</p>
+  <h3 id="fofSupportTitle">Support</h3>
+  <p>Stuck signing up, locked out, or found a bug? Message us in Discord, <a href="https://discord.gg/GA8vmQX5f" target="_blank" rel="noopener">discord.gg/GA8vmQX5f</a>, or on Instagram, <a href="https://www.instagram.com/fadeorfight/" target="_blank" rel="noopener">@fade.or.fight</a>. Tell us your username, what page you were on, and what happened. A screenshot helps a lot.</p>
+  <p id="fofDeleteHelp" hidden></p>
+  <button type="button" class="fof-acct-btn secondary" id="fofCopyDelete" hidden>Copy deletion request</button>
+  <p class="fof-acct-msg" id="fofLegalMsg" role="status" aria-live="polite"></p>
+ </div>
+</div>
+<div class="fof-legal" id="fofRecoveryModal" hidden role="dialog" aria-modal="true" aria-labelledby="fofRecoveryTitle">
+ <div class="fof-legal-card fof-recovery-card">
+  <h2 id="fofRecoveryTitle">Set a new password</h2>
+  <p>You opened a password reset link. Pick a new password for your Fade or Fight account.</p>
+  <form id="fofRecoveryForm">
+   <label for="fofRecoveryPassword">New password</label>
+   <input id="fofRecoveryPassword" type="password" autocomplete="new-password" required placeholder="At least 6 characters">
+   <label for="fofRecoveryConfirm">Confirm new password</label>
+   <input id="fofRecoveryConfirm" type="password" autocomplete="new-password" required placeholder="Type it again">
+   <button type="submit" class="fof-acct-btn" id="fofRecoveryBtn">Save new password</button>
+  </form>
+  <p class="fof-acct-msg" id="fofRecoveryMsg" role="status" aria-live="polite"></p>
+ </div>
+</div>
+
+<script>
+(function(){
+  var APP='main', VERSION='website v11';
+  function client(){ return APP==='fantasy' ? window.__ffClient : window.__fofClient; }
+  function $(id){ return document.getElementById(id); }
+  function msg(id,text,kind){ var e=$(id); if(e){ e.textContent=text||''; e.className='fof-acct-msg'+(kind?' '+kind:''); } }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  var privacy=$('fofPrivacyModal'), recovery=$('fofRecoveryModal'), lastFocus=null;
+  function openPrivacy(support){
+    lastFocus=document.activeElement; privacy.hidden=false; document.body.style.overflow='hidden';
+    if(support){ var t=$('fofSupportTitle'); if(t) setTimeout(function(){ t.scrollIntoView&&t.scrollIntoView({block:'start'}); },30); }
+    var c=$('fofPrivacyClose'); if(c) c.focus();
+  }
+  function closePrivacy(){ privacy.hidden=true; document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); if(location.hash==='#privacy'||location.hash==='#support'){ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} } }
+  $('fofPrivacyClose').addEventListener('click',closePrivacy);
+  privacy.addEventListener('click',function(e){ if(e.target===privacy) closePrivacy(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!privacy.hidden) closePrivacy(); });
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('[data-fof-privacy]'):null;
+    if(a){ e.preventDefault(); openPrivacy(a.getAttribute('data-fof-privacy')==='support'); }
+  });
+  function legalLink(text,support){ var a=document.createElement('a'); a.href='#privacy'; a.textContent=text; a.className='fof-legal-link'; a.setAttribute('data-fof-privacy',support?'support':'privacy'); return a; }
+  /* Footer, account and sign up links */
+  try{
+    if(APP==='main'){
+      var fl=document.querySelector('.footer-links'); if(fl) fl.appendChild(legalLink('Privacy, Terms and Support'));
+      var al=document.querySelector('.account-links'); if(al) al.appendChild(legalLink('Privacy and Support'));
+      var su=$('signUpForm'); if(su){ var p=document.createElement('p'); p.className='af-note'; p.appendChild(document.createTextNode('By creating an account you agree to our ')); p.appendChild(legalLink('Privacy and Terms')); p.appendChild(document.createTextNode('.')); su.appendChild(p); }
+    } else {
+      var foot=document.querySelector('footer'); if(foot){ var wrap=document.createElement('div'); wrap.style.marginTop='10px'; wrap.appendChild(legalLink('Privacy, Terms and Support')); foot.appendChild(wrap); }
+      var acct=$('account'); if(acct){ var p2=document.createElement('p'); p2.className='note'; p2.appendChild(legalLink('Privacy, Terms and Support')); acct.appendChild(p2); }
+      var fsu=$('ffSignUpForm'); if(fsu){ var p3=document.createElement('p'); p3.className='note'; p3.appendChild(document.createTextNode('By creating an account you agree to our ')); p3.appendChild(legalLink('Privacy and Terms')); p3.appendChild(document.createTextNode('.')); fsu.appendChild(p3); }
+    }
+  }catch(e){}
+  if(location.hash==='#privacy') openPrivacy(false);
+  if(location.hash==='#support') openPrivacy(true);
+
+  /* Forgot password */
+  var signInBtn=$(APP==='fantasy'?'ffSignInBtn':'signInBtn');
+  var emailInput=$(APP==='fantasy'?'ffSiEmail':'siEmail');
+  if(signInBtn&&emailInput){
+    var forgot=document.createElement('button'); forgot.type='button'; forgot.className='fof-forgot'; forgot.id='fofForgotBtn'; forgot.textContent='Forgot password?';
+    signInBtn.insertAdjacentElement('afterend',forgot);
+    forgot.addEventListener('click',function(){
+      var email=emailInput.value.trim().toLowerCase();
+      var targetMsg=APP==='fantasy'?'acctMsg':'authMsg';
+      function setMain(t,k){ var e=$(targetMsg); if(e){ e.textContent=t; e.className=(APP==='fantasy'?'authmsg':'auth-msg')+(k?' '+k:''); } }
+      if(!validEmail(email)){ setMain('Enter the email on your account first, then tap Forgot password.','err'); emailInput.focus(); return; }
+      var c=client(); if(!c||!c.auth||!c.auth.resetPasswordForEmail){ setMain('Could not reach the account service. Check your connection and try again.','err'); return; }
+      forgot.disabled=true; setMain('Sending password reset email...');
+      c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}).then(function(res){
+        forgot.disabled=false;
+        if(res&&res.error&&/rate|too many/i.test(res.error.message||'')){ setMain('Too many reset emails. Wait a few minutes and try again.','err'); return; }
+        setMain('If an account uses that email, a password reset link is on its way. Check your inbox and spam folder.','ok');
+      },function(){ forgot.disabled=false; setMain('Could not send the reset email. Check your connection and try again.','err'); });
+    });
+  }
+
+  /* Signed in self service */
+  var host=null;
+  if(APP==='main'){ var card=document.querySelector('#profileModal .profile-modal-card'); host=card; }
+  else { host=document.querySelector('#acctSignedIn .authcard'); }
+  if(host){
+    var box=document.createElement('div'); box.className='fof-acct-box'; box.id='fofSelfService';
+    box.innerHTML='<h4>Account settings</h4>'+
+      '<form id="fofChangePasswordForm"><label for="fofNewPassword">Change password</label><input id="fofNewPassword" type="password" autocomplete="new-password" placeholder="New password, at least 6 characters"><label for="fofConfirmPassword">Confirm new password</label><input id="fofConfirmPassword" type="password" autocomplete="new-password" placeholder="Type it again"><button type="submit" class="fof-acct-btn secondary" id="fofChangePasswordBtn">Save new password</button></form>'+
+      '<form id="fofChangeEmailForm"><label for="fofNewEmail">Change email</label><input id="fofNewEmail" type="email" autocomplete="email" placeholder="New email address"><p class="fof-legal-note">We will email a confirmation link. Keep signing in with your old email until the change is confirmed.</p><button type="submit" class="fof-acct-btn secondary" id="fofChangeEmailBtn">Send email change</button></form>'+
+      '<button type="button" class="fof-acct-btn danger" id="fofDeleteRequestBtn">Request account deletion</button>'+
+      '<p class="fof-acct-msg" id="fofSelfMsg" role="status" aria-live="polite"></p>';
+    if(APP==='fantasy'){ var out=$('ffSignOutBtn'); if(out) out.insertAdjacentElement('beforebegin',box); else host.appendChild(box); }
+    else host.appendChild(box);
+    $('fofChangePasswordForm').addEventListener('submit',function(e){
+      e.preventDefault(); var pw=$('fofNewPassword').value, cf=$('fofConfirmPassword').value, btn=$('fofChangePasswordBtn');
+      if(pw.length<6){ msg('fofSelfMsg','Password must be at least 6 characters.','err'); return; }
+      if(pw!==cf){ msg('fofSelfMsg','Those passwords do not match. Try again.','err'); return; }
+      var c=client(); if(!c){ msg('fofSelfMsg','Could not reach the account service. Try again.','err'); return; }
+      btn.disabled=true; msg('fofSelfMsg','Saving new password...');
+      c.auth.updateUser({password:pw}).then(function(res){ btn.disabled=false;
+        if(res&&res.error){ msg('fofSelfMsg',res.error.message||'Could not save that password. Try again.','err'); return; }
+        $('fofNewPassword').value=''; $('fofConfirmPassword').value=''; msg('fofSelfMsg','Password changed. Use the new one next time you sign in.','ok');
+      },function(){ btn.disabled=false; msg('fofSelfMsg','Could not save that password. Try again.','err'); });
+    });
+    $('fofChangeEmailForm').addEventListener('submit',function(e){
+      e.preventDefault(); var email=$('fofNewEmail').value.trim().toLowerCase(), btn=$('fofChangeEmailBtn');
+      if(!validEmail(email)){ msg('fofSelfMsg','Enter a valid new email address.','err'); return; }
+      var c=client(); if(!c){ msg('fofSelfMsg','Could not reach the account service. Try again.','err'); return; }
+      btn.disabled=true; msg('fofSelfMsg','Sending email change...');
+      c.auth.updateUser({email:email}).then(function(res){ btn.disabled=false;
+        if(res&&res.error){ msg('fofSelfMsg',/already|registered|exists/i.test(res.error.message||'')?'That email is already used by another account.':(res.error.message||'Could not change that email. Try again.'),'err'); return; }
+        msg('fofSelfMsg','Check your email to confirm the change. Keep signing in with your old email until it is confirmed.','ok');
+      },function(){ btn.disabled=false; msg('fofSelfMsg','Could not change that email. Try again.','err'); });
+    });
+    $('fofDeleteRequestBtn').addEventListener('click',function(){
+      var c=client();
+      function show(user){
+        var name=user&&user.user_metadata&&user.user_metadata.username?user.user_metadata.username:(window.__ffUsername||'');
+        var email=user&&user.email?user.email:'';
+        var text='Hi Fade or Fight, please delete my account and data. Username: '+(name||'(add username)')+'. Email: '+(email||'(add email)')+'. App: '+VERSION+'.';
+        var help=$('fofDeleteHelp'); help.hidden=false; help.textContent='Account deletion is handled by a person so nothing gets deleted by mistake. Send this in Discord or Instagram: '+text;
+        var copy=$('fofCopyDelete'); copy.hidden=false; copy.setAttribute('data-copy',text);
+        openPrivacy(true);
+      }
+      if(c&&c.auth&&c.auth.getUser){ c.auth.getUser().then(function(r){ show(r&&r.data?r.data.user:null); },function(){ show(null); }); }
+      else show(window.__fofGetUser?window.__fofGetUser():null);
+    });
+  }
+  $('fofCopyDelete').addEventListener('click',function(){
+    var text=this.getAttribute('data-copy')||'';
+    function done(){ msg('fofLegalMsg','Deletion request copied. Paste it in Discord or Instagram.','ok'); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ msg('fofLegalMsg',text,'ok'); }); }
+    else msg('fofLegalMsg',text,'ok');
+  });
+
+  /* Recovery landing */
+  function isRecovery(){ try{ return new URLSearchParams((location.hash||'').replace(/^#/,'')).get('type')==='recovery'; }catch(e){ return /type=recovery/.test(location.hash||''); } }
+  function openRecovery(){ recovery.hidden=false; document.body.style.overflow='hidden'; var i=$('fofRecoveryPassword'); if(i) setTimeout(function(){ i.focus(); },30); }
+  if(isRecovery()) openRecovery();
+  var c0=client();
+  if(c0&&c0.auth&&c0.auth.onAuthStateChange){ c0.auth.onAuthStateChange(function(event){ if(event==='PASSWORD_RECOVERY') openRecovery(); }); }
+  $('fofRecoveryForm').addEventListener('submit',function(e){
+    e.preventDefault(); var pw=$('fofRecoveryPassword').value, cf=$('fofRecoveryConfirm').value, btn=$('fofRecoveryBtn');
+    if(pw.length<6){ msg('fofRecoveryMsg','Password must be at least 6 characters.','err'); return; }
+    if(pw!==cf){ msg('fofRecoveryMsg','Those passwords do not match. Try again.','err'); return; }
+    var c=client(); if(!c){ msg('fofRecoveryMsg','Could not reach the account service. Open the reset link again and retry.','err'); return; }
+    btn.disabled=true; msg('fofRecoveryMsg','Saving new password...');
+    c.auth.updateUser({password:pw}).then(function(res){ btn.disabled=false;
+      if(res&&res.error){ msg('fofRecoveryMsg','That reset link may have expired. Tap Forgot password and use the newest email.','err'); return; }
+      msg('fofRecoveryMsg','Password saved. You are signed in with your new password.','ok');
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(err){}
+      setTimeout(function(){ recovery.hidden=true; document.body.style.overflow=''; },1200);
+    },function(){ btn.disabled=false; msg('fofRecoveryMsg','Could not save that password. Open the reset link again and retry.','err'); });
+  });
+  window.__fofAccountSelfService={openPrivacy:openPrivacy,isRecovery:isRecovery,version:VERSION};
 })();
 </script>
 </body>
