@@ -9,7 +9,7 @@
    object, fetch(request,{cache:'no-store'}) throws in Safari and the old
    worker then serves stale cached HTML forever. Cache is offline
    fallback only, never the source of truth for HTML. */
-const C='fade-or-fight-v12';
+const C='fade-or-fight-v13';
 const ASSETS=['./manifest.webmanifest','./icon-192.svg','./icon-512.svg'];
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('install',e=>{
