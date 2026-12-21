@@ -98,6 +98,13 @@
   .hero-rot p{min-height:48px}
   @media (max-width:680px){ .hero-rot p{min-height:72px} }
   @media (prefers-reduced-motion: reduce){ .hero-rot h1,.hero-rot p{transition:none} }
+  /* Monthly Pick 'Ems prizes */
+  .prizes-strip{display:flex;gap:12px;align-items:center;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--green-bright);border-radius:14px;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(34,197,94,.05));color:var(--ink)}
+  .prizes-strip .prizes-badge{flex:0 0 auto;background:var(--green-bright);color:#04150a;font-weight:900;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .prizes-strip p{margin:0;font-size:15px;line-height:1.45}
+  .prizes-strip strong{color:var(--green-bright)}
+  .home-prize-line{color:var(--green-bright)!important;font-weight:800;margin-top:10px!important;font-size:14.5px;line-height:1.4}
+  @media (max-width:680px){.prizes-strip{align-items:flex-start;flex-direction:column;gap:8px;padding:13px 14px}.prizes-strip p{font-size:14.5px}}
 
   /* Main section tabs — flip through */
   .hub-nav{position:sticky;top:0;z-index:20;background:rgba(7,10,7,.97);border-bottom:1px solid var(--line);padding:12px 0 10px}
@@ -1240,6 +1247,9 @@
     .top-account .top-settings{width:44px;height:44px}
     .flip-btn,.hub-nav.compact .flip-btn,.hub-nav.compact .nav-expand{min-height:44px}
     footer a{min-height:44px;display:inline-flex;align-items:center}
+    .footer-links a,.clb-link{min-height:44px}
+    .home-news-card h2 a,.home-news-card a.go{min-height:44px;display:inline-flex;align-items:center}
+    #trPrev,#trNext{min-height:44px}
     .sub-btn,.clb-view-btn,.cp-stats-btn,.money-toggle,.tr-tab{min-height:44px}
     .cp-opt{min-height:44px}
     .scoreboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -1505,7 +1515,7 @@ body:not(.show-account) .auth-wrap{display:none}
       <div class="pick-last-call" data-pick-last-call style="margin-top:16px"><div><div class="plc-label">Pick 'Ems Last Call</div><div class="plc-sub">Sheets due Saturday, Jan 16, 3:00 PM Edmonton, 1 hour before the prelims.</div></div><div class="plc-value" data-pick-last-call-value>--h --m --s</div></div>
     </div>
     <div class="home-grid">
-      <a class="home-card wide" href="#pickems" data-goto="pickems"><h2>2027 <span>Leaderboard</span></h2> <div class="lb-rows"> <div class="lb-row me"><span>Welly · 2026 champion</span><b>0</b></div> <div class="lb-row me"><span>Gordo</span><b>0</b></div> <div class="lb-row"><span>Community board</span><b>Open</b></div> </div><p>Clean slate. 2027 starts Dallas Jan 16 with new scoring. 2026 final archived: Welly 102, Gordo 81. UFC 335 community crown, Zoommba 30.</p><span class="go">Full leaderboard →</span></a>
+      <a class="home-card wide" href="#pickems" data-goto="pickems"><h2>2027 <span>Leaderboard</span></h2> <div class="lb-rows"> <div class="lb-row me"><span>Welly · 2026 champion</span><b>0</b></div> <div class="lb-row me"><span>Gordo</span><b>0</b></div> <div class="lb-row"><span>Community board</span><b>Open</b></div> </div><p>Clean slate. 2027 starts Dallas Jan 16 with new scoring. 2026 final archived: Welly 102, Gordo 81. UFC 335 community crown, Zoommba 30.</p><p class="home-prize-line">Monthly winner gets next month VIP access free. More monthly prizes and end of year prizes to come.</p><span class="go">Full leaderboard →</span></a>
       <div class="home-card home-news-card"><h2><a href="#news" data-goto="news">📰 Fight <span>News</span></a></h2><div class="home-news-list"><a href="#news" data-goto-article="news-makhachev-raf-sterling">Makhachev Signs With RAF, Sterling Hurt On The Mats</a><a href="#news" data-goto-article="news-ufc337-fiorot-wang">UFC 337 Loads Up, Fiorot vs Wang Booked, London Date Set</a><a href="#news" data-goto-article="news-dallas-jan16">Dallas Jan 16: Yair vs Garcia and Soldic in the Co-Main Open 2027</a></div><a class="go" href="#news" data-goto="news">Latest news →</a></div>
       <a class="home-card" href="#previews" data-goto="previews"><h2>Fight <span>Previews</span></h2><p>Every card, stats and breakdowns. Main card free, prelim notes VIP.</p><span class="go">Open previews →</span></a>
       <a class="home-card" href="#playsweek" data-goto="playsweek"><h2>Plays / <span>Bets</span></h2><p>Play of the Day, Long Shots, VIP picks, Welly and Gordo track record and money charts.</p><span class="go">See the plays →</span></a>
@@ -2714,6 +2724,7 @@ body:not(.show-account) .auth-wrap{display:none}
   <section class="panel" id="panel-pickems" data-panel="pickems" aria-labelledby="pickems-h">
     <div class="section-head"><h2 id="pickems-h">Weekly Pick 'Ems</h2><span class="section-note">Welly vs Gordo · Every fight on the card</span></div>
     <p class="panel-lede">Every week, Welly and Gordo pick every single fight on the card — winner, method and round — and go head-to-head. 2026 is final, Welly champion 102 to 81. The 2027 season resets clean from Dallas, Jan 16.</p>
+    <div class="prizes-strip" id="monthlyPrizes" role="note" aria-label="Monthly Pick 'Ems prizes"><span class="prizes-badge">Monthly prizes</span><p><strong>Monthly winner gets next month VIP access free.</strong> More monthly prizes and end of year prizes to come.</p></div>
     <div class="subtabs" role="tablist" aria-label="Pick 'ems subsections">
       <button class="sub-btn" data-sub="how" aria-selected="true">How It Works</button>
       <button class="sub-btn" data-sub="leaderboard" aria-selected="false">Leaderboard</button>
@@ -4243,6 +4254,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       { head:'Tied scores?<br><em>Most winners wins.</em>', sub:'Tiebreaker: tied scores split on most winners predicted correct. A void fight counts for nobody.', go:'how' },
       { head:'Community board<br><em>is live.</em>', sub:'Fan sheets ranked fight by fight on the Community Leaderboard, with weekly, monthly, yearly and all-time standings.', go:'board' },
       { head:'Welly took 2026.<br><em>2027 resets clean.</em>', sub:'2026 final, Welly champion 102 to 81. The 2027 season starts 0 to 0 in Dallas, Jan 16. Get your sheet in and chase the board.', go:'tally' },
+      { head:'Monthly prizes<br><em>are here.</em>', sub:'New monthly Pick \'Ems prizes: monthly winner gets next month VIP access free. More monthly prizes and end of year prizes to come.', go:'prizes' },
       { head:'Get the app.<br><em>Home screen ready.</em>', sub:'iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open in Chrome, tap Install or the three dots, then Add to Home screen.', go:'app' },
     ];
     var i = 6, timer = null;
@@ -4264,6 +4276,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
       if(window.getSelection && String(window.getSelection())) return;
       if(go === 'app'){ var ib=document.getElementById('install-app'); if(ib){ ib.hidden=false; ib.scrollIntoView({behavior:'smooth', block:'nearest'}); } return; }
       if(go === 'news'){ activate('news', true); return; }
+      if(go === 'prizes'){ activate('pickems', true); var pp2=document.getElementById('panel-pickems'); if(pp2){ var hb=pp2.querySelector('.sub-btn[data-sub="how"]'); if(hb) hb.click(); } var mp=document.getElementById('monthlyPrizes'); if(mp&&mp.scrollIntoView) setTimeout(function(){ mp.scrollIntoView({behavior:'smooth', block:'center'}); }, 120); return; }
       if(go === 'board'){ activate('pickems', true); var bp=document.getElementById('panel-pickems'); if(bp){ var bb=bp.querySelector('.sub-btn[data-sub="community"]'); if(bb) bb.click(); } return; }
       if(go === 'submit'){
         activate('pickems', true);
@@ -7165,7 +7178,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     <p class="money-totals" id="moneyModalTotals"></p>
   </div>
 </div>
-<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v11 · Dec 21, 2026</div>
+<div style="text-align:center;color:#5f6f5f;font-size:11px;padding:18px 0 26px">Fade or Fight website v12 · Dec 21, 2026</div>
 <div id="install-app" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b120b;color:#fff;border:1px solid #39d353;border-radius:14px;padding:14px;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.5)"><strong>Get the Fade or Fight app</strong><div id="install-app-text" style="margin:6px 0 10px;color:#cfd8cf">Same account, pick 'ems and leaderboard, right on your home screen.</div><button id="install-app-btn" style="background:#39d353;color:#041004;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px">Install app</button> <button id="install-app-close" aria-label="Dismiss" style="background:transparent;color:#fff;border:1px solid #445;border-radius:10px;padding:10px 14px;min-height:44px">Not now</button></div>
 <script>
 (function(){
@@ -7346,7 +7359,7 @@ document.getElementById('install-app-close').onclick=function(){box.hidden=true;
 
 <script>
 (function(){
-  var APP='main', VERSION='website v11';
+  var APP='main', VERSION='website v12';
   function client(){ return APP==='fantasy' ? window.__ffClient : window.__fofClient; }
   function $(id){ return document.getElementById(id); }
   function msg(id,text,kind){ var e=$(id); if(e){ e.textContent=text||''; e.className='fof-acct-msg'+(kind?' '+kind:''); } }
