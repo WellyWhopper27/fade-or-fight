@@ -4,7 +4,7 @@
    which made the old worker fall back to stale cached HTML forever
    (installed app stuck black on an old build). Fetch by URL string instead.
    Cache is offline fallback only, never the source of truth for HTML. */
-const C='fade-or-fight-fantasy-v148';
+const C='fade-or-fight-fantasy-v149';
 const ASSETS=['./manifest-v3.webmanifest','./icon-192-v3.svg','./icon-512-v3.svg','./history-data.js','./fighter-data.js'];
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('install',e=>{
